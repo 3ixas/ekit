@@ -6,7 +6,7 @@ The Design type ships its own instructions for the canvas file format, design-sy
 
 ## Checkpoint before external writes
 
-Before creating or changing a canvas, confirm that `DESIGN.md` contains the product decision, journey, references, chosen direction, target devices, representative states, and acceptance criteria. Then tell the user:
+Before creating or changing a canvas, confirm that `DESIGN.md` contains the product decision, journey, references, provisional or chosen direction, target devices, representative states, and acceptance criteria. Then tell the user:
 
 - which canvas will be created or opened, and its name;
 - which design system the canvas will use, or that its look comes from `DESIGN.md`;

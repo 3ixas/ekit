@@ -189,7 +189,7 @@
       "steps": [
         {
           "skill": "interface-design",
-          "after": "(references → `DESIGN.md` → proportionate exploration and sign-off)"
+          "after": "(reference review → direction exploration → sign-off in `DESIGN.md`)"
         },
         {
           "skill": "to-spec"

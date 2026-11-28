@@ -50,7 +50,7 @@ GitHub issue and pull-request state is handled through the local `gh` CLI or its
 - Small clear feature or settled change: `implement` (one slice, proof, review, PR and guarded merge).
 - Unexpected or broken behaviour: `debug` → supporting specialists → `verify`.
 - Nontrivial product work: `grill-with-docs` → `to-spec` → `to-tickets` → `implement-ticket`, `implement-series` or `implement-parallel` → final `verify` → `retro`.
-- Nontrivial interface work: `grill-with-docs` → `interface-design` with project `DESIGN.md` and a Claude Design or Stitch exploration loop → `to-spec` → `to-tickets` → `implement-ticket`, `implement-series` or `implement-parallel` → `ui-polish` → `verify` → `retro`.
+- Nontrivial interface work: `grill-with-docs` → `interface-design` (reference review, direction exploration, sign-off in `DESIGN.md`) → `to-spec` → `to-tickets` → `implement-ticket`, `implement-series` or `implement-parallel` → `ui-polish` → `verify` → `retro`.
 - Approved multi-slice specification: explicit `implement-parallel` → isolated ticket workers and separate reviewed PRs → serialized guarded merges → `retro`.
 - Unclear route: `wayfinder` → research or prototypes → `grill-with-docs`.
 - Completed change: `code-review` when review is needed; `defend` when understanding is needed; then `release` when authorized.

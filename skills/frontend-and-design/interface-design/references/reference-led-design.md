@@ -4,7 +4,7 @@ References supply taste, product precedent, and concrete constraints. They do no
 
 ## Establish the reference set
 
-Use the existing product as a reference for a small consistency change. For a substantial new surface or redesign with an open direction, use external references before fixing it. Reuse the recorded references when the direction is already approved; seek more only for a remaining decision. The user and agent build the set together: the user contributes taste and product context; the agent can find high-signal examples when a category or decision is missing. Collect a small set with distinct jobs:
+Use the existing product as a reference for a small consistency change. For a substantial new surface or redesign with an open direction, use external references before fixing it. Reuse the recorded references when the direction is already approved; seek more only for a remaining decision. Ask first if the user has links, screenshots or other references they want to share. If they have already answered or asked you to proceed, use that answer. Review any examples they share before searching, then find precedents that complement them or test a meaningful alternative. If the user has none to share now, start the search from the product job and constraints. Collect a small set with distinct jobs:
 
 - a product or flow reference for information architecture and interaction;
 - one or more visual references for hierarchy, density, typography, colour, and surfaces;
@@ -12,7 +12,13 @@ Use the existing product as a reference for a small consistency change. For a su
 
 For each reference, state its role, what it contributes, why it fits this product, and what must not be carried over. For a result from a connected reference library, also record the tool and the query that found it. If supplied references conflict, identify the conflict and propose which quality should govern. Do not average incompatible styles into a generic result.
 
-## Extract design DNA
+## Review references before proposing directions
+
+Show the relevant screen, section or interaction where possible, with a source link and a short explanation of what it could contribute. Flag access limits and use an inspectable alternative where possible. Ask what the user would keep or leave behind.
+
+Translate reactions into concrete qualities and check your interpretation with the user. For example, “calm” might mean generous space between groups while rows stay dense, or it might mean fewer actions compete for attention. Point to the part of the example that supports your interpretation. If the user names the specific quality and its role, carry it forward. If a broad reaction leaves more than one plausible interpretation, ask a focused follow-up and wait for the answer before proposing directions. Carry the agreed qualities and any exclusions into the direction work.
+
+## Extract transferable design decisions
 
 For each useful reference, record the transferable decisions:
 
@@ -29,7 +35,7 @@ Separate what is useful from what belongs to the source brand. Do not copy a who
 
 ## Converge deliberately
 
-When a consequential direction decision remains unresolved, turn the extracted DNA into a small set of coherent alternatives. Vary meaningful axes such as composition, density, typography, colour temperature, or signature interaction; do not ask for random alternatives. Compare each direction against the product job, references, constraints, states, and likely implementation cost, then converge with the user on one direction and record the rejected choices and anti-goals.
+When a consequential direction decision remains unresolved, turn the agreed qualities into a small set of coherent alternatives. Vary meaningful axes such as composition, density, typography, colour temperature, or signature interaction; do not ask for random alternatives. Compare each direction against the product job, references, constraints, states, and likely implementation cost, then converge with the user on one direction and record the rejected choices and anti-goals.
 
 Choose a product-specific signature when it helps the product; deliberate restraint can also be the direction. Distinctiveness should come from the subject, content, and references rather than novelty for its own sake or familiar AI defaults.
 

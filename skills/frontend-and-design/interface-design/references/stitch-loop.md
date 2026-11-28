@@ -6,7 +6,7 @@ Use Google Stitch as the visual design workspace for substantial new interface d
 
 ## Checkpoint before external writes
 
-Before creating or changing a Stitch project, confirm that `DESIGN.md` contains the product decision, journey, references, chosen direction, target devices, representative states, and acceptance criteria. Then tell the user:
+Before creating or changing a Stitch project, confirm that `DESIGN.md` contains the product decision, journey, references, provisional or chosen direction, target devices, representative states, and acceptance criteria. Then tell the user:
 
 - which Stitch project will be created or opened;
 - which `DESIGN.md` and any other assets will be uploaded;
@@ -18,7 +18,7 @@ Wait for explicit confirmation before the external upload or project/design-syst
 ## Start from the contract
 
 1. Create or open the Stitch project for the product. Prefer the project identifier in `.stitch/metadata.json`; after a new project or screen, persist the project, design-system, and screen identifiers there so a later session can resume.
-2. Upload the approved `DESIGN.md`.
+2. Upload the authorized `DESIGN.md`. It can describe a provisional direction for exploration. Record direction approval separately before implementation.
 3. Create or update the Stitch design system from the uploaded document, then inspect the generated tokens and correct any mismatch with the written direction.
 
 Use the Stitch MCP in this order: `upload_design_md`, then `create_design_system_from_design_md`. The design system must exist before generating screens so that screens are evaluated against one coherent foundation. When extending an existing interface, inspect representative existing screens first and preserve useful incumbent decisions deliberately.
@@ -27,7 +27,7 @@ Use the Stitch MCP in this order: `upload_design_md`, then `create_design_system
 
 Write every generation and edit request as [generator prompting](generator-prompting.md) describes. For a redesign of an existing screen, the first artboard or screen is a faithful reproduction of the current product, checked against its running surface, and variants derive from it.
 
-1. Generate a representative first screen or screen group from the primary journey, using realistic content and the approved design system. Describe the structure and interaction; let the design system supply the tokens.
+1. Generate a representative first screen or screen group from the primary journey, using realistic content and the design system derived from the contract. Describe the structure and interaction; let the design system supply the tokens.
 2. If a meaningful design question remains, generate a small set of labelled variants. Vary one or two explicit axes such as layout, density, typography, colour temperature, imagery, or signature interaction. Do not request random alternatives or restart the whole direction for a local problem.
 3. Compare screens against the reference set, the product job, content priority, required states, responsive targets, accessibility requirements, and the acceptance criteria in `DESIGN.md`.
 4. Make focused edits that name the largest visible gap and the intended correction. Prefer one material change per iteration so the result remains diagnosable.
