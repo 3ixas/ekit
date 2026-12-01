@@ -2,7 +2,7 @@
 
 ## Establish the contract
 
-Read the whole target issue or request, its parent spec, project instructions, and affected code. If the target is a GitHub issue, load it with `gh issue view <number-or-url> --json number,title,body,state,labels,url` using the exact repository; prefer the most efficient supported GitHub capability for issue reading. State the observable completion conditions and, for each, the independent check that will prove it; this is the proof plan `SKILL.md` asks for. If behavior is unresolved, return to `grill-with-docs` (as the Engineer, [escalate](escalation.md) instead); if the request is clear but technically incomplete, investigate and make routine implementation choices.
+Read the whole target issue or request, its parent spec, project instructions, and affected code. If the target is a GitHub issue, load it with `gh issue view <number-or-url> --json number,title,body,state,labels,url` using the exact repository; prefer the most efficient supported GitHub capability for issue reading. State the observable completion conditions and, for each, the independent check that will prove it; this is the proof plan `SKILL.md` asks for. If behavior is unresolved, return to `grill-with-docs` (as a Workhorse or Senior Engineer, [escalate](escalation.md) instead); if the request is clear but technically incomplete, investigate and make routine implementation choices.
 
 Inspect existing patterns at the entry point, boundary, data owner, and tests. Check current repository status and preserve unrelated changes. Identify the smallest coherent diff that delivers the requested behavior through every necessary layer.
 
@@ -10,11 +10,11 @@ Before introducing a helper, component, service or dependency, search the affect
 
 ## Implement in proving increments
 
-Order work so each increment reduces uncertainty or unlocks an observable check. Update contracts and callers together. Keep domain rules in their real owner and validate untrusted data at boundaries. Treat migrations, permissions, errors, retries, and cleanup as part of the behavior when relevant.
+Order work so each increment reduces uncertainty or unlocks an observable check. Update contracts and callers together. Keep domain rules in their real owner and validate untrusted data at boundaries. Treat migrations, permissions, errors, retries, and cleanup as part of the behavior when relevant. Match every exact field name, format, signature, and edge case stated in the spec.
 
 Run the narrowest meaningful check after each risky increment. Diagnose failures rather than weakening assertions or adding guards that conceal the cause. Re-read the diff during implementation to catch scope drift and accidental edits.
 
-Do not create broad abstractions for one local use, rewrite neighboring code for aesthetic consistency, or add compatibility paths without a real consumer.
+Do not create broad abstractions for one local use, rewrite neighboring code for aesthetic consistency, add speculative helper or alias files without a real consumer, or search externally for pre-built solutions to the task without a request (checking official API or dependency documentation when verifying behaviour stays fine).
 
 ## Prove and report
 
