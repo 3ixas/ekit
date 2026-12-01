@@ -19,6 +19,6 @@
   "antigravity_config": "~/.gemini/config",
   "antigravity_backups": "~/.gemini/ekit-backups",
   "external_skills": [
-    "yab-browser"
+    "aside-browser"
   ]
 }
