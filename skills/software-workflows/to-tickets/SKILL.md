@@ -36,6 +36,11 @@ Break the work into **tracer bullet** tickets.
 
 Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
+Assign role and review tags only when a ticket needs more than the default bounded path in the Roles section of the shared instructions:
+
+- Bounded tickets in established repositories default to **Workhorse** and omit a role tag. Tag `Role: Senior Engineer` when a ticket involves greenfield scaffolding, complex architecture or cross-layer refactors, or UI/UX implementation.
+- Default review is **Reviewer** and omits a review tag. Tag `Review: Lead (hard review)` when a ticket touches auth/security, payments, or core architecture/migrations.
+
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
 ### 4. Quiz the user
@@ -44,6 +49,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
+- **Role / Review** (only when non-default): `Role: Senior Engineer` or `Review: Lead (hard review)`
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 
 Ask the user:
@@ -73,6 +79,10 @@ Do not close or edit a parent issue or its existing fields. An authorized native
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
 
+**Role:** omit for default Workhorse; set `Senior Engineer` when greenfield, complex architecture/cross-layer refactor, or UI/UX implementation.
+
+**Review:** omit for default Reviewer; set `Lead (hard review)` when touching auth/security, payments, or core architecture/migrations.
+
 **Status:** ready-for-agent
 
 - [ ] Acceptance criterion 1
@@ -85,6 +95,10 @@ Do not close or edit a parent issue or its existing fields. An authorized native
 ## Parent
 
 Include only when the source was an existing issue and the tracker lacks native sub-issues; link the parent issue.
+
+## Routing
+
+Include only when non-default: `Role: Senior Engineer` and/or `Review: Lead (hard review)`.
 
 ## What to build
 

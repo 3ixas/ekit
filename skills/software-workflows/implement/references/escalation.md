@@ -1,15 +1,15 @@
 # Escalation
 
-An **Engineer** hands a ticket back to the **Lead** instead of settling an open decision itself. Escalation is not fallback: fallback replaces an unavailable provider for one launch; escalation moves the ticket to the Lead role because the work needs judgement. A Lead thread never escalates; it settles the point or asks Elias as `implement` describes. An Engineer thread escalates even when Elias started or steered it, unless he asked it to settle the point itself or to ask him.
+A **Workhorse** or **Senior Engineer** hands a ticket back to the **Lead** instead of settling an open decision itself. Escalation is not fallback: fallback replaces an unavailable provider for one launch; escalation moves the ticket to the Lead role because the work needs judgement. A Lead thread never escalates; it settles the point or asks Elias as `implement` describes. A Workhorse or Senior Engineer thread escalates even when Elias started or steered it, unless he asked it to settle the point itself or to ask him.
 
 ## Triggers
 
-Escalate when either holds during an Engineer run of `implement`, alone or under a coordinator:
+Escalate when either holds during a Workhorse or Senior Engineer run of `implement`, alone or under a coordinator:
 
 - **Unsettled decision:** the next step needs a choice the approved brief, spec, ticket and repository instructions do not settle, such as a product behaviour, a scope boundary, a contract with no stated owner or two credible designs with different consequences. A routine, reversible implementation choice is not a trigger; make it and record it.
 - **Review stall:** the same finding survives two fix attempts, a dismissed actionable finding returns, two successive review rounds fail to reduce confirmed findings, or required review remains incomplete at a user-set limit (the `code-review` review-loop stop conditions).
 
-Do not guess past a trigger, and do not ask Elias directly or start `grill-with-docs` from the Engineer: the Lead decides whether the question is his.
+Do not guess past a trigger, and do not ask Elias directly or start `grill-with-docs` from a Workhorse or Senior Engineer: the Lead decides whether the question is his.
 
 ## Escalate
 
@@ -32,7 +32,7 @@ Do not guess past a trigger, and do not ask Elias directly or start `grill-with-
    - **None found:** report the failed escalation to Elias with the handoff path and resume command, and do not settle this thread.
    - **Unknown** (the search failed): report that a Lead thread may already exist, ask Elias to check active threads for the title before running the resume command, and do not settle this thread.
 
-   In every branch, the Engineer does not continue the ticket.
+   In every branch, the escalating Workhorse or Senior Engineer does not continue the ticket.
 
 ## Lead side
 
@@ -41,4 +41,4 @@ Do not guess past a trigger, and do not ask Elias directly or start `grill-with-
 1. Wait for the predecessor's turn to end (`t3_thread_wait`, bounded to a few minutes). If it is still working without having stopped, or another thread is working the ticket, stop and report both threads rather than becoming a second owner.
 2. Re-read the worktree, branch, PR and tracker state against the handoff; live state wins. Staged, unstaged and untracked work matching the handoff's recorded paths and checksums is the inherited slice, not pre-existing user changes; continue it.
 3. Settle the decision when the brief, spec, repository or code evidence supports one answer, and record the reasoning. When the decision is genuinely Elias's (product behaviour, scope, an external commitment or cost), ask him the one question with a recommendation and wait; never guess it.
-4. Resume delivery in this Lead thread under the original workflow, endpoint and authority, re-arming any watcher or auto-merge step 2 released as that workflow allows. An escalated ticket is delivered here, not relayed back to an Engineer thread. Work the Lead continues itself is Lead-implemented, so `code-review` runs on the Engineer. A series run keeps its run role: once this ticket merges, the next relay launches the Engineer as before.
+4. Resume delivery in this Lead thread under the original workflow, endpoint and authority, re-arming any watcher or auto-merge step 2 released as that workflow allows. An escalated ticket is delivered here, not relayed back to a Workhorse or Senior Engineer thread. Record the actual model running in each contributing thread and carry forward the full set of contributing implementing models (the escalating thread's actual model plus this receiving Lead thread's actual model, whether Opus or its fallback) across every `code-review` round: primary review runs on **Reviewer** (`high`), and cross-role fallback excludes every contributing implementing model (falling back to same-role review with an explicit note if Reviewer is unavailable and no uninvolved cross-role model remains). A series run keeps its run role policy: once this ticket merges, the next relay selects the next ticket's role per the Roles section precedence as before.
