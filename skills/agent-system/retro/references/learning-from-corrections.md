@@ -29,7 +29,7 @@ Self-test the proposed rule and reason against the original mistake: could a fre
 - **Project working or coding preferences:** use the existing project guidance or review standards. Follow Retro's distinction between deterministic checks and judgement; do not put all lessons into global instructions.
 - **Personal writing:** use `writing` to locate and maintain the authoritative writing context. A session-specific wording choice does not automatically become a personal rule.
 - **Personal knowledge:** use `obsidian`. Do not store personal facts in generic skills or update host memory implicitly.
-- **Shared instructions or skills:** establish evidence that the preference applies across projects, locate the owned source, then route through `skill-review` and `skill-authoring`. Never edit generated runtime copies.
+- **Shared instructions or skills (EKit):** follow [EKit and skill improvements](ekit-improvements.md) for the cross-project evidence bar, source inspection, worktree-vs-issue handoff, and privacy rules; route through `skill-review` and `skill-authoring`. Never edit generated runtime copies.
 
 Prefer an existing lint rule, token restriction or meaningful test for mechanically detectable violations. Propose its concrete enforcement and retain a concise rule with its reason in the appropriate guidance. Inspect existing configuration and code to state what the check would flag; label unexecuted estimates. Loading a skill grants no action authority.
 
