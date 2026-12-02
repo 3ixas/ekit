@@ -1,7 +1,7 @@
 {
   "id": "teach",
   "group": "agent-system",
-  "origin": "adapted",
+  "origin": "synthesized",
   "invocation": [
     "explicit"
   ],
@@ -13,8 +13,8 @@
       "path": "skills/productivity/teach",
       "digest": "git-tree:2ab11f2f51f3c29771edb5d4258d807a49462491",
       "license": "mit-mattpocock",
-      "use": "copied",
-      "changes": "Copied the pinned upstream method and companion templates. Companion links are moved under the repository's runtime references directory; a short Elias learn handoff boundary clarifies the track workspace and evidence return without changing the teaching method. Lists GLOSSARY.md in the workspace inventory and links the companion glossary format, which the entrypoint did not reference."
+      "use": "adapted",
+      "changes": "Adapted the guided workspace model (MISSION.md, RESOURCES.md, GLOSSARY.md, learning-records, reusable ./assets, HTML lessons/references, Knowledge/Skills/Wisdom, and fluency vs storage strength). Companion templates live under references/; HTML lessons are now authored on merit alongside the default Socratic and tool-checked exercise loop, and self-reported prior knowledge in LEARNING-RECORD-FORMAT.md is tagged unverified until demonstrated."
     },
     {
       "repository": "https://www.youtube.com/watch?v=5Bmp9cz1JN8",
@@ -33,6 +33,15 @@
       "license": "mit-mattpocock",
       "use": "informed-by",
       "changes": "Independently written adaptation of v1.3.2: Vary correct quiz answer position."
+    },
+    {
+      "repository": "https://github.com/janestreet/agent_skills",
+      "ref": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+      "path": "socratic-tutor/SKILL.md",
+      "digest": "git-blob:93bb7befeb73c41b4354175f9ef765547d4f3506",
+      "license": "mit-janestreet",
+      "use": "adapted",
+      "changes": "Adapted the Socratic tutoring engine into SKILL.md and references/SOCRATIC-METHOD.md: intent guard and lightweight quick-drill mode, diagnostic-first 4–10 subskill placement without teaching, 0–5 mastery rubric and ASCII skill map (persisted to SKILL-MAP.md in workspace mode), strict one-question-at-a-time loop with hard stop, contradiction-exposing error probing integrated with EKit's assistance ladder, devil's advocate, tool-verified practical exercises, strict evaluation rules (2+ independent checks including unprompted recall, no mind-reading, no flattery, unannounced spaced review with demotion, Level 5 bar), final mixed integrative assessment, and session control commands. MIT notice retained."
     }
   ],
   "dependencies": {
@@ -40,5 +49,5 @@
     "tools": []
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-29"
+  "reviewed": "2026-12-02"
 }

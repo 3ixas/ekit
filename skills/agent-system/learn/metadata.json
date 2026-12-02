@@ -15,6 +15,15 @@
       "license": "reference-only-no-copied-text",
       "use": "informed-by",
       "changes": "Theo, These 3 skills changed my life (2026-10-26), YouTube 5Bmp9cz1JN8. Transcript inspected 25:27–26:53 and 28:01–28:17. Trigger descriptions and model-loadable workflows; optional command syntax. Independently written adaptation; no transcript text copied. Digest identifies this bounded evidence note, not video bytes or a full transcript."
+    },
+    {
+      "repository": "https://github.com/janestreet/agent_skills",
+      "ref": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+      "path": "socratic-tutor/SKILL.md",
+      "digest": "git-blob:93bb7befeb73c41b4354175f9ef765547d4f3506",
+      "license": "mit-janestreet",
+      "use": "informed-by",
+      "changes": "Independently written integration into Learn's track lifecycle, handoff contract, and templates: 4–10 subskill diagnostic without teaching, 0–5 mastery baseline in SKILL-MAP.md, contradiction-probing Rung 1 and fresh-angle re-test after Rung 3/4, 2+ independent check (at least one unprompted) promotion bar, unannounced mid-session review with subskill-level demotion on misses, and final mixed integrative assessment for track promotion and destination completion. Defers live tutoring mechanics to Teach's references/SOCRATIC-METHOD.md."
     }
   ],
   "dependencies": {
@@ -27,5 +36,5 @@
     "tools": []
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-26"
+  "reviewed": "2026-12-02"
 }

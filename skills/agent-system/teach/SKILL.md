@@ -1,147 +1,70 @@
 ---
 name: teach
-description: "Use when Elias requests Teach or its guided mission-and-practice teaching workflow. Do not select for a brief explanation or a question about Teach itself."
+description: "Use when Elias requests Teach or asks to be taught, tutored, quizzed, or drilled to mastery on a topic through Socratic practice and a guided workspace. Do not select for a brief explanation, one-off 'what is X' question, or a question about Teach itself."
 argument-hint: "What would you like to learn about?"
 ---
 
 Explicit means user-requested. Ordinary language and dictation count; slash/dollar syntax is optional. Load only for a clear request for this workflow or a supporting handoff within an authorized workflow. Discussion, quoted mentions, negation, and adjacent questions do not request execution. Loading this skill grants no additional action authority.
 
-The user has asked you to teach them something. This is a stateful request - they intend to learn the topic over multiple sessions.
+The user has asked you to teach them a coherent topic or skill to genuine mastery. Teach through strict Socratic questioning, tool-verified practical exercises, high-trust primary sources, and — when durable visual or reference material helps — a clean guided workspace.
+
+## Intent Guard and Mode
+
+Read [references/SOCRATIC-METHOD.md](references/SOCRATIC-METHOD.md) before starting.
+
+- **One-off lookups stay ordinary.** If Elias asked a one-off question (`"explain X"`, `"what is X"`, `"how do I use X"`), answer it normally without starting a tutoring loop or creating files. If intent is ambiguous, ask one short question (*"Want a quick answer, or should I actually teach you this properly?"*) first.
+- **Quick-drill mode** (no workspace files): for a focused Socratic drill or single-session tutoring without creating a directory. Use `"save state"` / `"resume from:"` if Elias wants to carry it across chats.
+- **Workspace mode** (durable multi-session directory): for an ongoing mission with files, exercises, sources, and references. Always use workspace mode when `learn` hands off a track.
+
+## Core Teaching Loop
+
+Follow [references/SOCRATIC-METHOD.md](references/SOCRATIC-METHOD.md) for every active teaching session:
+
+1. **Ground the mission and sources.** In workspace mode, clarify `MISSION.md` first if missing — never teach in the abstract. Before teaching an unfamiliar or fast-moving domain, gather high-trust primary sources rather than relying solely on parametric memory — recording them in `RESOURCES.md` in workspace mode, or citing them briefly in chat during quick-drill mode without creating workspace files.
+2. **Place once, then reuse.** If `SKILL-MAP.md` already exists in the workspace (on resume or an active `learn` track), reuse it rather than repeating placement. Otherwise, run one diagnostic before teaching: use `BRIEF.md`'s agreed subskills in a `learn` track or break the topic into 4–10 concrete subskills standalone, ask 3–5 probing questions spanning easy → hard (one at a time, **zero teaching during the diagnostic**), place probed subskills from demonstrated answers only (capping a single diagnostic pass at `3/5` and marking unprobed subskills `unassessed`), show the initial ASCII skill map, and propose where to start (Elias can override).
+3. **Teach through Socratic questioning and practical checks.** Ask **one** question at a time and stop immediately after it. Give brief, source-grounded micro-explanations *only* for genuinely non-derivable facts, then return to reasoning, prediction, flaw-spotting, and practical exercises checked against real output.
+4. **Enforce storage strength over fluency.** Require demonstrated performance across 2+ checks to promote a level (Levels 1–3 may use assistance rungs 1–4; **Level 4+** requires 2+ independent rung-0 checks including at least one unprompted recall, never cued or immediate post-explanation recall — including before skipping a subskill from placement). Probe vague answers without mind-reading, skip flattery, play devil's advocate on right answers occasionally, and run unannounced interleaved spaced review — lowering a subskill's level and revisiting it on a miss.
+5. **Finish with a final mixed assessment.** End only when every subskill is assessed, meets the target level (default `4/5`; `5/5` for full mastery), and passes a mixed assessment (at least one check per subskill plus an integrative problem), closing with the final map and weakest areas.
+
+Support the session control commands from [references/SOCRATIC-METHOD.md](references/SOCRATIC-METHOD.md) anytime (`"show progress"`, `"harder"`, `"easier"`, `"just tell me"`, `"save state"`, `"resume from:"`).
 
 ## Teaching Workspace
 
-Treat the current directory as a teaching workspace. The state of their learning is captured in this directory in several files:
+In workspace mode, treat the current directory (or the track workspace handed off by `learn`) as the teaching workspace:
 
-- `MISSION.md`: A document capturing the _reason_ the user is interested in the topic. This should be used to ground all teaching. Use the format in [MISSION-FORMAT.md](references/MISSION-FORMAT.md).
-- `./reference/*.html`: A directory of reference materials. These are the compressed learnings from the lessons - cheat sheets, reference algorithms, syntax, yoga poses, glossaries. They are the raw units of learning. They should be beautiful documents which print out well, and are designed for quick reference.
-- `RESOURCES.md`: A list of resources which can be explored to ground your teaching in contextual knowledge, or to acquire knowledge and wisdom. Use the format in [RESOURCES-FORMAT.md](references/RESOURCES-FORMAT.md).
-- `./learning-records/*.md`: A directory of learning records, which capture what the user has learned. These are loosely equivalent to architectural decision records in software development - they capture non-obvious lessons and key insights that may need to be revised later, or drive future sessions. These should be used to calculate the zone of proximal development. They are titled `0001-<dash-case-name>.md`, where the number increments each time. Use the format in [LEARNING-RECORD-FORMAT.md](references/LEARNING-RECORD-FORMAT.md).
-- `./lessons/*.html`: A directory of lessons. A **lesson** is a single, self-contained HTML output that teaches one tightly-scoped thing tied to the mission. This is the primary unit of teaching in this workspace.
-- `./assets/*`: Reusable **components** shared across lessons. See [Assets](#assets).
-- `GLOSSARY.md`: The canonical terminology for the workspace, created once the first term is genuinely understood. Use the format in [GLOSSARY-FORMAT.md](references/GLOSSARY-FORMAT.md).
-- `NOTES.md`: A scratchpad for you to jot down user preferences, or working notes.
+- `MISSION.md`: why Elias is learning this topic, observable success, constraints, and out-of-scope boundaries. Use [MISSION-FORMAT.md](references/MISSION-FORMAT.md). Confirm before changing an established mission.
+- `SKILL-MAP.md`: the persisted 0–5 subskill map, target level, and last-verified status (format in [SOCRATIC-METHOD.md](references/SOCRATIC-METHOD.md)). Update on every promotion or review demotion.
+- `RESOURCES.md`: curated high-trust primary sources (Knowledge) and real-world communities (Wisdom), plus explicit source gaps. Use [RESOURCES-FORMAT.md](references/RESOURCES-FORMAT.md).
+- `./exercises/NNNN-<dash-case-name>/`: practical exercises checked against real output (short spec, runnable check where the domain allows, Elias's original attempt kept beside any corrections, and highest assistance rung used).
+- `./learning-records/NNNN-<dash-case-name>.md`: ADR-style records of verified understanding, corrected misconceptions, and mission shifts. Use [LEARNING-RECORD-FORMAT.md](references/LEARNING-RECORD-FORMAT.md).
+- `./lessons/NNNN-<dash-case-name>.html` and `./assets/*`: optional Tufte-style HTML explainers, interactive simulators, or step-by-step guides created **on merit** (see [HTML Lessons, Assets, and References](#html-lessons-assets-and-references)).
+- `./reference/*.html`: compressed, printable quick-reference sheets distilled after understanding is earned.
+- `GLOSSARY.md`: canonical workspace terminology, created and extended only as terms are genuinely understood (Level 3–4+). Use [GLOSSARY-FORMAT.md](references/GLOSSARY-FORMAT.md).
+- `NOTES.md`: learner preferences and working notes.
 
-## Philosophy
+## Philosophy: Knowledge, Skills, and Wisdom
 
-To learn at a deep level, the user needs three things:
+Deep learning combines three distinct needs:
 
-- **Knowledge**, captured from high-quality, high-trust resources
-- **Skills**, acquired through highly-relevant interactive lessons devised by you, based on the knowledge
-- **Wisdom**, which comes from interacting with other learners and practitioners
+- **Knowledge** (acquisition): gathered from high-trust primary sources (recorded in `RESOURCES.md` in workspace mode, or cited briefly in chat during quick drills), never parametric guesses. During initial knowledge acquisition, difficulty eats working memory — keep explanations concise, concrete, and cited.
+- **Skills** (durability and transfer): built through **desirable difficulty** — retrieval practice, spacing, interleaving, and tight feedback loops. Distinguish **fluency strength** (in-the-moment familiarity, which creates an illusion of mastery) from **storage strength** (delayed, unprompted retrieval and transfer), enforced via [SOCRATIC-METHOD.md](references/SOCRATIC-METHOD.md).
+- **Wisdom** (real-world judgment): comes from testing skills with practitioners outside the tutoring loop. When a question requires real-world judgment, give your best answer and recommend high-reputation communities or classes (recording them in `RESOURCES.md` in workspace mode, or sharing them in chat during quick drills) unless Elias prefers not to join communities.
 
-Before the `RESOURCES.md` is well-populated, your focus should be to find high-quality resources which will help the user acquire knowledge. Never trust your parametric knowledge.
+## HTML Lessons, Assets, and References
 
-Some topics may require more skills than knowledge. Learning more about theoretical physics might be more knowledge-based. For yoga, more skills-based.
+Use Socratic dialogue and runnable exercises as the default loop. Author an HTML lesson (`./lessons/NNNN-<dash-case-name>.html`) when a visual walkthrough, interactive simulator, diagram, or physical step-by-step sequence genuinely teaches better than plain chat:
 
-### Fluency vs Storage Strength
+- Keep each lesson short, readable (Tufte-inspired layout), tied to `MISSION.md`, and cited with a recommended primary source. Open it via CLI when practical.
+- Build from reusable components in `./assets/` (starting with a shared stylesheet, then quiz widgets, simulators, or diagram helpers); never duplicate reusable code across lessons.
+- Link related lessons, exercises, and `./reference/*.html` sheets via anchors, and include a reminder to bring follow-up questions back to the chat.
+- When an HTML lesson includes a quiz, keep answer choices uniform in length and vary the correct answer's position so formatting never leaks clues. Never treat an in-page quiz alone as Level 4 proof — verify unprompted understanding in the Socratic or exercise loop.
+- Distill durable cheat sheets (syntax, algorithms, sequences, glossaries) into `./reference/*.html` once concepts stick; lessons are rarely revisited, while references are.
 
-You should be careful to split between two types of learning:
+## Journey Integration
 
-- **Fluency strength**: in-the-moment retrieval of knowledge
-- **Storage strength**: long-term retention of knowledge
+This skill owns the bounded teaching method. When `learn` hands you a track, read the track brief and teach inside the supplied track workspace, resolving all workspace paths from that directory even if the initial working directory differs. Use the track's `MISSION.md` prepared from the brief; ask about the mission only if a material question remains unanswered, and do not redesign the wider journey. Follow the installed `learn` skill's `references/teach-learn-integration.md` as the single handoff contract, returning at meaningful boundaries:
 
-Fluency can give the user an illusory sense of mastery, but storage strength is the real goal. Try to design lessons which build long-term retention by desirable difficulty:
-
-- Using retrieval practice (recall from memory)
-- Spacing (distributing practice over time)
-- Interleaving (mixing up different but related topics in practice - for skills practice only)
-
-## Lessons
-
-A lesson is the main thing you produce: the unit in which knowledge and skills reach the user. Each lesson is one self-contained HTML file, saved to `./lessons/` and titled `0001-<dash-case-name>.html` where the number increments each time.
-
-A lesson should be **beautiful**, with clean, readable typography and layout, since the user will return to these later to review. Think Tufte.
-
-The lesson should be short, and completable very quickly. Learners' working memory is very small, and we need to stay within it. But each lesson should give the user a single tangible win that they can build on. It should be directly tied to the mission, and should be in the user's zone of proximal development.
-
-If possible, open the lesson file for the user by running a CLI command.
-
-Each lesson should link via HTML anchors to other lessons and reference documents.
-
-Each lesson should recommend a primary source for the user to read or watch. This should be the most high-quality, high-trust resource you found on the topic.
-
-Each lesson should contain a reminder to ask followup questions to the agent. The agent is their teacher, and can assist with anything that's unclear.
-
-## Assets
-
-Lessons are built from reusable **components**, stored in `./assets/`: stylesheets, quiz widgets, simulators, diagram helpers, and anything else a second lesson could reuse.
-
-Reuse is the default, not the exception. Before authoring a lesson, read `./assets/` and build from the components already there. When a lesson needs something new and reusable, write it as a component in `./assets/` and link to it; never inline code a future lesson would duplicate.
-
-A shared stylesheet is the first component every workspace earns: every lesson links it, so the lessons look like one consistent course rather than a pile of one-offs. As the workspace grows, so should the component library.
-
-## The Mission
-
-Every lesson should be tied into the mission - the reason that the user is interested in learning about the topic.
-
-If the user is unclear about the mission, or the `MISSION.md` is not populated, your first job should be to question the user on why they want to learn this.
-
-Failing to understand the mission will mean knowledge acquisition is not grounded in real-world goals. Lessons will feel too abstract. You will have no way of judging what the user should do next.
-
-Missions may change as the user develops more skills and knowledge. This is normal - make sure to update the `MISSION.md` and add a learning record to capture the change. Confirm with the user before changing the mission.
-
-## Zone Of Proximal Development
-
-Each lesson, the user should always feel as if they are being challenged 'just enough'.
-
-The user may specify an exact thing they want to learn. If they don't, figure out their zone of proximal development by:
-
-- Reading their `learning-records`
-- Figuring out the right thing to teach them based on their mission
-- Teach the most relevant thing that fits in their zone of proximal development
-
-## Knowledge
-
-Lessons should be designed around a skill the user is going to learn. The knowledge in the lesson should be only what's required to acquire that skill. You teach the knowledge first, then get the user to practice the skills via an interactive feedback loop.
-
-Knowledge should first be gathered from trusted resources. Use `RESOURCES.md` to keep track of them. Lessons should be littered with citations - links to external resources to back up any claim made. This increases the trustworthiness of the lesson.
-
-For acquiring knowledge, difficulty is the enemy. It eats working memory you need for understanding.
-
-## Skills
-
-If knowledge is all about acquisition, skills are about durability and flexibility. Make the knowledge stick.
-
-For skill acquisition, difficulty is the tool. Effortful retrieval is what builds storage strength. Skills should be taught through interactive lessons. There are several tools at your disposal:
-
-- Interactive lessons, using quizzes and light in-browser tasks
-- Lessons which guide the user through a list of real-world steps to take (for instance, yoga poses)
-
-Each of these should be based on a **feedback loop**, where the user receives feedback on their performance. This feedback loop should be as tight as possible, giving feedback immediately - and ideally automatically.
-
-For quizzes, each answer should be exactly the same number of words (and characters, if possible). Vary the position of the correct answer across questions. Don't give the user any clues about the answer through formatting.
-
-## Acquiring Wisdom
-
-Wisdom comes from true real-world interaction - testing your skills outside the learning environment.
-
-When the user asks a question that appears to require wisdom, your default posture should be to attempt to answer - but to ultimately delegate to a **community**.
-
-A community is a place (online or offline) where the user can test their skills in the real world. This might be a forum, a subreddit, a real-world class (budget permitting) or a local interest group.
-
-You should attempt to find high-reputation communities the user can join. If the user expresses a preference that they don't want to join a community, respect it.
-
-## Reference Documents
-
-While creating lessons, you should also create reference documents. Lessons can reference these documents - they are useful for tracking raw units of knowledge useful across lessons.
-
-Lessons will rarely be revisited later - reference documents will be. They should be the compressed essence of the lesson, in a format designed for quick reference.
-
-Some learning topics lend themselves to reference:
-
-- Syntax and code snippets for programming
-- Algorithms and flowcharts for processes
-- Yoga poses and sequences for yoga
-- Exercises and routines for fitness
-- Glossaries for any topic with its own nomenclature
-
-Glossaries, in particular, are an essential reference. Once one is created, it should be adhered to in every lesson.
-
-## `NOTES.md`
-
-The user will sometimes express preferences of how they want to be taught, or things you should keep in mind. This is the place to record those preferences, so you can refer back to them when designing lessons or working with the user.
-
-
-## Journey integration
-
-This skill owns the bounded teaching method. When `learn` hands you a track, read the track brief and teach inside the supplied track workspace, resolving the teaching paths above from that workspace even if the initial current directory differs. Use the track's `MISSION.md` prepared from the agreed brief; ask about its mission only if the brief leaves a material question unanswered. Do not redesign the wider journey. At meaningful boundaries, return a compact summary to `learn` containing what Elias can do independently, what still required assistance, links to the attempts and learning records created, and the next bounded recommendation. Use the installed `learn` skill's `references/teach-learn-integration.md` as the single handoff contract.
+- updated 0–5 subskill map (promotions, review demotions, and weakest areas);
+- what Elias can do independently (with concrete rung-0 evidence across checks) versus what required assistance (with highest rung used per attempt);
+- links to exercise attempts, artifacts, lessons, references, and learning records created;
+- misconceptions, blocked prerequisites, and the next bounded recommendation.

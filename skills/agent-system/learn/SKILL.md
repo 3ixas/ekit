@@ -48,13 +48,12 @@ Keep exactly one primary track active. Other tracks may receive brief retrieval 
 
 For the active track:
 
-1. Create or update `tracks/<track-id>/BRIEF.md` with its bounded outcome, baseline, prerequisites, constraints, sources, practice context, and evidence target.
+1. Create or update `tracks/<track-id>/BRIEF.md` with its bounded outcome, subskills (4–10 concrete subskills), target mastery level (default `4/5` independent; `5/5` if full mastery is requested), baseline, prerequisites, constraints, sources, practice context, and evidence target.
 2. Create `tracks/<track-id>/teach/` as the Teach workspace. From the agreed brief, populate its `MISSION.md` in Teach's mission format before the first lesson. Keep the journey mission at the root and the bounded track mission here. Preserve and reconcile an existing Teach mission rather than overwriting it.
 3. Read `references/teach-learn-integration.md`.
-4. Before the track's first lesson, run a short unaided diagnostic against its evidence target. Record anything Elias passes as evidence and skip it; what he cannot yet do becomes the starting point.
-5. Read the installed Teach skill's `SKILL.md` and its `references/` as files and follow that method with the Teach workspace as its working directory. Teach is model-loadable; load it directly or read its instructions as files. The active Learn request authorizes this supporting handoff; a second user invocation or subagent is not required. Give it the brief and handoff context. Teach owns the lesson loop, resources, references, exercises, feedback, and learning records. For a separate session, pass the absolute track workspace and brief path so Teach resumes the same track.
-6. At a meaningful boundary, collect Teach's return summary and write an evidence record under `EVIDENCE/`. Link the attempt or artifact and record its conditions, support used, observed result, feedback source, and remaining gap. Separate independent performance from assisted practice.
-7. Update `LEARNER.md` with relevant demonstrated capabilities, support needs, and misconceptions, linking the evidence. Keep self-reported prior knowledge labelled as a claim until demonstrated. Then update `STATE.md`, the active track, and `REVIEWS.md` before deciding what comes next.
+4. Read the installed Teach skill's `SKILL.md` and its `references/` as files and hand off to Teach in workspace mode with the Teach workspace as its working directory. Teach is model-loadable; load it directly or read its instructions as files. The active Learn request authorizes this supporting handoff; a second user invocation or subagent is not required. Give Teach the brief and handoff context. On a brand-new track (no `SKILL-MAP.md` yet), Teach runs the single pre-track diagnostic once against `BRIEF.md`'s agreed subskills (3–5 questions spanning easy to hard, one at a time, zero teaching during the diagnostic), writes the initial 0–5/`unassessed` map to `tracks/<track-id>/teach/SKILL-MAP.md` (capping a single diagnostic pass at `3/5` — skipping a subskill at target level only once it satisfies the full Level 4/5 evidence bar), and lets Elias override where to start; on resume, Teach reuses `SKILL-MAP.md` rather than re-running placement. Teach owns the Socratic teaching loop, subskill map updates, resources, references, exercises, feedback, and learning records. For a separate session, pass the absolute track workspace and brief path so Teach resumes the same track.
+5. At a meaningful boundary, collect Teach's return summary (including the updated 0–5 subskill map, any review demotions, and weakest areas) and write an evidence record under `EVIDENCE/`. Link the attempt or artifact and record its conditions, recall type, support used, observed result, feedback source, and remaining gap. Separate independent performance (rung 0 across 2+ independent checks including at least one unprompted recall) from assisted practice or immediate post-explanation recall.
+6. Update `LEARNER.md` with relevant demonstrated capabilities, support needs, and misconceptions, linking the evidence. Keep self-reported prior knowledge labelled as a claim until demonstrated. Then update `STATE.md`, the active track, and `REVIEWS.md` before deciding what comes next.
 
 Do not redesign the wider journey inside a Teach session. If the track is too large, split or contract it at the route review. If the destination changes materially, confirm the new contract before rewriting the roadmap.
 
@@ -62,23 +61,26 @@ Do not redesign the wider journey inside a Teach session. If the track is too la
 
 A journey runs across many short sessions, so each one starts and ends the same way.
 
-- **Open:** read `STATE.md` and the active track, give Elias a recap of at most three lines, run a short retrieval warm-up from the items due in `REVIEW-QUEUE.md`, and propose one bounded plan sized to the session time recorded in `LEARNER.md`.
-- **Close:** write a learning record or evidence only when earned, add newly learned items to `REVIEW-QUEUE.md`, reschedule warm-up items by result (widen the interval after a clean unaided recall, shorten it after a miss), set `STATE.md`'s next action, and commit the journey files when the workspace is a Git repository.
+- **Open:** read `STATE.md` and the active track (including its `SKILL-MAP.md` when present), give Elias a recap of at most three lines, run a short retrieval warm-up from the items due in `REVIEW-QUEUE.md`, and propose one bounded plan sized to the session time recorded in `LEARNER.md`.
+- **Mid-session spaced review:** alongside session-open warm-ups, interleave occasional unannounced review checks on earlier track subskills.
+- **Close:** write a learning record or evidence only when earned, add newly learned items to `REVIEW-QUEUE.md` (recording both the owning track and subskill for mapped items), reschedule warm-up items by result (widen the interval after a clean unaided recall, shorten it to 1 day after a miss), set `STATE.md`'s next action, and commit the journey files when the workspace is a Git repository.
 
-`REVIEW-QUEUE.md` is the spacing mechanism for taught and maintenance material. It is a Markdown list, not a scheduler.
+If Elias misses a spaced review check on a previously independent subskill (`4/5+`), do not only shorten its `REVIEW-QUEUE.md` interval — **lower its level in the owning track's `SKILL-MAP.md`** (and note the regression in `LEARNER.md`) so it is revisited before moving on. For legacy queue rows whose owning subskill cannot be unambiguously resolved, reset the interval to 1 day and record the regression in `LEARNER.md` without guessing an unrelated subskill to demote.
+
+`REVIEW-QUEUE.md` is the cross-session spacing mechanism for taught and maintenance material. It is a Markdown list, not a scheduler.
 
 ## Review and route
 
 At each route review, decide from evidence whether to:
 
 - continue the track with a smaller next step;
-- revisit a prerequisite or misconception;
-- promote the track because the agreed independent evidence exists;
+- revisit a prerequisite, decayed subskill, or misconception;
+- run the track's final mixed integrative assessment and promote the track once every subskill is assessed, meets target level, and passes the assessment;
 - contract, replace, or pause the track;
 - propose the next track and its rationale;
 - revise the destination, constraints, or source plan.
 
-A user-assisted success is valuable practice, but it is not independent proof. Do not mark a capability complete until Elias performs the agreed outcome with the allowed level of support. Preserve uncertainty and unresolved questions instead of smoothing them over.
+A user-assisted success or immediate post-explanation recall is valuable practice, not independent proof. Promoting a subskill to `4/5` requires 2+ independent rung-0 checks including at least one unprompted recall (not cued or immediate post-explanation); promoting a track requires every in-scope subskill at target level plus a passing **final mixed integrative assessment** (unlabeled checks across subskills and at least one integrative problem or realistic transfer task combining them). Preserve uncertainty and unresolved questions instead of smoothing them over.
 
 Elias approves the destination contract, the initial broad route, material route changes, and major capability claims. The coordinator may choose routine lessons, exercises, source reading, and the next small practice step within that boundary.
 
@@ -90,4 +92,4 @@ Elias approves the destination contract, the initial broad route, material route
 - Use Markdown as the canonical record. Do not introduce a database, scheduler, issue system, or hidden state for the first implementation.
 - If the Teach handoff contract or required workspace is missing, stop at that boundary and report the missing dependency. Do not silently invent a competing teaching process.
 
-A journey may be `planning`, `active`, `paused`, `completed`, or `superseded`. On resume, read current state and evidence first. Completion requires the destination contract to be met, the evidence recorded, and no material open question that would change the claim.
+A journey may be `planning`, `active`, `paused`, `completed`, or `superseded`. On resume, read current state and evidence first. Completion requires the destination contract to be met, a passing **destination-level mixed integrative assessment** combining capabilities across tracks recorded in `EVIDENCE/`, and no material open question that would change the claim.

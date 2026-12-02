@@ -1,5 +1,5 @@
 interface:
   display_name: "Teach"
-  short_description: "Learn a concept in a guided workspace"
+  short_description: "Teach or drill a topic to mastery with Socratic practice"
 policy:
   allow_implicit_invocation: true

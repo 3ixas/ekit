@@ -30,14 +30,14 @@ Scan `./learning-records/` for the highest existing number and increment by one.
 
 Write one when any of these is true:
 
-1. **The user demonstrated genuine understanding of something non-trivial**: not just exposure, but evidence they can use the concept correctly. This sets a new floor for what to teach next.
-2. **The user disclosed prior knowledge**: "I already know X." Record it so future sessions don't re-teach it. Also record the _depth_ claimed.
+1. **The user demonstrated genuine understanding of something non-trivial**: not exposure or immediate post-explanation repetition, but evidence they can use or recall the concept unprompted across checks. This sets a new floor for what to teach next.
+2. **Prior knowledge was verified (or provisionally noted)**: if Elias says "I already know X," probe it during the diagnostic before skipping; if not yet tested, explicitly mark the record `self-reported (unverified)` so future sessions verify rather than assume mastery.
 3. **A misconception was corrected**: the user previously believed something wrong and now sees why. These are high-value: they predict future stumbling blocks for related topics.
 4. **The mission shifted in response to learning**: the user discovered they cared about something different than they thought. Cross-link to [[MISSION.md]] and update it.
 
 ### What does _not_ qualify
 
-- Material that was merely covered. Coverage is not learning. Wait for evidence.
+- Material that was merely covered, or recalled immediately after being told the answer. Coverage and short-term fluency are not storage strength — wait for unprompted evidence.
 - Anything already captured tersely in [[GLOSSARY.md]] as a term definition. Don't duplicate.
 - Session-by-session activity logs. Learning records are not a journal: they are decision-grade insights.
 

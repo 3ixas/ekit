@@ -12,7 +12,7 @@ Clarify, coordinate learning journeys, teach, preserve continuity, review the wo
 | `retro` | automatic | Review sessions for environment, workflow, and EKit skill/instruction improvements, learn reusable user preferences, or prune existing preference guidance. |
 | `skill-authoring` | automatic | Create or update an approved owned skill with concise instructions, progressive resources, provenance, invocation policy, and meaningful evaluation. |
 | `skill-review` | automatic | Assess a proposed skill, repository, upstream update, or retirement against Elias's needs, existing owners, routing, dependencies, provenance, maintenance cost, and behaviour. |
-| `teach` | explicit | Teach one coherent mission using the source-faithful guided workspace method. |
+| `teach` | explicit | Teach or drill one coherent topic or mission to mastery using Socratic practice, tool-verified exercises, and a guided workspace. |
 | `learn` | explicit | Coordinate a multi-capability learning journey through bounded Teach tracks, evidence, and route reviews. |
 | `wait-what` | automatic | Recover immediately when Elias says he is lost by restating the current point in plain language and rebuilding only the missing context. |
 | `which-skill` | explicit | Recommend which EKit skill should own a request, check whether this thread is using the right skill, or list what skills changed since a date from the generated Skill catalogue. |

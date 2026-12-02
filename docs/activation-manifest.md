@@ -136,7 +136,7 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | `skill-authoring` | automatic | synthesized |
 | `skill-review` | automatic | original |
 | `learn` | explicit | original |
-| `teach` | explicit | adapted |
+| `teach` | explicit | synthesized |
 | `wait-what` | automatic | imported |
 | `which-skill` | explicit | original |
 
