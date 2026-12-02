@@ -100,11 +100,11 @@ Use these as small starting points. Keep only sections that carry decisions or e
 ```md
 # Review queue
 
-Warm-up retrieval at the start of each session. Pick the due items, ask without notes, then reschedule: after a clean unaided recall, roughly double the interval (1 → 3 → 7 → 14 → 30 → 60 days); after a miss, reset it to 1 day.
+Warm-up retrieval at the start of each session (supplemented by unannounced mid-session probes). Pick the due items, ask without notes, then reschedule: after a clean unaided recall, roughly double the interval (1 → 3 → 7 → 14 → 30 → 60 days); after a miss, reset it to 1 day and — when `Track / Subskill` maps to a previously independent (`4/5+`) subskill — lower that subskill's level in the owning track's `SKILL-MAP.md` and note the regression in `LEARNER.md`. For legacy rows with no unambiguous subskill mapping, reset the interval to 1 day and log the regression in `LEARNER.md` without guessing an unrelated subskill to demote.
 
-| Item | Source | Last result | Interval | Next due |
-|---|---|---|---|---|
-| {prompt or exercise to recall} | {lesson, reference, or track link} | new / clean / assisted / missed | {days} | {YYYY-MM-DD} |
+| Item | Track / Subskill | Source | Last result | Interval | Next due |
+|---|---|---|---|---|---|
+| {prompt or exercise to recall} | {track-id / subskill, or unmapped} | {lesson, reference, or track link} | new / clean / assisted / missed | {days} | {YYYY-MM-DD} |
 ```
 
 ## `tracks/{track-id}/BRIEF.md`
@@ -114,11 +114,13 @@ Warm-up retrieval at the start of each session. Pick the due items, ask without 
 
 - Destination: {link or short statement}
 - Outcome: {one observable capability}
-- Baseline: {what is already demonstrated}
+- Target mastery level: {4/5 independent (default) or 5/5 full mastery}
+- Subskills: {4–10 concrete subskills, tracked in teach/SKILL-MAP.md}
+- Baseline: {what is already demonstrated from the diagnostic}
 - Prerequisites: {known gaps}
 - Sources: {links or link to SOURCES.md}
 - Practice context: {where the capability will be used}
-- Evidence target: {what independent performance looks like}
+- Evidence target: {what independent performance and final mixed assessment look like}
 - Allowed support: {what may be consulted during practice}
 - Status: proposed / active / blocked / complete / paused
 ```
@@ -128,11 +130,13 @@ Warm-up retrieval at the start of each session. Pick the due items, ask without 
 ```md
 # Evidence: {track} — {date}
 
-- Outcome tested: {track outcome}
+- Outcome tested: {track outcome or subskills}
 - Attempt or artifact: {link to the actual work or feedback, or a concise observation when no artifact exists}
 - Conditions: {task and context, date, novelty where relevant, and allowed support}
-- Independent result: {what Elias did without teaching assistance, or none yet}
+- Recall type: {unprompted / cued / immediate post-explanation / mixed integrative}
+- Independent result: {what Elias did at rung 0 across checks, or none yet}
 - Assisted practice: {what was done and the highest assistance rung used, per the handoff contract}
+- Subskill map update: {link to teach/SKILL-MAP.md; promotions, demotions, weakest areas}
 - Feedback: {who or what assessed the result, with a link if external; or none}
 - Remaining gap: {unknown, misconception, or prerequisite}
 - Claim and decision: {what this evidence supports, what remains uncertain, and continue / promote / contract / pause}

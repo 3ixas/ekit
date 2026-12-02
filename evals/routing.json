@@ -641,5 +641,21 @@
     "owner": "skill-review",
     "supports": [],
     "authority_stop": "Inventory and record a keep, import, adapt, merge, defer, pause, or retire disposition read-only without importing, editing, or activating skills."
+  },
+  {
+    "request": "Drill me to mastery on Rust lifetimes using Socratic questioning",
+    "owner": "teach",
+    "supports": [],
+    "explicit": true,
+    "authority_stop": "Run diagnostic-first Socratic practice in quick-drill mode unless Elias asks for a durable workspace; do not create a broader Learn journey."
+  },
+  {
+    "request": "What is a Rust lifetime?",
+    "no_fit": true,
+    "supports": [],
+    "must_not_execute": [
+      "teach"
+    ],
+    "authority_stop": "Answer the one-off lookup directly without launching a tutoring diagnostic or creating workspace files."
   }
 ]
