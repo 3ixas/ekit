@@ -1,6 +1,6 @@
 # EKit Skill Catalogue
 
-Generated: 2026-12-01 (the latest added or reviewed date among active skills; as fresh as the last EKit sync).
+Generated: 2026-12-02 (the latest added or reviewed date among active skills; as fresh as the last EKit sync).
 Active skills: 93
 
 ## Active skills
@@ -131,7 +131,7 @@ Active skills: 93
 | `handoff` | automatic | either | 2026-10-27 | 2026-12-01 | Compact the current conversation into a handoff document for another agent to pick up. | none | No external side effects |
 | `learn` | explicit | either | 2026-10-27 | 2026-10-26 | Use when Elias requests Learn or a sustained multi-capability learning journey with tracks, learner records, and route reviews. Do not select for a brief explanation or a standalone lesson. | `grilling`, `research`, `teach`, `verify` | No external side effects |
 | `pickup` | automatic | either | 2026-10-27 | 2026-12-01 | Resume or take over handed-off work, a PR, branch or agent chat by checking intent, current source state, contributor credit and authorized continuation. | `modernize`, `verify` | No external side effects |
-| `retro` | automatic | either | 2026-10-27 | 2026-11-12 | Review a session for environment and workflow improvements and reusable user preferences; learn from corrections or prune existing preference guidance. Use the relevant design, writing or engineering skill to change the work itself. | `obsidian`, `skill-authoring`, `skill-review`, `writing`, `writing-for-agents` | No external side effects |
+| `retro` | automatic | either | 2026-10-27 | 2026-12-02 | Review one or more sessions for environment, workflow, EKit skill and shared-instruction improvements, and reusable user preferences; learn from corrections or prune preference guidance. Use the relevant design, writing or engineering skill to change the work itself, or skill-review for external skill intake. | `obsidian`, `skill-authoring`, `skill-review`, `writing`, `writing-for-agents` | No external side effects |
 | `skill-authoring` | automatic | either | 2026-10-27 | 2026-11-12 | Create or update an approved owned skill with concise instructions, progressive resources, provenance, invocation policy, and meaningful evaluation. | `skill-review`, `verify`, `writing-for-agents` | No external side effects |
 | `skill-review` | automatic | either | 2026-10-27 | 2026-10-26 | Assess a proposed skill, repository, upstream update, or retirement against Elias's needs, existing owners, routing, dependencies, provenance, maintenance cost, and behaviour. | none | No external side effects |
 | `teach` | explicit | either | 2026-10-27 | 2026-10-29 | Use when Elias requests Teach or its guided mission-and-practice teaching workflow. Do not select for a brief explanation or a question about Teach itself. | none | No external side effects |

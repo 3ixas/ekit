@@ -627,5 +627,19 @@
     "supports": [],
     "explicit": true,
     "authority_stop": "Advise on the owning skill and offer to start it; start the owner only on Elias's yes, and wait for Elias's explicit words for explicit-only or side-effecting workflows."
+  },
+  {
+    "request": "Review my last few sessions to see what we should improve in EKit skills and shared instructions",
+    "owner": "retro",
+    "supports": [
+      "writing-for-agents"
+    ],
+    "authority_stop": "State exact session coverage, inspect the actual EKit source before proposing changes, and recommend numbered candidates without editing EKit files, filing issues, opening PRs, or running syncs until approved."
+  },
+  {
+    "request": "Assess this external skill repository to decide whether we should adapt or import any of its skills into EKit",
+    "owner": "skill-review",
+    "supports": [],
+    "authority_stop": "Inventory and record a keep, import, adapt, merge, defer, pause, or retire disposition read-only without importing, editing, or activating skills."
   }
 ]
