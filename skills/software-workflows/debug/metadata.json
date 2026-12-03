@@ -63,5 +63,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-26"
+  "reviewed": "2026-12-03",
+  "owned_changes": "2026-12-03: Added the Principal escalation for a failure the Lead reproduces but cannot isolate. Independently authored from Elias's Claude Max 5x routing handoff; no upstream source changed."
 }

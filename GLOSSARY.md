@@ -41,27 +41,27 @@ The preserved original skill-repository history and associated records retained 
 _Avoid_: Public backup branch, discarded history
 
 **Lead**:
-The role that owns judgement-heavy and open-ended work: orchestrating ticket graphs, grilling, specs, ideas, tickets, diagnosing bugs of unknown cause, UI and architecture design, long interactive sessions, escalations, and hard reviews. The role table names the model that fills it.
+The role that owns judgement-heavy and open-ended work: orchestrating ticket graphs, grilling, specs, ideas, tickets, architecture and product design, research and diagnosis that ends in a decision, complex implementation, long interactive sessions, escalations, and hard reviews. The role table names the model that fills it.
 _Avoid_: Main model, orchestrator model, Opus (when meaning the role)
 
-**Senior Engineer**:
-The role that implements tickets tagged for greenfield scaffolding, complex architecture or cross-layer refactors, or UI/UX implementation. It escalates to the Lead rather than settling an open decision. The role table names the model that fills it.
-_Avoid_: Neon (when meaning the role), complex model
-
-**Workhorse**:
-The default role for bounded, well-specified tickets in established repositories and codebase exploration (`how`, `why`, and repository research). It escalates to the Lead rather than settling an open decision. The role table names the model that fills it.
-_Avoid_: Cheap model, DeepSeek (when meaning the role)
+**Engineer**:
+The default implementing role for approved, bounded tickets: scoped feature slices, routine backend work, frontend and UI implementation, bounded refactors and tests. It escalates to the Lead rather than settling an open decision. The role table names the model that fills it.
+_Avoid_: Senior Engineer, Workhorse (retired role names), Neon (when meaning the role)
 
 **Reviewer**:
-The role that runs primary cross-role code review on Workhorse, Senior Engineer, and Lead slices, outside hard reviews reserved for the Lead. The role table names the model that fills it.
+The role that runs primary cross-role code review on Engineer and Lead slices, outside hard reviews reserved for the Lead. It never implements or designs. The role table names the model that fills it.
 _Avoid_: Sol (when meaning the role), Codex reviewer
+
+**Principal**:
+The role the Lead brings in for a decision or diagnosis it cannot settle alone: Wayfinder-scale framing, a failure the Lead reproduces but cannot isolate, or conflicting evidence blocking a consequential decision. It returns the decision, evidence and a verification plan, and never takes over implementation, review or orchestration. The role table names the model that fills it.
+_Avoid_: Fable (when meaning the role), advisor
 
 **Role table**:
 The single mapping from each role to the provider, model and reasoning level that fill it, plus the fallback when that provider is unavailable. Skills name roles, never models.
 _Avoid_: Model routing (when meaning the mapping), model config
 
 **Escalation**:
-A Workhorse or Senior Engineer handing a ticket back to the Lead because it reached a decision the approved brief does not settle, or failed review twice on the same issue, with its branch and evidence preserved.
+An Engineer handing a ticket back to the Lead because it reached a decision the approved brief does not settle, or failed review twice on the same issue, with its branch and evidence preserved.
 _Avoid_: Fallback (that is the provider-unavailable path), bail-out
 
 **Routing outcome**:
