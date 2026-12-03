@@ -15,7 +15,7 @@ Historical context spreads across seven evidence categories: source control hist
 
 ## Who investigates
 
-Investigation runs on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, coordinate the steps here with native subagents, keeping one investigator per category and following the model lines in Steps 3 and 4. Elsewhere, build the code anchor (Step 2) here, then run each investigator and the synthesizer as a fresh Lead child at `high` (in T3, `delegate_task`), in place of those model lines, with the inputs Steps 3 and 4 list; an investigator whose MCP only this thread can reach runs here instead, noting where each ran in Sources Consulted. For each claim the answer rests on, open the cited lines and confirm they support it. If no child can start, run the steps here, following those model lines, and say so.
+Investigation runs on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, coordinate the steps here with native subagents, keeping one investigator per category, on this thread's model rather than the model lines in Steps 3 and 4. Elsewhere, build the code anchor (Step 2) here, then run each investigator and the synthesizer as a fresh Lead child at `high` (in T3, `delegate_task`), in place of those model lines, with the inputs Steps 3 and 4 list; an investigator whose MCP only this thread can reach runs here instead, noting where each ran in Sources Consulted. For each claim the answer rests on, open the cited lines and confirm they support it. If no child can start, run the steps here on this thread's model and say so. Those model lines apply only on a host without the role table.
 
 ## Operating Posture
 

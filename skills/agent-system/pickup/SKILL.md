@@ -11,6 +11,8 @@ A validated resume plan followed by authorized continuation.
 
 ## Find the handoff
 
+Before opening a handoff or repository state in an NDA, client or secret-heavy repository, confirm this thread's provider is allowed there, as the Roles section sets out; if not, stop and report rather than reading it.
+
 When given a PR, branch or chat instead of a handoff file, start with that source and read the [inherited-work guidance](references/inherited-pr.md); do not search for an unrelated local handoff. For a handoff file, look in this order and use the first match:
 
 1. A path given with the request.
