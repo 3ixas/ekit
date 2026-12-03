@@ -7,7 +7,7 @@ In T3 Code, when `implement-ticket` starts in a Lead thread, the Lead confirms t
 Relay to a fresh implementing thread is the default when all of these hold:
 
 - The host provides `t3_thread_launch` (T3 Code) and the current thread is running as the **Lead**.
-- Elias has not explicitly asked for the Lead (per the Roles section of the shared instructions) and has not asked to keep the work in this thread ("stay in this thread", "no relay").
+- The selected role (per the Roles section precedence) is not the Lead, and Elias has not asked to keep the work in this thread ("stay in this thread", "no relay").
 - The Lead is not resuming an Engineer's `Escalation:` handoff; an escalated ticket is delivered by the Lead thread that received it.
 - The ticket is resolved from live tracker state, its scope and endpoint are established, and its readiness is verified: every blocker has a verified merge satisfying it (an open or queued PR, armed auto-merge or closed issue alone is not proof), no open product ambiguity blocks it, and existing PRs and branches have been checked to avoid duplicate work. If blocked, ambiguous or already delivered, report that here and do not launch a thread.
 
@@ -42,7 +42,7 @@ A relay handoff is an ordinary `handoff` document saved to `~/.agents/handoffs/<
    - If that retry still fails, or the target provider reports exhausted quota, search for a thread with the successor's title created after the handoff (`t3_thread_search` or `t3_thread_list`):
      - **Found:** treat it as the successor and finish step 3.
      - **Unknown** (the search failed): stop with the exact resume state rather than launching a fallback or risking two owners.
-     - **None found:** when launching an Engineer, apply the Roles section's Engineer quota rule first (if the five-hour window resets soon and the ticket can wait, keep the relay and report the wait instead of falling back). Otherwise try the selected role's fallback from the role table once (Lead at `medium` for the Engineer, Neon at `high` for the Lead)—appending `-fallback` to `clientRequestId` and noting the fallback in the launch message and report (never modifying the written handoff). If that fallback launch errors or its reply is lost, apply one same-key retry and the same title search above.
+     - **None found:** when launching an Engineer, apply the Roles section's Engineer quota rule first (if the five-hour window resets within about an hour and the ticket can wait, keep the relay, do not settle this thread, and report the reset time and resume command instead of falling back). Otherwise try the selected role's fallback from the role table once (Lead at `medium` for the Engineer, Neon at `high` for the Lead)—appending `-fallback` to `clientRequestId` and noting the fallback in the launch message and report (never modifying the written handoff). If that fallback launch errors or its reply is lost, apply one same-key retry and the same title search above.
    - Only when launching (including fallback when applicable) still fails and the title search confirms **None found**: keep ownership here, report the failed launch, do not settle this thread, and — provided this thread runs an implementing role (Lead or Engineer) and the request was not an explicit role override from a different role's thread — deliver the ticket directly in this thread (leaving the unused handoff as a record). Otherwise report the failed launch and stop rather than implementing on the wrong role.
 
 ## Successor start
