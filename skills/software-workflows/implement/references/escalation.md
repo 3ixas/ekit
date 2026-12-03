@@ -4,7 +4,7 @@ An **Engineer** hands a ticket back to the **Lead** instead of settling an open 
 
 ## Triggers
 
-An Engineer that hits its weekly cap, or a five-hour cap on blocked work, also hands over with the Escalate steps below, using the `quota` cause; a launched Lead thread resumes at `medium` and takes no decision unless one is open. A coordinator or Lead thread already holding the ticket continues at its own level rather than switching, and records that in `switches`.
+An Engineer that hits its weekly cap, or a five-hour cap on blocked work, also hands over with the Escalate steps below, using the `quota` cause; the work resumes on the Lead at `medium` and takes no decision unless one is open. A launched Lead thread starts at `medium`. An `implement-parallel` coordinator keeps ownership and delegates the continuation to a fresh Lead child at `medium` working in the preserved worktree. A Lead thread that picks up the handoff above `medium` offers once to switch to `medium` (`t3_thread_configure`, on Elias's yes) and otherwise continues, recording its actual level in `switches`.
 
 Escalate when either holds during an Engineer run of `implement`, alone or under a coordinator:
 
