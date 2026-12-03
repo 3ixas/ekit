@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GROUPS = ("software-workflows", "engineering-specialists", "frontend-and-design", "research-and-decisions", "writing-and-artifacts", "knowledge-and-productivity", "personal-workflows", "agent-system")
 LIFECYCLES = ("skills", "candidates", "paused")
 INVOCATIONS = {"automatic", "supporting", "explicit"}
-ROLES = {"lead", "engineer", "either"}
+ROLES = {"lead", "engineer", "principal", "either"}
 ORIGINS = {"original", "imported", "adapted", "synthesized"}
 SOURCE_USES = {"copied", "adapted", "informed-by"}
 CAPABILITY_STATUSES = {"available", "missing", "unverified", "unsupported", "conditional"}
@@ -846,13 +846,13 @@ def runtime_projection(root: Path = ROOT, *, opencode_v2: bool | None = None) ->
 
 
 def _role_note(source: bytes, role: str) -> bytes:
-    """Carry a lead or engineer declaration into the shared runtime, whose hosts never read metadata.json."""
-    if role not in {"lead", "engineer"}:
+    """Carry a lead, engineer or principal declaration into the shared runtime, whose hosts never read metadata.json."""
+    if role not in {"lead", "engineer", "principal"}:
         return source
     ending = b"" if source.endswith(b"\n") else b"\n"
     note = (
         f"\nRole: this skill's phases call for the {role.capitalize()}. "
-        "If this thread runs the other role's model, nudge once as the Roles section of the shared instructions says.\n"
+        "If this thread runs another role's model, nudge once as the Roles section of the shared instructions says.\n"
     )
     return source + ending + note.encode("utf-8")
 
@@ -1167,6 +1167,7 @@ def _invocation_routing(
     return {
         "lead": sorted(skill_id for skill_id, role in roles.items() if role == "lead"),
         "engineer": sorted(skill_id for skill_id, role in roles.items() if role == "engineer"),
+        "principal": sorted(skill_id for skill_id, role in roles.items() if role == "principal"),
         "automatic": sorted(
             skill_id for skill_id, invocation in invocation_by_id.items()
             if "automatic" in invocation and "explicit" not in invocation
@@ -1241,6 +1242,7 @@ def _role_phases(routing: dict[str, list[str]], heading: str) -> str:
         "Each skill declares the role its phase calls for; the Roles section of the shared instructions says how to nudge on a mismatch. Every skill not listed here is `either` and never nudges.\n\n"
         f"- Lead skills: {list_ids(routing.get('lead', []))}.\n"
         f"- Engineer skills: {list_ids(routing.get('engineer', []))}.\n"
+        f"- Principal skills: {list_ids(routing.get('principal', []))}.\n"
     )
 
 

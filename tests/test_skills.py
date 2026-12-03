@@ -134,7 +134,7 @@ class RepositoryValidationTests(unittest.TestCase):
     def test_missing_or_invalid_role_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); make_repo(root)
-            for role in ("lead", "engineer", "either"):
+            for role in ("lead", "engineer", "principal", "either"):
                 add_skill(root, f"declared-{role}", role=role)
             self.assertEqual(skills.check_repo(root), [])
             missing = add_skill(root, "undeclared")
@@ -190,10 +190,11 @@ class RepositoryValidationTests(unittest.TestCase):
             root = Path(temporary); make_repo(root)
             add_skill(root, "grill", role="lead")
             add_skill(root, "build", role="engineer")
+            add_skill(root, "frame", role="principal")
             add_skill(root, "both")
             add_skill(root, "later", lifecycle="candidates", role="lead")
             files, routing = skills.claude_projection(root)
-            self.assertEqual((routing["lead"], routing["engineer"]), (["grill"], ["build"]))
+            self.assertEqual((routing["lead"], routing["engineer"], routing["principal"]), (["grill"], ["build"], ["frame"]))
             generated = (
                 skills._claude_rules(root / "AGENTS.md", routing),
                 skills.opencode_instructions(root)[0].decode(),
@@ -202,17 +203,19 @@ class RepositoryValidationTests(unittest.TestCase):
             for text in generated:
                 self.assertIn("- Lead skills: `grill`.", text)
                 self.assertIn("- Engineer skills: `build`.", text)
+                self.assertIn("- Principal skills: `frame`.", text)
                 self.assertNotIn("`both`", text.split("Role phases", 1)[1])
 
-    def test_shared_runtime_carries_lead_and_engineer_roles(self) -> None:
+    def test_shared_runtime_carries_declared_roles(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); make_repo(root)
-            for skill_id, role in (("grill", "lead"), ("build", "engineer"), ("both", "either")):
+            for skill_id, role in (("grill", "lead"), ("build", "engineer"), ("frame", "principal"), ("both", "either")):
                 add_skill(root, skill_id, role=role)
             for opencode_v2 in (False, True):
                 files = skills.runtime_projection(root, opencode_v2=opencode_v2)
                 self.assertIn(b"call for the Lead.", files["grill/SKILL.md"])
                 self.assertIn(b"call for the Engineer.", files["build/SKILL.md"])
+                self.assertIn(b"call for the Principal.", files["frame/SKILL.md"])
                 self.assertNotIn(b"Role:", files["both/SKILL.md"])
 
     def test_repository_antigravity_rule_fits_the_byte_cap(self) -> None:
