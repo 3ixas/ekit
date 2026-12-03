@@ -4,7 +4,7 @@ An **Engineer** hands a ticket back to the **Lead** instead of settling an open 
 
 ## Triggers
 
-An Engineer that hits its weekly cap, or a five-hour cap on blocked work, also hands over with the Escalate steps below, using the `quota` cause; the work resumes on the Lead at `medium` and takes no decision unless one is open. A launched Lead thread starts at `medium`. An `implement-parallel` coordinator keeps ownership and delegates the continuation to a fresh Lead child at `medium` working in the preserved worktree. A Lead thread that picks up the handoff above `medium` offers once to switch to `medium` (`t3_thread_configure`, on Elias's yes) and otherwise continues, recording its actual level in `switches`.
+An Engineer that hits its weekly cap, or a five-hour cap on blocked work, also hands over with the Escalate steps below, using the `quota` cause; the work resumes on the Lead at `medium` and takes no decision unless one is open. A launched Lead thread starts at `medium`. An `implement-parallel` coordinator keeps ownership and delegates the continuation to a fresh Lead child at `medium` working in the preserved worktree. Only a thread actually running Opus takes a `quota` handoff; any other model, including Neon covering the Lead, launches an Opus thread at `medium` as in step 4 or reports and stops. An Opus Lead thread above `medium` that picks up the handoff launches a fresh Opus thread at `medium` on the same worktree as in step 4 rather than continuing, unless Elias explicitly asks to keep the ticket here; that request is his override, recorded in `switches`.
 
 Escalate when either holds during an Engineer run of `implement`, alone or under a coordinator:
 
