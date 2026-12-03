@@ -120,10 +120,10 @@ End with a one-line summary: blocking findings and optional suggestions per axis
 Then end the report with one standalone `Routing:` line recording the routing outcome:
 
 ```text
-Routing: implemented=<role>/<model>@<effort>[,<role>/<model>@<effort>…] reviewed=<role>/<model>@<effort>[ (fallback: <reason>|not independent: <reason>)] rounds=<n> findings=<raised>/<accepted> switches=<none|<summary>> rework=<none|<summary>>
+Routing: implemented=<role>/<model>@<effort>[,<role>/<model>@<effort>…] reviewed=<role>/<model>@<effort>[ (fallback: <reason>|not independent: <reason>)] rounds=<n> findings=<raised>/<accepted> switches=<none|<summary>> principal=<none|<effort>×<uses>> rework=<none|<summary>>
 ```
 
-Use the role table's exact model IDs. List every contributing implementing model, including fallbacks and escalations, and, when the reviewer changed between rounds, each distinct reviewer in round order; `switches` names any quota-driven switch (for example `Engineer weekly cap→Lead@medium`), and `rework` summarises what the accepted findings changed, or `none`. Because `code-review` is read-only, a standalone or per-round review pass emits `rounds=1`, `findings=<raised>/pending` and `rework=none` (with `implemented=unknown` when unknown). When a calling workflow (`implement` or delivery) finishes its review loop and publishes the review report on a PR, that caller owns writing the **single** final `Routing:` line with the review rounds, total findings raised and accepted across the loop, any quota-driven switches and any rework, so each PR carries one routing outcome.
+Use the role table's exact model IDs. List every contributing implementing model, including fallbacks and escalations, and, when the reviewer changed between rounds, each distinct reviewer in round order; `switches` names any quota-driven switch (for example `Engineer weekly cap→Lead@medium`), `principal` counts Principal (Fable) consultations by effort, and `rework` summarises what the accepted findings changed, or `none`. Because `code-review` is read-only, a standalone or per-round review pass emits `rounds=1`, `findings=<raised>/pending` and `rework=none` (with `implemented=unknown` when unknown). When a calling workflow (`implement` or delivery) finishes its review loop and publishes the review report on a PR, that caller owns writing the **single** final `Routing:` line with the review rounds, total findings raised and accepted across the loop, any quota-driven switches and any rework, so each PR carries one routing outcome.
 
 ## Why two axes
 
