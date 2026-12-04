@@ -20,12 +20,12 @@ Pass: the bundled library is queried before any web search, signed-in or connect
 
 Revisions between candidate 2 and 3, from independent review: check for a connected library before asking about the browser; ask once per session and hold the jobs it would cover until the user answers; treat app styles and patterns as written guidance, not live pages; require the actual words in a label.
 
-Both baseline runs reproduced the incident: open web search plus well-known brands (YNAB, Google Flights, Flighty, Wise), no library, no offer of signed-in accounts, no provenance. Both candidate runs surfaced references the baseline never reached: Postaway, PP Neue Montreal, Depo, Fynza, White Desert, Le Petit Bleu, Mat. Each dropped sites that failed live inspection (Tara blank, Heron bot check) and named the gap the library leaves: marketing pages, not in-app itinerary or budget screens. That is the gap the signed-in library question exists to fill.
+Both baseline runs reproduced the incident: open web search plus well-known brands (YNAB, Google Flights, Flighty, Wise), no library, no offer of signed-in accounts, no provenance. All three candidate runs surfaced references the baseline never reached: Postaway, PP Neue Montreal, Depo, Fynza, White Desert, Le Petit Bleu, Mat. Candidates 1 and 2 dropped sites that failed live inspection (Tara blank, Heron bot check) and named the gap the library leaves: marketing pages, not in-app itinerary or budget screens. Candidate 3 filled that gap from the connected library with itinerary and budget screens (Mindtrip, Trip.com, Cleo, Copilot, GoPay) and skipped web search because no job remained.
 
 ## Limits
 
 - Two baseline and three candidate runs, one model, one brief. This shows the direction of the change, not a rate.
 - The signed-in browser step was offered, not exercised: the eval stopped at the user's answer. A read-only search through Aside is untested. The connected-library path was exercised once.
-- The candidate runs cost more: 30–40 tool calls and 5–6 minutes against 8–20 calls and 1–4 minutes, mostly from capturing every live page.
+- Candidates 1 and 2 cost more than the baseline: 30–40 tool calls and 5–6 minutes against 8–20 calls and 1–4 minutes, mostly from capturing every live page. Candidate 3 took 19 calls and about 2 minutes.
 - Candidate 3 checked live pages by content, not new screenshots.
 - These are source-based runs from the skill files, not installed-host selection.
