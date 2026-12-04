@@ -2,6 +2,20 @@
 
 Use sources according to the design problem. Prefer links or screenshots supplied by the user. Search current sources when examples, component implementations, or platform guidance are needed.
 
+## Search order
+
+When the user has no examples to share, build the first reference set in this order. Each step fills only the jobs the previous one left open.
+
+1. **Bundled library.** Query the Taste library by sector, mood and idea words drawn from the brief, as shown in [the Taste toolkit](taste-toolkit.md#reference-library): `sites.json` for websites and `app.json` styles and patterns for app surfaces. Shortlist, then open each candidate's live page before showing it; drop sites that are dead or no longer match their entry.
+2. **Real product screens.** Search a [connected reference library](#connected-reference-tools) when one is listed. Otherwise, when the host has a signed-in browser such as Aside, ask once whether the user has Mobbin, Refero or a similar library signed in there, unless they already said, and reuse the answer for the session. Ask in the same turn that shows the library candidates rather than holding them back. With a yes, search it as described under [signed-in libraries](#signed-in-libraries-through-the-browser).
+3. **Open web search** only for a job the first two left uncovered, such as a domain convention, starting from the galleries below.
+
+Never assemble the set from well-known brands recalled from memory. A product you already know enters only once one of these sources surfaces it and you have inspected it.
+
+Show breadth before depth. The first set has eight to twelve small candidates spread across clearly different moods, for example warm and crafted, stark and typographic, bold and colourful, calm and minimal, each with a one-line reason, so the user can react quickly. Narrow to a few references with distinct jobs after they respond.
+
+Label every reference with its source and query, such as “Taste library: sites.json, kind=hospitality, words=travel,postcard” or “Mobbin iOS: ‘trip itinerary’”. Say which sources were unavailable or skipped.
+
 ## Product and visual references
 
 - [Mobbin](https://mobbin.com/) and [Refero](https://refero.design/) for real product flows and screen patterns.
@@ -32,7 +46,11 @@ How to use them:
 - Search once per reference job, with a specific query. Say roughly how many calls were used, since the plans are metered.
 - Describe the pattern generically ("empty state for a team member list", "onboarding for a finance app"). Queries go to a third-party service, so leave out confidential product details and do not upload private screenshots without Elias's approval.
 - Treat results as evidence about conventions and craft. Record each result's source and query with the reference. Do not copy a screenshot into the product or repository, and do not reproduce one app's layout.
-- With no tool connected, say so, and continue with supplied references and the manual sources below. Never describe a search that did not return results.
+- With no tool connected, say so, and continue through the [search order](#search-order). Never describe a search that did not return results.
+
+### Signed-in libraries through the browser
+
+Without a connected tool, a library the user is signed in to may still be reachable through the host's signed-in browser, such as Aside; follow that browser's own skill. Use it only after the user confirms they have the account. Search read-only in your own tab: no saves, collections, downloads, uploads, account changes, trials or purchases. Use generic queries with no private product details. Stop at a paywall or usage limit and say so. Record the library, platform and query with each result.
 
 ## Components and interaction
 

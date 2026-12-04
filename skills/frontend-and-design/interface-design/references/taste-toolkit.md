@@ -2,6 +2,30 @@
 
 Consult the relevant branch when it helps an unresolved website or web-app design decision in `interface-design`, or inspection and refinement in `ui-polish`. Apply only the steps that address that need; reuse settled decisions. The full MIT toolkit is pinned to Taste 2.1.4, `6010f91a9935f1c167dfc500fb1a475681892e6b`; it is supporting material, not another skill. Read only the branch and references needed. Existing product decisions, approved `DESIGN.md`, accessibility and host authority govern. Taste defaults are strong starting choices, not evidence that a particular aesthetic is universally better.
 
+## Reference library
+
+The bundled library is the first reference source in `interface-design` phase 1 when the user has no examples. `library/sites.json` holds 202 studied websites, each with `id`, `name`, `url`, `kind` (sector), `mood` tags, `archetype`, an `idea` sentence and `steal` notes. `library/app.json` holds app `styles` (with `suits`), `shells`, screen `patterns` and a `kinds` map from product kind to styles. Query them with a filter; never read the files into context. Run from any directory, with `<owner>` resolved as under [Commands and resources](#commands-and-resources); pass comma-separated words from the brief (sector, subject, mood) and the closest sectors from `draw --list sectors`:
+
+```sh
+LIB=<owner>/assets/taste-toolkit/library node -e '
+const [words, kinds] = process.argv.slice(1).map((v) => v.toLowerCase().split(",").filter(Boolean));
+const text = (s) => [s.name, s.kind, s.archetype, s.idea, s.mood.join(" "), (s.steal || []).join(" ")].join(" ").toLowerCase();
+const hits = require(process.env.LIB + "/sites.json")
+  .map((s) => [words.filter((w) => text(s).includes(w)).length + (kinds.includes(s.kind) ? 1 : 0), s])
+  .filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 20);
+for (const [n, s] of hits) console.log(n, s.id, "|", s.kind, "|", s.mood.join("/"), "|", s.url, "|", s.idea.slice(0, 100));
+' "travel,guide,map,postcard,budget,warm,playful" "hospitality,consumer-app"
+
+LIB=<owner>/assets/taste-toolkit/library node -e '
+const app = require(process.env.LIB + "/app.json"), kind = process.argv[1];
+console.log(Object.keys(app.kinds).join(", "), "\n", app.kinds[kind]);
+for (const s of app.styles.filter((s) => app.kinds[kind]?.styles.includes(s.id))) console.log("style", s.id, "|", s.idea.slice(0, 120));
+for (const p of app.patterns.filter((p) => (p.kinds || []).includes(kind))) console.log("pattern", p.id, "|", p.screen, "|", p.name);
+' finance
+```
+
+Spread the shortlist across moods, read a candidate in full with `draw --site <id>`, and open its live page before showing it. Label each with the file and the words or kind that found it. Library entries are studied pages from a fixed date, not current evidence that the site still looks that way.
+
 ## Website direction
 
 1. Inventory eight to twelve real, distinctive things about the subject: materials, name, constraints, place, output, rituals and available imagery. Do not invent personal or business facts.
