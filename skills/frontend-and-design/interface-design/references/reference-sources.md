@@ -35,7 +35,7 @@ Label every reference with its source and query, such as “Taste library: sites
 
 ## Mobbin
 
-Elias has Mobbin Pro. It is the primary source of real product screens, flows and website sections in every EKit design skill, and is searched whenever a design decision turns on how real products handle a screen, journey, section or state. Do not ask whether he has it.
+Mobbin is the primary source of real product screens, flows and website sections in every EKit design skill when Elias has an account, and is searched whenever a design decision turns on how real products handle a screen, journey, section or state. A connected Mobbin MCP shows he has one (it requires a paid plan), and his shared instructions say whether he does; do not ask when either settles it.
 
 ### Channel
 
@@ -106,7 +106,7 @@ The Mobbin privacy and recording rules apply to every library.
 
 ### Signed-in libraries through the browser
 
-A library the user is signed in to may be reachable through the host's signed-in browser, such as Aside; follow that browser's own skill. Mobbin is confirmed; use any other library only after the user confirms they have the account. Search read-only in your own tab: no saves, collections, downloads, uploads, account changes, trials or purchases. Use generic queries with no private product details. Stop at a paywall or usage limit and say so. Record the library, platform and query with each result.
+A library the user is signed in to may be reachable through the host's signed-in browser, such as Aside; follow that browser's own skill. Mobbin's account follows the [Mobbin](#mobbin) rule; use any other library only after the user confirms they have the account. Search read-only in your own tab: no saves, collections, downloads, uploads, account changes, trials or purchases. Use generic queries with no private product details. Stop at a paywall or usage limit and say so. Record the library, platform and query with each result.
 
 ## Components and interaction
 
