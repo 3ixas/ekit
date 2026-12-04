@@ -4,13 +4,13 @@ References supply taste, product precedent, and concrete constraints. They do no
 
 ## Establish the reference set
 
-Use the existing product as a reference for a small consistency change. For a substantial new surface or redesign with an open direction, use external references before fixing it. Reuse the recorded references when the direction is already approved; seek more only for a remaining decision. Ask first if the user has links, screenshots or other references they want to share. If they have already answered or asked you to proceed, use that answer. Review any examples they share before searching, then find precedents that complement them or test a meaningful alternative. If the user has none to share now, start the search from the product job and constraints. Collect a small set with distinct jobs:
+Use the existing product as a reference for a small consistency change. For a substantial new surface or redesign with an open direction, use external references before fixing it. Reuse the recorded references when the direction is already approved; seek more only for a remaining decision. Ask first if the user has links, screenshots or other references they want to share. If they have already answered or asked you to proceed, use that answer. Review any examples they share before searching, then find precedents that complement them or test a meaningful alternative. If the user has none to share now, start the search from the product job and constraints, in the [search order](reference-sources.md#search-order), and narrow its broad first round to a small set with distinct jobs:
 
 - a product or flow reference for information architecture and interaction;
 - one or more visual references for hierarchy, density, typography, colour, and surfaces;
 - component or motion references for details that materially shape the experience.
 
-For each reference, state its role, what it contributes, why it fits this product, and what must not be carried over. For a result from a connected reference library, also record the tool and the query that found it. If supplied references conflict, identify the conflict and propose which quality should govern. Do not average incompatible styles into a generic result.
+For each reference, state its role, what it contributes, why it fits this product, and what must not be carried over. Label each reference with the source and query that found it, whether a bundled library, connected or signed-in library, web search or the user. If supplied references conflict, identify the conflict and propose which quality should govern. Do not average incompatible styles into a generic result.
 
 ## Review references before proposing directions
 
