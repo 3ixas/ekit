@@ -6,7 +6,7 @@
     "automatic"
   ],
   "role": "either",
-  "authority_stop": "Confirms what will be sent or changed before external writes to design services (such as Stitch or Claude Design) unless already authorized, and never authorizes external writes, paid actions, or private-data disclosure on its own (consequential visual decisions also require approval before implementation).",
+  "authority_stop": "Confirms what will be sent or changed before external writes to design services (such as Stitch or Claude Design) unless already authorized, and never authorizes external writes, paid actions, or private-data disclosure on its own, except Elias's standing authority to save references he approved to a private Mobbin collection (consequential visual decisions also require approval before implementation).",
   "sources": [
     {
       "repository": "https://github.com/Nutlope/hallmark",
@@ -313,6 +313,15 @@
       "license": "web-craft-reference",
       "use": "informed-by",
       "changes": "Reviewed 2026-11-01; digest fingerprints the retrieved HTML response, not an immutable publisher revision. Independently written; no article text, code or assets copied. Stress-test direction across contrasting real views and states before treating it as a coherent system."
+    },
+    {
+      "repository": "https://github.com/mobbin/skills",
+      "ref": "29833bd81a9d40dc35b95f5a591b4561787f040a",
+      "path": "skills/search/SKILL.md",
+      "digest": "git-blob:f5b66fe04ecb782e0df8b70073a8e8d550b0dd8e",
+      "license": "mit-mobbin-skills",
+      "use": "informed-by",
+      "changes": "Independently written Mobbin method in reference-sources.md: tool choice by target, one target per query with at most three constraints from the request, naming the part rather than one option, Standard mode for unconstrained and Deep for constrained queries, second pulls, and treating weak results as a query problem. Credit, rate-limit and privacy rules come from docs.mobbin.com (ai-credits, rate-limits, mcp/privacy-and-data, read 2026-12-04). EKit keeps ownership of redesign requests; best-practices and redesign-screen are not adopted. No upstream prose copied."
     }
   ],
   "dependencies": {
@@ -333,5 +342,5 @@
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-04",
-  "owned_changes": "Independently authored adaptation: explain consequential design trade-offs, use grilling when exhaustive exploration is warranted or requested, and distinguish taste from usability evidence within proportionate checkpoints.\n\n2026-11-19: Elias asked to open up every fixed three-round rule. Screenshot critique and Taste toolkit rounds have no fixed count; they continue while material problems fall, with review checkpoints for taste, stalls and milestones. Overrides the vendored three-round limit without editing vendored files.\n\n2026-11-19: Show visual work to the user as a live page, not screenshots: T3's html_render with any provider first, then a Claude artifact or a linked HTML file; an artifact in T3 when phone review, element comments or sharing is wanted.\n\n2026-11-28: Independently authored flexible phases with a reference review before direction exploration. The agent invites user references before sourcing precedents, translates user feedback into agreed design qualities, and resumes from recorded evidence. Clarified the implementation handoff and the distinction between external write authority and design approval.\n\n2026-12-04: Independently authored reference search order for phase 1 when the user has no examples: query the bundled Taste library first, then a connected or signed-in reference library (asked once, read-only, generic queries), and open web search only for uncovered jobs; never assemble references from memory; show a broad first round across moods; label every reference with its source and query. Added a reference-library query section to the Taste toolkit guide without editing vendored files."
+  "owned_changes": "Independently authored adaptation: explain consequential design trade-offs, use grilling when exhaustive exploration is warranted or requested, and distinguish taste from usability evidence within proportionate checkpoints.\n\n2026-11-19: Elias asked to open up every fixed three-round rule. Screenshot critique and Taste toolkit rounds have no fixed count; they continue while material problems fall, with review checkpoints for taste, stalls and milestones. Overrides the vendored three-round limit without editing vendored files.\n\n2026-11-19: Show visual work to the user as a live page, not screenshots: T3's html_render with any provider first, then a Claude artifact or a linked HTML file; an artifact in T3 when phone review, element comments or sharing is wanted.\n\n2026-11-28: Independently authored flexible phases with a reference review before direction exploration. The agent invites user references before sourcing precedents, translates user feedback into agreed design qualities, and resumes from recorded evidence. Clarified the implementation handoff and the distinction between external write authority and design approval.\n\n2026-12-04: Independently authored reference search order for phase 1 when the user has no examples: query the bundled Taste library first, then a connected or signed-in reference library (asked once, read-only, generic queries), and open web search only for uncovered jobs; never assemble references from memory; show a broad first round across moods; label every reference with its source and query. Added a reference-library query section to the Taste toolkit guide without editing vendored files.\n\n2026-12-04: Mobbin becomes the primary reference library: searched in every reference review alongside the bundled Taste library, again for states in exploration and beside the render in critique; MCP first, Aside on mobbin.com for MCP gaps; Standard search used freely and Deep Search only for constrained queries, falling back to Standard when credits run out; references recorded by mobbin_url; approved references saved to a private per-project Mobbin collection under standing authority. Replaces the once-per-job search cap and moves Refero and ScreensDesign to gap-only sources."
 }

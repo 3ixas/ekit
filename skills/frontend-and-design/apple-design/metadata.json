@@ -28,12 +28,15 @@
   ],
   "dependencies": {
     "skills": [
-      "accessibility"
+      "accessibility",
+      "interface-design"
     ],
     "tools": [
-      "official-docs"
+      "official-docs",
+      "design-references"
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-26"
+  "reviewed": "2026-12-04",
+  "owned_changes": "2026-12-04: Mobbin as primary reference library; search Mobbin iOS screens and flows for precedent, with the HIG as platform authority, using interface-design's Mobbin method."
 }

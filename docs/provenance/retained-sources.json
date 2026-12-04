@@ -1420,6 +1420,18 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/frontend-and-design/interface-design",
+      "repository": "https://github.com/mobbin/skills",
+      "ref": "29833bd81a9d40dc35b95f5a591b4561787f040a",
+      "path": "skills/search/SKILL.md",
+      "digest": "git-blob:f5b66fe04ecb782e0df8b70073a8e8d550b0dd8e",
+      "license": "mit-mobbin-skills",
+      "use": "informed-by",
+      "changes": "Independently written Mobbin method in reference-sources.md: tool choice by target, one target per query with at most three constraints from the request, naming the part rather than one option, Standard mode for unconstrained and Deep for constrained queries, second pulls, and treating weak results as a query problem. Credit, rate-limit and privacy rules come from docs.mobbin.com (ai-credits, rate-limits, mcp/privacy-and-data, read 2026-12-04). EKit keeps ownership of redesign requests; best-practices and redesign-screen are not adopted. No upstream prose copied.",
+      "notice": "references/licenses/mit-mobbin-skills.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/frontend-and-design/libraries-dev",
       "repository": "https://github.com/Jakubantalik/Libraries.dev",
       "ref": "f20116327f4e3b28d0fb70b04437dfd092bf88fe",

@@ -45,9 +45,11 @@
       "verify"
     ],
     "tools": [
-      "browser"
+      "browser",
+      "design-references"
     ]
   },
   "added": "2026-11-01",
-  "reviewed": "2026-11-03"
+  "reviewed": "2026-12-04",
+  "owned_changes": "2026-12-04: Mobbin as primary reference library; check convention-dependent findings against Mobbin, using interface-design's Mobbin method."
 }

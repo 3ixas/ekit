@@ -23,6 +23,8 @@ Use interface-design's shared Taste toolkit for source lint, browser measurement
 
 When generic or unnecessarily elaborate treatments appear in the rendered interface, load interface-design and consult its AI-default patterns reference as contextual critique questions. Keep treatments that serve the task, content or established direction; do not mechanically remove familiar elements.
 
+When a fix depends on how real products handle a pattern or state, such as an empty state, a destructive confirmation or a dense table, search Mobbin before choosing, using the interface-design skill's `references/reference-sources.md#mobbin` method, unless `DESIGN.md` already settles it. Cite the screens that informed the fix and record them in `DESIGN.md` when the project has one.
+
 When a render suggests clipping, collisions, scrolling, contrast or asset failures, use [rendered diagnostics](references/rendered-diagnostics.md) to collect targeted browser evidence without turning aesthetic preferences into blockers.
 
 ## Boundaries

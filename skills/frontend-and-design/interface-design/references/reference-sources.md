@@ -4,22 +4,24 @@ Use sources according to the design problem. Prefer links or screenshots supplie
 
 ## Search order
 
-When the user has no examples to share, build the first reference set in this order. Each step fills only the jobs the previous one left open.
+When the user has no examples to share, build the first reference set in this order. When they supply examples, inspect those first, then follow the same order to complement them. Each step fills only the jobs the previous ones left open.
 
-1. **Bundled library.** Query the Taste library by sector, mood and idea words drawn from the brief, as shown in [the Taste toolkit](taste-toolkit.md#reference-library): `sites.json` for websites and `app.json` styles and patterns for app surfaces. Shortlist, then open each site's live page before showing it; drop sites that are dead or no longer match their entry. App styles and patterns have no live page: present them as written Taste guidance, not as product screens.
-2. **Real product screens.** First check the host's tool list for a [connected reference library](#connected-reference-tools) and search it when one is listed. Otherwise, when the host has a signed-in browser such as Aside, ask whether the user has Mobbin, Refero or a similar library signed in there. Ask once per session: skip it when the intake question already covered it, and reuse the answer. Ask in the same turn that shows the library candidates rather than holding them back, and leave the jobs such a library would cover open until the user answers or asks you to proceed without it. With a yes, search it as described under [signed-in libraries](#signed-in-libraries-through-the-browser).
-3. **Open web search** only for a job the first two left uncovered and a pending library answer would not cover, such as a domain convention, starting from the galleries below.
+1. **Mobbin and the bundled library, together.** Both run in every first round; neither replaces the other.
+   - Search [Mobbin](#mobbin) for real product screens, flows and website sections: the journey, its key screens and the states the brief implies.
+   - Query the Taste library by sector, mood and idea words drawn from the brief, as shown in [the Taste toolkit](taste-toolkit.md#reference-library): `sites.json` for websites and `app.json` styles and patterns for app surfaces. It supplies visual direction across moods. Shortlist, then open each site's live page before showing it; drop sites that are dead or no longer match their entry. App styles and patterns have no live page: present them as written Taste guidance, not as product screens.
+2. **Other reference libraries** only for a job Mobbin left uncovered: a [connected library](#other-connected-libraries) the host lists, or one the user confirms they are signed in to through the browser (see [signed-in libraries](#signed-in-libraries-through-the-browser)).
+3. **Open web search** only for a job the first two left uncovered, such as a domain convention or expressive visual direction, starting from the galleries below.
 
 Never assemble the set from well-known brands recalled from memory. A product you already know enters only once one of these sources surfaces it and you have inspected it.
 
 Show breadth before depth. The first set has eight to twelve small candidates spread across clearly different moods, for example warm and crafted, stark and typographic, bold and colourful, calm and minimal, each with a one-line reason, so the user can react quickly. Narrow to a few references with distinct jobs after they respond.
 
-Label every reference with its source and query, such as “Taste library: sites.json, kind=hospitality, words=travel,postcard” or “Mobbin iOS: ‘trip itinerary’”. Name the actual words, kind or query in full; a file name, “mood search” or a truncated list is not a label. Say which sources were unavailable or skipped.
+Label every reference with its source and query, such as “Taste library: sites.json, kind=hospitality, words=travel,postcard” or “Mobbin iOS screens: ‘travel app trip itinerary’” beside the result's `mobbin_url`. Name the actual words, kind or query in full; a file name, “mood search” or a truncated list is not a label. Say which sources were unavailable or skipped.
 
 ## Product and visual references
 
-- [Mobbin](https://mobbin.com/) and [Refero](https://refero.design/) for real product flows and screen patterns.
-- [ScreensDesign](https://screensdesign.com/) for mobile app onboarding, permissions, paywalls, and in-app flow references. Use publicly visible app pages, free screen previews, App Store screenshots, and [articles](https://screensdesign.com/articles/); check access at use and stop at Pro gates. Inspect the actual visible screen and its surrounding sequence before adopting a pattern; distinguish a screen description or article's interpretation from a screen or replay actually inspected. Record the app URL, screen/chapter, useful pattern, and any access limit in `DESIGN.md`. Revenue and download estimates are context, not evidence that a design caused conversion or retention. Public access does not grant asset reuse rights. Do not start a trial, subscribe, or depend on paid exports or generation for reference research.
+- [Mobbin](#mobbin) first for real product screens, flows and website sections; [Refero](https://refero.design/) only for a gap Mobbin leaves.
+- [ScreensDesign](https://screensdesign.com/) only for a mobile onboarding, permission, paywall or in-app flow gap Mobbin leaves. Use publicly visible app pages, free screen previews, App Store screenshots, and [articles](https://screensdesign.com/articles/); check access at use and stop at Pro gates. Inspect the actual visible screen and its surrounding sequence before adopting a pattern; distinguish a screen description or article's interpretation from a screen or replay actually inspected. Record the app URL, screen/chapter, useful pattern, and any access limit in `DESIGN.md`. Revenue and download estimates are context, not evidence that a design caused conversion or retention. Public access does not grant asset reuse rights. Do not start a trial, subscribe, or depend on paid exports or generation for reference research.
 - [FolioDeck](https://foliodeck.pro/) for curated designer, developer, and studio portfolios across product/UX, web, branding, and motion. Use it to discover visual direction, typography, composition, and project or case-study presentation references. Follow a selected entry to the original portfolio and inspect the relevant page before adopting a pattern; record the original URL and the specific quality it contributes. Gallery previews alone do not establish interaction behaviour or permission to reuse assets or code.
 - [SiteInspire](https://www.siteinspire.com/), [Godly](https://godly.website/), [Land-book](https://land-book.com/), and [Inspolanding](https://inspolanding.design/) for visual direction and composition. Choose a gallery for a missing reference job; follow selected examples to their original sites before adopting their patterns.
 - Section galleries, one per reference job: [Supahero](https://supahero.io/) for hero sections, [Navbar Gallery](https://navbar.gallery/) for navigation, [CTA.gallery](https://cta.gallery/) for calls to action, and [Footer](https://footer.design/) for footers.
@@ -31,26 +33,80 @@ Label every reference with its source and query, such as “Taste library: sites
 
 [ui.sh](https://ui.sh/) publishes agent-skill guides and before/after examples rather than a product-screen gallery. Its [Design](https://ui.sh/skills/design), [Ideas](https://ui.sh/skills/ideas), and [Brand Kit](https://ui.sh/skills/brand-kit) pages can help explain a design treatment or show how alternatives and identity boards look in context. Consult a specific page only when its examples answer the current design question; inspect the rendered example before describing it. Keep `interface-design` and the project's `DESIGN.md` in charge of direction and selection; existing refactoring, polish, accessibility, and image skills retain their jobs. Public documentation is not the installed skill source or evidence of its quality. Installation is token-based; free entitlement and skill reuse terms were unverified at review. Use public examples without installing its bundle, copying its prompts, creating an account, or assuming the installer or image generation is free. Reassess actual skill contents, licence and cost before any future import.
 
-## Connected reference tools
+## Mobbin
 
-When a reference library MCP is connected, search it directly instead of browsing. Check the host's tool list for the connection; do not assume one. Documented examples:
+Mobbin is the primary source of real product screens, flows and website sections in every EKit design skill when Elias has an account, and is searched whenever a design decision turns on how real products handle a screen, journey, section or state. A connected Mobbin MCP shows he has one (it requires a paid plan), and his shared instructions say whether he does; do not ask when either settles it.
 
-- **Mobbin** (`https://api.mobbin.com/mcp`): `search_screens`, `search_flows`, `search_sections`. Real product screens, multi-step flows, and website sections. Needs a paid Mobbin plan.
-- **Refero** (`https://api.refero.design/mcp`): styles (typography, colour, spacing, components), screens, flows, apps, sites, and similar screens. Needs a paid plan; usage is metered at roughly 8,000 calls a month.
-- **ScreensDesign** ([MCP](https://screensdesign.com/mcp/), `https://api.screensdesign.com/v1/mcp`): semantic app/screen/flow search, app context, and saved collections. Its documented access requires Pro, with OAuth or scoped API keys and fair-use budgets. Deferred for the free workflow: use public references above, without installing or authorizing it. Recheck current pricing and obtain authority for any paid plan before reconsidering connection.
+### Channel
 
-Any other reference-library MCP works the same way. The shape of results (images, links, metadata) is not documented for every service, so read what a call actually returns and never assume it.
+Use the Mobbin MCP (`search_screens`, `search_flows`, `search_sections` and the collection tools) when the host lists it, including as a deferred tool to load first (in Claude Code, search the tool list for “mobbin”); it is a claude.ai connector, so expect it on Claude hosts. Use the signed-in browser (Aside) on mobbin.com only for what the MCP lacks: browsing every screen of one app, Mobbin's UI-element and pattern filters, or playing a flow recording; or when the MCP is not connected. Neither channel avoids the credit limit below: in the browser, use Mobbin's AI search only where Deep mode would apply. Link browser results by their mobbin.com URL; a screenshot of your own tab is for your inspection, not for the repository.
 
-How to use them:
+### Choose the tool
 
-- Search once per reference job, with a specific query. Say roughly how many calls were used, since the plans are metered.
-- Describe the pattern generically ("empty state for a team member list", "onboarding for a finance app"). Queries go to a third-party service, so leave out confidential product details and do not upload private screenshots without Elias's approval.
-- Treat results as evidence about conventions and craft. Record each result's source and query with the reference. Do not copy a screenshot into the product or repository, and do not reproduce one app's layout.
-- With no tool connected, say so, and continue through the [search order](#search-order). Never describe a search that did not return results.
+| Target | Tool |
+|---|---|
+| One app screen or component | `search_screens` with `platform` |
+| A journey, or a screen whose place in a journey matters | `search_flows` with `platform` |
+| A section of a marketing site (hero, pricing, footer) | `search_sections` |
+
+`platform` is `ios` or `web`. There is no Android: search `ios` and say the references are iOS. For a journey, run a flow search and a screen search for its key screen.
+
+### Write the query
+
+- One screen, flow or section per query, starting with its type and the product's domain: "meditation app paywall", "banking app failed payment".
+- At most three constraints (a state, step, visible part or tagged trait such as `bottom sheet`), each from the request or the problem. Never add parts you expect the target to have; they narrow results to your guess.
+- When choosing between options, name the part, not one option: "paywall with a free trial button", not "paywall with a yearly toggle".
+- Leave out taste words, the platform, and the product's name, brand, copy or data. Name another app only to filter results to it.
+- Keep `task_intent` and `output_destination` the same across a task (`code` in a repository); write `task_intent` without private details.
+
+### Search freely; spend Deep Search deliberately
+
+Only Deep Search costs AI credits: 5 per successful `search_screens` call with `mode: "deep"`, on the MCP and on mobbin.com alike. Pro includes 300 credits a month (about 60 Deep Searches), with no rollover, and Deep Search is also capped at 500 calls a day. Standard screen search, flows, sections, saving and browsing cost no credits; the MCP allows 60 requests a minute.
+
+- Run as many Standard queries as the reference jobs need: several per job, a second pull when the first is thin (`exclude_screen_ids` for screens, the next `page` for flows and sections), and both a flow and a screen search for a journey.
+- On `search_screens`, use `mode: "standard"` for a query with no constraints and `"deep"` for one with one to three. Flows and sections have no mode.
+- When Deep Search is refused for credits or the daily cap, rerun the query in Standard, say so, and use Standard for the rest of the session. This is not a reason to switch to the browser. On a rate-limit error, wait the `Retry-After` time.
+- Report how many Deep Searches succeeded in the session, and any refusals.
+
+These rules hold whatever the plan's current allowance or beta status.
+
+### Look, cite and record
+
+Examine the returned images; never describe a screen from its metadata alone. Check `app_name` before attributing it. Cite each result by its `mobbin_url` (the `utm_` parameters may be dropped) with platform, tool and query, such as “Mobbin iOS flows: ‘trip planning onboarding’”, and show any `ai_usage_notice` text verbatim. Record references in `DESIGN.md` by `mobbin_url`, never `image_url`, which expires after 30 days. When you need a full-size view, or an image service or delegated brief needs the picture, download it from `image_url` into scratch for that task. Do not commit Mobbin images to a repository, copy a screenshot into the product, or reproduce one app's layout.
+
+### Save approved references
+
+Once Elias has agreed the takeaways from a reference set, save the Mobbin items he approved: list his collections, reuse one whose name matches the product (or the repository when the product is unnamed) or create a private one with that name, save the approved items with `save_content`, and record the approved references in `DESIGN.md` (creating it if it does not exist yet) with a link to the collection, using the link a Mobbin tool returned, never one you constructed. Other skills that cite Mobbin, such as `ui-polish`, record their references in `DESIGN.md` only when they update it and the project has one, and never save to collections. This standing authority covers only those private saves: never save unapproved candidates, make a collection public, share it or comment. Browser sessions stay read-only: without the MCP, record the links in `DESIGN.md` and say the collection was skipped.
+
+### When Mobbin is unavailable
+
+- Tools not listed: say the Mobbin MCP is not connected and use mobbin.com through the signed-in browser.
+- A refusal for plan, sign-in or access (not an AI-credit or daily Deep cap, handled above): give the tool's reason in plain words, do not retry, and switch to the browser.
+- An error with no reason or a timeout: retry once, then switch.
+- Few or loose matches are not a failure: change the query.
+
+If neither channel works, say so and continue the [search order](#search-order). Never describe a search that did not return results.
+
+### Privacy
+
+Mobbin logs each query's text against Elias's account. Describe the pattern generically ("empty state for a team member list"); leave out confidential product details, and do not upload private screenshots without his approval. In an NDA or client repository, confirm the terms allow Mobbin before searching.
+
+### Mobbin's own skills
+
+On Claude, Mobbin's plugin skills may also load; its `search` skill can guide queries alongside this method. Where they conflict with this section, this section governs, including the fallback when Mobbin is unavailable, which they tell you not to work around. EKit's design skills keep ownership of redesign and direction requests: do not hand them to Mobbin's `redesign-screen`, though its before-and-after board is a fine output format when Elias asks for one.
+
+## Other connected libraries
+
+Use another reference-library MCP only for a job Mobbin left uncovered. Check the host's tool list; do not assume a connection. The shape of results is not documented for every service, so read what a call actually returns.
+
+- **Refero** (`https://api.refero.design/mcp`): styles (typography, colour, spacing, components), screens, flows, apps, sites, and similar screens. Needs a paid plan; usage is metered at roughly 8,000 calls a month, so say roughly how many calls were used.
+- **ScreensDesign** ([MCP](https://screensdesign.com/mcp/), `https://api.screensdesign.com/v1/mcp`): semantic app/screen/flow search, app context, and saved collections. Its documented access requires Pro, with OAuth or scoped API keys and fair-use budgets. Deferred: use the public references above, without installing or authorizing it. Recheck current pricing and obtain authority for any paid plan before reconsidering connection.
+
+The Mobbin privacy and recording rules apply to every library.
 
 ### Signed-in libraries through the browser
 
-Without a connected tool, a library the user is signed in to may still be reachable through the host's signed-in browser, such as Aside; follow that browser's own skill. Use it only after the user confirms they have the account. Search read-only in your own tab: no saves, collections, downloads, uploads, account changes, trials or purchases. Use generic queries with no private product details. Stop at a paywall or usage limit and say so. Record the library, platform and query with each result.
+A library the user is signed in to may be reachable through the host's signed-in browser, such as Aside; follow that browser's own skill. Mobbin's account follows the [Mobbin](#mobbin) rule; use any other library only after the user confirms they have the account. Search read-only in your own tab: no saves, collections, downloads, uploads, account changes, trials or purchases. Use generic queries with no private product details. Stop at a paywall or usage limit and say so. Record the library, platform and query with each result.
 
 ## Components and interaction
 
