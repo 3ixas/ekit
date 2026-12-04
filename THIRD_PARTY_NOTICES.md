@@ -44,6 +44,8 @@ Maintained source dispositions and adaptation comparisons live in `docs/provenan
 
 Hallmark's pinned redesign and medium-inventory methods inform independently written guidance under `interface-design` and its shared use in `ui-polish`. The MIT notice is retained in `licenses/mit-hallmark.txt`. No Hallmark executable code, themes, media, prompts, plugin or hooks are imported; exact revision, source paths and blob identities are in bundle metadata and the 2026-10-22 assessment.
 
+Mobbin's `search` skill (github.com/mobbin/skills) informs the independently written Mobbin method in `interface-design`'s reference sources. The MIT notice is retained in `licenses/mit-mobbin-skills.txt`. No Mobbin prose, skills, images or screens are imported; the pinned revision and blob identity are in bundle metadata.
+
 ## User-provided email workflow
 
 `email-assistant` adapts Elias’s privately supplied scheduled-task prompt under his request. No external licence is asserted; see `licenses/user-provided-email-workflow.txt`. The original attachment is not redistributed.

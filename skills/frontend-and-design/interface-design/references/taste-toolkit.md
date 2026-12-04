@@ -4,7 +4,7 @@ Consult the relevant branch when it helps an unresolved website or web-app desig
 
 ## Reference library
 
-The bundled library is the first reference source in `interface-design` phase 1 when the user has no examples. `library/sites.json` holds 202 studied websites, each with `id`, `name`, `url`, `kind` (sector), `mood` tags, `archetype`, an `idea` sentence and `steal` notes. `library/app.json` holds app `styles` (with `suits`), `shells`, screen `patterns` and a `kinds` map from product kind to styles. Query them with a filter; never read the files into context. Run from any directory, with `<owner>` resolved as under [Commands and resources](#commands-and-resources); pass comma-separated words from the brief (sector, subject, mood) and the closest sectors from `draw --list sectors`:
+The bundled library runs alongside Mobbin in the first step of `interface-design`'s reference search: it supplies visual direction across moods while Mobbin supplies real product screens. `library/sites.json` holds 202 studied websites, each with `id`, `name`, `url`, `kind` (sector), `mood` tags, `archetype`, an `idea` sentence and `steal` notes. `library/app.json` holds app `styles` (with `suits`), `shells`, screen `patterns` and a `kinds` map from product kind to styles. Query them with a filter; never read the files into context. Run from any directory, with `<owner>` resolved as under [Commands and resources](#commands-and-resources); pass comma-separated words from the brief (sector, subject, mood) and the closest sectors from `draw --list sectors`:
 
 ```sh
 LIB=<owner>/assets/taste-toolkit/library node -e '

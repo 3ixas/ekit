@@ -27,3 +27,5 @@ Use [craft-review](craft-review/SKILL.md) when explicitly requested for a diagno
 - Any web app or site used on phones: `ui-polish`'s mobile-web mode before release, including the mobile Safari edge colours, verified in iOS Safari rather than desktop emulation.
 
 The full pinned Taste toolkit lives once under `interface-design`: website/app direction generators, reference libraries, asset search and browser diagnostics. `ui-polish` uses its inspection and critique path; `motion` uses the optional scroll-stage foundation. Strong Taste defaults yield to approved project decisions in `DESIGN.md`; no separate Taste skill is installed.
+
+Mobbin is the primary reference library for real product screens, flows and website sections. Its method lives once in `interface-design`'s `references/reference-sources.md#mobbin`; `ui-polish`, `craft-review`, `prototype` and `apple-design` point to it. EKit's design skills, not Mobbin's `redesign-screen`, own redesign requests.

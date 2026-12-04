@@ -13,6 +13,8 @@ An Apple interface that feels native to its target platform and product rather t
 
 Identify platform, device, input, navigation, information density, states, and accessibility; consult current HIG; use references and existing app language; distinguish shared Apple principles from platform-specific behaviour; review adaptation, controls, typography, materials, motion, and system integration.
 
+For precedent on a screen, flow or state, search Mobbin's iOS screens and flows with the interface-design skill's `references/reference-sources.md#mobbin` method and cite them; shipped apps show convention, while the HIG remains the platform authority.
+
 Read [Apple platform design](references/apple-platform-design.md) for platform distinctions, system integration, and a native-feel review.
 
 For Apple-quality feel on the web (instant response, 1:1 direct manipulation, interruptible springs, velocity handoff, momentum, rubber-banding, materials, and optical typography), read [Emil Kowalski's translation for the web](references/source-methods/emil-apple-design.md).

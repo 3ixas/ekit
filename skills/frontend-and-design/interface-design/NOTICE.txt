@@ -14,6 +14,7 @@ Applicable records:
 - references/licenses/mit-hallmark.txt
 - references/licenses/mit-kokonut-ui.txt
 - references/licenses/mit-magic-ui.txt
+- references/licenses/mit-mobbin-skills.txt
 - references/licenses/mit-superdesign.txt
 - references/licenses/mit-taste-skill.txt
 - references/licenses/published-works-reference.txt
