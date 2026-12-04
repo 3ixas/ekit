@@ -6,15 +6,15 @@ Use sources according to the design problem. Prefer links or screenshots supplie
 
 When the user has no examples to share, build the first reference set in this order. Each step fills only the jobs the previous one left open.
 
-1. **Bundled library.** Query the Taste library by sector, mood and idea words drawn from the brief, as shown in [the Taste toolkit](taste-toolkit.md#reference-library): `sites.json` for websites and `app.json` styles and patterns for app surfaces. Shortlist, then open each candidate's live page before showing it; drop sites that are dead or no longer match their entry.
-2. **Real product screens.** Search a [connected reference library](#connected-reference-tools) when one is listed. Otherwise, when the host has a signed-in browser such as Aside, ask once whether the user has Mobbin, Refero or a similar library signed in there, unless they already said, and reuse the answer for the session. Ask in the same turn that shows the library candidates rather than holding them back. With a yes, search it as described under [signed-in libraries](#signed-in-libraries-through-the-browser).
-3. **Open web search** only for a job the first two left uncovered, such as a domain convention, starting from the galleries below.
+1. **Bundled library.** Query the Taste library by sector, mood and idea words drawn from the brief, as shown in [the Taste toolkit](taste-toolkit.md#reference-library): `sites.json` for websites and `app.json` styles and patterns for app surfaces. Shortlist, then open each site's live page before showing it; drop sites that are dead or no longer match their entry. App styles and patterns have no live page: present them as written Taste guidance, not as product screens.
+2. **Real product screens.** First check the host's tool list for a [connected reference library](#connected-reference-tools) and search it when one is listed. Otherwise, when the host has a signed-in browser such as Aside, ask whether the user has Mobbin, Refero or a similar library signed in there. Ask once per session: skip it when the intake question already covered it, and reuse the answer. Ask in the same turn that shows the library candidates rather than holding them back, and leave the jobs such a library would cover open until the user answers or asks you to proceed without it. With a yes, search it as described under [signed-in libraries](#signed-in-libraries-through-the-browser).
+3. **Open web search** only for a job the first two left uncovered and a pending library answer would not cover, such as a domain convention, starting from the galleries below.
 
 Never assemble the set from well-known brands recalled from memory. A product you already know enters only once one of these sources surfaces it and you have inspected it.
 
 Show breadth before depth. The first set has eight to twelve small candidates spread across clearly different moods, for example warm and crafted, stark and typographic, bold and colourful, calm and minimal, each with a one-line reason, so the user can react quickly. Narrow to a few references with distinct jobs after they respond.
 
-Label every reference with its source and query, such as “Taste library: sites.json, kind=hospitality, words=travel,postcard” or “Mobbin iOS: ‘trip itinerary’”. Say which sources were unavailable or skipped.
+Label every reference with its source and query, such as “Taste library: sites.json, kind=hospitality, words=travel,postcard” or “Mobbin iOS: ‘trip itinerary’”. Name the actual words, kind or query; a file name or “mood search” alone is not a label. Say which sources were unavailable or skipped.
 
 ## Product and visual references
 

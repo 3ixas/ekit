@@ -22,9 +22,14 @@ console.log(Object.keys(app.kinds).join(", "), "\n", app.kinds[kind]);
 for (const s of app.styles.filter((s) => app.kinds[kind]?.styles.includes(s.id))) console.log("style", s.id, "|", s.idea.slice(0, 120));
 for (const p of app.patterns.filter((p) => (p.kinds || []).includes(kind))) console.log("pattern", p.id, "|", p.screen, "|", p.name);
 ' finance
+
+LIB=<owner>/assets/taste-toolkit/library node -e '
+const app = require(process.env.LIB + "/app.json");
+console.log(JSON.stringify([...app.styles, ...app.shells, ...app.patterns].find((x) => x.id === process.argv[1]), null, 1));
+' achromatic-ledger
 ```
 
-Spread the shortlist across moods, read a candidate in full with `draw --site <id>`, and open its live page before showing it. Label each with the file and the words or kind that found it. Library entries are studied pages from a fixed date, not current evidence that the site still looks that way.
+Spread the shortlist across moods. Read a site in full with `draw --site <id>` and open its live page before showing it. `draw --site` covers `sites.json` only: read an app style, shell or pattern with the last command and present it as written Taste guidance, since it has no live page. Label each with the file and the actual words or kind that found it. Library entries are studied pages from a fixed date, not current evidence that the site still looks that way.
 
 ## Website direction
 
