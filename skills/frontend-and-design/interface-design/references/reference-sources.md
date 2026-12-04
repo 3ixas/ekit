@@ -14,7 +14,7 @@ Never assemble the set from well-known brands recalled from memory. A product yo
 
 Show breadth before depth. The first set has eight to twelve small candidates spread across clearly different moods, for example warm and crafted, stark and typographic, bold and colourful, calm and minimal, each with a one-line reason, so the user can react quickly. Narrow to a few references with distinct jobs after they respond.
 
-Label every reference with its source and query, such as “Taste library: sites.json, kind=hospitality, words=travel,postcard” or “Mobbin iOS: ‘trip itinerary’”. Name the actual words, kind or query; a file name or “mood search” alone is not a label. Say which sources were unavailable or skipped.
+Label every reference with its source and query, such as “Taste library: sites.json, kind=hospitality, words=travel,postcard” or “Mobbin iOS: ‘trip itinerary’”. Name the actual words, kind or query in full; a file name, “mood search” or a truncated list is not a label. Say which sources were unavailable or skipped.
 
 ## Product and visual references
 
