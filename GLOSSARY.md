@@ -41,16 +41,20 @@ The preserved original skill-repository history and associated records retained 
 _Avoid_: Public backup branch, discarded history
 
 **Lead**:
-The role that owns judgement-heavy and open-ended work: orchestrating ticket graphs, grilling, specs, ideas, tickets, architecture and product design, research and diagnosis that ends in a decision, complex implementation, long interactive sessions, escalations, and hard reviews. The role table names the model that fills it.
+The role that owns judgement-heavy and open-ended work: orchestrating ticket graphs, grilling, specs, ideas, tickets, architecture and product design, research and diagnosis that ends in a decision, complex implementation, long interactive sessions and escalations. The role table names the model that fills it.
 _Avoid_: Main model, orchestrator model, Opus (when meaning the role)
 
 **Engineer**:
 The default implementing role for approved, bounded tickets: scoped feature slices, routine backend work, frontend and UI implementation, bounded refactors and tests. It escalates to the Lead rather than settling an open decision. The role table names the model that fills it.
-_Avoid_: Senior Engineer, Workhorse (retired role names), Neon (when meaning the role)
+_Avoid_: Senior Engineer, Workhorse (retired role names), Opus or Neon (when meaning the role)
 
 **Reviewer**:
-The role that runs primary cross-role code review on Engineer and Lead slices, outside hard reviews reserved for the Lead. It never implements or designs. The role table names the model that fills it.
-_Avoid_: Sol (when meaning the role), Codex reviewer
+The role that reviews every implemented slice, including hard reviews, from a model that did not contribute to it. It never implements or designs. The role table names the model that fills it.
+_Avoid_: Neon or Sol (when meaning the role), Codex reviewer
+
+**Final check**:
+One extra review of an auth/security or payments slice's final reviewed snapshot by a second independent model, after the review loop clears. It does not start a loop of its own: a confirmed finding goes back to the implementer, and the changed snapshot is reviewed again as usual.
+_Avoid_: Second review loop, double review
 
 **Principal**:
 The role the Lead brings in for a decision or diagnosis it cannot settle alone: Wayfinder-scale framing, a failure the Lead reproduces but cannot isolate, or conflicting evidence blocking a consequential decision. It returns the decision, evidence and a verification plan, and never takes over implementation, review or orchestration. The role table names the model that fills it.

@@ -39,7 +39,7 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 Assign role and review tags only when a ticket needs more than the default bounded path in the Roles section of the shared instructions:
 
 - Bounded tickets default to the **Engineer** and omit a role tag, including frontend and UI implementation. Tag `Role: Lead` when a ticket involves cross-package changes, migrations, unclear invariants or debugging across components.
-- Default review is **Reviewer** and omits a review tag. Tag `Review: Lead (hard review)` when a ticket touches auth/security, payments, or core architecture/migrations, including on a `Role: Lead` ticket; `code-review` picks the hard reviewer from the models that actually contributed.
+- Default review is **Reviewer** and omits a review tag. Tag `Review: hard` when a ticket touches auth/security, payments, or core architecture/migrations, including on a `Role: Lead` ticket; `code-review` runs it as a hard review on the Reviewer and adds the final check for auth/security and payments. Read a legacy `Review: Lead (hard review)` tag as `Review: hard`.
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
@@ -49,7 +49,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
-- **Role / Review** (only when non-default): `Role: Lead` or `Review: Lead (hard review)`
+- **Role / Review** (only when non-default): `Role: Lead` or `Review: hard`
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 
 Ask the user:
@@ -81,7 +81,7 @@ Do not close or edit a parent issue or its existing fields. An authorized native
 
 **Role:** omit for the default Engineer; set `Lead` for cross-package changes, migrations, unclear invariants or cross-component debugging.
 
-**Review:** omit for default Reviewer; set `Lead (hard review)` when touching auth/security, payments, or core architecture/migrations.
+**Review:** omit for default Reviewer; set `hard` when touching auth/security, payments, or core architecture/migrations.
 
 **Status:** ready-for-agent
 
@@ -98,7 +98,7 @@ Include only when the source was an existing issue and the tracker lacks native 
 
 ## Routing
 
-Include only when non-default: `Role: Lead` and/or `Review: Lead (hard review)`.
+Include only when non-default: `Role: Lead` and/or `Review: hard`.
 
 ## What to build
 
