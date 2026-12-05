@@ -83,7 +83,7 @@ For every counted check:
 2. Show him the required ideas and ask him to score his own answer against each one.
 3. Reply with the verdict first, then your score for each idea (present, partial or absent) and the debrief. The verdict is **Right** only when every required idea was in his first answer, unprompted.
 4. After the verdict, probe the partial or absent ideas as teaching; they do not change the recorded verdict.
-5. Finish with a transfer question that applies the idea to a new case. For level 4 sittings, that transfer question is the fresh variant and is its own counted check.
+5. Finish with a transfer question that applies the idea to a new case; it is its own counted check. If the first answer was **Right** and nothing was taught, it may be the fresh variant for a level 4 sitting. After any teaching in steps 3–4 it is a `repair` check: assisted, never counted toward level 4.
 
 ## 6. Earning and keeping levels
 
