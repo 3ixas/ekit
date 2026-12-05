@@ -107,7 +107,7 @@
       "digest": "git-blob:93bb7befeb73c41b4354175f9ef765547d4f3506",
       "license": "mit-janestreet",
       "use": "informed-by",
-      "changes": "Independently written integration into Learn's track lifecycle, handoff contract, and templates: 4–10 subskill diagnostic without teaching, 0–5 mastery baseline in SKILL-MAP.md, contradiction-probing Rung 1 and fresh-angle re-test after Rung 3/4, 2+ independent check (at least one unprompted) promotion bar, unannounced mid-session review with subskill-level demotion on misses, and final mixed integrative assessment for track promotion and destination completion. Defers live tutoring mechanics to Teach's references/SOCRATIC-METHOD.md.",
+      "changes": "Independently written integration into Learn's track lifecycle, handoff contract and templates: tracks of 4–10 subskills with a 0–5 skill map in SKILL-MAP.md and final mixed integrative assessment for track promotion and destination completion. Since 2026-12-05 the mastery and placement rules are defined only in Teach's references/SOCRATIC-METHOD.md and Learn points to them.",
       "notice": "references/licenses/mit-janestreet.txt",
       "disposition": "reference-only; no copying grant asserted"
     },
@@ -239,7 +239,7 @@
       "digest": "git-tree:2ab11f2f51f3c29771edb5d4258d807a49462491",
       "license": "mit-mattpocock",
       "use": "adapted",
-      "changes": "Adapted the guided workspace model (MISSION.md, RESOURCES.md, GLOSSARY.md, learning-records, reusable ./assets, HTML lessons/references, Knowledge/Skills/Wisdom, and fluency vs storage strength). Companion templates live under references/; HTML lessons are now authored on merit alongside the default Socratic and tool-checked exercise loop, and self-reported prior knowledge in LEARNING-RECORD-FORMAT.md is tagged unverified until demonstrated.",
+      "changes": "Adapted the guided workspace model (MISSION.md, RESOURCES.md, GLOSSARY.md, learning-records, reusable ./assets, HTML lessons/references, Knowledge/Skills/Wisdom, and fluency vs storage strength). Companion templates live under references/; HTML lessons are authored on merit alongside the default Socratic and tool-checked exercise loop. Since 2026-12-05 each workspace file is created only when its trigger gives it content, MISSION.md starts as one paragraph, and learning records are written only for corrected misconceptions.",
       "notice": "references/licenses/mit-mattpocock.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
@@ -275,9 +275,69 @@
       "digest": "git-blob:93bb7befeb73c41b4354175f9ef765547d4f3506",
       "license": "mit-janestreet",
       "use": "adapted",
-      "changes": "Adapted the Socratic tutoring engine into SKILL.md and references/SOCRATIC-METHOD.md: intent guard and lightweight quick-drill mode, diagnostic-first 4–10 subskill placement without teaching, 0–5 mastery rubric and ASCII skill map (persisted to SKILL-MAP.md in workspace mode), strict one-question-at-a-time loop with hard stop, contradiction-exposing error probing integrated with EKit's assistance ladder, devil's advocate, tool-verified practical exercises, strict evaluation rules (2+ independent checks including unprompted recall, no mind-reading, no flattery, unannounced spaced review with demotion, Level 5 bar), final mixed integrative assessment, and session control commands. MIT notice retained.",
+      "changes": "Adapted the Socratic tutoring engine into SKILL.md and references/SOCRATIC-METHOD.md: intent guard and quick-drill mode, 4–10 subskills, 0–5 scale with an unassessed state and ASCII skill map persisted to SKILL-MAP.md, one question with a hard stop, contradiction-exposing nudge within EKit's help levels, fresh-angle re-test after heavy help, no mind-reading, demotion on a missed review, Level 5 bar, final mixed integrative assessment and session commands. The 2026-12-05 revision replaced its up-front diagnostic, devil's-advocate pushback and two-check Level 4 bar with EKit's own placement, probe and spaced-sitting rules. MIT notice retained.",
       "notice": "references/licenses/mit-janestreet.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
+      "bundle": "skills/agent-system/teach",
+      "repository": "https://github.com/Students-of-Local/aquinas",
+      "ref": "7ca861e8ac7f28f316259815b896ff0b71445882",
+      "path": "skills/tutor/SKILL.md",
+      "digest": "git-blob:789d2457584d11147525e6f30f33626b9434d324",
+      "license": "mit-aquinas",
+      "use": "informed-by",
+      "changes": "Ideas only, independently written in EKit's words (2026-12-05): a key worked out before grading and kept from the learner (KEY.md written before each counted check), a leak check on every hint, a plain verdict first that holds under pushback unless a new argument or evidence arrives, probes on some right answers so a probe never signals doubt, commitment and confidence before feedback, and a close where the learner recalls the session rather than reading a tutor summary. No text copied.",
+      "notice": "references/licenses/mit-aquinas.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/agent-system/teach",
+      "repository": "https://github.com/SeonggukJeong/learnloop",
+      "ref": "8e48d6b5ed2e4748c36a4082438e39d3f2b7f1b6",
+      "path": ".claude/skills/learn/SKILL.md",
+      "digest": "git-blob:6088c24dbe57a905c19fdcc90a8872539a7041b8",
+      "license": "mit-learnloop",
+      "use": "informed-by",
+      "changes": "Idea only, independently written (2026-12-05): keep the learner's own words verbatim and unpolished as the trace of a spoken answer (ANSWER.md), with corrections beside the original rather than over it. No text copied.",
+      "notice": "references/licenses/mit-learnloop.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/agent-system/teach",
+      "repository": "https://journals.sagepub.com",
+      "ref": "published-2022",
+      "path": "doi/full/10.1177/09637214221100484",
+      "digest": "version:published-2022",
+      "license": "published-research-reference",
+      "use": "informed-by",
+      "changes": "Rawson and Dunlosky (2022), Successive relearning, Current Directions in Psychological Science. Basis for confirming Level 4 only after unaided success in three spaced sittings (one gap of a week or more), testing before re-teaching in each sitting, and repairing a miss to one correct answer within the sitting. Independently written; no text copied.",
+      "notice": "references/licenses/published-research-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/agent-system/teach",
+      "repository": "https://ro.uow.edu.au",
+      "ref": "published-2003",
+      "path": "cgi/viewcontent.cgi",
+      "digest": "version:published-2003",
+      "license": "published-research-reference",
+      "use": "informed-by",
+      "changes": "Kalyuga, Ayres, Chandler and Sweller (2003), The expertise reversal effect, Educational Psychologist 38(1); read at ro.uow.edu.au article 1141. Basis for the example-first entry for novices on procedures and problem-first entry from level 3, with fading through completion problems. Independently written; no text copied.",
+      "notice": "references/licenses/published-research-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/agent-system/teach",
+      "repository": "https://www.pnas.org",
+      "ref": "published-2025-06",
+      "path": "doi/10.1073/pnas.2422633122",
+      "digest": "version:published-2025-06",
+      "license": "published-research-reference",
+      "use": "informed-by",
+      "changes": "Bastani et al. (2025), Generative AI without guardrails can harm learning, PNAS 122(26). Basis for grounding the tutor in a verified key, counting tutor-written code as the highest help level, and having the learner write and debug code and diagnose failing tests first. Independently written; no text copied.",
+      "notice": "references/licenses/published-research-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
     },
     {
       "bundle": "skills/agent-system/wait-what",
