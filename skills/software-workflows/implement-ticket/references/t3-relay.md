@@ -1,6 +1,6 @@
 # T3 relay
 
-In T3 Code, when `implement-ticket` starts in a Lead thread, the Lead confirms the ticket is ready, selects the ticket's implementing role per the Roles section precedence (explicit user override → ticket `Role:` tag → default **Engineer**), writes a relay handoff, launches a fresh worktree thread on that role to deliver it, and settles. The Lead thread does not implement the ticket.
+In T3 Code, when `implement-ticket` starts in a Lead thread, the Lead confirms the ticket is ready, selects the ticket's implementing role per the Roles section precedence, writes a relay handoff, launches a fresh worktree thread on that role to deliver it, and settles. The Lead thread does not implement the ticket.
 
 ## When it applies
 
@@ -22,7 +22,7 @@ A relay handoff is an ordinary `handoff` document saved to `~/.agents/handoffs/<
 - the ticket reference/URL, title, spec/context pointers, target branch and selected endpoint (verified merge by default, Full Stop, or explicit local-only);
 - the original request's authority, quoted briefly, and any user choices that shape delivery (deadlines, waiting budget, existing PR or branch when resuming);
 - verified readiness evidence (blockers confirmed merged, existing PR check);
-- the delivery role selected once by the Roles section precedence (Elias's override, then the ticket's `Role:` tag, then `Engineer`), used for both the handoff and the launch;
+- the delivery role selected once by the Roles section precedence, used for both the handoff and the launch;
 - this thread's `threadId` and link as the predecessor;
 - short repository notes the successor would otherwise rediscover (link artifacts rather than copying them);
 - "Suggested skills": `pickup`, `implement-ticket`, `implement`, `code-review`, `pr`, `verify`.
@@ -35,20 +35,12 @@ A relay handoff is an ordinary `handoff` document saved to `~/.agents/handoffs/<
    - `message`: ask it to use the `pickup` skill on the relay handoff's absolute path and deliver the ticket with `implement-ticket`;
    - `workspaceStrategy`: for a fresh ticket, `worktree` from the freshly fetched target (`origin/<target>` with `startFromOrigin: true`) on a new branch named for the ticket. When resuming an existing unmerged ticket branch, pass that branch ref (`startFromOrigin: false`, or its pushed remote ref) only if no other checkout holds unpushed local work on it; if unpushed local edits exist elsewhere, stay in that checkout or report it instead of stranding them;
    - `clientRequestId`: `ticket-<ticket-slug>-<YYYYMMDDHHMM>`, set once for this handoff and reused unchanged on any retry of the same launch so a lost reply never creates a second thread;
-   - `modelSelection` and `runtimeMode`: the delivery role selected by the Roles section precedence (`Engineer` at `medium` by default, or `Lead` at `high` when tagged or requested), using the role table's instance, model, reasoning option and `runtimeMode` (never above the launching thread's own mode). Inherit the interaction mode.
-3. On a confirmed launch, this thread takes no further implementation action on the ticket. End with the successor thread's link, then the handoff path and resume command as the `handoff` skill requires, and settle this thread (`t3_thread_organize`, `action: "settle"`, no `threadId`).
-4. On launch failure or lost reply:
-   - For a transient error or lost reply (not exhausted quota), retry once with the **same** `clientRequestId`.
-   - If that retry still fails, or the target provider reports exhausted quota, search for a thread with the successor's title created after the handoff (`t3_thread_search` or `t3_thread_list`):
-     - **Found:** treat it as the successor and finish step 3.
-     - **Unknown** (the search failed): stop with the exact resume state rather than launching a fallback or risking two owners.
-     - **None found:** apply the Roles section's Claude quota rule first (on a five-hour cap with nothing blocked on the ticket, keep the relay, do not settle this thread, and report the reset time and resume command instead of falling back). Otherwise try the selected role's fallback from the role table once, acting as the Engineer or the Lead—appending `-fallback` to `clientRequestId` and noting the fallback in the launch message and report (never modifying the written handoff). If that fallback launch errors or its reply is lost, apply one same-key retry and the same title search above.
-   - Only when launching (including fallback when applicable) still fails and the title search confirms **None found**: keep ownership here, report the failed launch, do not settle this thread, and — provided this thread runs an implementing role (Lead or Engineer) and the request was not an explicit role override from a different role's thread — deliver the ticket directly in this thread (leaving the unused handoff as a record). Otherwise report the failed launch and stop rather than implementing on the wrong role.
+   - `modelSelection` and `runtimeMode`: as the owned `implement` skill's `references/t3-relay-launch.md` sets them.
+3. On a confirmed launch, or on launch failure or a lost reply, follow that reference's confirmed-launch and launch-failure steps.
 
 ## Successor start
 
 The successor's `pickup` reads the handoff from the path in its launch message. A relay handoff found only by searching the handoffs folder may be stale, so confirm it with Elias before acting on it.
 
-1. Wait for the predecessor thread to finish its turn (`t3_thread_wait` on its `threadId`, bounded to a few minutes). The predecessor normally ends its turn just after launching, so a running predecessor at first read is expected, not a conflict.
-2. Treat the ticket as owned elsewhere, stop and report both threads only when the predecessor is still working after the wait without having settled, or another thread is already working this ticket.
-3. Re-read live tracker, PR and branch state. If the ticket is still ready, deliver it directly with `implement-ticket` (without launching another thread) under the recorded endpoint and authority. If live state shows the ticket is now blocked, ambiguous or already delivered, report that instead of implementing. Stale handoff details never override live state.
+1. Run the successor ownership check in the owned `implement` skill's `references/t3-relay-launch.md`.
+2. Re-read live tracker, PR and branch state. If the ticket is still ready, deliver it directly with `implement-ticket` (without launching another thread) under the recorded endpoint and authority. If live state shows the ticket is now blocked, ambiguous or already delivered, report that instead of implementing. Stale handoff details never override live state.

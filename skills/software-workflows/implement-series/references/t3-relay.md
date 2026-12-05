@@ -1,6 +1,6 @@
 # T3 relay
 
-In T3 Code, each ticket runs in its own thread on the role selected by the Roles section precedence (explicit user override → ticket `Role:` tag → default **Engineer**). When `implement-series` starts in a Lead thread (or a thread whose role does not match the first ready ticket) without a matching override or "stay in this thread", it relays the first ticket before implementing. After a ticket's merge is verified, the thread that delivered it writes a relay handoff, launches a fresh thread on the next ticket's role to pick it up, and stops. The new thread continues the same run from step 2. This keeps every ticket in a clean context and makes the thread list a record of the run.
+In T3 Code, each ticket runs in its own thread on the role selected by the Roles section precedence. When `implement-series` starts in a Lead thread (or a thread whose role does not match the first ready ticket) without a matching override or "stay in this thread", it relays the first ticket before implementing. After a ticket's merge is verified, the thread that delivered it writes a relay handoff, launches a fresh thread on the next ticket's role to pick it up, and stops. The new thread continues the same run from step 2. This keeps every ticket in a clean context and makes the thread list a record of the run.
 
 ## When it applies
 
@@ -23,7 +23,7 @@ A relay handoff is an ordinary `handoff` document whose first line is exactly `R
 - the original request's authority, quoted briefly, and any user choices that shape the run (stated order, deadlines, waiting budget);
 - the run id: the first thread's start time as `YYYYMMDDHHMM`, set once and carried unchanged by every relay;
 - the run ledger: one row per completed ticket with its PR, verified merge commit and thread link, carried forward from the previous relay handoff plus this ticket;
-- the run's role policy (per-ticket precedence by default — explicit user override → ticket `Role:` tag → Engineer — or an explicit run-wide override such as Lead or Engineer) and any fallback in use;
+- the run's role policy (the Roles section's per-ticket precedence by default, or an explicit run-wide override such as Lead or Engineer) and any fallback in use;
 - the proposed next ticket, and any blocked tickets with their exact resume points;
 - this thread's `threadId` and link as the predecessor;
 - "Learned this run": repository facts the next thread would otherwise rediscover, such as a known flaky check, a slow test command or a sync quirk. Keep it short; link artifacts rather than copying them.
@@ -37,15 +37,8 @@ A relay handoff is an ordinary `handoff` document whose first line is exactly `R
    - `message`: ask it to use the `pickup` skill on the relay handoff's absolute path and continue Implement Series;
    - `workspaceStrategy`: `worktree` from the freshly fetched target (`origin/<target>` with `startFromOrigin: true`), on a new branch named for the ticket;
    - `clientRequestId`: `series-<graph-slug>-<run-id>-r<n>`, where `n` is the sequential relay count in this run (0 for an initial role relay, incrementing on each relay transition). It identifies this relay transition, not a ticket, so a successor that switches tickets never blocks a later relay; reuse it unchanged on any retry so a lost reply never creates a second thread;
-   - `modelSelection` and `runtimeMode`: the proposed ticket's role, selected by the Roles section precedence (explicit user override for the run or ticket → ticket `Role:` tag → default Engineer), using the role table's instance, model, reasoning option and `runtimeMode` (never above the launching thread's own mode). Inherit the interaction mode.
-4. On a confirmed launch, this thread takes no further action on the run. End with the successor's link, then the handoff path and resume command as the `handoff` skill requires, and settle this thread (`t3_thread_organize`, `action: "settle"`, no `threadId`).
-5. On launch failure or lost reply:
-   - For a transient error or lost reply (not exhausted quota), retry once with the **same** `clientRequestId`.
-   - If that retry still fails, or the target provider reports exhausted quota, search for a thread with the successor's title created after the handoff (`t3_thread_search` or `t3_thread_list`):
-     - **Found:** treat it as the successor and finish step 4.
-     - **Unknown** (the search failed): stop with the exact resume state rather than launching a fallback or risking two owners.
-     - **None found:** apply the Roles section's Claude quota rule first (on a five-hour cap with nothing blocked on the ticket, keep the relay, do not settle this thread, and report the reset time and resume command instead of falling back). Otherwise try the selected role's fallback from the role table once, acting as the Engineer or the Lead — appending `-fallback` to `clientRequestId` and noting the fallback in the launch message and report (never modifying the written handoff). If that fallback launch errors or its reply is lost, apply one same-key retry and the same title search above.
-   - Only when launching (including fallback when applicable) still fails and the title search confirms **None found**: keep ownership of this ticket here (do not re-trigger relay for the same ticket), report the failed launch, do not settle this thread, and — provided this thread runs an implementing role (Lead or Engineer) and the request was not a conflicting explicit role override — deliver this ticket directly in this thread (re-evaluating roles normally on the next ticket; the unused handoff stays as a record). Otherwise stop and report the failure instead of implementing on the wrong role.
+   - `modelSelection` and `runtimeMode`: as the owned `implement` skill's `references/t3-relay-launch.md` sets them for the proposed ticket's role.
+4. On a confirmed launch, or on launch failure or a lost reply, follow that reference's confirmed-launch and launch-failure steps. A thread that keeps a ticket after a failed launch re-evaluates roles normally on the next ticket.
 
 ## Escalation
 
@@ -55,9 +48,8 @@ An Engineer that escalates its ticket (as the `implement` skill describes) hands
 
 The successor's `pickup` reads the handoff from the path in its launch message. A relay handoff found only by searching the handoffs folder may be stale, so confirm it with Elias before acting on it.
 
-1. Wait for the predecessor to finish its turn (`t3_thread_wait` on its `threadId`, bounded to a few minutes). The predecessor normally ends its turn just after launching, so a running predecessor at first read is expected, not a conflict.
-2. Treat the run as owned elsewhere, stop and report both threads only when the predecessor is still working after the wait without having settled, or another thread is already working the same ticket for this run.
-3. Re-read live tracker, PR and branch state and continue at step 2 of Implement Series without asking for confirmation. Prefer the proposed ticket when it is still ready (keeping ownership here if this thread was launched as that ticket's role-table fallback). If live state selects a different ticket, re-evaluate its implementing role per the Roles section precedence: if it still matches this thread's role, rename the thread (`t3_thread_update`) and the still-unpushed branch to match before starting work; if it requires a different role (for example a `Role: Lead` ticket in an Engineer thread), relay it to a fresh thread on that role instead of implementing on the wrong role. Stale handoff details never override live state.
+1. Run the successor ownership check in the owned `implement` skill's `references/t3-relay-launch.md`, treating the whole run as owned elsewhere when it fails.
+2. Re-read live tracker, PR and branch state and continue at step 2 of Implement Series without asking for confirmation. Prefer the proposed ticket when it is still ready (keeping ownership here if this thread was launched as that ticket's role-table fallback). If live state selects a different ticket, re-evaluate its implementing role per the Roles section precedence: if it still matches this thread's role, rename the thread (`t3_thread_update`) and the still-unpushed branch to match before starting work; if it requires a different role (for example a `Role: Lead` ticket in an Engineer thread), relay it to a fresh thread on that role instead of implementing on the wrong role. Stale handoff details never override live state.
 
 ## Final report
 
