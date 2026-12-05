@@ -24,6 +24,7 @@ A new topic or journey contains real practice in its first sitting.
 Write state when a boundary happens: a check counted, a level change, a new focus subskill, a hand-off. Always write it before a message that hands work to Elias, so any message can be the last one. Then the next session can resume from the files alone.
 
 - **One home per fact.** A check result lives in its skill-map row. The state file holds only the next action, the pending attempt and the resume line. Nothing restates another file.
+- **Enrol what was taught.** When a subskill gets its first checked attempt after teaching, add it to the journey's `REVIEW-QUEUE.md` in the same write: one row naming the owning track and subskill, last result `new`, interval 1 day, due the next day.
 - **Write means commit** in a Git workspace; otherwise it means the files only.
 
 ## Open
