@@ -57,7 +57,7 @@ Do not redesign the wider journey inside a Teach session. If the track is too la
 
 ## Sessions
 
-Every open, boundary and close follows the Teach skill's `references/SESSIONS.md`, with the journey `STATE.md` as its state file. After a review miss, Teach repairs it in the sitting and applies the method's level rule; then reschedule the row as the queue template says.
+Every open, boundary and close follows the Teach skill's `references/SESSIONS.md`, with the journey `STATE.md` as its state file. After a review miss, Teach repairs it in the sitting and applies the method's level rule; then it reschedules the row by the Teach skill's `references/REVIEW-QUEUE-FORMAT.md`.
 
 ## Route reviews
 
