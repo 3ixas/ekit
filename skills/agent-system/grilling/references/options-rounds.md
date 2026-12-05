@@ -20,6 +20,7 @@ Show **three options side by side**, never one after another.
 - Exactly one is a **stretch option**: bolder than Elias is likely to have considered, there to widen the range. If the decision is too narrow for one (a label, a single spacing value), say so and show three grounded options.
 - Give a recommendation and the one-line reason, as with any grilling question.
 - Invite a reply in any of these forms: pick one, combine named parts ("A's audience with C's tone"), or reject all and say why. A rejection shapes the next round as much as a pick does.
+- With a question tool, show the options, then ask for the pick through it as [asking through the question tool](question-tool.md) describes; its free-text answer takes combinations and rejections. Without one, use the chat shape below.
 
 ```
 ❓ **Q3** - **<decision>** (options round)
