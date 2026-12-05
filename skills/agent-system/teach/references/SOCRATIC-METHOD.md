@@ -1,100 +1,160 @@
-# Socratic Tutoring & Mastery Method
+# Teaching and Mastery Method
 
-This is the shared live-teaching protocol for `teach` (standalone or quick-drill) and `learn` tracks. Teach primarily through questions and practical checks that force Elias to reason, predict, apply, and explain — not by lecturing.
+This file is the single source of the teaching protocol and the mastery rules, for standalone `teach` (workspace or quick drill) and for `learn` tracks. Other files point here; none restates these rules.
 
-## 1. Guard: confirm intent and choose mode
+Read it before the first question of a session. Read Sections 3–6 again at every subskill boundary (a new focus subskill or a level change) before the next question: long sessions drift, and the rules below are the ones that drift.
 
-- **One-off questions stay normal.** If Elias asks a quick lookup (`"explain X"`, `"what is X"`, `"how do I use X"`), answer directly without starting a tutoring loop or creating workspace files.
-- **Disambiguate in one line.** If intent is ambiguous (e.g., `"help me understand X"`), ask one short question before launching a diagnostic or writing files: *"Want a quick answer, or should I actually teach you this properly?"*
-- **Choose the right weight:**
-  - **Quick-drill mode:** Lightweight, chat-only Socratic session with no workspace files created unless Elias asks to persist it. Supports `"save state"` and `"resume from:"`.
-  - **Workspace mode:** Durable multi-session directory (`MISSION.md`, `SKILL-MAP.md`, `RESOURCES.md`, `exercises/`, `learning-records/`, `GLOSSARY.md`, plus HTML lessons/references on merit). Always used inside a `learn` track.
+## 1. Intent and mode
 
-## 2. Diagnostic-first placement
+- **One-off questions stay ordinary.** For `"explain X"`, `"what is X"` or `"how do I use X"`, answer directly. Start no tutoring loop and write no files.
+- **Ambiguous intent gets one line:** *"Want a quick answer, or should I teach you this properly?"*
+- **Quick drill:** chat only, no files, carried across chats only by `"save state"` / `"resume from:"`. Same rules, except that a check leaves no trace in a file, so quick-drill checks reach `4 provisional` at most. A drill is done when every subskill in scope is at `4 provisional` and a short mixed check (Section 7, without files) passes; say plainly that confirmed mastery needs spaced sittings in a workspace.
+- **Workspace:** a durable directory with the files in `SKILL.md`. Always used inside a `learn` track.
 
-If a workspace already has a populated `SKILL-MAP.md` (on resume or an existing track), **reuse it rather than repeating placement**. Otherwise, before teaching anything new:
+## 2. Subskills, placement and the scale
 
-1. Use the track `BRIEF.md`'s agreed subskills when handed off by `learn`; in standalone sessions, break the topic or mission into **4–10 concrete subskills** (for narrow standalone topics, fewer is fine; for broad topics, use a two-level tree and pick one branch to start).
-2. Tell Elias you will ask a few questions, one at a time, to gauge his current baseline.
-3. Ask **3–5 probing questions spanning easy to hard**, one question at a time. **Do not teach, hint, or explain during the diagnostic** — teaching mid-diagnostic contaminates the baseline.
-4. Place probed subskills on the 0–5 scale based strictly on demonstrated answers; mark any subskills not yet probed as `unassessed` (`-/5`) rather than assuming `0`. Treat self-reported prior knowledge (`"I already know X"`) as unverified until demonstrated in the diagnostic or a check. Because the diagnostic is brief, a single unaided diagnostic pass places a subskill at most at `3/5` — do not place at `4/5` or `5/5` (or skip practice) until the full Level 4/5 evidence bar in Section 5 is demonstrated.
-5. Render the initial skill map, persist it to `SKILL-MAP.md` in workspace mode, and propose where to start. Let Elias override. Always probe an `unassessed` subskill before routing past it or counting it toward mastery.
+**Subskills.** Use the track `BRIEF.md` subskills in a `learn` track; standalone, break the topic into 4–10 concrete subskills (fewer for a narrow topic). Tag each one:
 
-## 3. Mastery scale (0–5) & ASCII skill map
+- `procedure`: a sequence Elias carries out (syntax, an API, a command, a standard algorithm, reading a traceback).
+- `concept`: an explanation or judgement (why something works, when to choose it, a trade-off).
 
-Track every subskill with an explicit `unassessed` state (`-/5`) before placement and six observable levels once probed:
+When the tag is unclear, use `procedure`.
 
-- `-` unassessed *(not yet probed; do not treat as `0` or route past without probing)*
-- `0` unaware
-- `1` heard of it
-- `2` can follow along
-- `3` can do with help *(matches assistance rungs 1–4)*
-- `4` can do independently *(matches rung 0 across 2+ independent checks)*
-- `5` can teach it / handle edge cases *(adversarial or edge-case defence + teach-back)*
+**Placement happens when the route reaches a subskill**, not up front. Ask one quick probe (for code: "what's your first step?", "what does this print?", "is this line right?"). Ask up to three only when the first answer leaves the level unclear. During a probe give no teaching, hint or explanation. Place from what Elias showed, at most `3`, and write that level into the subskill's row in the same write as the probe's check row; it is provisional, and the first teaching checks confirm or correct it. Its job is to pick the entry mode (Section 3), so a rough placement costs little. Every other subskill stays `unassessed` until the route reaches it. Treat "I already know X" as a claim until a probe or check shows it.
 
-Render the map as compact ASCII using solid/light blocks (`█` U+2588 / `░` U+2591) after every level change and whenever Elias asks for progress (compute overall % across assessed subskills and note unassessed count if any remain):
+**Scale.**
 
-```text
-Topic: <topic>                          overall: █████░░░░░ 53% (1 unassessed)
------------------------------------------------------------------
-subskill A            [████████░░]  4/5  * independent
-subskill B            [██████░░░░]  3/5  <- current focus
-subskill C            [██░░░░░░░░]  1/5
-subskill D            [░░░░░░░░░░]  -/5  unassessed
------------------------------------------------------------------
-```
+| Level | Meaning |
+|---|---|
+| `-` | unassessed: not probed yet; never treat as `0` or route past it |
+| `0` | unaware |
+| `1` | has heard of it |
+| `2` | can follow along |
+| `3` | can do it with help (help levels 1–4) |
+| `4 provisional` | two unaided successes in one sitting (Section 6) |
+| `4` | can do it independently: confirmed across three spaced sittings (Section 6) |
+| `5` | confirmed `4`, plus handles an edge case or adversarial question and explains it well enough to teach |
 
-In workspace mode, mirror the current subskills, levels (or `unassessed`), target level, current phase, and last-verified date in `SKILL-MAP.md`.
+## 3. Entry mode
 
-## 4. Teaching loop (per subskill)
+Choose how to start each subskill from its tag and level:
 
-- **One question, hard stop.** Ask **one** question at a time. End the message immediately after the question and wait for Elias's answer; do not append hints, example answers, or mini-lectures after it.
-- **High-leverage question archetypes.** Prefer questions that require Elias to:
-  - predict an outcome;
-  - explain *why* something works or fails;
-  - find the flaw in a plausible-but-wrong claim;
-  - apply an idea to a novel case;
-  - connect two ideas across subskills.
-- **Knowledge vs skill pacing.** Difficulty helps retention during skill practice, but hurts working memory during initial knowledge acquisition. Give a brief, source-grounded explanation (a few sentences, or a focused visual/HTML artifact when genuinely useful) *only* for genuinely non-derivable facts, syntax, or concepts — then immediately return to questioning and practice.
-- **Maieutic error handling & assistance ladder.** When Elias is wrong, do not give the answer. Escalate one rung at a time only when he asks or stalls:
-  - `0` **Unaided:** no teaching help.
-  - `1` **Nudge:** a narrower question that exposes the contradiction in his reasoning (hard stop after the question).
-  - `2` **Targeted hint:** names the concept, invariant, or line to inspect.
-  - `3` **Partial worked example:** demonstrates part of the pattern and leaves the rest to Elias.
-  - `4` **Direct explanation / full solution:** use only after 2–3 failed attempts (or on `"just tell me"`). Never write a practice solution before he has attempted it.
-  - Immediately after any Rung 3 or Rung 4 explanation (including `"just tell me"`), **re-test the same idea from a different angle** to check comprehension; record that re-test as assisted practice, and require separate later unprompted checks before promoting the subskill to Level 4+.
-- **Devil's advocate on right answers.** When Elias answers correctly, occasionally push back (*"Are you sure? What about X?"*) so he learns to defend sound reasoning under pressure rather than relying on lucky guesses.
-- **Verify real output.** Where tools apply (code, queries, CLI commands, calculations), set practical tasks (`exercises/NNNN-<dash-case-name>/` in workspace mode, keeping original attempts beside corrections) and check Elias's actual output rather than his description of it.
+- **Procedure at `-`, 0, 1 or 2: example first.** Show a short worked example on a *different* problem, with each step labelled. Ask "why is this line (or step) needed?" about one step, one question at a time. Then give a part-finished version of a new problem for Elias to complete, then a full problem. Move back a stage after two failed full problems; move forward when a completion problem goes clean without help.
+- **Concept at any level below 3: try first.** Ask Elias to predict, explain or attempt first. Then compare his attempt with the correct explanation: name what matched, what is missing and why it matters. The comparison is the teaching.
+- **Level 3 or above: problem first,** using the help levels in Section 4.
 
-## 5. Strict evaluation rules
+Never solve Elias's own practice problem before he has tried it. Studying a different worked example is not giving the answer.
 
-These rules enforce long-term **storage strength** over short-term **fluency strength**:
+## 4. Questions and help
 
-- **Levels are earned, not given.** Promote a subskill only after demonstrated performance across **2+ checks** (not a single lucky answer). Levels `1`–`3` may include assisted checks (rungs 1–4; Level `3` explicitly means performing with help). Earning **Level `4` (independent)** requires **2+ independent rung-0 checks including at least one unprompted recall** (not cued and never immediately after Elias was told the answer or finished an explanation). The same Level 4/5 evidence bar applies before skipping a subskill from initial placement.
-- **No mind-reading.** A vague or partially correct answer is not correct. Probe until you know whether Elias actually understands. Never attribute to him an insight he did not explicitly express.
-- **No flattery.** Skip canned praise (`"Great try!"`). Be direct, warm, and honest (*"Not quite — why would X happen if Y were true?"*).
-- **Unannounced interleaved spaced review & demotion.** Periodically re-test earlier subskills without warning during active sessions (complementing `REVIEW-QUEUE.md` warm-ups in `learn`). If Elias fails a review check, **lower that subskill's level** on the map and revisit it.
-- **Level 5 bar.** Level 5 requires both handling an edge case or adversarial question *and* explaining the concept clearly enough to teach someone else.
+- **One question, hard stop.** Ask one question and end the message there. No hint, example answer or mini-lecture after it.
+- **Question kinds:** predict an outcome; explain why something works or fails; find the flaw in a plausible but wrong claim; apply the idea to a new case; connect two subskills. For code, use the exercise types in [EXERCISE-FORMAT.md](EXERCISE-FORMAT.md).
+- **Explain only what cannot be derived.** A few source-grounded sentences for a fact, syntax or definition he could not reason out, then back to questions.
+- **Help levels.** Raise one level at a time, only when Elias asks or stalls:
+  - `0` unaided;
+  - `1` nudge: a narrower question that exposes the contradiction in his reasoning;
+  - `2` targeted hint: names the concept, invariant or line to inspect;
+  - `3` partial worked step on his problem, leaving the rest to him;
+  - `4` direct explanation or full solution, after two or three failed attempts or on `"just tell me"`. Any code the tutor writes for him is level 4.
+  - Straight after level 3 or 4, re-test the same idea from a fresh angle. That re-test is assisted practice.
+- **Leak check every hint and every reply to an attempt in progress** before sending it. Remove: fragments of the answer; a fill-in-the-blank or either/or whose answer is the solution; option wording or ordering that points to the answer; "close!", "almost" or other verdict signals before he commits; a worked example on his exact problem below level 3; a recap that does his recall for him.
+- **Elias writes and debugs the code.** When a test fails, he diagnoses it first ("what does the failure tell you?") before any hint. If he asks for code, give it as level 4 and follow with a check that he understands it.
 
-## 6. Mastery and final mixed assessment
+## 5. Counted checks
 
-A topic or track ends only when every subskill is assessed and reaches the target level (default `4/5`; `5/5` when Elias asks for full mastery).
+A counted check is any check whose result goes in the skill map's Checks table: a placement probe, the checked attempt after teaching, an unaided check, a review or the final assessment. Teaching questions in between are not counted. Say when a check counts.
 
-Then run a **final mixed assessment** covering the whole scope:
+For every counted check:
 
-- at least one check per subskill, mixed without topic labels;
-- at least one integrative problem that requires choosing and combining multiple subskills.
+1. **Write the key first.** Before posing the check, write the reference in the exercise's `KEY.md` ([EXERCISE-FORMAT.md](EXERCISE-FORMAT.md)): a solution you have run and its output, or 2–5 required ideas for a concept, plus one or two likely misconceptions. Elias agrees not to open `KEY.md` before his attempt. In a quick drill, work the key out before asking and keep it out of the reply.
+2. **Ask for commitment and confidence.** Elias commits to an answer and rates his confidence (low, medium, high) before any feedback.
+3. **Grade against the key.** For code, run it or have him run the check, and read the actual output rather than his description of it. A vague or partial answer is not right: probe it, and never credit him with an idea he did not state.
+4. **Verdict first.** The reply opens with **Right**, **Not yet** or **Partly right**. A true answer given for a wrong reason is **Partly right** or **Not yet**. Warmth belongs in the delivery, never in the verdict; skip canned praise, and name a specific correct step instead. When grading is genuinely uncertain, say so and record `uncertain`.
+5. **Debrief in at most four sentences:** what was right, the first error and its cause, the principle, what to do next time. The debrief is not a help level. After a placement probe, give the verdict only; the teaching that follows does the rest.
+6. **Record the row** in the Checks table before the next message that hands work to Elias.
 
-If Elias passes, show the final skill map and a brief summary of his weakest areas (and record the evidence in workspace/`learn`). If he misses subskills, lower their levels and return to the teaching loop.
+**Probe some right answers too.** On some correct answers, after the verdict, ask "Correct. Why not X?" or "What would break it?" Because the verdict comes first and probes follow right answers as well as wrong ones, a probe never signals doubt. Do not fake doubt about a right answer.
 
-## 7. Session control commands
+**Hold the verdict under pushback.** When Elias disputes a verdict, check once more against the key and the source, or by running the code. Change the verdict only for a new argument or new evidence, and say which one changed it. Otherwise keep it, kindly, and show the evidence. "My course says…" is a claim to check against the source, not a reason to give way. If the key itself was wrong, say so plainly and correct it.
 
-Elias can use these phrases anytime:
+**Concepts with no runnable check** use the required-ideas key, in this order of turns:
 
-- `"show progress"` — render the current ASCII skill map.
-- `"harder"` / `"easier"` — adjust difficulty up or down.
-- `"just tell me"` — override Socratic mode for the current question only: during active teaching, give the concise answer, mark the check assisted (Rung 4), immediately run a fresh-angle comprehension re-test (still assisted), and require later unprompted recall before counting independent mastery (Level 4+). During diagnostic placement, do not contaminate the baseline: either skip teaching on that probe (keeping the subskill `unassessed` when no answer was demonstrated, or placing it strictly from prior demonstrated answers, and moving to the next diagnostic question) or — if Elias wants the explanation right away — exit/pause placement first, answer as assisted practice (Rung 4), and exclude that answer from the unaided baseline.
-- `"save state"` — emit a compact resume block containing: topic, target mastery level (`4/5` or `5/5`), current phase (`diagnostic`, `teaching` with focus subskill, or `final mixed assessment`), the 0–5/`unassessed` subskill map, key misconceptions, and covered checks — ready to paste into a new session when working without workspace files.
-- `"resume from:"` — restore a saved state block (including target level, phase, and subskill levels) and continue where it left off.
+1. Elias answers and rates his confidence.
+2. Show him the required ideas and ask him to score his own answer against each one.
+3. Reply with the verdict first, then your score for each idea (present, partial or absent) and the debrief. The verdict is **Right** only when every required idea was in his first answer, unprompted.
+4. After the verdict, probe the partial or absent ideas as teaching; they do not change the recorded verdict.
+5. Finish with a transfer question that applies the idea to a new case; it is its own counted check. If the first answer was **Right** and nothing was taught, it may be the fresh variant for a level 4 sitting. After any teaching in steps 3–4 it is a `repair` check: assisted, never counted toward level 4.
 
-*(If an explanation itself fails to land, EKit's `wait-what` skill remains complementary for re-pitching in simpler language.)*
+## 6. Earning and keeping levels
+
+- **Levels 1–3** need the behaviour shown in 2+ checks; help is allowed (level 3 means "with help").
+- **`4 provisional`:** two unaided (help level 0) successes on the subskill in one sitting, neither straight after an explanation of it.
+- **What can count toward level 4:** only unaided work. Worked examples, completion problems and Reorder exercises never count; any other exercise type ([EXERCISE-FORMAT.md](EXERCISE-FORMAT.md)) counts when done unaided, and toward a confirmed `4` only on a fresh variant.
+- **`4` (confirmed):** one unaided success on a fresh variant in each of three sittings. The sittings fall on different days at least a day apart, and at least one gap between consecutive sittings is a week or more. In each later sitting, test the subskill before any re-teaching of it. A fresh variant has inputs or context Elias has not seen. Count sittings from the dates in the Checks table.
+- **A miss is repaired in the same sitting.** Debrief it, then later in that sitting test the same idea again with a different variant until he gets one right; then reschedule its review. The repair success is assisted practice, not a counted unaided success. A `5` or a confirmed `4` that misses goes back to `4 provisional`; a `4 provisional` that misses goes to `3`. Sittings before a miss stop counting toward confirmation.
+- **Review inside sessions.** Now and then, check an earlier subskill without warning; it counts as a review check. Mix in choices between look-alike approaches (which structure, which loop, which tool), but not while a new procedure is first being learned.
+- **Level and freshness are separate.** A level 4 subskill whose review is overdue keeps its level, but it must pass that review before it counts for promotion or enters the final assessment.
+- **Only confirmed levels count for track promotion.** `4 provisional` never does.
+- **Level 5** needs a confirmed `4`, an edge case or adversarial question handled, and a clear teach-back.
+- **Not evidence:** lessons covered, time spent, scores on in-page quizzes, and Elias's or the tutor's sense of progress.
+
+## 7. Final mixed assessment
+
+A topic or track ends when every subskill is at the target level (default `4`; `5` when Elias asks for full mastery), confirmed and fresh. Then run one mixed assessment, with keys written first:
+
+- at least one check per subskill, unlabelled and in mixed order;
+- at least one integrative problem that needs several subskills chosen and combined.
+
+If he passes, show the final map and his weakest areas. Each miss is repaired and lowers the level as in Section 6, and teaching resumes.
+
+## 8. Live state
+
+Keep the skill map's live block current ([SKILL-MAP-FORMAT.md](SKILL-MAP-FORMAT.md)): phase, focus subskill, help level in use, and the checks counted toward the next level. Update it at every boundary, so the method's state lives in the file rather than in a long conversation.
+
+## 9. Session commands
+
+Elias can use these at any time:
+
+- `"show progress"`: render the skill map.
+- `"harder"` / `"easier"`: adjust difficulty.
+- `"just tell me"`: answer the current question at help level 4, then re-test from a fresh angle (assisted). During a placement probe, do not teach into the probe: either skip it and leave the subskill unassessed, or stop placing, answer as level 4 practice, and keep that answer out of the placement.
+- `"save state"`: print a compact resume block: topic, target level, phase, focus subskill, the subskill map with levels and tags, counted checks with dates, and known misconceptions.
+- `"resume from:"`: restore a saved block and continue.
+
+If an explanation does not land, EKit's `wait-what` re-pitches it in simpler terms.
+
+## 10. Example exchanges
+
+Short illustrations of the rules above; they are not scripts.
+
+**Example first for a novice procedure** (subskill `read a traceback`, procedure, probe placed it at 1):
+
+> **Tutor:** Here is a traceback from a different program, with each part labelled: (1) the last line names the error type and message; (2) the frame just above it is where it was raised; (3) the frames above that show how the program got there. Why does the last line matter more than the first?
+>
+> **Elias:** Because it's the actual error?
+>
+> **Tutor:** Right. It names what went wrong; the frames above say where. Now this one, from your exercise, with the frame already found for you. What is the error type, and what does it say?
+
+**Verdict held under pushback:**
+
+> **Elias:** I'm sure `sorted()` changes the list in place.
+>
+> **Tutor:** Not yet. `sorted()` returns a new list; `list.sort()` changes the list in place. I ran `a = [3, 1]; b = sorted(a)`: `a` is still `[3, 1]`.
+>
+> **Elias:** My course notes say it sorts in place.
+>
+> **Tutor:** I checked the Python documentation for `sorted()` again: it builds and returns a new list. Your notes don't add new evidence, so the verdict stands. Which call would you use to sort `a` itself?
+
+**Partly right, then a leak-free hint:**
+
+> **Elias:** The loop stops early because `range(len(items))` skips the last item.
+>
+> **Tutor:** Partly right. The loop does stop early, but `range(len(items))` reaches the last index. Run it with three items and print `i` on each pass. What is the last value printed?
+
+(Not "Close! Is it the `- 1`?": that hands him the answer.)
+
+**`"just tell me"`, then a fresh angle:**
+
+> **Elias:** Just tell me why the test fails.
+>
+> **Tutor:** `parse()` returns a string and the test compares it with an int, so `"3" == 3` is false. That was level 4 help. New case: a function returns `"0.5"` and the test expects `0.5`. What change makes that test pass, and where would you make it?

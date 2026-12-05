@@ -6,3 +6,6 @@ Applicable records:
 - references/licenses/mit-janestreet.txt
 - references/licenses/mit-mattpocock.txt
 - references/licenses/reference-only-no-copied-text.txt
+- references/licenses/mit-aquinas.txt
+- references/licenses/mit-learnloop.txt
+- references/licenses/published-research-reference.txt

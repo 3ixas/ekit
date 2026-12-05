@@ -2,24 +2,24 @@
 
 Learning records live in `./learning-records/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc. Create the directory lazily: only when the first record is written.
 
-They are the teaching equivalent of ADRs: they capture non-obvious lessons, key insights, and stated prior knowledge that will steer future sessions. They are used to calculate the zone of proximal development.
+They are the teaching equivalent of ADRs: each captures one corrected misconception that should steer future sessions.
 
 ## Template
 
 ```md
-# {Short title of what was learned or established}
+# {The corrected misconception, in a few words}
 
-{1-3 sentences: what was learned (or what prior knowledge was established), and why it matters for future sessions.}
+{1-3 sentences: what Elias believed, what is true instead, and why it matters for future sessions.}
 ```
 
-That is the whole format. A learning record can be a single paragraph. The value is recording _that_ this is now known and _why_ it changes what to teach next, not in filling out sections.
+That is the whole format. A learning record can be a single paragraph.
 
 ## Optional sections
 
 Only include these when they add genuine value. Most records won't need them.
 
 - **Status** frontmatter (`active | superseded by LR-NNNN`): useful when an earlier understanding turns out to be wrong and is replaced.
-- **Evidence**: how the user demonstrated the understanding (a question answered, an exercise completed, prior experience cited). Useful when the claim might be revisited.
+- **Evidence**: a link to the skill-map check row or attempt that exposed the misconception.
 - **Implications**: what this unlocks or rules out for future sessions. Worth recording when non-obvious.
 
 ## Numbering
@@ -28,18 +28,14 @@ Scan `./learning-records/` for the highest existing number and increment by one.
 
 ## When to write a learning record
 
-Write one when any of these is true:
-
-1. **The user demonstrated genuine understanding of something non-trivial**: not exposure or immediate post-explanation repetition, but evidence they can use or recall the concept unprompted across checks. This sets a new floor for what to teach next.
-2. **Prior knowledge was verified (or provisionally noted)**: if Elias says "I already know X," probe it during the diagnostic before skipping; if not yet tested, explicitly mark the record `self-reported (unverified)` so future sessions verify rather than assume mastery.
-3. **A misconception was corrected**: the user previously believed something wrong and now sees why. These are high-value: they predict future stumbling blocks for related topics.
-4. **The mission shifted in response to learning**: the user discovered they cared about something different than they thought. Cross-link to [[MISSION.md]] and update it.
+Write one only when **a misconception was corrected**: Elias believed something wrong, a check showed it, and he now sees why. These records predict stumbling blocks on related topics. The directory appears with the first such record.
 
 ### What does _not_ qualify
 
-- Material that was merely covered, or recalled immediately after being told the answer. Coverage and short-term fluency are not storage strength — wait for unprompted evidence.
-- Anything already captured tersely in [[GLOSSARY.md]] as a term definition. Don't duplicate.
-- Session-by-session activity logs. Learning records are not a journal: they are decision-grade insights.
+- Check results, levels and demonstrated understanding: they live in the rows of `SKILL-MAP.md`.
+- Prior knowledge: a claim until a probe or check shows it, and then a skill-map row.
+- Mission changes: update `MISSION.md` or the track `BRIEF.md` instead.
+- Terms already in [[GLOSSARY.md]], and session-by-session activity (the session log holds that).
 
 ## Supersession
 

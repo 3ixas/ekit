@@ -23,7 +23,7 @@
       "digest": "git-blob:93bb7befeb73c41b4354175f9ef765547d4f3506",
       "license": "mit-janestreet",
       "use": "informed-by",
-      "changes": "Independently written integration into Learn's track lifecycle, handoff contract, and templates: 4–10 subskill diagnostic without teaching, 0–5 mastery baseline in SKILL-MAP.md, contradiction-probing Rung 1 and fresh-angle re-test after Rung 3/4, 2+ independent check (at least one unprompted) promotion bar, unannounced mid-session review with subskill-level demotion on misses, and final mixed integrative assessment for track promotion and destination completion. Defers live tutoring mechanics to Teach's references/SOCRATIC-METHOD.md."
+      "changes": "Independently written integration into Learn's track lifecycle, handoff contract and templates: tracks of 4–10 subskills with a 0–5 skill map in SKILL-MAP.md and final mixed integrative assessment for track promotion and destination completion. Since 2026-12-05 the mastery and placement rules are defined only in Teach's references/SOCRATIC-METHOD.md and Learn points to them."
     }
   ],
   "dependencies": {
@@ -36,5 +36,5 @@
     "tools": []
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-02"
+  "reviewed": "2026-12-05"
 }
