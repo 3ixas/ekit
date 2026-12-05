@@ -47,5 +47,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-15"
+  "reviewed": "2026-12-05",
+  "owned_changes": "2026-12-05: Added a readiness-check line to references/implementation-contract.md: a rule the product's trust depends on needs worked examples from real inputs, or a prototype or thin ticket that runs the rule on them ahead of the build. Independently authored from Elias's engineering-practices audit (Holiday Planner's checked-price rule); no upstream source changed."
 }

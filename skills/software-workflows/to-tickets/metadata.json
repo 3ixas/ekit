@@ -45,5 +45,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-04"
+  "reviewed": "2026-12-05",
+  "owned_changes": "2026-12-05: Replaced restated role rules (role precedence, reasoning levels, the Claude quota rule, hard-review and final-check triggers) with pointers to the Roles section of the shared instructions, so a role-table change no longer edits this skill. Independently authored from Elias's engineering-practices audit; no upstream source changed."
 }
