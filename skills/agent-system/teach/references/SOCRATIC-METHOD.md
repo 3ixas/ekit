@@ -8,7 +8,7 @@ Read it before the first question of a session. Read Sections 3–6 again at eve
 
 - **One-off questions stay ordinary.** For `"explain X"`, `"what is X"` or `"how do I use X"`, answer directly. Start no tutoring loop and write no files.
 - **Ambiguous intent gets one line:** *"Want a quick answer, or should I teach you this properly?"*
-- **Quick drill:** chat only, no files, carried across chats only by `"save state"` / `"resume from:"`. Same rules, except that a check leaves no trace in a file, so quick-drill checks reach `4 provisional` at most.
+- **Quick drill:** chat only, no files, carried across chats only by `"save state"` / `"resume from:"`. Same rules, except that a check leaves no trace in a file, so quick-drill checks reach `4 provisional` at most. A drill is done when every subskill in scope is at `4 provisional` and a short mixed check (Section 7, without files) passes; say plainly that confirmed mastery needs spaced sittings in a workspace.
 - **Workspace:** a durable directory with the files in `SKILL.md`. Always used inside a `learn` track.
 
 ## 2. Subskills, placement and the scale
@@ -91,7 +91,7 @@ For every counted check:
 - **`4 provisional`:** two unaided (help level 0) successes on the subskill in one sitting, neither straight after an explanation of it.
 - **What can count toward level 4:** only unaided work. Worked examples, completion problems and Reorder exercises never count; any other exercise type ([EXERCISE-FORMAT.md](EXERCISE-FORMAT.md)) counts when done unaided, and toward a confirmed `4` only on a fresh variant.
 - **`4` (confirmed):** one unaided success on a fresh variant in each of three sittings. The sittings fall on different days at least a day apart, and at least one gap between consecutive sittings is a week or more. In each later sitting, test the subskill before any re-teaching of it. A fresh variant has inputs or context Elias has not seen. Count sittings from the dates in the Checks table.
-- **A miss is repaired in the same sitting.** Debrief it, then later in that sitting test the same idea again with a different variant until he gets one right; then reschedule its review. The repair success is assisted practice, not a counted unaided success. A confirmed `4` that misses goes back to `4 provisional`; a `4 provisional` that misses goes to `3`. Sittings before a miss stop counting toward confirmation.
+- **A miss is repaired in the same sitting.** Debrief it, then later in that sitting test the same idea again with a different variant until he gets one right; then reschedule its review. The repair success is assisted practice, not a counted unaided success. A `5` or a confirmed `4` that misses goes back to `4 provisional`; a `4 provisional` that misses goes to `3`. Sittings before a miss stop counting toward confirmation.
 - **Review inside sessions.** Now and then, check an earlier subskill without warning; it counts as a review check. Mix in choices between look-alike approaches (which structure, which loop, which tool), but not while a new procedure is first being learned.
 - **Level and freshness are separate.** A level 4 subskill whose review is overdue keeps its level, but it must pass that review before it counts for promotion or enters the final assessment.
 - **Only confirmed levels count for track promotion.** `4 provisional` never does.
