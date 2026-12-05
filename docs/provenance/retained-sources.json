@@ -340,6 +340,54 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/agent-system/teach",
+      "repository": "https://github.com/Students-of-Local/aquinas",
+      "ref": "7ca861e8ac7f28f316259815b896ff0b71445882",
+      "path": "references/learner-record.md",
+      "digest": "git-blob:2d660968d85c83102231e8affbcc2ac7baf9365f",
+      "license": "mit-aquinas",
+      "use": "informed-by",
+      "changes": "Ideas only, independently written in EKit's words (2026-12-05): spacing that depends on the outcome (a success that needed help keeps the interval, a miss resets it), with the model judging the result and a script writing the next date (references/REVIEW-QUEUE-FORMAT.md, scripts/review_queue.py). No text copied.",
+      "notice": "references/licenses/mit-aquinas.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/agent-system/teach",
+      "repository": "https://github.com/mordor-forge/study-skill",
+      "ref": "4a2ae45945a419dc84fbae58d0312962d5896de8",
+      "path": "SKILL.md",
+      "digest": "git-blob:5ade40fc4d9023177ecaa8a21fc5329a0104183c",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Ideas only, independently written (2026-12-05): a session warm-up capped at three review items, with overdue items offered without any count. Its MIT claim is unconfirmed, so it is treated as reference only. No text copied.",
+      "notice": "references/licenses/reference-only-no-copied-text.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/agent-system/teach",
+      "repository": "https://eric.ed.gov",
+      "ref": "published-2021",
+      "path": "EJ1310148",
+      "digest": "version:published-2021",
+      "license": "published-research-reference",
+      "use": "informed-by",
+      "changes": "Latimier, Peyre and Ramus (2021), A meta-analytic review of the benefit of spacing out retrieval practice episodes on retention, Educational Psychology Review; ERIC EJ1310148. Basis for scheduling review of taught items across sittings with growing gaps. Independently written; no text copied.",
+      "notice": "references/licenses/published-research-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/agent-system/teach",
+      "repository": "https://pubmed.ncbi.nlm.nih.gov",
+      "ref": "published-2018",
+      "path": "29733621",
+      "digest": "version:published-2018",
+      "license": "published-research-reference",
+      "use": "informed-by",
+      "changes": "Pan and Rickard (2018), Transfer of test-enhanced learning: meta-analytic review and synthesis, Psychological Bulletin 144(7), doi 10.1037/bul0000151; PMID 29733621. Basis for review rows as item families posed as new variants, keeping word-for-word recall for real facts. Independently written; no text copied.",
+      "notice": "references/licenses/published-research-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/agent-system/wait-what",
       "repository": "https://github.com/mattpocock/skills",
       "ref": "24fe0ef7737efae15c87225755e9f6f5965e4888",

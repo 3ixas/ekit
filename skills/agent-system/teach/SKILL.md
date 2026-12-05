@@ -38,6 +38,7 @@ Every other file appears when its trigger gives it real content:
 |---|---|---|
 | `exercises/NNNN-<name>/` (`SPEC.md`, `KEY.md`, attempt, check) | the first counted check | [EXERCISE-FORMAT.md](references/EXERCISE-FORMAT.md) |
 | `SESSION-LOG.md` | the first close, or an open after a session with no close | [SESSIONS.md](references/SESSIONS.md) |
+| `REVIEW-QUEUE.md` (standalone; a journey keeps it at the journey root) | the first item is taught | [REVIEW-QUEUE-FORMAT.md](references/REVIEW-QUEUE-FORMAT.md), read before writing or reviewing a row |
 | `NOTES.md` (standalone; a journey uses `LEARNER.md`) | the first observed misconception or preference | free-form, short |
 | `RESOURCES.md` (standalone; a journey uses `SOURCES.md`) | the first source verified | [RESOURCES-FORMAT.md](references/RESOURCES-FORMAT.md) |
 | `learning-records/NNNN-<name>.md` | a misconception is corrected | [LEARNING-RECORD-FORMAT.md](references/LEARNING-RECORD-FORMAT.md) |

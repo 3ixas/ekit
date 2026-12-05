@@ -37,7 +37,7 @@ A standalone workspace (no `learn` journey, so no `STATE.md`) adds three lines t
 ## Rules
 
 - **Kind** is the tag that chooses the entry mode ([SOCRATIC-METHOD.md](SOCRATIC-METHOD.md) Section 3).
-- **One row per counted check.** Confidence is Elias's, given before feedback. The Check column says what kind of check it was: `repair` is the re-test after a miss in the same sitting (assisted, never counted toward level 4), and `fresh` marks an unaided success on a variant Elias has not seen, which is what counts toward a confirmed `4`. The Attempt link points at the attempt itself (his code, the test output, his words in `ANSWER.md`), never at a summary.
+- **One row per counted check.** Confidence is Elias's, given before feedback. The Check column says what kind of check it was, never how it went; the Outcome column holds the result. `repair` is the re-test after a miss in the same sitting (assisted, never counted toward level 4). `fresh` means the check used a variant Elias had not seen, whatever its outcome; only a `fresh` check with Help 0 and Outcome `right` counts toward a confirmed `4`. The Attempt link points at the attempt itself (his code, the test output, his words in `ANSWER.md`), never at a summary.
 - **Levels change only by the rules** in [SOCRATIC-METHOD.md](SOCRATIC-METHOD.md) Section 6. Update the Subskills row in the same write as the check that changed it.
 - **Keep the live block short and current.** Update it at every boundary.
 

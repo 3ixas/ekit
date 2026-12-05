@@ -1,6 +1,6 @@
 # Learning journey templates
 
-Read the template for a file when its trigger in `SKILL.md` first creates it. Keep only sections that carry decisions or evidence, and keep each fact in one file. The skill map, exercise and session-log formats belong to Teach: see the installed Teach skill's `references/SKILL-MAP-FORMAT.md`, the Teach skill's `references/EXERCISE-FORMAT.md` and the Teach skill's `references/SESSIONS.md`.
+Read the template for a file when its trigger in `SKILL.md` first creates it. Keep only sections that carry decisions or evidence, and keep each fact in one file. The skill map, exercise and session-log formats belong to Teach: see the installed Teach skill's `references/SKILL-MAP-FORMAT.md`, the Teach skill's `references/EXERCISE-FORMAT.md` and the Teach skill's `references/SESSIONS.md`. The journey-root `REVIEW-QUEUE.md` also follows Teach: the Teach skill's `references/REVIEW-QUEUE-FORMAT.md`.
 
 ## `STATE.md`
 
@@ -32,18 +32,6 @@ Read the template for a file when its trigger in `SKILL.md` first creates it. Ke
 - Practice context: {where the capability will be used}
 - Evidence target: {what independent performance and the final mixed assessment look like}
 - Status: proposed / active / blocked / complete / paused
-```
-
-## `REVIEW-QUEUE.md`
-
-```md
-# Review queue
-
-Warm-up retrieval at session open. Ask due items without notes, then reschedule: after a clean unaided recall, roughly double the interval (1 → 3 → 7 → 14 → 30 → 60 days); after a miss, Teach repairs it in the sitting and applies its method's level rule, then reset the interval to 1 day.
-
-| Item | Track / Subskill | Source | Last result | Interval | Next due |
-|---|---|---|---|---|---|
-| {prompt or exercise to recall} | {track-id / subskill, or unmapped} | {lesson, reference, or track link} | new / clean / assisted / missed | {days} | {YYYY-MM-DD} |
 ```
 
 ## `LEARNER.md`
