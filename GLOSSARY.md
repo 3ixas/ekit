@@ -52,10 +52,6 @@ _Avoid_: Senior Engineer, Workhorse (retired role names), Opus or Neon (when mea
 The role that reviews every implemented slice, including hard reviews, from a model that did not contribute to it. It never implements or designs. The role table names the model that fills it.
 _Avoid_: Neon or Sol (when meaning the role), Codex reviewer
 
-**Final check**:
-One extra review of an auth/security or payments slice's final reviewed snapshot by a second independent model, after the review loop clears. It does not start a loop of its own: a confirmed finding goes back to the implementer, and the changed snapshot is reviewed again as usual.
-_Avoid_: Second review loop, double review
-
 **Principal**:
 The role the Lead brings in for a decision or diagnosis it cannot settle alone: Wayfinder-scale framing, a failure the Lead reproduces but cannot isolate, or conflicting evidence blocking a consequential decision. It returns the decision, evidence and a verification plan, and never takes over implementation, review or orchestration. The role table names the model that fills it.
 _Avoid_: Fable (when meaning the role), advisor
