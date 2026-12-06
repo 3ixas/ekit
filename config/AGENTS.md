@@ -60,7 +60,7 @@ Skills name roles; this table names the models. In T3, select one with `modelSel
 |---|---|---|---|
 | Lead | Claude Opus 5.5 (`claudeAgent`, `claude-opus-5-5`, option `effort`) | `high` | Gemini 4 Neon at `high`, T3's fallback model, under the Claude quota rule below |
 | Engineer | Claude Opus 5.5 (`claudeAgent`, `claude-opus-5-5`, option `effort`) | `medium` | Gemini 4 Neon at `high`, under the Claude quota rule below |
-| Reviewer | Gemini 4 Neon via Antigravity (`antigravity`, `gemini-4-neon`, option `thought_level`) | `high` | GPT-6.2 Sol via Codex (`codex`, `gpt-6.2-sol`, option `reasoningEffort`) at `medium`, or `high` for a hard review, only when Neon is capped or contributed to the slice |
+| Reviewer | Gemini 4 Neon via Antigravity (`antigravity`, `gemini-4-neon`, option `thought_level`) | `high` | GPT-6.2 Sol via Codex (`codex`, `gpt-6.2-sol`, option `reasoningEffort`) at `medium`, or `high` for a hard review, only when Neon is capped, unavailable or contributed to the slice |
 | Principal | Claude Fable 5.2 (`claudeAgent`, `claude-fable-5-2`, option `effort`) | `medium`; `high` for a stuck diagnosis or a blocked consequential decision | Lead at `high` |
 
 - The **Lead** orchestrates ticket graphs and owns grilling (`grill-with-docs`), product planning, specs, ideas, `to-tickets`, architecture, product and UI/UX design (flows, hierarchy, visual direction), long interactive sessions, escalations, and the research and diagnosis below. It also implements complex tickets from the start: cross-package changes, migrations, unclear invariants and debugging across components.
@@ -80,7 +80,7 @@ Skills name roles; this table names the models. In T3, select one with `modelSel
 
 ### Codex delegations
 
-These jobs are provider assignments, not roles. Sol reviews only as the Reviewer's fallback, when Neon is capped or contributed to the slice. Always set the model and `reasoningEffort` explicitly in T3 (`target` on `delegate_task`) so Codex does not fall back to its default `low`.
+These jobs are provider assignments, not roles. Sol reviews only as the Reviewer's fallback, when Neon is capped, unavailable or contributed to the slice. Always set the model and `reasoningEffort` explicitly in T3 (`target` on `delegate_task`) so Codex does not fall back to its default `low`.
 
 | Job | Model | Effort |
 |---|---|---|

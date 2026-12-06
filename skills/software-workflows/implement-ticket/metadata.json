@@ -21,6 +21,6 @@
     ]
   },
   "added": "2026-11-07",
-  "reviewed": "2026-12-05",
-  "owned_changes": "2026-12-05: Replaced restated role rules with pointers to the Roles section of the shared instructions, so a role-table change no longer edits this skill. Independently authored from Elias's engineering-practices audit; no upstream source changed. Its T3 relay reference now points to the implement skill's references/t3-relay-launch.md for the shared launch steps."
+  "reviewed": "2026-12-06",
+  "owned_changes": "2026-12-05: Replaced restated role rules with pointers to the Roles section of the shared instructions, so a role-table change no longer edits this skill. Independently authored from Elias's engineering-practices audit; no upstream source changed. Its T3 relay reference now points to the implement skill's references/t3-relay-launch.md for the shared launch steps.\n\n2026-12-06: Removed the retired Sol final check from the Lead-ticket eval scenario. Independently authored at Elias's request to preserve Codex usage; no upstream source changed."
 }
