@@ -9,10 +9,20 @@ The user chooses each task disposition and final working time. Use the `grilling
 
 ## Load and check coverage
 
-1. Read the vault's live instructions/configuration, Goals Home, operating manual, current weekly plan and relevant confirmed review. Resolve the current task authority and fixed-calendar sources from the live vault configuration. Todoist is the current task authority; preserve the legacy FlowSavvy source and do not disable it or change integrations merely because authority changed. If provider records conflict, disclose the scope and any coverage gap.
+1. Read the vault's live instructions/configuration, the goals in Things (see below), operating manual, current weekly plan and relevant confirmed review. Resolve the current task authority and fixed-calendar sources from the live vault configuration. Todoist is the current task authority; preserve the legacy FlowSavvy source and do not disable it or change integrations merely because authority changed. If provider records conflict, disclose the scope and any coverage gap.
 2. With the Todoist connector, discover current user, projects, sections, active tasks, labels and account timezone. Page every result. Include Inbox, all active projects, their tasks and subtasks, including unscheduled, exploration, deferred and waiting work. Follow parent-specific pagination where a broad query does not prove child coverage. Archived/completed objects are not active work, but completion history is relevant evidence. Build a temporary in-memory inventory; do not copy task descriptions, credentials or employer information into the skill or private state.
 3. Read the current weekly selection, overdue/due-today/tomorrow tasks, real deadlines and relevant bounded calendar commitments. Resolve the calendar registry live; distinguish fixed events from task mirrors, compare IDs to avoid double counting, and do not assume an imported mirror or disabled source is authoritative. Retrieve the user's own completion and update activity with the user ID and an inclusive start/exclusive end in the user's timezone; paginate. Use completion events for recurring occurrences. Note provider retention, missing pages or inaccessible integrations.
 4. Report counts of projects/tasks scanned, outstanding decisions and any coverage gaps. A full scan is not a claim that every item was acted on. Do not infer progress from a calendar block, a missing task or an elapsed time.
+
+## Goals in Things
+
+Resolve `goal_authority`, `goal_access` and `goal_snapshot_root` from the live vault configuration and follow the vault's review guide. When Things 3 is the goal authority:
+
+- Read with `uv run --with things.py`: every area, goal project (title, notes with the why and "Done when" line), its headings (This week, This quarter, This year, Later) and their milestones with status, plus the Today list. AppleScript cannot read headings. Never write to the Things database or read its data folder with plain shell commands.
+- Daily planning reads Today for the week's goal focus and changes nothing in Things.
+- Sunday rollover, inside the weekly review: go through last week's Today milestones; for each, Elias ticks, cancels, carries or rewrites it (nothing carries automatically). Propose the new week's milestones under each goal's This week heading, rewriting practices for that week rather than repeating them. Once he agrees, apply: create with `open -g 'things:///json?data=…'` using `list-id` (the project) and `heading-id`, `when: today`; complete, cancel or move existing milestones with `update` URLs, or with `osascript` where no heading is involved. Build any URL that needs the auth token inside one Python process: read `things.token()` into memory and call `subprocess.run(["open", "-g", url])`, so the token is never printed, logged or stored. Never delete, even on request. Read back with things.py and report the result.
+- Then save the snapshot: `uv run --with things.py python scripts/things_snapshot.py "<vault>/<goal_snapshot_root>/YYYY-MM-DD — Things Snapshot.md" YYYY-MM-DD`, and confirm it reflects the read-back.
+- A heading cannot be added to an existing project. A new goal is a new project created with all four headings in one `json` call, after Elias agrees.
 
 ## Daily review and next day
 

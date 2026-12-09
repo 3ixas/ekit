@@ -18,7 +18,7 @@ A focused knowledge operation that preserves Personal Knowledge structure, links
 
 ## Personal direction and commitment reviews
 
-For a goal, life-direction, current-focus or commitment check, read [the review routing contract](references/commitment-reviews.md). Load the live vault's configuration, active planning page and review guide before questions; use their current model and task provider. Do not reconstruct a remembered goal hierarchy. This branch owns the reflection and durable record; task or Calendar mutations remain separately authorised provider actions.
+For a goal, life-direction, current-focus or commitment check, read [the review routing contract](references/commitment-reviews.md). Load the live vault's configuration, configured goal authority, any active planning page and review guide before questions; use their current model and task provider. Do not reconstruct a remembered goal hierarchy. This branch owns the reflection and durable record; task or Calendar mutations remain separately authorised provider actions.
 
 ## Personal planning
 

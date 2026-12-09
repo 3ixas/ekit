@@ -2,7 +2,7 @@
 
 `explicit` means user-requested in natural language or dictation; special command syntax is optional. Model loading remains enabled, and action permissions remain separate.
 
-Use Todoist for current tasks and keep durable personal knowledge, direction and commitment reviews in Obsidian. FlowSavvy remains a preserved legacy source.
+Use Todoist for current tasks, read goals and milestones from the vault's configured goal authority (Things 3), and keep durable personal knowledge, direction and commitment reviews in Obsidian. FlowSavvy remains a preserved legacy source.
 
 | Skill | Invocation | Purpose |
 |---|---|---|

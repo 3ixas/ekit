@@ -6,7 +6,7 @@ For the four-level planning context, also read [personal planning](personal-plan
 
 ## Resolve context in a fresh session
 
-Locate the active vault through current instructions/configuration; read its AGENTS and system configuration. Resolve the active planning page(s), review guide and review record root from that configuration. Read the active page and latest relevant confirmed review before asking the user to repeat context. Personal facts, reasons, providers and review rules stay in the vault, not this skill.
+Locate the active vault through current instructions/configuration; read its AGENTS and system configuration. Resolve the goal authority (for example Things 3, read with things.py), any active planning page, the review guide and review record root from that configuration. Read the goals from that authority and the latest relevant confirmed review before asking the user to repeat context. Personal facts, reasons, providers and review rules stay in the vault, not this skill.
 
 Follow the live review guide. Distinguish a commitment's adoption/start date, next review checkpoint, routine follow-through check, deferred trigger and longer-term direction review. Review only the requested scope plus due/overdue or materially affected items. Do not reset unreviewed dates, backdate starts, turn review dates into expiry dates, or revive archived planning systems. A read-only check is not itself evidence of a completed review.
 
