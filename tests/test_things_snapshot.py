@@ -38,6 +38,7 @@ class FakeThings:
             todo("t3", "Dropped", "canceled", heading="H1"),
             todo("t4", "Unsorted milestone", project="P", deadline="2027-01-31"),
             todo("t5", "Read widely", area="A", start="Someday", notes="Line one\n\nLine two"),
+            todo("t8", "Trip idea", area="A", start="Someday", deadline="2027-06-01", index=None),
             todo("t6", "Book physio", start="Inbox"),
             todo("t7", "Loose goal step", project="Q"),
         ]
@@ -84,6 +85,7 @@ class ThingsSnapshotTests(unittest.TestCase):
         self.assertIn("**Later**\n- (none)", text)
         self.assertIn("**No heading**\n- [ ] Unsorted milestone (deadline 2027-01-31)", text)
         self.assertIn("- [ ] Read widely (Someday)\n  > Line one\n  >\n  > Line two", text)
+        self.assertIn("- [ ] Trip idea (Someday, deadline 2027-06-01)", text)
 
     def test_inbox_item_appears_once_and_area_less_projects_are_kept(self):
         text = module.render(FakeThings(), "2026-12-13")
@@ -92,6 +94,8 @@ class ThingsSnapshotTests(unittest.TestCase):
         self.assertIn("### Loose goal", outside)
         self.assertIn("- [ ] Loose goal step", outside)
         self.assertIn("_Headings differ from the standard set: none_", outside)
+        self.assertIn("### Loose lines\n\n- [ ] Book physio", outside)
+        self.assertNotIn("Book physio", outside.split("### Loose goal", 1)[1].split("### Loose lines", 1)[0])
 
     def test_standard_page_has_no_heading_warning(self):
         text = module.render(FakeThings(), "2026-12-13")

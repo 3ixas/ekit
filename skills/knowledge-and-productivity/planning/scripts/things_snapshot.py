@@ -94,7 +94,8 @@ def render(things: Any, day: str) -> str:
         out += ["## Outside the goal areas", ""]
         for project in orphans:
             out += _project(things, project, today)
-        out += [_line(t, today) for t in stray] + ([""] if stray else [])
+        if stray:
+            out += ["### Loose lines", ""] + [_line(t, today) for t in stray] + [""]
     return "\n".join(out).rstrip() + "\n"
 
 
