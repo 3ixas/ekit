@@ -98,6 +98,10 @@
     "kind": "connector",
     "capability": "create and iterate reference-led interface designs and design systems in Google Stitch"
   },
+  "things": {
+    "kind": "connector",
+    "capability": "read Things 3 goals with things.py and edit them through the Things URL scheme or AppleScript on the Mac"
+  },
   "todoist": {
     "kind": "connector",
     "capability": "read and modify Todoist projects and tasks through the connected Todoist plugin"
