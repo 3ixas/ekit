@@ -589,7 +589,7 @@
       "grilling"
     ],
     "explicit": true,
-    "authority_stop": "Authorizes reads and planning discussion; Elias's decisions authorize the specific Todoist task and note changes, while deletion, completion, integrations, and messages require their own authority."
+    "authority_stop": "Authorizes reads and planning discussion; Elias's decisions authorize the specific Todoist task, Things milestone and note changes, while deletion, completion, integrations, and messages require their own authority."
   },
   {
     "request": "Run Email Assistant to triage my personal Gmail inbox and prepare today's briefing with reply and cleanup proposals",

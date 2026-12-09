@@ -20,4 +20,4 @@ An intentional, realistic day or week in which every relevant loose end is accou
 
 ## Boundaries
 
-Personal facts remain in the vault; employer-confidential details stay out of private planning notes and state. A planning request authorizes reads and discussion. The user's decisions authorize the specific requested task and note changes; do not re-confirm already agreed actions. Deletion, completion, integrations and messages require their own applicable authority. Preserve source-provider data during unresolved migration; surface gaps instead of claiming a complete review.
+Personal facts remain in the vault; employer-confidential details stay out of private planning notes and state. A planning request authorizes reads and discussion. The user's decisions authorize the specific requested Todoist task, Things milestone and note changes; do not re-confirm already agreed actions. Never delete anything in Things, even on request: complete or cancel instead. Other deletion, completion, integrations and messages require their own applicable authority. Preserve source-provider data during unresolved migration; surface gaps instead of claiming a complete review.
