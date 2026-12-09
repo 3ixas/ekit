@@ -120,6 +120,24 @@ class T3SettingsTests(unittest.TestCase):
         errors, _ = t3_settings.doctor(self.root, self.paths)
         self.assertEqual(errors, [])
 
+    def test_missing_key_equal_to_t3_default_is_not_drift(self) -> None:
+        t3_settings.apply(self.root, self.paths)
+        settings = self.settings()
+        del settings["defaultRuntimeMode"]  # T3 drops a key that equals its own default
+        self.paths.settings.write_text(json.dumps(settings), encoding="utf-8")
+        result = t3_settings.plan(self.root, self.paths)
+        self.assertFalse(any("defaultRuntimeMode" in change for change in result.changes))
+        self.assertNotIn("defaultRuntimeMode", result.desired)
+        self.assertEqual(t3_settings.doctor(self.root, self.paths)[0], [])
+
+    def test_missing_key_is_drift_when_managed_value_differs_from_t3_default(self) -> None:
+        self.managed["settings"]["defaultRuntimeMode"] = "auto"
+        (self.root / "config" / "t3-settings.json").write_text(json.dumps(self.managed), encoding="utf-8")
+        settings = self.settings()
+        del settings["defaultRuntimeMode"]
+        self.paths.settings.write_text(json.dumps(settings), encoding="utf-8")
+        self.assertIn('add defaultRuntimeMode: "auto"', t3_settings.plan(self.root, self.paths).changes)
+
     def test_favorites_are_added_without_removing_app_choices(self) -> None:
         self.managed["settings"]["favorites"] = [{"provider": "claudeAgent", "model": "claude-opus-5-5"}]
         (self.root / "config" / "t3-settings.json").write_text(json.dumps(self.managed), encoding="utf-8")

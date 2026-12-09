@@ -26,6 +26,14 @@ CheckError = skills.CheckError
 SCHEMA = 1
 WORKTREE_DEPTH = 3
 
+# T3 Code's own defaults for top-level settings. T3 decodes a missing key as its
+# default and drops a key that equals it when it rewrites the file, so a missing
+# key with a managed value equal to the default is already in effect: sync does
+# not re-add it and the doctor does not report it as drift. Checked against the
+# T3 Code (Beta) bundle on 2026-12-09: `const DEFAULT_RUNTIME_MODE = "full-access"`,
+# read through `withDecodingDefault`.
+T3_DEFAULTS = {"defaultRuntimeMode": "full-access"}
+
 
 @dataclass
 class T3Paths:
@@ -101,6 +109,9 @@ def _note(changes: list[str], path: str, old: Any, new: Any, present: bool) -> N
     changes.append(f"change {path}: {_show(old)} -> {_show(new)}" if present else f"add {path}: {_show(new)}")
 
 
+_MISSING = object()
+
+
 def _merge(target: dict[str, Any], values: dict[str, Any], prefix: str, changes: list[str]) -> None:
     for key, value in values.items():
         path = f"{prefix}{key}"
@@ -112,6 +123,8 @@ def _merge(target: dict[str, Any], values: dict[str, Any], prefix: str, changes:
             if missing or not isinstance(target.get(key), list):
                 _note(changes, path, target.get(key), current + missing, key in target)
                 target[key] = current + copy.deepcopy(missing)
+        elif not prefix and key not in target and T3_DEFAULTS.get(key, _MISSING) == value:
+            continue
         elif target.get(key) != value:
             _note(changes, path, target.get(key), value, key in target)
             target[key] = copy.deepcopy(value)
