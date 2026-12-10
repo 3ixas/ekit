@@ -37,7 +37,7 @@ A deliberate standalone implementation request authorizes its task branch, PR, n
 
 ## Report
 
-Report the ticket completed, commit, the proof plan with each claim's result, checks, review outcome (including which role and model reviewed, any fallback or `not independent` review with reason, and the single final `Routing:` line defined by `code-review` with actual findings raised/accepted and rework across the loop), and each rejected or dismissed finding with the code or check evidence that showed it unverifiable or refuted it, plus unresolved issues. If blocked before the review or commit gate, state the exact blocker and current worktree state; after an escalation, report the decision, the handoff path and the Lead thread or resume command.
+Report the ticket completed, commit, the proof plan with each claim's result, checks, review outcome (including which role and model reviewed, any fallback or `same-model` review with reason, and the single final `Routing:` line defined by `code-review` with actual findings raised/accepted and rework across the loop), and each rejected or dismissed finding with the code or check evidence that showed it unverifiable or refuted it, plus unresolved issues. If blocked before the review or commit gate, state the exact blocker and current worktree state; after an escalation, report the decision, the handoff path and the Lead thread or resume command.
 
 ## Owned source methods
 
