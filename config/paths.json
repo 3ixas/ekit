@@ -297,10 +297,10 @@
       "situation": "Tasks and scheduling",
       "steps": [
         {
-          "text": "Todoist for current tasks"
+          "text": "FlowSavvy for current tasks and the schedule"
         }
       ],
-      "notes": "FlowSavvy remains available when requested"
+      "notes": "weekly and daily planning runs through `planning`"
     },
     {
       "situation": "Personal facts and notes",

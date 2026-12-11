@@ -60,7 +60,7 @@ Naming a workflow counts as requesting it; `$skill-name` in Codex and `/skill-na
 | Multi-capability learning journey | `learn` → `teach` → evidence and route review |
 | Understand completed work | `defend` |
 | Resume later | `handoff` → `pickup` |
-| Tasks and scheduling | Todoist for current tasks; FlowSavvy remains available when requested |
+| Tasks and scheduling | FlowSavvy for current tasks and the schedule; weekly and daily planning runs through `planning` |
 | Personal facts and notes | `obsidian` |
 | Change this skill system | `skill-review` → `skill-authoring` |
 <!-- ekit workflow-paths:end -->

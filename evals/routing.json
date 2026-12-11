@@ -582,14 +582,14 @@
     "authority_stop": "Exercise safe running journeys and return a journey-based report with reproduction steps; apply only authorized bounded fixes and do not substitute for acceptance verification or redesign."
   },
   {
-    "request": "Plan my week by reconciling my Todoist tasks with my calendar commitments and current focus",
+    "request": "Plan my week: review my FlowSavvy tasks against my calendar commitments and current focus",
     "owner": "planning",
     "supports": [
       "obsidian",
       "grilling"
     ],
     "explicit": true,
-    "authority_stop": "Authorizes reads and planning discussion; Elias's decisions authorize the specific Todoist task, Things milestone and note changes; nothing in Things is ever deleted, while other deletion, completion, integrations, and messages require their own authority."
+    "authority_stop": "Authorizes reads and planning discussion; Elias's decisions authorize the specific FlowSavvy task, Things milestone and note changes; nothing in Things is ever deleted, while other deletion, completion, integrations, and messages require their own authority."
   },
   {
     "request": "Run Email Assistant to triage my personal Gmail inbox and prepare today's briefing with reply and cleanup proposals",
