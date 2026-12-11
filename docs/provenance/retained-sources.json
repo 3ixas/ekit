@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed": "2026-10-27",
+  "reviewed": "2026-12-11",
   "scope": "Retained owners except documents/pdf/slides/spreadsheets/data-analysis/data-visualization delegated to tickets4/5. This is a factual inventory, not blanket legal clearance.",
   "sources": [
     {
@@ -834,12 +834,12 @@
     {
       "bundle": "skills/engineering-specialists/react",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/pick-ui-library",
-      "digest": "git-tree:370e19776f0aa2403a2edeed78266bd6a5d78036",
+      "digest": "git-tree:334d4ea8c0e85462389925d88ffd513b8de7ae62",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; used as the default library list when the project has no installed choice.",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; used as the default library list when the project has no installed choice. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
@@ -966,12 +966,12 @@
     {
       "bundle": "skills/engineering-specialists/swift",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/write-swift",
-      "digest": "git-tree:bdefda3891d347b8a183bdc727e4a1de2be3c82b",
+      "digest": "git-tree:631930d487cf9871128f582d309531481d26cabe",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; value types, single-threaded-until-profiled concurrency, the Swift 6.2 async isolation rule, and Swift Testing default added to the method.",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; value types, single-threaded-until-profiled concurrency, the Swift 6.2 async isolation rule, and Swift Testing default added to the method. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
@@ -1074,12 +1074,12 @@
     {
       "bundle": "skills/frontend-and-design/apple-design",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/apple-design",
-      "digest": "git-tree:cd509ae729c86487d352e17a26651217a4c25711",
+      "digest": "git-tree:9bfcd2e17dbac4b390ab231bbf9bd3f3734b21ff",
       "license": "mit-emilkowalski",
       "use": "copied",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; linked for Apple-quality feel on the web.",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; linked for Apple-quality feel on the web. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
@@ -1415,7 +1415,7 @@
       "digest": "git-tree:2a22452297d559ea5ad97c178879d30ee3ec8022",
       "license": "mit-taste-skill",
       "use": "adapted",
-      "changes": "Full toolkit retained under assets/taste-toolkit with original file SHA-256 identities in provenance.json. Owned changes: project policy/categories, visible allowances, project-local history, runtime resolution, honest unavailable reporting, conditional website/app methods. Upstream entrypoint becomes a reference; no installer/plugin or comparison runs.",
+      "changes": "Full toolkit retained under assets/taste-toolkit with original file SHA-256 identities in provenance.json. Owned changes: project policy/categories, visible allowances, project-local history, runtime resolution, honest unavailable reporting, conditional website/app methods. Upstream entrypoint becomes a reference; no installer/plugin or comparison runs. Owned fork from v2.1.4, recorded 2026-12-11: upstream 2.5.0 removed draw, assets, lint, inspect and scenes and the app-screen method and narrowed to company websites, so upstream releases are review inputs, not updates.",
       "notice": "references/licenses/mit-taste-skill.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
@@ -1540,6 +1540,18 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/frontend-and-design/interface-design",
+      "repository": "https://x.com/emilkowalski",
+      "ref": "status-2124828365823615017",
+      "path": "status/2124828365823615017",
+      "digest": "version:status-2124828365823615017",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-11. Its primitive and semantic token layers, with a companion post on enforcing a design system through checks (status/2123467231510057157), informed the role-named tokens and enforced-checks clause in design-contract.md. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/frontend-and-design/libraries-dev",
       "repository": "https://github.com/Jakubantalik/Libraries.dev",
       "ref": "f20116327f4e3b28d0fb70b04437dfd092bf88fe",
@@ -1547,7 +1559,7 @@
       "digest": "git-tree:1816d238fa1b97850789eba7db58d5fd4875ade6",
       "license": "mit-libraries-dev",
       "use": "adapted",
-      "changes": "Owned copy of the public free skill and seven references. Preserves the reveal, read-only review, and apply workflows; removes Pro-only guidance and installer instructions, adds the reference-led design boundary, and keeps future skill updates in the canonical repository.",
+      "changes": "Owned copy of the public free skill and seven references. Preserves the reveal, read-only review, and apply workflows; removes Pro-only guidance and installer instructions, adds the reference-led design boundary, condenses the description's trigger phrases into intent categories, and keeps future skill updates in the canonical repository.",
       "notice": "references/licenses/mit-libraries-dev.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
@@ -1590,72 +1602,72 @@
     {
       "bundle": "skills/frontend-and-design/motion",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/animate",
-      "digest": "git-tree:a92e36f28d741aee4ff77d1a001300d7e86e07fe",
+      "digest": "git-tree:6a0393c04fe65ec31746b67956c5d7775a8b9dec",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; decision order, easing, duration, interruption, reduced-motion and pointer-gating rules paraphrased into motion-design.md.",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; decision order, easing, duration, interruption, reduced-motion and pointer-gating rules paraphrased into motion-design.md. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
       "bundle": "skills/frontend-and-design/motion",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/review-animations",
-      "digest": "git-tree:0e0d3cb3e07ca307fe946ccaf57f6c82eb75124a",
+      "digest": "git-tree:5b83aaadbcae77e09b07b5057c342b8074f7225b",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; the standards (frequency, ease-out, sub-300ms, origin, scale(0), interruptibility, GPU properties, asymmetric timing, cohesion) paraphrased into motion-design.md.",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; the standards (frequency, ease-out, sub-300ms, origin, scale(0), interruptibility, GPU properties, asymmetric timing, cohesion) paraphrased into motion-design.md. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
       "bundle": "skills/frontend-and-design/motion",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/improve-animations",
-      "digest": "git-tree:cf1f7aabac34c08f2cf833f039fa99af2f415183",
+      "digest": "git-tree:f5891a5e4a2b535d59daf89f763abe7ed29135e5",
       "license": "mit-emilkowalski",
       "use": "copied",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; opened for whole-codebase motion audits.",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; opened for whole-codebase motion audits. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
       "bundle": "skills/frontend-and-design/motion",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/find-animation-opportunities",
-      "digest": "git-tree:e6443880f38e33cf78e5d678471eed35e8566763",
+      "digest": "git-tree:4a44e78f996f1e1877ab6d2c82596c64c36e8bb9",
       "license": "mit-emilkowalski",
       "use": "copied",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; opened for opportunity and restraint checks.",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; opened for opportunity and restraint checks. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
       "bundle": "skills/frontend-and-design/motion",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/animation-vocabulary",
-      "digest": "git-tree:d49565744427887a1f719de1ceee04d941d4e681",
+      "digest": "git-tree:5b8f08921a61e64893d5d4572752b3362cb8a24d",
       "license": "mit-emilkowalski",
       "use": "copied",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; opened for precise motion vocabulary.",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; opened for precise motion vocabulary. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
       "bundle": "skills/frontend-and-design/motion",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "performance-cheatsheet.md",
-      "digest": "git-blob:5b279577685cebabbfbb0197bd6b3a74591b3392",
+      "digest": "git-blob:15f73d24a3b0e8a44d96d16d996719565b3ab7d5",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Appended to the animate snapshot; the ref-style rule is paraphrased into motion-design.md.",
+      "changes": "Appended to the animate snapshot; the ref-style rule is paraphrased into motion-design.md. Refreshed 2026-12-11 to f2a50de.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
@@ -1804,6 +1816,18 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/frontend-and-design/motion",
+      "repository": "https://github.com/emilkowalski/skills",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "path": "skills/choreograph",
+      "digest": "git-tree:d95a9d2f4f47c56c05c04522eab52c6d997215c3",
+      "license": "mit-emilkowalski",
+      "use": "adapted",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; one entrance per container, frequent-surface, together-by-default, leaving-element, exit, interruption and reduced-motion checks paraphrased into motion-design.md as review questions with starting values rather than bans.",
+      "notice": "references/licenses/mit-emilkowalski.txt",
+      "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
       "bundle": "skills/frontend-and-design/prototype",
       "repository": "https://github.com/mattpocock/skills",
       "ref": "3cca18b368ae95cdbdebbff572ccafa662551015",
@@ -1854,12 +1878,12 @@
     {
       "bundle": "skills/frontend-and-design/prototype",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/prototype",
-      "digest": "git-tree:34cd3a303aef0a975fcce3ac906d6b293e600399",
+      "digest": "git-tree:4ea5b3b58efecc83751b275fb58b516bbf42010b",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; named-axis divergence, fully working variants, and no production changes before selection added to the UI branch.",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; named-axis divergence, fully working variants, and no production changes before selection added to the UI branch. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
@@ -1902,36 +1926,36 @@
     {
       "bundle": "skills/frontend-and-design/ui-polish",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/emil-design-eng",
-      "digest": "git-tree:db7a20dc1d8ad26a0307dcb45ebc79fc372f5c69",
+      "digest": "git-tree:8086a08e5ebde316c4b9226764f1f2196e1869fa",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; component craft details paraphrased into polish-modes.md.",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; component craft details paraphrased into polish-modes.md. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
       "bundle": "skills/frontend-and-design/ui-polish",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/mobile-native",
-      "digest": "git-tree:fdad6e6e91d8bbfda7164c7027269a8389dbadcd",
+      "digest": "git-tree:a728bbf1f4a20873d3c041a9151da4b710a86ae2",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; symptom fixes paraphrased into a mobile-web mode in polish-modes.md.",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; symptom fixes paraphrased into a mobile-web mode in polish-modes.md. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
       "bundle": "skills/frontend-and-design/ui-polish",
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "e8a175de22ae1e49370fc144c1f3bb9aeedf988d",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/break-ui",
-      "digest": "git-tree:f2a3441d4cf14df060ee363e155502a4818b5f8d",
+      "digest": "git-tree:3366af548a363c2012e53503cbcf718dc07f047f",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; the map, worst-case, toggle, break, and report-before-fixing method and the truncate/wrap/clamp rules paraphrased into the resilience mode in polish-modes.md.",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; the map, worst-case, toggle, break, and report-before-fixing method and the truncate/wrap/clamp rules paraphrased into the resilience mode in polish-modes.md. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
@@ -2113,6 +2137,30 @@
       "use": "informed-by",
       "changes": "Reviewed 2026-11-01; digest fingerprints the retrieved HTML response, not an immutable publisher revision. Independently written; no article text, code or assets copied. Consistent elevation relationships; layering remains contextual.",
       "notice": "references/licenses/web-craft-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/frontend-and-design/ui-polish",
+      "repository": "https://github.com/emilkowalski/skills",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "path": "skills/fix-layout-shift",
+      "digest": "git-tree:baab44b7bdb40f6d551fc18e08ccaf787809a932",
+      "license": "mit-emilkowalski",
+      "use": "adapted",
+      "changes": "SKILL.md and CATALOG.md pinned verbatim as an owned source snapshot with the Initial Response greeting removed; scripts/shifts.cjs and the stray Untitled file are not retained. The rule, test conditions, after-interaction checks, cause-to-fix table and severity report are paraphrased into layout-stability.md as starting points.",
+      "notice": "references/licenses/mit-emilkowalski.txt",
+      "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
+      "bundle": "skills/frontend-and-design/ui-polish",
+      "repository": "https://paste.rachel.systems",
+      "ref": "retrieved-2026-12-11",
+      "path": "raw/ukogokijaz",
+      "digest": "sha256:a568ecd85c277768d7b6774d9d4864974f31eb03581bb2dd85397078d734648f",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "A public clean-copy skill paste with no stated licence. Its method (decide whether a string should exist before phrasing it, test in a fixed order, name what must stay, report cuts and rewrites by file and line) informed the Copy purpose guidance in polish-modes.md, which is written in its own structure and wording; the accessible-name rule, the familiar-icon case and adding a missing unit are owned additions. No text copied. The digest identifies the retrieved bytes, not an immutable revision.",
+      "notice": "references/licenses/reference-only-no-copied-text.txt",
       "disposition": "reference-only; no copying grant asserted"
     },
     {
@@ -2990,6 +3038,18 @@
       "changes": "Independently written adaptation. Non-merging delivery must prevent auto-merge before push; no duplicate approval when caller already holds task authority.",
       "notice": "references/licenses/mit-tstack.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
+      "bundle": "skills/software-workflows/babysit-pr",
+      "repository": "https://github.com/pingdotgg/t3code",
+      "ref": "21eb9a421aff7a8fbe044b1a34bb3e364fb94a68",
+      "path": "apps/server/src/orchestration-v2/PullRequestWatchReactor.ts",
+      "digest": "git-blob:f668bbd3f10d2b688fc7c5847fed31240a81a49e",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Host facts for T3 Code's watch_pull_request (PRs #15057 and #15415): one-minute polling, wake conditions, ten comment-only wakes, fifteen-minute read-failure stop, parent-thread ownership. Independently written host note and reference; no code or text copied.",
+      "notice": "references/licenses/reference-only-no-copied-text.txt",
+      "disposition": "reference-only; no copying grant asserted"
     },
     {
       "bundle": "skills/software-workflows/blast-radius",
@@ -4180,6 +4240,30 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/software-workflows/verify",
+      "repository": "https://uidecisions.dev",
+      "ref": "v2.1.0-commit-66454fbd858291ea678ac5230464210dce7c8f5f",
+      "path": "skills/ui-diff",
+      "digest": "version:v2.1.0-commit-66454fbd858291ea678ac5230464210dce7c8f5f",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Murat Alpay's ui-diff, MIT at v2.1.0; its public repository was later withdrawn and the skill is now members-only. Its deterministic capture conditions, not-mapped rule and three-part summary informed the independently written before-and-after bullet in rendered-interfaces.md. No text or code copied; no tool adopted.",
+      "notice": "references/licenses/reference-only-no-copied-text.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/software-workflows/verify",
+      "repository": "https://github.com/jakubkrehel/skills",
+      "ref": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "path": "skills/interface-review/removed-signals.md",
+      "digest": "git-blob:b13f03c01b27d4aba6d00b52ca474101bdfb5f25",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Jakub Krehel's removed-signals check (MIT). Reading the removed side of a diff for lost accessibility and craft signals, and clearing a removal an equivalent replaces, informed the independently written removed-signals bullet in rendered-interfaces.md. No text copied.",
+      "notice": "references/licenses/reference-only-no-copied-text.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/software-workflows/wayfinder",
       "repository": "https://github.com/mattpocock/skills",
       "ref": "3cca18b368ae95cdbdebbff572ccafa662551015",
@@ -4606,12 +4690,12 @@
     {
       "path": "skills/engineering-specialists/react/references/source-methods/emil-pick-ui-library.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "4ca6550e28744d9ea0d6897814472d1ceb81f54d3d8f005c305766ba4d0780d3",
+      "local_file_sha256": "b5a6de789b3e86ad1a3d2c00c3d6bd6fa0f52d450fd95213fec611c21109288e",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
-        "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
         "path": "skills/pick-ui-library",
-        "digest": "git-tree:370e19776f0aa2403a2edeed78266bd6a5d78036",
+        "digest": "git-tree:334d4ea8c0e85462389925d88ffd513b8de7ae62",
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
@@ -4728,12 +4812,12 @@
     {
       "path": "skills/engineering-specialists/swift/references/source-methods/emil-write-swift.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "4ceffd41a86ad1355d02a680765ec685c40024446fbe50cf3ada672ccdfbc850",
+      "local_file_sha256": "7749fb99af7cfe982a2f1720baff1eb9b69a29933956f5dfca6e2d63cb75711c",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
-        "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
         "path": "skills/write-swift",
-        "digest": "git-tree:bdefda3891d347b8a183bdc727e4a1de2be3c82b",
+        "digest": "git-tree:631930d487cf9871128f582d309531481d26cabe",
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
@@ -4814,12 +4898,12 @@
     {
       "path": "skills/frontend-and-design/apple-design/references/source-methods/emil-apple-design.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "c00cdbd88f40d60d3715ce0417d11feb2397d6ebca8f5766b66b622894841b07",
+      "local_file_sha256": "1d841f399817c52723e263964ef5f994a57ea593aae27dca0e2b25261c309a54",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
-        "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
         "path": "skills/apple-design",
-        "digest": "git-tree:cd509ae729c86487d352e17a26651217a4c25711",
+        "digest": "git-tree:9bfcd2e17dbac4b390ab231bbf9bd3f3734b21ff",
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
@@ -4864,12 +4948,12 @@
     {
       "path": "skills/frontend-and-design/motion/references/source-methods/emil-animate.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "41569f66564a02be29e91bb830e81f9a3448a03aabae99db006d7dabb3947a01",
+      "local_file_sha256": "d8ec0f3b94cbe59ad0f072de72107858e97ad56e961f9c1394a9605e9d550656",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
-        "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
         "path": "skills/animate",
-        "digest": "git-tree:a92e36f28d741aee4ff77d1a001300d7e86e07fe",
+        "digest": "git-tree:6a0393c04fe65ec31746b67956c5d7775a8b9dec",
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
@@ -4878,12 +4962,12 @@
     {
       "path": "skills/frontend-and-design/motion/references/source-methods/emil-animation-vocabulary.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "c2d7d7990a251b452ad9212ddd3f75c0c387a3e3f172060163b4ddb94983445a",
+      "local_file_sha256": "b7aa9c818ec9661544cc6cb8b8aca2dd2932627f0f02a87a5cff36e6332afa9b",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
-        "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
         "path": "skills/animation-vocabulary",
-        "digest": "git-tree:d49565744427887a1f719de1ceee04d941d4e681",
+        "digest": "git-tree:5b8f08921a61e64893d5d4572752b3362cb8a24d",
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
@@ -4892,12 +4976,12 @@
     {
       "path": "skills/frontend-and-design/motion/references/source-methods/emil-find-animation-opportunities.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "d3769c4c8817a115da72c98f3c4a894bcadbb93b8200f6866f5c76b027c215bf",
+      "local_file_sha256": "d82f675113ec5b50249a11c3006de85b52ee784a0417688b640d79066b6a5a52",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
-        "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
         "path": "skills/find-animation-opportunities",
-        "digest": "git-tree:e6443880f38e33cf78e5d678471eed35e8566763",
+        "digest": "git-tree:4a44e78f996f1e1877ab6d2c82596c64c36e8bb9",
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
@@ -4906,12 +4990,12 @@
     {
       "path": "skills/frontend-and-design/motion/references/source-methods/emil-improve-animations.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "28ef458c86e04612c27f9943a2387b29b87b7e014aa23f3b883e4983916c2420",
+      "local_file_sha256": "f3606e4dbc605bb76f5a56c4634601c803903fc595acac410ea7e250ac6117bc",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
-        "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
         "path": "performance-cheatsheet.md",
-        "digest": "git-blob:5b279577685cebabbfbb0197bd6b3a74591b3392",
+        "digest": "git-blob:15f73d24a3b0e8a44d96d16d996719565b3ab7d5",
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
@@ -4920,12 +5004,12 @@
     {
       "path": "skills/frontend-and-design/motion/references/source-methods/emil-review-animations.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "8a8e9e202cf9bf60442aeeec4333ef62701f4de050afc32196a7bae0753cf77b",
+      "local_file_sha256": "caf0fd0ce99c8b2a6e15b8a6a023c9a56fe4829f7765d167486486d896de6a54",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
-        "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
         "path": "skills/review-animations",
-        "digest": "git-tree:0e0d3cb3e07ca307fe946ccaf57f6c82eb75124a",
+        "digest": "git-tree:5b83aaadbcae77e09b07b5057c342b8074f7225b",
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
@@ -4952,12 +5036,12 @@
     {
       "path": "skills/frontend-and-design/prototype/references/source-methods/emil-prototype.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "7a24567546733921b021869bbd84f63fa5caf2f147ae09f25148b8f66befaf47",
+      "local_file_sha256": "800b7acfd66b5d92da82a4d45880515ff8348e125f501ccbc2a388c5ff8e9394",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
-        "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
         "path": "skills/prototype",
-        "digest": "git-tree:34cd3a303aef0a975fcce3ac906d6b293e600399",
+        "digest": "git-tree:4ea5b3b58efecc83751b275fb58b516bbf42010b",
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
@@ -5006,12 +5090,12 @@
     {
       "path": "skills/frontend-and-design/ui-polish/references/source-methods/emil-break-ui.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "caaf0b24f3ce257fcec3f5cfac222ae12a8f38b8cf405ca105927e98b73a55bd",
+      "local_file_sha256": "9488f70c0ffa9086b04cd5af866e37ba84af269e4e41fac068c10e0fc93586b4",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
-        "ref": "e8a175de22ae1e49370fc144c1f3bb9aeedf988d",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
         "path": "skills/break-ui",
-        "digest": "git-tree:f2a3441d4cf14df060ee363e155502a4818b5f8d",
+        "digest": "git-tree:3366af548a363c2012e53503cbcf718dc07f047f",
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
@@ -5020,12 +5104,12 @@
     {
       "path": "skills/frontend-and-design/ui-polish/references/source-methods/emil-design-eng.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "6078ca2ad43192ef9b279a26fab607a98683949223196a127e47e1a075bab4c3",
+      "local_file_sha256": "257a3a5c58ed44dd5de872652deb80ad35afbd5f8e5a096a02e410d89ebf22e0",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
-        "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
         "path": "skills/emil-design-eng",
-        "digest": "git-tree:db7a20dc1d8ad26a0307dcb45ebc79fc372f5c69",
+        "digest": "git-tree:8086a08e5ebde316c4b9226764f1f2196e1869fa",
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
@@ -5034,12 +5118,12 @@
     {
       "path": "skills/frontend-and-design/ui-polish/references/source-methods/emil-mobile-native.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "28f86dac5a2834e075e519d71ccf0d6e59c9f12499b2d2b403323519ccff98ff",
+      "local_file_sha256": "447265484032dfbb71638c7653b19524a562c57dee83284f65b0ae6b7513354b",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
-        "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
         "path": "skills/mobile-native",
-        "digest": "git-tree:fdad6e6e91d8bbfda7164c7027269a8389dbadcd",
+        "digest": "git-tree:a728bbf1f4a20873d3c041a9151da4b710a86ae2",
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
@@ -5560,6 +5644,34 @@
       "primary_receipt_blob_verified": true,
       "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
       "treatment": "copied with wrapper/relocation"
+    },
+    {
+      "path": "skills/frontend-and-design/motion/references/source-methods/emil-choreograph.md",
+      "status": "see embedded source comparisons",
+      "local_file_sha256": "4a9772c8286b5964d8dce8ceeeab7b66066f61428d51742251230128ef393a5a",
+      "source": {
+        "repository": "https://github.com/emilkowalski/skills",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+        "path": "skills/choreograph",
+        "digest": "git-tree:d95a9d2f4f47c56c05c04522eab52c6d997215c3",
+        "license": "mit-emilkowalski"
+      },
+      "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
+      "treatment": "adapted; not an exact upstream version"
+    },
+    {
+      "path": "skills/frontend-and-design/ui-polish/references/source-methods/emil-fix-layout-shift.md",
+      "status": "see embedded source comparisons",
+      "local_file_sha256": "bc010ddac41b32598b6ab4a26dddf43918d6956ee36a4191dfcb78af796aee6f",
+      "source": {
+        "repository": "https://github.com/emilkowalski/skills",
+        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+        "path": "skills/fix-layout-shift",
+        "digest": "git-tree:baab44b7bdb40f6d551fc18e08ccaf787809a932",
+        "license": "mit-emilkowalski"
+      },
+      "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
+      "treatment": "adapted; not an exact upstream version"
     }
   ],
   "bundled_assets": [
@@ -6284,135 +6396,163 @@
   "embedded_snapshot_payloads": [
     {
       "local": "skills/engineering-specialists/react/references/source-methods/emil-pick-ui-library.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/pick-ui-library/SKILL.md",
-      "upstream_blob": "5e0028e988b88d2a88a019fdc978b4732243e467",
+      "upstream_blob": "0daa705dd8e988bebedbb9f5383667c421273c7e",
       "status": "matches documented greeting removal"
     },
     {
       "local": "skills/engineering-specialists/swift/references/source-methods/emil-write-swift.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/write-swift/SKILL.md",
-      "upstream_blob": "a09a8f693304fe1c04ed56d61dde9833a516849e",
+      "upstream_blob": "9fdf55eaf5f490da0c5712a3fdcdfb30195c9fc0",
       "status": "matches documented greeting removal"
     },
     {
       "local": "skills/frontend-and-design/apple-design/references/source-methods/emil-apple-design.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/apple-design/SKILL.md",
-      "upstream_blob": "adf68c517f2d7d2781587d619de07f4de286da57",
+      "upstream_blob": "97ec82d4ef630ff7f6f2fd283dc04702a63fcea4",
       "status": "matches documented greeting removal"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-animate.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/animate/SKILL.md",
-      "upstream_blob": "7c3b20c6ed681b2d47c9ca9e3ee0e659ed47d032",
+      "upstream_blob": "69338805e0ea1c77d6f4c1987d516f46b1657819",
       "status": "matches documented greeting removal"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-animate.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/animate/RECIPES.md",
-      "upstream_blob": "6744891261bdf0bb0473d77f2cc706f2d78b574e",
+      "upstream_blob": "20bc376c15b16541b1e45c94b60b23d73ab59656",
       "status": "exact body match"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-animate.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "performance-cheatsheet.md",
-      "upstream_blob": "5b279577685cebabbfbb0197bd6b3a74591b3392",
+      "upstream_blob": "15f73d24a3b0e8a44d96d16d996719565b3ab7d5",
       "status": "exact body match"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-animation-vocabulary.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/animation-vocabulary/SKILL.md",
-      "upstream_blob": "5ab2976514c74a194ebf069506d95ff3a5a0084f",
+      "upstream_blob": "e976138ced9ba6e9ecc3d65236c9ec24b753d9c0",
       "status": "matches documented greeting removal"
+    },
+    {
+      "local": "skills/frontend-and-design/motion/references/source-methods/emil-choreograph.md",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "upstream_path": "skills/choreograph/SKILL.md",
+      "upstream_blob": "965f7b1ee991adbbc301401cf2f6f6890b247572",
+      "status": "matches documented greeting removal"
+    },
+    {
+      "local": "skills/frontend-and-design/motion/references/source-methods/emil-choreograph.md",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "upstream_path": "skills/choreograph/RECIPES.md",
+      "upstream_blob": "35461d735091b12a97a52e7669df5c425b825e7f",
+      "status": "exact body match"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-find-animation-opportunities.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/find-animation-opportunities/SKILL.md",
-      "upstream_blob": "d3b030fbca9abad9220a032f72d425c6b7fa2de8",
+      "upstream_blob": "8a72a1931e82d21ae24cd00834f4f0aaebf58a60",
       "status": "matches documented greeting removal"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-improve-animations.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/improve-animations/SKILL.md",
-      "upstream_blob": "d6e77f37272329af0cc36f9eeedbe5226e86ce63",
+      "upstream_blob": "fb85fcc8c1707010ac0c64250d8a56ed0a68fe2d",
       "status": "matches documented greeting removal"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-improve-animations.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/improve-animations/AUDIT.md",
-      "upstream_blob": "94056154e532d695b8792ea67d701625b4f43b6e",
+      "upstream_blob": "bde2a512b062ca768c01a6b18fc65a42c531bb15",
       "status": "exact body match"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-improve-animations.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/improve-animations/PLAN-TEMPLATE.md",
-      "upstream_blob": "239026b91f8032df191dde2085fd796b8c116d91",
+      "upstream_blob": "53fb58d5f17b3a5505a0110942a883db65c87ec3",
       "status": "exact body match"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-review-animations.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/review-animations/SKILL.md",
-      "upstream_blob": "577a64397267ce20960de2202950594d5bd6f9b6",
+      "upstream_blob": "70bb73c016d0dafc28c03272a205cd97ece9f06d",
       "status": "matches documented greeting removal"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-review-animations.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/review-animations/STANDARDS.md",
-      "upstream_blob": "863ea12ea94c1f7a47b5f7e1019e976aa82bd4cd",
+      "upstream_blob": "065db58d4331a93c8efe4ea4e9b5f62b599527dc",
       "status": "exact body match"
     },
     {
       "local": "skills/frontend-and-design/prototype/references/source-methods/emil-prototype.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/prototype/SKILL.md",
-      "upstream_blob": "dbcc1a23c66933f7372c0aacbce2b0d7cc6100b6",
+      "upstream_blob": "56a648d217a8665f2acdf9d6f6a21bbfb5a325f3",
       "status": "matches documented greeting removal"
     },
     {
       "local": "skills/frontend-and-design/prototype/references/source-methods/emil-prototype.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/prototype/PICKER.md",
-      "upstream_blob": "aaa88c0eba38eb01c00d4eb2b144e39f808fc26a",
+      "upstream_blob": "f61186257d9b9f7a4ccd672754be030de6e1aec4",
       "status": "exact body match"
     },
     {
       "local": "skills/frontend-and-design/ui-polish/references/source-methods/emil-break-ui.md",
-      "ref": "e8a175de22ae1e49370fc144c1f3bb9aeedf988d",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/break-ui/SKILL.md",
-      "upstream_blob": "091a28d488662d2451131f1aaa60a6dcd2391932",
+      "upstream_blob": "52be42ffb02f252e889b8ac3a45b97d9f7a0c36c",
       "status": "matches documented greeting removal"
     },
     {
       "local": "skills/frontend-and-design/ui-polish/references/source-methods/emil-break-ui.md",
-      "ref": "e8a175de22ae1e49370fc144c1f3bb9aeedf988d",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/break-ui/CATALOG.md",
-      "upstream_blob": "46962bb89445b8526ea94994a79b49508573b5fd",
+      "upstream_blob": "40e348ba2c469cb8e36768223e4b1c0dd135e4fd",
       "status": "exact body match"
     },
     {
       "local": "skills/frontend-and-design/ui-polish/references/source-methods/emil-design-eng.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/emil-design-eng/SKILL.md",
-      "upstream_blob": "62ce902af8dd32c590ea7203e9ab2edb1d6ef81a",
+      "upstream_blob": "5155a4bf33e99028645dbdad4c049a3d209b1f21",
       "status": "matches documented greeting removal"
     },
     {
+      "local": "skills/frontend-and-design/ui-polish/references/source-methods/emil-fix-layout-shift.md",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "upstream_path": "skills/fix-layout-shift/SKILL.md",
+      "upstream_blob": "9889832e0aa2651d4a701628717f8861dacdab92",
+      "status": "matches documented greeting removal"
+    },
+    {
+      "local": "skills/frontend-and-design/ui-polish/references/source-methods/emil-fix-layout-shift.md",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "upstream_path": "skills/fix-layout-shift/CATALOG.md",
+      "upstream_blob": "e47a90ddf0a61e378ca5b9e11117b65ef3963fa5",
+      "status": "exact body match"
+    },
+    {
       "local": "skills/frontend-and-design/ui-polish/references/source-methods/emil-mobile-native.md",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/mobile-native/SKILL.md",
-      "upstream_blob": "94bba21fcb990b850e06effbf5709c96a07446ad",
+      "upstream_blob": "b97d73d9bd5f6b283b03588b852b7a2ad3764673",
       "status": "matches documented greeting removal"
     }
   ]

@@ -37,6 +37,7 @@ These snapshots preserve historical upstream methods; the owned guidance and cur
 - [emil-improve-animations](references/source-methods/emil-improve-animations.md): auditing a codebase's motion.
 - [emil-find-animation-opportunities](references/source-methods/emil-find-animation-opportunities.md): finding where motion would help.
 - [emil-animation-vocabulary](references/source-methods/emil-animation-vocabulary.md): naming motion precisely.
+- [emil-choreograph](references/source-methods/emil-choreograph.md): coordinating several elements that animate together.
 - [vercel-view-transitions](references/source-methods/vercel-view-transitions.md): React view transitions.
 
 ## Taste website scenes

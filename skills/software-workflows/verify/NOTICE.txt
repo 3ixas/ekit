@@ -11,3 +11,4 @@ Applicable records:
 - references/licenses/ub-mode-reference.txt
 - references/licenses/cc-by-sa-4.0-trailofbits.txt
 - references/licenses/apache-2.0-anthropic.txt
+- references/licenses/reference-only-no-copied-text.txt

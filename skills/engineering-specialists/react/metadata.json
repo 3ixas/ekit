@@ -27,12 +27,12 @@
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/pick-ui-library",
-      "digest": "git-tree:370e19776f0aa2403a2edeed78266bd6a5d78036",
+      "digest": "git-tree:334d4ea8c0e85462389925d88ffd513b8de7ae62",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; used as the default library list when the project has no installed choice."
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; used as the default library list when the project has no installed choice. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     },
     {
       "repository": "https://github.com/humanlayer/skills",
@@ -49,5 +49,5 @@
     "tools": []
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-26"
+  "reviewed": "2026-12-11"
 }

@@ -45,12 +45,12 @@
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/prototype",
-      "digest": "git-tree:34cd3a303aef0a975fcce3ac906d6b293e600399",
+      "digest": "git-tree:4ea5b3b58efecc83751b275fb58b516bbf42010b",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; named-axis divergence, fully working variants, and no production changes before selection added to the UI branch."
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; named-axis divergence, fully working variants, and no production changes before selection added to the UI branch. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     }
   ],
   "dependencies": {
@@ -64,6 +64,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-04",
+  "reviewed": "2026-12-11",
   "owned_changes": "2026-11-19: Show visual work to the user as a live page, not screenshots: T3's html_render with any provider first, then a Claude artifact or a linked HTML file; an artifact in T3 when phone review, element comments or sharing is wanted.\n\n2026-12-04: Mobbin as primary reference library; ground UI variants in Mobbin precedent, using interface-design's Mobbin method."
 }

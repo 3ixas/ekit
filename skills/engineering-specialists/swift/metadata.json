@@ -9,12 +9,12 @@
   "sources": [
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/write-swift",
-      "digest": "git-tree:bdefda3891d347b8a183bdc727e4a1de2be3c82b",
+      "digest": "git-tree:631930d487cf9871128f582d309531481d26cabe",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; value types, single-threaded-until-profiled concurrency, the Swift 6.2 async isolation rule, and Swift Testing default added to the method."
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; value types, single-threaded-until-profiled concurrency, the Swift 6.2 async isolation rule, and Swift Testing default added to the method. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     }
   ],
   "dependencies": {
@@ -24,5 +24,5 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-26"
+  "reviewed": "2026-12-11"
 }

@@ -1,18 +1,19 @@
 # Owned source snapshot: Emil Kowalski pick-ui-library
 
-Source: https://github.com/emilkowalski/skills at `d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128`, MIT (`licenses/mit-emilkowalski.txt`). Verbatim except that the upstream "Initial Response" greeting is removed; owned skills answer the request directly. Upstream skill names in the text refer to Emil's collection, not to owned skills.
+Source: https://github.com/emilkowalski/skills at `f2a50de0df80919bea4a498af1c7d2b38bce5ebf`, MIT (`licenses/mit-emilkowalski.txt`). Verbatim except that the upstream "Initial Response" greeting is removed; owned skills answer the request directly. Upstream skill names in the text refer to Emil's collection, not to owned skills.
 
 ## `skills/pick-ui-library/SKILL.md`
 
 ~~~~markdown
 ---
 name: pick-ui-library
-description: Pick the right library for a given frontend task from a curated, opinionated list — numbers, OTP inputs, charts, command menus, virtualization, drag and drop, toasts, state, styling, and more. Only runs when explicitly invoked; it does not trigger on its own.
+description: Pick the library for a frontend task from a curated list — primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling.
 disable-model-invocation: true
 ---
 
 # Picking The Right Library
 
+A lookup skill. When invoked with a task ("I need toasts", "what should I use for drag and drop?"), match the task to the curated list below and recommend the library. These are deliberate, taste-driven picks — don't substitute alternatives outside this list unless the user asks for one or the task genuinely isn't covered.
 
 ## How to use this
 
@@ -30,8 +31,9 @@ disable-model-invocation: true
 | Unstyled, accessible UI components (dialogs, popovers, menus, selects…) | [base-ui](https://base-ui.com) |
 | Command menus (⌘K palettes) | [cmdk](https://cmdk.paco.me) |
 | Toasts / notifications | [Sonner](https://sonner.emilkowal.ski) |
+| Drawers / bottom sheets | [Base UI Drawer](https://base-ui.com/react/components/drawer) |
 | One-time password / verification code inputs | [input-otp](https://input-otp.rodz.dev) |
-| Customizable GUIs / control panels | [Leva](https://github.com/pmndrs/leva) — [dialkit](https://joshpuckett.me/dialkit) is an alternative |
+| Customizable GUIs / control panels | [Leva](https://github.com/pmndrs/leva) |
 
 ### Motion & visuals
 
@@ -41,7 +43,7 @@ disable-model-invocation: true
 | Animating numbers (counters, prices, stats) | [NumberFlow](https://number-flow.barvian.me) |
 | Animated text components | [torph](https://torph.lochie.me/) |
 | 3D globes | [Cobe](https://cobe.vercel.app) |
-| Dynamic OG images (HTML/CSS → SVG/PNG) | [Satori](https://github.com/vercel/satori) |
+| Dynamic OG images (HTML/CSS → SVG) | [Satori](https://github.com/vercel/satori) |
 | Syntax highlighting | [shiki](https://shiki.style) |
 
 Reach for motion when you need springs, layout animations, exit animations, or gesture-driven values. A simple hover or fade doesn't need it — plain CSS transitions are the right tool there.

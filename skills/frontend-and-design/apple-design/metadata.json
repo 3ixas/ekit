@@ -18,12 +18,12 @@
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/apple-design",
-      "digest": "git-tree:cd509ae729c86487d352e17a26651217a4c25711",
+      "digest": "git-tree:9bfcd2e17dbac4b390ab231bbf9bd3f3734b21ff",
       "license": "mit-emilkowalski",
       "use": "copied",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; linked for Apple-quality feel on the web."
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; linked for Apple-quality feel on the web. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     }
   ],
   "dependencies": {
@@ -37,6 +37,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-04",
+  "reviewed": "2026-12-11",
   "owned_changes": "2026-12-04: Mobbin as primary reference library; search Mobbin iOS screens and flows for precedent, with the HIG as platform authority, using interface-design's Mobbin method."
 }

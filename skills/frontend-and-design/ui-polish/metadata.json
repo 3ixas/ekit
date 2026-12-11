@@ -36,30 +36,30 @@
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/emil-design-eng",
-      "digest": "git-tree:db7a20dc1d8ad26a0307dcb45ebc79fc372f5c69",
+      "digest": "git-tree:8086a08e5ebde316c4b9226764f1f2196e1869fa",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; component craft details paraphrased into polish-modes.md."
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; component craft details paraphrased into polish-modes.md. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/mobile-native",
-      "digest": "git-tree:fdad6e6e91d8bbfda7164c7027269a8389dbadcd",
+      "digest": "git-tree:a728bbf1f4a20873d3c041a9151da4b710a86ae2",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; symptom fixes paraphrased into a mobile-web mode in polish-modes.md."
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; symptom fixes paraphrased into a mobile-web mode in polish-modes.md. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "e8a175de22ae1e49370fc144c1f3bb9aeedf988d",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/break-ui",
-      "digest": "git-tree:f2a3441d4cf14df060ee363e155502a4818b5f8d",
+      "digest": "git-tree:3366af548a363c2012e53503cbcf718dc07f047f",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; the map, worst-case, toggle, break, and report-before-fixing method and the truncate/wrap/clamp rules paraphrased into the resilience mode in polish-modes.md."
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; the map, worst-case, toggle, break, and report-before-fixing method and the truncate/wrap/clamp rules paraphrased into the resilience mode in polish-modes.md. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     },
     {
       "repository": "https://github.com/madebymustafa/design-taste",
@@ -195,6 +195,24 @@
       "license": "web-craft-reference",
       "use": "informed-by",
       "changes": "Reviewed 2026-11-01; digest fingerprints the retrieved HTML response, not an immutable publisher revision. Independently written; no article text, code or assets copied. Consistent elevation relationships; layering remains contextual."
+    },
+    {
+      "repository": "https://github.com/emilkowalski/skills",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "path": "skills/fix-layout-shift",
+      "digest": "git-tree:baab44b7bdb40f6d551fc18e08ccaf787809a932",
+      "license": "mit-emilkowalski",
+      "use": "adapted",
+      "changes": "SKILL.md and CATALOG.md pinned verbatim as an owned source snapshot with the Initial Response greeting removed; scripts/shifts.cjs and the stray Untitled file are not retained. The rule, test conditions, after-interaction checks, cause-to-fix table and severity report are paraphrased into layout-stability.md as starting points."
+    },
+    {
+      "repository": "https://paste.rachel.systems",
+      "ref": "retrieved-2026-12-11",
+      "path": "raw/ukogokijaz",
+      "digest": "sha256:a568ecd85c277768d7b6774d9d4864974f31eb03581bb2dd85397078d734648f",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "A public clean-copy skill paste with no stated licence. Its method (decide whether a string should exist before phrasing it, test in a fixed order, name what must stay, report cuts and rewrites by file and line) informed the Copy purpose guidance in polish-modes.md, which is written in its own structure and wording; the accessible-name rule, the familiar-icon case and adding a missing unit are owned additions. No text copied. The digest identifies the retrieved bytes, not an immutable revision."
     }
   ],
   "dependencies": {
@@ -208,6 +226,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-04",
-  "owned_changes": "2026-12-04: Mobbin as primary reference library; search Mobbin when a fix depends on how real products handle a pattern or state, using interface-design's Mobbin method."
+  "reviewed": "2026-12-11",
+  "owned_changes": "2026-12-04: Mobbin as primary reference library; search Mobbin when a fix depends on how real products handle a pattern or state, using interface-design's Mobbin method.\n\n2026-12-11: Added the layout stability reference and mode (content that moves without the user moving it), an ordered should-this-exist pass for interface copy with a cut-or-rewrite report and an accessible-name rule, and the fix-layout-shift source method; refreshed the Emil source methods."
 }
