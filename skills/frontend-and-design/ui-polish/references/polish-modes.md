@@ -38,7 +38,15 @@ Small interaction details compound (Emil Kowalski). Buttons respond on press, fo
 
 Interface text is part of the design. Give it one voice and check every string on the journey:
 
-- **Purpose:** Remove taglines, secondary labels, and helper text that repeat what the screen already communicates or add no useful meaning. If copy compensates for a confusing layout, grouping, label, or control, improve the design first. Keep concise text that helps people understand an unfamiliar concept, make a decision, complete a task, or avoid an error; judge it against the audience, product, and approved direction.
+- **Purpose:** Decide whether a string belongs on the screen before deciding how it reads. Judge it next to the label, value and control it sits with, never alone. Apply three tests in this order; a string that fails one loses the failing clause, or goes entirely:
+  1. *Unasked.* Nobody arriving here would have had the question it answers, so the text creates the doubt it settles.
+  2. *Already said.* A neighbouring label, field, value or familiar icon carries the same meaning.
+  3. *Defensive.* It denies a problem instead of saying what the control does: reassurance about something that works, a justification of the design, a leftover from an old bug.
+
+  When a string goes, its element goes with it: leave no empty prop, wrapper or stub. Dropping a whole clause beats trimming words.
+
+  Text is needed where someone could not act correctly without it: what a choice will cost, stated where they make it; a limit on scope or compatibility that the screen does not show; what an empty screen means and the next step; and the unit, scale or format of a number, added when it is missing. State the cost and leave out advice on when to use a control that is in plain view. Text that matters only in an unusual state is shown in that state, not all the time. Never remove an accessible name: when a visible label goes, the control keeps its name another way. If copy compensates for a confusing layout, grouping, label or control, improve the design first. Judge against the audience, product and approved direction.
+- **Reporting a copy pass:** one line per changed string: `file:line`, the current text, then `cut`, the rewrite or the addition, and the test that decided it (`needed` for an addition). Strings that pass are neither rewritten nor listed.
 - **Actions** name what happens: "Save changes", "Start my trial", "Delete project". Avoid "Submit" and "OK" where a real verb exists. A destructive action names what it destroys and sits beside an equally visible cancel.
 - **Errors** say what happened, why in one clause, and how to fix it, next to the field that caused it. Never blame the reader or show a bare code.
 - **Empty states** name the emptiness, say why it is empty, and offer one next action. An empty state with no next step is a dead end.
@@ -62,6 +70,10 @@ Interfaces are usually built against kind demo data. Break the component with th
 [The break-ui snapshot](source-methods/emil-break-ui.md) has the failure-signature table and the full worst-case catalogue.
 
 Also test validation errors, slow loading, text scaling, keyboard navigation, and reduced motion. Prefer layout rules that absorb content variation over truncation that hides meaning.
+
+## Layout stability
+
+Content that jumps on load or after a click is a craft defect even when every still frame looks right. Use [layout stability](layout-stability.md) to find, name and fix the cause.
 
 ## Native and human feel
 

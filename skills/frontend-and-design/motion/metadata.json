@@ -28,57 +28,57 @@
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/animate",
-      "digest": "git-tree:a92e36f28d741aee4ff77d1a001300d7e86e07fe",
+      "digest": "git-tree:6a0393c04fe65ec31746b67956c5d7775a8b9dec",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; decision order, easing, duration, interruption, reduced-motion and pointer-gating rules paraphrased into motion-design.md."
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; decision order, easing, duration, interruption, reduced-motion and pointer-gating rules paraphrased into motion-design.md. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/review-animations",
-      "digest": "git-tree:0e0d3cb3e07ca307fe946ccaf57f6c82eb75124a",
+      "digest": "git-tree:5b83aaadbcae77e09b07b5057c342b8074f7225b",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; the standards (frequency, ease-out, sub-300ms, origin, scale(0), interruptibility, GPU properties, asymmetric timing, cohesion) paraphrased into motion-design.md."
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; the standards (frequency, ease-out, sub-300ms, origin, scale(0), interruptibility, GPU properties, asymmetric timing, cohesion) paraphrased into motion-design.md. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/improve-animations",
-      "digest": "git-tree:cf1f7aabac34c08f2cf833f039fa99af2f415183",
+      "digest": "git-tree:f5891a5e4a2b535d59daf89f763abe7ed29135e5",
       "license": "mit-emilkowalski",
       "use": "copied",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; opened for whole-codebase motion audits."
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; opened for whole-codebase motion audits. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/find-animation-opportunities",
-      "digest": "git-tree:e6443880f38e33cf78e5d678471eed35e8566763",
+      "digest": "git-tree:4a44e78f996f1e1877ab6d2c82596c64c36e8bb9",
       "license": "mit-emilkowalski",
       "use": "copied",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; opened for opportunity and restraint checks."
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; opened for opportunity and restraint checks. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "skills/animation-vocabulary",
-      "digest": "git-tree:d49565744427887a1f719de1ceee04d941d4e681",
+      "digest": "git-tree:5b8f08921a61e64893d5d4572752b3362cb8a24d",
       "license": "mit-emilkowalski",
       "use": "copied",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; opened for precise motion vocabulary."
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; opened for precise motion vocabulary. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
-      "ref": "d16ebe60d09a5ba2afcb7054ede9d0a10c9f6128",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "path": "performance-cheatsheet.md",
-      "digest": "git-blob:5b279577685cebabbfbb0197bd6b3a74591b3392",
+      "digest": "git-blob:15f73d24a3b0e8a44d96d16d996719565b3ab7d5",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Appended to the animate snapshot; the ref-style rule is paraphrased into motion-design.md."
+      "changes": "Appended to the animate snapshot; the ref-style rule is paraphrased into motion-design.md. Refreshed 2026-12-11 to f2a50de."
     },
     {
       "repository": "https://x.com/flxrnc",
@@ -187,6 +187,15 @@
       "license": "mit-emilkowalski",
       "use": "informed-by",
       "changes": "Reviewed 2026-11-03; independently synthesized diagnostic hypotheses and version-aware cautions in motion-audit.md. Measurement and visual correctness override property-only rules; no upstream text retained."
+    },
+    {
+      "repository": "https://github.com/emilkowalski/skills",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "path": "skills/choreograph",
+      "digest": "git-tree:d95a9d2f4f47c56c05c04522eab52c6d997215c3",
+      "license": "mit-emilkowalski",
+      "use": "adapted",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; one entrance per container, frequent-surface, together-by-default, leaving-element, exit, interruption and reduced-motion checks paraphrased into motion-design.md as review questions with starting values rather than bans."
     }
   ],
   "dependencies": {
@@ -198,5 +207,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-11-03"
+  "reviewed": "2026-12-11",
+  "owned_changes": "2026-12-11: Added checks for elements that animate together (one entrance per container, together by default, leaving elements, exits, reduced motion) as questions with starting values, the choreograph source method, and the longer-duration exception for modals, drawers, sheets and toasts; refreshed the Emil source methods."
 }

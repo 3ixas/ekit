@@ -2,6 +2,12 @@
   "repository": "https://github.com/Leonxlnx/taste-skill",
   "ref": "6010f91a9935f1c167dfc500fb1a475681892e6b",
   "reviewed": "2026-10-21",
+  "fork": {
+    "point": "6010f91a9935f1c167dfc500fb1a475681892e6b",
+    "version": "2.1.4",
+    "recorded": "2026-12-11",
+    "reason": "Upstream 2.5.0 removed draw, assets, lint, inspect and scenes and the app-screen method, and narrowed to company websites. Upstream releases are review inputs, not updates."
+  },
   "archive_sha256": "1c47e20a30476073d884905c9b0e00a7e5adc89e632a232ab6ed1910dffb25fe",
   "files": [
     {

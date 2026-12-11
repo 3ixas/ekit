@@ -106,6 +106,24 @@
       "license": "apache-2.0-anthropic",
       "use": "informed-by",
       "changes": "Independently written conditional evaluation-validity reference: measurement sensitivity, raw aggregates, grading and environment failures, tuning/confirmation separation and usage evidence. No upstream prose, runner or assets copied."
+    },
+    {
+      "repository": "https://uidecisions.dev",
+      "ref": "v2.1.0-commit-66454fbd858291ea678ac5230464210dce7c8f5f",
+      "path": "skills/ui-diff",
+      "digest": "version:v2.1.0-commit-66454fbd858291ea678ac5230464210dce7c8f5f",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Murat Alpay's ui-diff, MIT at v2.1.0; its public repository was later withdrawn and the skill is now members-only. Its deterministic capture conditions, not-mapped rule and three-part summary informed the independently written before-and-after bullet in rendered-interfaces.md. No text or code copied; no tool adopted."
+    },
+    {
+      "repository": "https://github.com/jakubkrehel/skills",
+      "ref": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "path": "skills/interface-review/removed-signals.md",
+      "digest": "git-blob:b13f03c01b27d4aba6d00b52ca474101bdfb5f25",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Jakub Krehel's removed-signals check (MIT). Reading the removed side of a diff for lost accessibility and craft signals, and clearing a removal an equivalent replaces, informed the independently written removed-signals bullet in rendered-interfaces.md. No text copied."
     }
   ],
   "dependencies": {
@@ -115,6 +133,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-11-27",
-  "owned_changes": "2026-11-12: Add conditional measured-improvement guidance and comparative evaluation; preserve ordinary workflow and existing review ownership. No upstream snapshots modified. 2026-11-18: Verify rendered interfaces off-screen by default on the checkout's own port, attach named screenshots, and open the host's shared preview only on request or for mainly visual changes. No upstream snapshots modified. 2026-11-22: Added role-neutral failure-path proof rule (prove dependency failure behaviour with a test, docs, or source rather than assuming it) and clean-build/run rule for project configuration, scaffolding, or build-setup changes. Independently authored from Elias's model-evidence scope (#74); no upstream source changed. 2026-11-27: Added batch CLI/model evaluation quota guardrails (budget check, 1–2 case isolation canary, targeted iteration, and model right-sizing) to SKILL.md and references/evaluation-validity.md (#89); no upstream source changed."
+  "reviewed": "2026-12-11",
+  "owned_changes": "2026-11-12: Add conditional measured-improvement guidance and comparative evaluation; preserve ordinary workflow and existing review ownership. No upstream snapshots modified. 2026-11-18: Verify rendered interfaces off-screen by default on the checkout's own port, attach named screenshots, and open the host's shared preview only on request or for mainly visual changes. No upstream snapshots modified. 2026-11-22: Added role-neutral failure-path proof rule (prove dependency failure behaviour with a test, docs, or source rather than assuming it) and clean-build/run rule for project configuration, scaffolding, or build-setup changes. Independently authored from Elias's model-evidence scope (#74); no upstream source changed. 2026-11-27: Added batch CLI/model evaluation quota guardrails (budget check, 1–2 case isolation canary, targeted iteration, and model right-sizing) to SKILL.md and references/evaluation-validity.md (#89); no upstream source changed.\n\n2026-12-11: Rendered-interface evidence gains comparable before-and-after captures and a removed-signals read of interface diffs."
 }

@@ -11,7 +11,7 @@ A visibly stronger interface that preserves the product's established direction 
 
 ## Method
 
-Inspect rendered baseline and references; choose relevant audit, polish, redesign, typography, colour, layout, surface, copy, native-feel, mobile-web, or hardening mode; fix the highest-impact craft problems in coherent batches; test content extremes and responsive states; re-render and compare. When a production build exists, inspect the built result as well as the development output before the final visual verdict.
+Inspect rendered baseline and references; choose relevant audit, polish, redesign, typography, colour, layout, surface, copy, native-feel, mobile-web, layout-stability, or hardening mode; fix the highest-impact craft problems in coherent batches; test content extremes and responsive states; re-render and compare. When a production build exists, inspect the built result as well as the development output before the final visual verdict.
 
 Default to less interface text: avoid eyebrows and remove redundant subheadings and helper text while retaining copy people need to understand, decide, act or avoid errors.
 
@@ -27,6 +27,8 @@ When a fix depends on how real products handle a pattern or state, such as an em
 
 When a render suggests clipping, collisions, scrolling, contrast or asset failures, use [rendered diagnostics](references/rendered-diagnostics.md) to collect targeted browser evidence without turning aesthetic preferences into blockers.
 
+When content moves without the user moving it, on load or after an interaction, use [layout stability](references/layout-stability.md).
+
 ## Boundaries
 
 Escalate wrong flow, information architecture, or visual foundation to interface-design; route material animation to motion.
@@ -39,4 +41,5 @@ These snapshots preserve the reviewed upstream methods. The steps above are enou
 - [emil-design-eng](references/source-methods/emil-design-eng.md): component craft details and a before-and-after review format.
 - [emil-mobile-native](references/source-methods/emil-mobile-native.md): making a web app feel native on a phone.
 - [emil-break-ui](references/source-methods/emil-break-ui.md): breaking a component with worst-case data, with the failure-signature table and catalogue.
+- [emil-fix-layout-shift](references/source-methods/emil-fix-layout-shift.md): the full layout-shift cause catalogue with CSS.
 - [vercel-design-guidelines](references/source-methods/vercel-design-guidelines.md)
