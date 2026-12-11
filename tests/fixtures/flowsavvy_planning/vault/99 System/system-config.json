@@ -1,0 +1,9 @@
+{
+  "planning_workflow": {
+    "task_authority": "FlowSavvy",
+    "registry": "99 System/registry.md",
+    "review_state": "99 System/Planning/review-state.json",
+    "weekly_note_root": "Reviews/Weekly",
+    "timezone": "Europe/London"
+  }
+}

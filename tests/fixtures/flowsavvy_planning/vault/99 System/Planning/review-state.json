@@ -1,0 +1,45 @@
+{
+  "version": 0,
+  "note": "fixture seed",
+  "seeded": "2026-12-06",
+  "inbox": {
+    "9021": {
+      "entered": "2026-12-10",
+      "level": "asap"
+    },
+    "9022": {
+      "entered": "2026-09-01",
+      "level": "high"
+    },
+    "9024": {
+      "entered": "2026-12-10",
+      "level": "normal"
+    },
+    "9025": {
+      "entered": "2026-12-10",
+      "level": "normal"
+    }
+  },
+  "active": {
+    "9011": {
+      "level": "normal",
+      "rollovers": 0
+    },
+    "9012": {
+      "level": "normal",
+      "rollovers": 1
+    },
+    "9013": {
+      "level": "low",
+      "rollovers": 0
+    },
+    "9014": {
+      "level": "normal",
+      "rollovers": 0
+    }
+  },
+  "repeatLevels": {
+    "9001": "normal",
+    "9003": "normal"
+  }
+}

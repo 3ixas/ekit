@@ -25,5 +25,11 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-26"
+  "reviewed": "2026-12-11",
+  "owned_changes": {
+    "date": "2026-12-11",
+    "method": "Independently written from API behaviour observed on Elias's account during the December 2026 FlowSavvy migration and FlowSavvy's public API reference; no external text copied.",
+    "changes": "Adds the known API traps to the live-operation contract: series reads by ID, whole-object PUT, hours not following an API move, auto-ignore defaulting on for new repeats, list deletion removing its tasks, the first API-created list becoming the default, the items rate limit and dated Inbox tasks raising no warning.",
+    "maintained_contract": "skills/knowledge-and-productivity/flowsavvy/references/live-operation-contract.md"
+  }
 }

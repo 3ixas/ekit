@@ -4,7 +4,7 @@ One conversational workflow with four entry points. The purpose is choosing, sta
 
 ## Resolve context once
 
-1. Read the live vault instructions and configuration. Resolve the goal authority and any active planning pages, the operating manual, standing practices, weekly-plan root, review guide and timezone from those files. Follow links; never bake personal goals, service IDs or vault paths into this skill. A missing planning note is missing context, not permission to reconstruct old goals from memory.
+1. Read the live vault instructions and configuration. Resolve the goal authority and any active planning pages, the operating manual, standing practices, weekly-note root, review guide and timezone from those files. Follow links; never bake personal goals, service IDs or vault paths into this skill. A missing planning note is missing context, not permission to reconstruct old goals from memory.
 2. Read only the context needed for the requested level. Start with current focus and the manual; retrieve project detail only when it changes a decision. Use the latest relevant confirmed review for continuity. Ask one focused question only when an unresolved choice materially changes the plan.
 3. Resolve the task library, scheduler and fixed-commitment provider separately. During migration, a prepared task library is not proof of scheduler cutover. Follow the explicit transition record for permitted reads/writes; do not silently choose a provider or resume an old scheduler because a generic instruction still names it. If records conflict without an explicit transition, state the conflict and resolve it before provider writes. An unavailable connector does not invalidate a reflection, but prevents claims about unseen tasks or availability.
 4. Read the relevant task selection, actual deadlines and fixed commitments through available supported tools. Discover IDs, labels, fields and pagination live. Bound the period and retrieve the minimum required metadata; do not send employer details to a personal service. Calendar blocks are intentions, not proof of execution. Missing completion history stays unknown.
@@ -25,7 +25,7 @@ Produce a short changed/unchanged decision and its consequence for the week. Rec
 
 ## Operational planning
 
-The dedicated `planning` skill owns daily and weekly Todoist review, task reconciliation, stale-item tracking and time-block proposals. When supporting it, supply the live Obsidian direction, current focus, standing defaults and relevant weekly note. Do not run a competing shortlist-only planning workflow.
+The dedicated `planning` skill owns the FlowSavvy review: the Sunday review, plan tomorrow, Inbox and priority checks, and the weekly proposal. When supporting it, supply the live Obsidian direction, current focus, standing defaults and relevant weekly note. Do not run a competing shortlist-only planning workflow.
 
 ## Review, adjust and save
 
