@@ -80,7 +80,7 @@ Skills name roles; this table names the models. In T3, select one with `modelSel
 
 ### Codex delegations
 
-These jobs are provider assignments, not roles. Astra reviews only hard reviews and as the Reviewer's fallback, when Neon is capped, unavailable or contributed to the slice. Always set the model and `reasoningEffort` explicitly in T3 (`target` on `delegate_task`) so Codex does not fall back to its default `low`.
+These jobs are provider assignments, not roles. Astra's review work is set by the review independence rule above. Always set the model and `reasoningEffort` explicitly in T3 (`target` on `delegate_task`) so Codex does not fall back to its default `low`.
 
 | Job | Model | Effort |
 |---|---|---|
