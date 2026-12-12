@@ -23,8 +23,8 @@
   "added": "2026-10-27",
   "reviewed": "2026-12-11",
   "owned_changes": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "method": "Independently written from Elias's approved FlowSavvy planning design (Sunday review step, priority, Inbox, budget and repeat rules) and FlowSavvy's public API reference; no external text copied.",
-    "changes": "Replaces the Todoist task half with FlowSavvy: a Sunday review (read, report, Things rollover, judgement calls, one proposal within the vault's planned hours, overflow options, apply once, record) and a plan-tomorrow check-and-adjust. Personal numbers, lists and rules are read from the vault registry. Replaces planning_state.py with flowsavvy_planning.py: paginated and paced reads, whole-object updates with read-back, series edits from the list read, promotion that sets list, hours and priority together, a guard against repeating series in the Inbox, a read-only dry run, and locked, atomic, validated review state that migrates the version 0 seed. Goals in Things and things_snapshot.py are unchanged."
+    "changes": "Replaces the Todoist task half with FlowSavvy: a Sunday review (read, report, Things rollover, judgement calls, one proposal within the vault's planned hours, overflow options, apply once, record) and a plan-tomorrow check-and-adjust. Personal numbers, lists and rules are read from the vault registry. Replaces planning_state.py with flowsavvy_planning.py: paginated and paced reads, whole-object updates with read-back, series edits from the list read, promotion that sets list, hours and priority together, a guard against repeating series in the Inbox, a read-only dry run, and locked, atomic, validated review state that migrates the version 0 seed. Goals in Things and things_snapshot.py are unchanged. Hardened on 2026-12-12: redirects are refused so the key never leaves the API host, response rows and version 0 buckets are type-checked, read-backs must be the same task, and the Inbox guard also checks a repeat rule being written."
   }
 }

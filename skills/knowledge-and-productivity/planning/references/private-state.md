@@ -35,6 +35,7 @@ Read at run time from the macOS Keychain item `flowsavvy-api-key`; on a host whe
 - `PUT /api/tasks/{id}` replaces the whole task. The helper reads the task, changes only the named fields, strips read-only fields, sends everything else back, then reads it back and compares every field.
 - A series is edited from its row in the list read (the row whose `id` is the series and whose `parentItemId` is null), never from `GET /api/items/{id}`, which can return an edited occurrence. The write uses `scope=thisAndFutureOccurrences` with the series' own first occurrence date: the due date for an auto-scheduled series, the start date for a fixed-time one.
 - An API move changes only the list; promotion sets the hours explicitly.
+- The helper refuses every redirect, so the key is never sent to another address, and stops on any response whose rows are not an array of objects (`null` counts as none). A read-back must be the same task, and a repeating task, or one the write would make repeat, never goes to the Inbox.
 
 ## The state file
 
