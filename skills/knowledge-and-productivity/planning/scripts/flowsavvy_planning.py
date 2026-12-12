@@ -229,7 +229,8 @@ def urllib_transport(method: str, url: str, headers: dict[str, str], body: bytes
         with _OPENER.open(request, timeout=30) as response:
             return response.status, dict(response.headers), response.read()
     except urllib.error.HTTPError as exc:
-        return exc.code, dict(exc.headers or {}), exc.read()
+        with exc:
+            return exc.code, dict(exc.headers or {}), exc.read()
 
 
 def _rows(page: Any, key: str, what: str) -> list[dict[str, Any]]:
@@ -382,8 +383,13 @@ def _guard_inbox(row: dict[str, Any], body: dict[str, Any]) -> None:
         raise PlanningError(f"refused: task {row.get('id')} repeats, and repeating series are never parked in the Inbox")
 
 
+def _same_id(row: Any, item_id: Any) -> bool:
+    """True when a row carries this ID. A missing or null ID never matches, even a requested ID of "None"."""
+    return isinstance(row, dict) and row.get("id") is not None and item_id is not None and str(row["id"]) == str(item_id)
+
+
 def _compare(before_body: dict[str, Any], after: dict[str, Any], item_id: str) -> None:
-    if not isinstance(after, dict) or str(after.get("id")) != str(item_id) or after.get("itemType", "task") != "task":
+    if not _same_id(after, item_id) or after.get("itemType", "task") != "task":
         raise PlanningError(f"the write to {item_id} was applied, but its read-back is not that task; stop and report")
     after_body = {k: v for k, v in after.items() if k not in READ_ONLY}
     keys = set(before_body) | set(after_body)
@@ -396,7 +402,7 @@ def _compare(before_body: dict[str, Any], after: dict[str, Any], item_id: str) -
 def update_task(client: Client, item_id: str, changes: dict[str, Any]) -> dict[str, Any]:
     """Whole-object update of a non-repeating task: read, change named fields, send all, read back."""
     current = client.item(item_id)
-    if str(current.get("id")) != str(item_id):
+    if not _same_id(current, item_id):
         raise PlanningError(f"GET /api/items/{item_id} returned a different item; refusing to write")
     if current.get("itemType", "task") != "task":
         raise PlanningError(f"{item_id} is not a task")
@@ -411,7 +417,7 @@ def update_task(client: Client, item_id: str, changes: dict[str, Any]) -> dict[s
 
 
 def series_row(rows: Iterable[dict[str, Any]], series_id: str) -> dict[str, Any]:
-    matches = [r for r in rows if str(r.get("id")) == str(series_id) and r.get("parentItemId") is None]
+    matches = [r for r in rows if _same_id(r, series_id) and r.get("parentItemId") is None]
     if len(matches) != 1 or not matches[0].get("recurrenceRule"):
         raise PlanningError(f"series {series_id} not found as a repeating row (parentItemId null) in the list read")
     return matches[0]

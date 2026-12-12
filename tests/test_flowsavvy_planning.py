@@ -188,7 +188,9 @@ class ReadTests(unittest.TestCase):
             def close(self):
                 pass
 
-        with mock.patch.object(http.client, "HTTPSConnection", FakeConnection):
+        # proxy_bypass keeps a configured HTTPS_PROXY from routing the request through a tunnel.
+        with mock.patch.object(http.client, "HTTPSConnection", FakeConnection), \
+                mock.patch.object(urllib.request, "proxy_bypass", lambda _host: True):
             with self.assertRaisesRegex(fp.PlanningError, "redirect"):
                 fp.Client(KEY, base_url="https://api.example").lists()
         self.assertEqual([host for host, *_ in sent], ["api.example"])
@@ -242,6 +244,11 @@ class WriteTests(unittest.TestCase):
         for item_type in (None, "event"):
             with self.assertRaisesRegex(fp.PlanningError, "read-back is not that task"):
                 fp._compare(body, {**body, "id": "9012", "itemType": item_type}, "9012")
+        for missing in ({}, {"id": None}):
+            with self.assertRaisesRegex(fp.PlanningError, "read-back is not that task"):
+                fp._compare(body, {**body, **missing}, "None")
+        with self.assertRaisesRegex(fp.PlanningError, "not found as a repeating row"):
+            fp.series_row([{"recurrenceRule": "FREQ=DAILY", "parentItemId": None}], "None")
 
     def test_update_refuses_series_unknown_fields_and_bad_levels(self):
         api = FakeApi()
