@@ -213,13 +213,35 @@ def read_api_key(runner: Callable[..., Any] = subprocess.run, environ: dict[str,
 
 # --------------------------------------------------------------------------- transport and client
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse every redirect: urllib would otherwise resend the Authorization header to the new origin."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: D102
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
 def urllib_transport(method: str, url: str, headers: dict[str, str], body: bytes | None) -> tuple[int, dict[str, str], bytes]:
     request = urllib.request.Request(url, data=body, method=method, headers=headers)
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with _OPENER.open(request, timeout=30) as response:
             return response.status, dict(response.headers), response.read()
     except urllib.error.HTTPError as exc:
         return exc.code, dict(exc.headers or {}), exc.read()
+
+
+def _rows(page: Any, key: str, what: str) -> list[dict[str, Any]]:
+    """A response's row array. The API allows null for none; anything else that is not an array of objects stops."""
+    if not isinstance(page, dict):
+        raise PlanningError(f"{what} returned an unexpected shape")
+    value = page.get(key)
+    if value is None:
+        return []
+    if not isinstance(value, list) or not all(isinstance(row, dict) for row in value):
+        raise PlanningError(f"{what} returned an unexpected shape")
+    return value
 
 
 class Client:
@@ -266,6 +288,9 @@ class Client:
                 continue
             if status == 429:
                 raise PlanningError(f"{method} {path}: still rate limited after {MAX_RETRIES} retries")
+            if 300 <= status < 400:
+                raise PlanningError(f"{method} {path} was redirected (HTTP {status}); redirects are refused so the key "
+                                    f"is never sent elsewhere")
             if not 200 <= status < 300:
                 raise PlanningError(f"{method} {path} failed with HTTP {status}")
             if not raw:
@@ -284,9 +309,7 @@ class Client:
         seen: set[str] = set()
         while True:
             page = self.request("GET", "/api/items", {**filters, "limit": PAGE_LIMIT, "pageToken": token})
-            if not isinstance(page, dict) or not isinstance(page.get("items") or [], list):
-                raise PlanningError("GET /api/items returned an unexpected shape")
-            rows.extend(page.get("items") or [])
+            rows.extend(_rows(page, "items", "GET /api/items"))
             token = page.get("nextPageToken")
             if not token:
                 return rows
@@ -314,9 +337,7 @@ class Client:
         while cursor <= end:
             stop = min(end, cursor + dt.timedelta(days=30))
             value = self.request("GET", "/api/schedule", {"startDate": cursor.isoformat(), "endDate": stop.isoformat()})
-            if not isinstance(value, dict) or not isinstance(value.get("scheduleItems") or [], list):
-                raise PlanningError("GET /api/schedule returned an unexpected shape")
-            entries.extend(value.get("scheduleItems") or [])
+            entries.extend(_rows(value, "scheduleItems", "GET /api/schedule"))
             cursor = stop + dt.timedelta(days=1)
         return entries
 
@@ -354,11 +375,13 @@ def _body(current: dict[str, Any], changes: dict[str, Any]) -> dict[str, Any]:
 
 
 def _guard_inbox(row: dict[str, Any], body: dict[str, Any]) -> None:
-    if body.get("listId") == INBOX and row.get("recurrenceRule"):
+    if body.get("listId") == INBOX and (body.get("recurrenceRule") or row.get("recurrenceRule")):
         raise PlanningError(f"refused: task {row.get('id')} repeats, and repeating series are never parked in the Inbox")
 
 
 def _compare(before_body: dict[str, Any], after: dict[str, Any], item_id: str) -> None:
+    if not isinstance(after, dict) or str(after.get("id")) != str(item_id) or after.get("itemType") not in (None, "task"):
+        raise PlanningError(f"the write to {item_id} was applied, but its read-back is not that task; stop and report")
     after_body = {k: v for k, v in after.items() if k not in READ_ONLY}
     keys = set(before_body) | set(after_body)
     differences = sorted(k for k in keys if before_body.get(k) != after_body.get(k))
@@ -509,18 +532,21 @@ def empty_state() -> dict[str, Any]:
 def migrate_v0(value: dict[str, Any]) -> dict[str, Any]:
     if set(value) - {"version", "note", "seeded", "inbox", "active", "repeatLevels"}:
         raise PlanningError("version 0 state has unexpected keys; refusing to migrate")
+    for bucket in ("inbox", "active", "repeatLevels"):
+        if bucket in value and not isinstance(value[bucket], dict):
+            raise PlanningError(f"version 0 {bucket} is not an object; refusing to migrate")
     state = empty_state()
-    for task_id, entry in (value.get("inbox") or {}).items():
+    for task_id, entry in value.get("inbox", {}).items():
         if not isinstance(entry, dict):
             raise PlanningError("version 0 Inbox entry is malformed")
         state["inbox"][task_id] = {"entered": entry.get("entered"), "level": entry.get("level"), "home": entry.get("home")}
-    for task_id, entry in (value.get("active") or {}).items():
+    for task_id, entry in value.get("active", {}).items():
         if not isinstance(entry, dict):
             raise PlanningError("version 0 active entry is malformed")
         state["active"][task_id] = {"level": entry.get("level"), "rollovers": entry.get("rollovers", 0),
                                     "since": value.get("seeded")}
     levels = {task_id: entry["level"] for task_id, entry in state["active"].items()}
-    levels.update(value.get("repeatLevels") or {})
+    levels.update(value.get("repeatLevels", {}))
     state["last_review"] = {"date": value.get("seeded"), "levels": levels}
     return validate_state(state)
 

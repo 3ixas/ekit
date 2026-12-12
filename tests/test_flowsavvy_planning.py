@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 import urllib.parse
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
@@ -132,6 +133,29 @@ class ReadTests(unittest.TestCase):
                          [("2026-01-01", "2026-01-31"), ("2026-02-01", "2026-03-03"), ("2026-03-04", "2026-03-05")])
 
 
+    def test_null_rows_mean_none_but_a_wrong_shape_stops(self):
+        api = FakeApi(pages={"": {"items": None}})
+        self.assertEqual(client_for(api).items(), [])
+        for bad in ({"items": {}}, {"items": {"id": "1"}}, {"items": ["1"]}, []):
+            with self.assertRaisesRegex(fp.PlanningError, "unexpected shape"):
+                client_for(FakeApi(pages={"": bad})).items()
+
+        def transport(body):
+            return lambda method, url, headers, payload: (200, {}, json.dumps(body).encode())
+        day = dt.date(2026, 1, 1)
+        self.assertEqual(fp.Client(KEY, transport=transport({"scheduleItems": None})).schedule(day, day), [])
+        with self.assertRaisesRegex(fp.PlanningError, "unexpected shape"):
+            fp.Client(KEY, transport=transport({"scheduleItems": {}})).schedule(day, day)
+
+    def test_a_redirect_is_refused_and_never_followed(self):
+        api = FakeApi(statuses=[(302, {"Location": "https://elsewhere.example/"})])
+        with self.assertRaisesRegex(fp.PlanningError, "redirect"):
+            client_for(api).lists()
+        self.assertEqual(len(api.calls), 1)
+        request = urllib.request.Request("https://api.example/api/lists", headers={"Authorization": "Bearer x"})
+        self.assertIsNone(fp._NoRedirect().redirect_request(request, None, 302, "Found", {}, "https://elsewhere.example/"))
+
+
 class WriteTests(unittest.TestCase):
     def test_update_sends_the_whole_task_without_read_only_fields_and_reads_back(self):
         api = FakeApi()
@@ -151,6 +175,20 @@ class WriteTests(unittest.TestCase):
         api.mutate_on_put = lambda stored: stored.update(schedulingHoursId="h2")
         with self.assertRaisesRegex(fp.PlanningError, "write to 9012 was applied, but its read-back differs .*schedulingHoursId"):
             fp.update_task(client_for(api), "9012", {"priority": "high"})
+
+    def test_a_read_back_of_another_item_stops(self):
+        api = FakeApi()
+        other = copy.deepcopy(api.rows["9013"])
+        reads = []
+
+        def transport(method, url, headers, body):
+            if method == "GET" and urllib.parse.urlparse(url).path == "/api/items/9012":
+                reads.append(url)
+                if len(reads) == 2:
+                    return 200, {}, json.dumps(other).encode()
+            return api(method, url, headers, body)
+        with self.assertRaisesRegex(fp.PlanningError, "read-back is not that task"):
+            fp.update_task(fp.Client(KEY, transport=transport), "9012", {"priority": "high"})
 
     def test_update_refuses_series_unknown_fields_and_bad_levels(self):
         api = FakeApi()
@@ -217,6 +255,8 @@ class WriteTests(unittest.TestCase):
             fp.series_edit(client_for(api), "9001", {"listId": "inbox"})
         with self.assertRaisesRegex(fp.PlanningError, "never parked in the Inbox"):
             fp._guard_inbox(api.rows["9003"], {"listId": "inbox"})
+        with self.assertRaisesRegex(fp.PlanningError, "never parked in the Inbox"):
+            fp.update_task(client_for(api), "9012", {"listId": "inbox", "recurrenceRule": "FREQ=WEEKLY"})
         self.assertEqual(api.puts, [])
 
     def test_operations_stop_at_the_first_failure(self):
@@ -345,6 +385,14 @@ class StateTests(unittest.TestCase):
         self.assertEqual(state["active"], saved["active"])
         self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)
         self.assertEqual(Path(str(self.path) + ".lock").stat().st_mode & 0o777, 0o600)
+
+    def test_version_0_with_a_malformed_bucket_is_refused(self):
+        seed = json.loads(self.path.read_text())
+        for bucket in ("inbox", "active", "repeatLevels"):
+            for bad in ([], None, "x"):
+                broken = {**seed, bucket: bad}
+                with self.assertRaisesRegex(fp.PlanningError, f"version 0 {bucket} is not an object"):
+                    fp.migrate_v0(broken)
 
     def test_malformed_state_is_never_overwritten(self):
         for bad in ('{"version": 1, "inbox": {}}', "not json", '{"version": 0, "inbox": {}, "titles": []}'):
