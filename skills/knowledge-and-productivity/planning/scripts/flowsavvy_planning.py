@@ -250,6 +250,9 @@ class Client:
     def __init__(self, key: str, transport: Callable[..., tuple[int, dict[str, str], bytes]] = urllib_transport,
                  sleep: Callable[[float], None] = time.sleep, clock: Callable[[], float] = time.monotonic,
                  base_url: str = BASE_URL):
+        if not isinstance(key, str) or not key or any(not 0x21 <= ord(c) <= 0x7E for c in key):
+            # http.client would otherwise raise an error that quotes the whole Authorization header.
+            raise PlanningError("the FlowSavvy API key is empty or holds spaces or control characters; check the stored key")
         self._key = key
         self._transport = transport
         self._sleep = sleep
@@ -380,7 +383,7 @@ def _guard_inbox(row: dict[str, Any], body: dict[str, Any]) -> None:
 
 
 def _compare(before_body: dict[str, Any], after: dict[str, Any], item_id: str) -> None:
-    if not isinstance(after, dict) or str(after.get("id")) != str(item_id) or after.get("itemType") not in (None, "task"):
+    if not isinstance(after, dict) or str(after.get("id")) != str(item_id) or after.get("itemType", "task") != "task":
         raise PlanningError(f"the write to {item_id} was applied, but its read-back is not that task; stop and report")
     after_body = {k: v for k, v in after.items() if k not in READ_ONLY}
     keys = set(before_body) | set(after_body)
@@ -395,7 +398,7 @@ def update_task(client: Client, item_id: str, changes: dict[str, Any]) -> dict[s
     current = client.item(item_id)
     if str(current.get("id")) != str(item_id):
         raise PlanningError(f"GET /api/items/{item_id} returned a different item; refusing to write")
-    if current.get("itemType") not in (None, "task"):
+    if current.get("itemType", "task") != "task":
         raise PlanningError(f"{item_id} is not a task")
     if current.get("recurrenceRule") or is_occurrence(current):
         raise PlanningError(f"{item_id} repeats; use a series edit built from the list read")

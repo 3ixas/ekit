@@ -1,5 +1,7 @@
 """Offline behaviour checks for the planning skill's FlowSavvy helper. No test touches the network."""
 import copy
+import http.client
+import io
 import datetime as dt
 import importlib.util
 import json
@@ -9,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -152,8 +155,50 @@ class ReadTests(unittest.TestCase):
         with self.assertRaisesRegex(fp.PlanningError, "redirect"):
             client_for(api).lists()
         self.assertEqual(len(api.calls), 1)
-        request = urllib.request.Request("https://api.example/api/lists", headers={"Authorization": "Bearer x"})
-        self.assertIsNone(fp._NoRedirect().redirect_request(request, None, 302, "Found", {}, "https://elsewhere.example/"))
+
+    def test_the_real_transport_never_sends_the_key_to_a_redirect_target(self):
+        """Drives urllib_transport through the production opener over a fake connection (no network)."""
+        sent = []
+
+        class FakeSocket:
+            def __init__(self, raw):
+                self.raw = raw
+
+            def makefile(self, mode):
+                return io.BytesIO(self.raw)
+
+        class FakeConnection:
+            def __init__(self, host, timeout=None, **_kwargs):
+                self.host, self.sock = host, None
+
+            def set_debuglevel(self, _level):
+                pass
+
+            def request(self, method, url, body=None, headers=None, **_kwargs):
+                sent.append((self.host, method, url, dict(headers or {})))
+
+            def getresponse(self):
+                raw = (b"HTTP/1.1 302 Found\r\nLocation: https://elsewhere.example/steal\r\n"
+                       b"Content-Length: 0\r\n\r\n") if self.host == "api.example" else (
+                       b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 2\r\n\r\n{}")
+                response = http.client.HTTPResponse(FakeSocket(raw), method="GET")
+                response.begin()
+                return response
+
+            def close(self):
+                pass
+
+        with mock.patch.object(http.client, "HTTPSConnection", FakeConnection):
+            with self.assertRaisesRegex(fp.PlanningError, "redirect"):
+                fp.Client(KEY, base_url="https://api.example").lists()
+        self.assertEqual([host for host, *_ in sent], ["api.example"])
+        self.assertFalse(any(KEY in str(headers) for host, _m, _u, headers in sent if host != "api.example"))
+
+    def test_a_key_a_header_cannot_carry_is_refused_without_echoing_it(self):
+        for bad in ("", "sk-test\nInjected: 1", "sk test", "sk-\x00"):
+            with self.assertRaises(fp.PlanningError) as caught:
+                fp.Client(bad, transport=FakeApi())
+            self.assertNotIn("sk", str(caught.exception).replace("check the stored key", ""))
 
 
 class WriteTests(unittest.TestCase):
@@ -189,6 +234,14 @@ class WriteTests(unittest.TestCase):
             return api(method, url, headers, body)
         with self.assertRaisesRegex(fp.PlanningError, "read-back is not that task"):
             fp.update_task(fp.Client(KEY, transport=transport), "9012", {"priority": "high"})
+
+    def test_a_read_back_must_be_a_task(self):
+        body = {"priority": "high"}
+        fp._compare(body, {**body, "id": "9012"}, "9012")
+        fp._compare(body, {**body, "id": "9012", "itemType": "task"}, "9012")
+        for item_type in (None, "event"):
+            with self.assertRaisesRegex(fp.PlanningError, "read-back is not that task"):
+                fp._compare(body, {**body, "id": "9012", "itemType": item_type}, "9012")
 
     def test_update_refuses_series_unknown_fields_and_bad_levels(self):
         api = FakeApi()
