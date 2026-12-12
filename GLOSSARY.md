@@ -50,7 +50,7 @@ _Avoid_: Senior Engineer, Workhorse (retired role names), Opus or Neon (when mea
 
 **Reviewer**:
 The role that reviews every implemented slice, including hard reviews, in a fresh context and preferably from a model that did not contribute to it. It never implements or designs. The role table names the model that fills it.
-_Avoid_: Neon, Sol or Opus (when meaning the role), Codex reviewer
+_Avoid_: Neon, Astra or Opus (when meaning the role), Codex reviewer
 
 **Principal**:
 The role the Lead brings in for a decision or diagnosis it cannot settle alone: Wayfinder-scale framing, a failure the Lead reproduces but cannot isolate, or conflicting evidence blocking a consequential decision. It returns the decision, evidence and a verification plan, and never takes over implementation, review or orchestration. The role table names the model that fills it.
