@@ -244,9 +244,10 @@ class WriteTests(unittest.TestCase):
         for item_type in (None, "event"):
             with self.assertRaisesRegex(fp.PlanningError, "read-back is not that task"):
                 fp._compare(body, {**body, "id": "9012", "itemType": item_type}, "9012")
-        for missing in ({}, {"id": None}):
+        for missing, requested in (({}, "None"), ({"id": None}, "None"), ({"id": True}, "True"),
+                                   ({"id": 9012}, "9012"), ({"id": ""}, "")):
             with self.assertRaisesRegex(fp.PlanningError, "read-back is not that task"):
-                fp._compare(body, {**body, **missing}, "None")
+                fp._compare(body, {**body, **missing}, requested)
         with self.assertRaisesRegex(fp.PlanningError, "not found as a repeating row"):
             fp.series_row([{"recurrenceRule": "FREQ=DAILY", "parentItemId": None}], "None")
 

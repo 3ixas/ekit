@@ -384,8 +384,9 @@ def _guard_inbox(row: dict[str, Any], body: dict[str, Any]) -> None:
 
 
 def _same_id(row: Any, item_id: Any) -> bool:
-    """True when a row carries this ID. A missing or null ID never matches, even a requested ID of "None"."""
-    return isinstance(row, dict) and row.get("id") is not None and item_id is not None and str(row["id"]) == str(item_id)
+    """True when a row carries this ID. The API types IDs as strings; anything else, empty or null never matches."""
+    return (isinstance(row, dict) and isinstance(row.get("id"), str) and isinstance(item_id, str)
+            and row["id"] != "" and row["id"] == item_id)
 
 
 def _compare(before_body: dict[str, Any], after: dict[str, Any], item_id: str) -> None:
