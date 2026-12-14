@@ -7,10 +7,12 @@ Fixed text, so that a Hub, a cleared Hub and Elias can all recognize each messag
 Appended after Elias's brief and the evidence links:
 
 ```
-Your Hub is <Hub thread id> (<Project> · Hub). You have a Hub, so follow the shared decision-request rule: do not ask Elias yourself. Send the Hub a decision request in the shape below and stop, restating it whole as your last message. Tell the Hub when your effort finishes or fails, not routine progress. Settle yourself after the Hub replies "Reported to Elias."
+Your Hub is <Hub thread id> (<Project> · Hub). You have a Hub, so follow the shared decision-request rule: do not ask Elias yourself. Send the Hub a decision request in the shape below and stop, restating it whole as your last message. Stay in this thread for the whole effort: do not relay the ticket to a launched thread or launch an escalation or quota thread; delegate implementation and review to workers and keep the PR yourself. Tell the Hub when your effort finishes or fails, not routine progress. Settle yourself after the Hub replies "Reported to Elias."
 ```
 
 Follow it with the decision-request shape below. For a grilling or Wayfinder thread, replace the second and third sentences with: "Elias works in this thread directly, so ask him here."
+
+The stay-in-thread sentence is the explicit "stay in this thread" the delivery skills' relay rules honour, so a Hub-launched Lead never relays its ticket away and drops out of the Hub's group and rebuild.
 
 ## Decision request (Lead → Hub)
 
