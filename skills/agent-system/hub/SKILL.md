@@ -23,7 +23,7 @@ When Elias asks this thread to be the project's Hub, or after its conversation w
 
 1. If this thread's title is not `<Project> · Hub`, rename it (his start request authorizes that one rename).
 2. Join the thread group named after the project, or start one with that name. Leads launched from here then land in it with no grouping call.
-3. Rebuild as [rebuild](references/rebuild.md) describes, and give Elias a short status: running Leads, open asks raised again, failed or stopped Leads.
+3. Rebuild as [rebuild](references/rebuild.md) describes. A replacement Hub also moves its Leads over with the Hub change there; his start request authorizes that message. Give Elias a short status: running Leads, Leads moved here, open asks raised again, failed or stopped Leads.
 
 Elias pins the Hub himself.
 

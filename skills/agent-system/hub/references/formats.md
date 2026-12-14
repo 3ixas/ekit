@@ -55,6 +55,15 @@ Reported to Elias.
 Hub: <Hub thread id>
 ```
 
+## Hub change (replacement Hub → Lead)
+
+Sent only by a replacement Hub during its rebuild, to a running, idle or waiting Lead that still reports to the old Hub:
+
+```
+Hub change: your Hub is now <Hub thread id> (<Project> · Hub). Send decision requests and reports here. If you are mid-task, note it and carry on. If you are waiting on a decision request, reply with that decision request alone, unchanged, as your whole reply. Otherwise reply only "Noted."
+Hub: <Hub thread id>
+```
+
 ## Card (Hub → Elias)
 
 One structured question per decision:
@@ -66,4 +75,4 @@ One structured question per decision:
 
 ## Which Hub a Lead reports to
 
-A Lead's Hub is the thread named in its launch brief, updated to the `Hub:` line of any later answer or confirmation. A replacement Hub therefore takes over a Lead the first time it relays to it, with no handoff.
+A Lead's Hub is the thread named in its launch brief, updated to the `Hub:` line of any later answer, confirmation or Hub change. A replacement Hub takes over its Leads with the Hub change during its rebuild, with no handoff from the old Hub.
