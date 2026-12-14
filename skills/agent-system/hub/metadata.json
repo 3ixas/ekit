@@ -1,0 +1,17 @@
+{
+  "id": "hub",
+  "group": "agent-system",
+  "origin": "original",
+  "invocation": [
+    "automatic"
+  ],
+  "role": "lead",
+  "authority_stop": "Launches and messages its own Leads, asks Elias and relays his answers word for word, appends to the Air-weeks log on his word, and adopts, settles or regroups a named thread only on his word; never implements, reviews, merges, answers a decision for him or creates Hubs.",
+  "sources": [],
+  "dependencies": {
+    "skills": [],
+    "tools": []
+  },
+  "added": "2026-12-14",
+  "reviewed": "2026-12-14"
+}
