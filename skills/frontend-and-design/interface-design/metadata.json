@@ -331,6 +331,15 @@
       "license": "published-works-reference",
       "use": "informed-by",
       "changes": "Reviewed 2026-12-11. Its primitive and semantic token layers, with a companion post on enforcing a design system through checks (status/2123467231510057157), informed the role-named tokens and enforced-checks clause in design-contract.md. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest."
+    },
+    {
+      "repository": "https://arxiv.org",
+      "ref": "reviewed-2026-12-14",
+      "path": "abs/2604.05839",
+      "digest": "version:reviewed-2026-12-14",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-14 (HTML version at https://arxiv.org/html/2604.05839). Its finding that a vision critic reviewing the rendered page, followed by code revision, raised quality by up to 17.8% over three rounds on 600 WebDev Arena prompts, with most of the gain in rounds one to three, informed the three-round render-critique loop in design-surfaces.md. Independently written; no paper text, figures or code copied. The arXiv identifier names the paper, not an immutable content digest."
     }
   ],
   "dependencies": {

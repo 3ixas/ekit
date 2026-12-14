@@ -1552,6 +1552,18 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/frontend-and-design/interface-design",
+      "repository": "https://arxiv.org",
+      "ref": "reviewed-2026-12-14",
+      "path": "abs/2604.05839",
+      "digest": "version:reviewed-2026-12-14",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-14 (HTML version at https://arxiv.org/html/2604.05839). Its finding that a vision critic reviewing the rendered page, followed by code revision, raised quality by up to 17.8% over three rounds on 600 WebDev Arena prompts, with most of the gain in rounds one to three, informed the three-round render-critique loop in design-surfaces.md. Independently written; no paper text, figures or code copied. The arXiv identifier names the paper, not an immutable content digest.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/frontend-and-design/libraries-dev",
       "repository": "https://github.com/Jakubantalik/Libraries.dev",
       "ref": "f20116327f4e3b28d0fb70b04437dfd092bf88fe",
