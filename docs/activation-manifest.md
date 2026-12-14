@@ -4,7 +4,7 @@
 
 This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity and harness migration. Only the **active** collection is projected into `~/.agents/skills`. Candidate and paused bundles remain source-owned but unavailable to normal routing.
 
-- Active: **93** skills
+- Active: **94** skills
 - Candidates: **1** skill
 - Paused: **2** skills
 
@@ -131,6 +131,7 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 |---|---|---|
 | `grilling` | automatic | imported |
 | `handoff` | automatic | adapted |
+| `hub` | automatic | original |
 | `pickup` | automatic | synthesized |
 | `retro` | automatic | adapted |
 | `skill-authoring` | automatic | synthesized |

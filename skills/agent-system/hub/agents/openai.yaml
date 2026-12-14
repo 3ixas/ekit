@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hub"
+  short_description: "Run a project's Hub: launch Leads and relay Elias's decisions"
+  default_prompt: "Use $hub to act as this project's Hub."

@@ -1,7 +1,7 @@
 # EKit Skill Catalogue
 
-Generated: 2026-12-12 (the latest added or reviewed date among active skills; as fresh as the last EKit sync).
-Active skills: 93
+Generated: 2026-12-14 (the latest added or reviewed date among active skills; as fresh as the last EKit sync).
+Active skills: 94
 
 ## Active skills
 
@@ -129,6 +129,7 @@ Active skills: 93
 |---|---|---|---|---|---|---|---|
 | `grilling` | automatic | lead | 2026-10-27 | 2026-12-05 | Explore a plan, decision, or idea through exhaustive shared questioning until consequential choices are settled. Use when Elias requests Grilling or wants to stress-test their thinking; discussing the workflow or quoting its name is not an invocation. | none | No external side effects |
 | `handoff` | automatic | either | 2026-10-27 | 2026-12-03 | Compact the current conversation into a handoff document for another agent to pick up. | none | No external side effects |
+| `hub` | automatic | lead | 2026-12-14 | 2026-12-14 | Use in a project's Hub thread (titled `<Project> · Hub`): when Elias starts, restarts or clears the Hub, or a decision request, Lead report or brief addressed to the Hub arrives. Not for a Lead, worker or ordinary thread, and not to answer a decision request on Elias's behalf. | none | Launches and messages its own Leads, asks Elias and relays his answers word for word, appends to the Air-weeks log on his word, and adopts, settles or regroups a named thread only on his word; never implements, reviews, merges, answers a decision for him or creates Hubs. |
 | `learn` | explicit | either | 2026-10-27 | 2026-12-05 | Use when Elias requests Learn or a sustained multi-capability learning journey with tracks, learner records, and route reviews. Do not select for a brief explanation or a standalone lesson. | `grilling`, `research`, `teach`, `verify` | No external side effects |
 | `pickup` | automatic | either | 2026-10-27 | 2026-12-04 | Resume or take over handed-off work, a PR, branch or agent chat by checking intent, current source state, contributor credit and authorized continuation. | `modernize`, `verify` | No external side effects |
 | `retro` | automatic | either | 2026-10-27 | 2026-12-02 | Review one or more sessions for environment, workflow, EKit skill and shared-instruction improvements, and reusable user preferences; learn from corrections or prune preference guidance. Use the relevant design, writing or engineering skill to change the work itself, or skill-review for external skill intake. | `obsidian`, `skill-authoring`, `skill-review`, `writing`, `writing-for-agents` | No external side effects |
