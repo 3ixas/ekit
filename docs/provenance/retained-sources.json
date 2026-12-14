@@ -1247,7 +1247,7 @@
       "digest": "git-tree:fe949487069a7a2b201374d3476be14fe9433799",
       "license": "apache-2.0-google-labs",
       "use": "informed-by",
-      "changes": "Added the owned Stitch checkpoint, design-system ordering, confirmation boundary, representative-screen iteration, and project metadata continuity while retaining Elias's DESIGN.md contract.",
+      "changes": "Added the owned Stitch checkpoint, design-system ordering, confirmation boundary, representative-screen iteration, and project metadata continuity while retaining Elias's DESIGN.md contract. Retired 2026-12-14: Stitch was removed from EKit and stitch-loop.md deleted; the record remains for provenance.",
       "notice": "references/licenses/apache-2.0-google-labs.txt",
       "disposition": "reference-only; no copying grant asserted"
     },
@@ -1259,7 +1259,7 @@
       "digest": "git-tree:b98d651fdffcf5ae9b67a9b71b78d24ba5d2f6e",
       "license": "apache-2.0-google-labs",
       "use": "informed-by",
-      "changes": "Added explicit design-space exploration, focused Stitch edits, and resumable visual iteration without adopting the upstream baton or autonomous build loop.",
+      "changes": "Added explicit design-space exploration, focused Stitch edits, and resumable visual iteration without adopting the upstream baton or autonomous build loop. Retired 2026-12-14: Stitch was removed from EKit and stitch-loop.md deleted; the record remains for provenance.",
       "notice": "references/licenses/apache-2.0-google-labs.txt",
       "disposition": "reference-only; no copying grant asserted"
     },

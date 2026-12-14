@@ -32,6 +32,14 @@ _Avoid_: Wildcard, crazy idea
 The record of an options round sequence kept in the phase's durable document: for each round, the options and their axes, the choice, and why the others lost.
 _Avoid_: History, log
 
+**Design surface**:
+Where a design option or prototype is rendered for review: an in-repo HTML file (the default), an inline render of that file, the design mirror, or a canvas on request.
+_Avoid_: Tool, medium, artifact (when meaning the general idea)
+
+**Design mirror**:
+A project's private Claude artifact holding a clean history of approved designs: an index page by date, each entry a copy of the repo HTML at sign-off. The repo file stays the source.
+_Avoid_: Gallery, archive, backup
+
 **Public baseline**:
 The reviewed version of Elias's personal skill collection selected as the starting point of its public history. It excludes the original private development history.
 _Avoid_: Full-history publication, public export (when implying a second maintained collection)

@@ -29,18 +29,17 @@ Translate the agreed qualities into product-specific directions using realistic 
 
 For an unresolved consequential visual decision, show three concrete directions side by side on named axes, with their references and a recommendation. Include a stretch where appropriate. Invite the user to pick, combine or reject them. Reuse the round when it also answers the screen decision. Use `grilling` when exhaustive exploration is warranted or requested.
 
-- Use the cheapest inspectable surface that answers the question, from a sketch to a local prototype. Present local surfaces as live pages. Use T3's `html_render` first when available, then a Claude artifact or a linked HTML file. In T3, choose an artifact for phone review, element comments or sharing.
+- Make and show each direction on the surface [design surfaces](references/design-surfaces.md) selects: by default one self-contained HTML file in the project repo, shown inline by path. It also sets the file location, the design mirror, a canvas on request, and what to do when rendering or the artifact server is unavailable.
 - Search Mobbin for the reachable states the direction must cover (empty, loading, error, permission) and for any new screen or flow decision it raises, unless the recorded references already answer it.
 - For a specific web direction question, consult the relevant [Taste toolkit](references/taste-toolkit.md) branch. Run a draw when it would broaden the decision. Consult `motion` when movement matters.
-- If a generation service helps, record the provisional or chosen direction in `DESIGN.md` before starting the service loop. Use [generator prompting](references/generator-prompting.md) and the relevant [Claude Design](references/claude-design-loop.md) or [Stitch](references/stitch-loop.md) loop. Before external writes, confirm what will be sent or changed unless already authorized. Use a local alternative when a service is unavailable or skipped, and record the reason and any evidence gaps.
 
 Update [the design contract](references/design-contract.md) with the exploration trail and the direction to take into critique.
 
 ## 3. Critique and approve
 
-Use [screenshot critique](references/screenshot-critique.md) for the shared checks and the relevant app or website lens. Read [AI-default patterns](references/ai-default-patterns.md) when they help diagnose visible problems. Stress-test substantial directions on contrasting real screens, states and representative sizes. Compare against the product job, reference takeaways (open the recorded Mobbin screens beside the render), responsive targets and accessibility. Fix material problems before asking for sign-off. Separate user feedback, sketches and artboards from observed rendering and usability evidence.
+Use [screenshot critique](references/screenshot-critique.md) for the shared checks and the relevant app or website lens. Read [AI-default patterns](references/ai-default-patterns.md) when they help diagnose visible problems. Stress-test substantial directions on contrasting real screens, states and representative sizes. Compare against the product job, reference takeaways (open the recorded Mobbin screens beside the render), responsive targets and accessibility. Before Elias sees a direction, run the render-critique loop (at most three rounds) in [design surfaces](references/design-surfaces.md#render-critique-loop) and report what each round changed; fix material problems before asking for sign-off. Separate user feedback, sketches and artboards from observed rendering and usability evidence.
 
-Update `DESIGN.md` with the selected direction, supporting evidence and gaps. Obtain and record approval for new or materially changed consequential visual decisions before implementation. Reuse approval for an unchanged direction.
+Update `DESIGN.md` with the selected direction, supporting evidence and gaps. Obtain and record approval for new or materially changed consequential visual decisions before implementation. Reuse approval for an unchanged direction. At sign-off, copy the approved design to the project's [design mirror](references/design-surfaces.md#design-mirror) and prune the prototype folder.
 
 ## 4. Hand off and verify
 
@@ -50,7 +49,7 @@ When the request includes implementation, use `implement`, relevant specialists 
 
 ## Boundaries
 
-`DESIGN.md` governs project-owned components and external design systems. Treat exploration as evidence. Preserve approved decisions and existing behaviour within the task's authority. External writes, paid actions and private-data disclosure require the corresponding authority; Elias has granted standing authority only for saving approved references to a private Mobbin collection.
+`DESIGN.md` governs project-owned components and external design systems. Treat exploration as evidence. Preserve approved decisions and existing behaviour within the task's authority. External writes, paid actions and private-data disclosure require the corresponding authority. Elias has granted standing authority for saving approved references to a private Mobbin collection, and for creating and updating private artifacts, the design mirror and on-request Design canvases during design work. Sharing or publishing any design always needs his yes, and the NDA and client provider check still applies.
 
 ## Owned source methods
 

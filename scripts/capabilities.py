@@ -302,10 +302,10 @@ def render_report(report: dict[str, Any]) -> str:
         for name, detail in agent["orchestration"].items():
             if detail.get("status") in {"unsupported", "conditional", "unverified", "missing"}:
                 lines.append(f"    {name}: {detail.get('detail', 'No verified host support.')}")
-        for name in ("github", "stitch", "browser"):
+        for name in ("github", "browser"):
             detail = agent["tools"].get(name, {"status": "unverified", "detail": "No probe is configured."})
             lines.append(f"  {name}: {detail['status']} — {detail['detail']}")
-        key_tools = {"github", "stitch", "browser"}
+        key_tools = {"github", "browser"}
         other_tools = {name: detail for name, detail in agent["tools"].items() if name not in key_tools}
         local_available = sorted(name for name, detail in other_tools.items() if detail["status"] == "available")
         local_missing = sorted(name for name, detail in other_tools.items() if detail["status"] == "missing")
