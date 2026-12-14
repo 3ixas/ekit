@@ -1247,7 +1247,7 @@
       "digest": "git-tree:fe949487069a7a2b201374d3476be14fe9433799",
       "license": "apache-2.0-google-labs",
       "use": "informed-by",
-      "changes": "Added the owned Stitch checkpoint, design-system ordering, confirmation boundary, representative-screen iteration, and project metadata continuity while retaining Elias's DESIGN.md contract.",
+      "changes": "Added the owned Stitch checkpoint, design-system ordering, confirmation boundary, representative-screen iteration, and project metadata continuity while retaining Elias's DESIGN.md contract. Retired 2026-12-14: Stitch was removed from EKit and stitch-loop.md deleted; the record remains for provenance.",
       "notice": "references/licenses/apache-2.0-google-labs.txt",
       "disposition": "reference-only; no copying grant asserted"
     },
@@ -1259,7 +1259,7 @@
       "digest": "git-tree:b98d651fdffcf5ae9b67a9b71b78d24ba5d2f6e",
       "license": "apache-2.0-google-labs",
       "use": "informed-by",
-      "changes": "Added explicit design-space exploration, focused Stitch edits, and resumable visual iteration without adopting the upstream baton or autonomous build loop.",
+      "changes": "Added explicit design-space exploration, focused Stitch edits, and resumable visual iteration without adopting the upstream baton or autonomous build loop. Retired 2026-12-14: Stitch was removed from EKit and stitch-loop.md deleted; the record remains for provenance.",
       "notice": "references/licenses/apache-2.0-google-labs.txt",
       "disposition": "reference-only; no copying grant asserted"
     },
@@ -1548,6 +1548,18 @@
       "license": "published-works-reference",
       "use": "informed-by",
       "changes": "Reviewed 2026-12-11. Its primitive and semantic token layers, with a companion post on enforcing a design system through checks (status/2123467231510057157), informed the role-named tokens and enforced-checks clause in design-contract.md. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/frontend-and-design/interface-design",
+      "repository": "https://arxiv.org",
+      "ref": "reviewed-2026-12-14",
+      "path": "abs/2604.05839",
+      "digest": "version:reviewed-2026-12-14",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-14 (HTML version at https://arxiv.org/html/2604.05839). Its finding that a vision critic reviewing the rendered page, followed by code revision, raised quality by up to 17.8% over three rounds on 600 WebDev Arena prompts, with most of the gain in rounds one to three, informed the three-round render-critique loop in design-surfaces.md. Independently written; no paper text, figures or code copied. The arXiv identifier names the paper, not an immutable content digest.",
       "notice": "references/licenses/published-works-reference.txt",
       "disposition": "reference-only; no copying grant asserted"
     },

@@ -36,13 +36,13 @@ class CapabilityReportTests(unittest.TestCase):
             "origin": "original",
             "invocation": ["automatic", "supporting", "explicit"],
             "sources": [],
-            "dependencies": {"skills": [], "tools": ["github", "stitch", "browser"]},
+            "dependencies": {"skills": [], "tools": ["github", "claude-design", "browser"]},
             "reviewed": "2026-09-26",
         })
         write_json(self.root / "config" / "tools.json", {
             "browser": {"kind": "connector", "capability": "inspect a rendered browser"},
             "github": {"kind": "executable", "probe": ["gh", "auth", "status"]},
-            "stitch": {"kind": "connector", "capability": "edit a Google Stitch design"},
+            "claude-design": {"kind": "connector", "capability": "create a Claude Design canvas"},
         })
         manifest = json.loads((REPOSITORY_ROOT / "config" / "agent-capabilities.json").read_text(encoding="utf-8"))
         write_json(self.root / "config" / "agent-capabilities.json", manifest)
@@ -62,10 +62,10 @@ class CapabilityReportTests(unittest.TestCase):
         self.assertEqual({agent["id"] for agent in report["agents"]}, {"codex", "claude-code", "opencode", "antigravity"})
         for agent in report["agents"]:
             self.assertEqual(agent["tools"]["github"]["status"], "available")
-            self.assertEqual(agent["tools"]["stitch"]["status"], "unverified")
+            self.assertEqual(agent["tools"]["claude-design"]["status"], "unverified")
             self.assertEqual(agent["tools"]["browser"]["status"], "unverified")
             self.assertEqual(agent["orchestration"]["issue_tracker"]["status"], "unverified")
-            self.assertEqual(agent["skill_dependency_impacts"]["unverified"], ["demo (browser, stitch)"])
+            self.assertEqual(agent["skill_dependency_impacts"]["unverified"], ["demo (browser, claude-design)"])
             self.assertEqual(agent["routing"]["supporting"]["status"], "unsupported")
             self.assertTrue(agent["routing"]["supporting"]["fallback"])
             self.assertEqual(agent["skill_routing_impacts"]["unsupported"], ["demo (supporting)"])

@@ -1,6 +1,6 @@
 # UI Prototype
 
-Generate **several radically different UI variations** on a single route, switchable from a floating bottom bar. The user flips between variants in the browser, picks one (or steals bits from each), then throws the rest away.
+Generate **several radically different UI variations**, switchable from a floating bottom bar. The user flips between variants, picks one (or steals bits from each), then throws the rest away. The interface-design skill's `references/design-surfaces.md` governs the surface, the render-critique loop and where files live; this page covers building the variants.
 
 If the question is about logic/state rather than what something looks like, this is the wrong branch. Use [LOGIC.md](LOGIC.md).
 
@@ -11,25 +11,20 @@ If the question is about logic/state rather than what something looks like, this
 - "Try a different layout for the settings screen."
 - Any time the user would otherwise spend a day picking between three vague mockups in their head.
 
-## Two sub-shapes: strongly prefer sub-shape A
+## Two shapes: default to the single file
 
-A UI prototype is much easier to judge when it's **butting up against the rest of the app**: real header, real sidebar, real data, real density. A throwaway route on its own is a vacuum: every variant looks fine in isolation. Default to sub-shape A whenever there's a plausible existing page to host the variants. Only reach for sub-shape B if the prototype genuinely has no nearby home.
+### Default: one self-contained HTML file
 
-### Sub-shape A: adjustment to an existing page (preferred)
+One HTML file under `docs/design/prototypes/<YYYY-MM-DD>-<topic>/` holds every variant, switchable from the floating bar (or laid side by side when comparison is easier that way). It uses the project's real CSS, fonts, tokens and brand assets where they exist, and realistic content with the states the question needs, so it is not judged in a vacuum. It needs no running app, opens on a phone, and is shown inline by path. Use the same file for a feel, motion or interaction question, with the interaction coded.
 
-The route already exists. Variants are rendered **on the same route**, gated by a `?variant=` URL search param. The existing data fetching, params, and auth all stay. Only the rendering swaps. This is the default; pick it unless there's a specific reason not to.
+### When real data, auth or app context matters: an in-app route
 
-If the prototype is for something that doesn't yet have a page but *would naturally live inside one* (a new section of the dashboard, a new card on the settings screen, a new step in an existing flow), it's still sub-shape A. Mount the variants inside the host page.
+Use this only when the answer depends on what a static file cannot fake honestly: real data, real auth, or the surrounding app. Work on a `prototype/*` branch.
 
-### Sub-shape B: a new page (last resort)
+- **Adjustment to an existing page.** Variants render **on the same route**, gated by a `?variant=` URL search param. The existing data fetching, params and auth stay; only the rendering swaps. Something that would naturally live inside an existing page (a new dashboard section, a settings card, a step in a flow) mounts inside the host page.
+- **A new page (last resort).** Only when nothing existing can host it: a **throwaway route** following the project's routing convention, named so it is obviously a prototype (include `prototype` in the path or filename). Same `?variant=` pattern. An empty route hides design problems that a populated one would expose.
 
-Only use this when the thing being prototyped genuinely has no existing page to live inside (e.g. an entirely new top-level surface, or a flow that can't be embedded anywhere sensible).
-
-Create a **throwaway route** following whatever routing convention the project already uses. Don't invent a new top-level structure. Name it so it's obviously a prototype (e.g. include the word `prototype` in the path or filename). Same `?variant=` pattern.
-
-Before committing to sub-shape B, sanity-check: is there really no existing page this could be embedded in? An empty route hides design problems that a populated one would expose.
-
-In both sub-shapes the floating bottom bar is identical.
+Show the running route in the host's live preview. In every shape the floating bottom bar is identical.
 
 ## Process
 
@@ -39,7 +34,7 @@ Default to **3 variants**. More than 5 stops being radically different and start
 
 Write down the plan in one line, in the prototype's location or a top-of-file comment:
 
-> "Three variants of the settings page, switchable via `?variant=`, on the existing `/settings` route."
+> "Three variants of the settings page in `docs/design/prototypes/2026-12-14-settings/settings.html`, switchable from the bar."
 
 This works whether the user is here to push back or not.
 
@@ -55,7 +50,7 @@ Variants must be **structurally different**: different layout, different informa
 
 ### 3. Wire them together
 
-Create a single switcher component on the route:
+In the single file, each variant is a section and a few lines of script switch between them, keeping the current key in the URL hash so a reload keeps it. For an in-app route, create a single switcher component on the route:
 
 ```tsx
 // pseudo-code, adapt to the project's framework
@@ -70,9 +65,7 @@ return (
 );
 ```
 
-For sub-shape A (existing page): keep all the existing data fetching above the switcher; only the rendered subtree changes per variant.
-
-For sub-shape B (new page): the throwaway route under `/prototype/<name>` mounts the same switcher.
+On an existing page, keep all the existing data fetching above the switcher; only the rendered subtree changes per variant. A new throwaway route under `/prototype/<name>` mounts the same switcher.
 
 ### 4. Build the floating switcher
 
@@ -84,25 +77,24 @@ A small fixed-position bar at the bottom-centre of the screen with three pieces:
 
 Behaviour:
 
-- Clicking an arrow updates the URL search param (use the framework's router, e.g. `router.replace` on Next, `navigate` on React Router, etc) so the variant is shareable and reload-stable.
+- Clicking an arrow updates the URL (the hash in the single file; the search param through the framework's router, e.g. `router.replace` on Next, `navigate` on React Router, in an app) so the variant is shareable and reload-stable.
 - Keyboard: `←` and `→` arrow keys also cycle. Don't intercept arrow keys when an `<input>`, `<textarea>`, or `[contenteditable]` is focused.
 - Visually distinct from the page (e.g. high-contrast pill, subtle shadow) so it's obviously not part of the design being evaluated.
-- Hidden in production builds: gate on `process.env.NODE_ENV !== 'production'` or an equivalent check, so a stray prototype merge can't ship the bar to users.
-
-Put the switcher in a single shared component so both sub-shapes can reuse it. Locate it wherever shared UI lives in the project.
+- In an app, hidden in production builds: gate on `process.env.NODE_ENV !== 'production'` or an equivalent check, so a stray prototype merge can't ship the bar to users. Put the switcher in a single shared component wherever shared UI lives in the project.
 
 ### 5. Hand it over
 
-Surface the URL (and the `?variant=` keys). The user will flip through whenever they get to it. The interesting feedback is usually **"I want the header from B with the sidebar from C"**, which is the actual design they want.
+Run the render-critique loop first, then show the file inline by path, or surface the route URL and its `?variant=` keys. The user will flip through whenever they get to it. The interesting feedback is usually **"I want the header from B with the sidebar from C"**, which is the actual design they want.
 
 ### 6. Capture the answer and clean up
 
-Once a variant has won, capture the answer (which variant and why), then capture the prototype the way the [SKILL](../../SKILL.md) describes. Fold the winner into the real code and move the rest onto the throwaway branch, not into main:
+Once a variant has won, capture the answer (which variant and why), then capture the prototype the way the [SKILL](../../SKILL.md) describes:
 
-- **Sub-shape A**: fold the winner into the existing page; drop the losing variants and the switcher from main.
-- **Sub-shape B**: promote the winning variant to a real route; drop the throwaway route and the switcher from main.
+- **Single file**: keep it in its dated folder as `DESIGN.md` evidence, prune what the exploration trail does not cite, and build the winner properly in the product.
+- **In-app route on an existing page**: rebuild the winner properly in the page on a task branch; the variants and switcher never reach main.
+- **In-app throwaway route**: build the winner as a real route on a task branch; the throwaway route and switcher never reach main.
 
-The full set of variants is the primary source, so it lands on the throwaway branch, not the bin, since variant components and the switcher left in the main branch rot fast and confuse the next reader.
+For an in-app prototype the full set of variants is the primary source, so it stays on its `prototype/*` branch, not the bin, since variant components and the switcher left in main rot fast and confuse the next reader.
 
 ## Anti-patterns
 
