@@ -45,6 +45,8 @@ README_PATHS_START = "<!-- ekit workflow-paths:start -->"
 README_PATHS_END = "<!-- ekit workflow-paths:end -->"
 WHICH_SKILL_BUNDLE = Path("skills/agent-system/which-skill")
 SKILL_CATALOGUE_FILE = WHICH_SKILL_BUNDLE / "references" / "skill-catalogue.md"
+CLAUDE_PLUGIN_CONFIG = Path("config/claude-plugin.json")
+CLAUDE_PLUGIN_DIR = Path("plugins/ekit")
 
 
 class CheckError(ValueError):
@@ -739,6 +741,17 @@ def check_repo(root: Path = ROOT) -> list[str]:
                     errors.append(
                         f"{catalogue_path}: generated Skill catalogue is stale; run `python3 scripts/skills.py catalog --apply`"
                     )
+    if not errors and (root / CLAUDE_PLUGIN_CONFIG).exists():
+        try:
+            stale = claude_plugin_plan(root)
+        except (CheckError, OSError) as exc:
+            errors.append(str(exc))
+        else:
+            if stale:
+                errors.append(
+                    f"{root / CLAUDE_PLUGIN_DIR / 'skills'}: generated plugin skills are stale ({len(stale)} file(s)); "
+                    "run `python3 scripts/skills.py claude-plugin --apply`"
+                )
     return sorted(set(errors))
 
 
@@ -1137,15 +1150,20 @@ def _paths_overlap(left: Path, right: Path) -> bool:
     return left_path == right_path or left_path in right_path.parents or right_path in left_path.parents
 
 
-def _claude_skill_text(source: str, invocation: Sequence[str]) -> str:
-    """Keep owned skills model-loadable without changing their body."""
+def _claude_frontmatter_lines(source: str) -> tuple[list[str], int]:
+    """Return the lines of a SKILL.md and the index of the line that closes its frontmatter."""
     lines = source.splitlines(keepends=True)
     if not lines or lines[0].strip() != "---":
         raise CheckError("Claude projection requires SKILL.md frontmatter")
     try:
-        end = next(index for index in range(1, len(lines)) if lines[index].strip() == "---")
+        return lines, next(index for index in range(1, len(lines)) if lines[index].strip() == "---")
     except StopIteration as exc:
         raise CheckError("Claude projection found unclosed SKILL.md frontmatter") from exc
+
+
+def _claude_skill_text(source: str, invocation: Sequence[str]) -> str:
+    """Keep owned skills model-loadable without changing their body."""
+    lines, end = _claude_frontmatter_lines(source)
     key_pattern = re.compile(r"^\s*disable-model-invocation\s*:")
     found = False
     output = [lines[0]]
@@ -1195,6 +1213,68 @@ def claude_projection(root: Path = ROOT) -> tuple[dict[str, bytes], dict[str, li
             content = _claude_skill_text(content.decode("utf-8"), invocation_by_id[path.parts[0]]).encode("utf-8")
         files[relative] = content
     return files, _invocation_routing(invocation_by_id, {skill_id: metadata["role"] for skill_id, metadata in metadata_by_id.items()})
+
+
+def claude_plugin_projection(root: Path = ROOT) -> dict[str, bytes]:
+    """Build the plugin's skills: the Claude copies of the configured skills, opening with the cloud thread rules."""
+    config_path = root / CLAUDE_PLUGIN_CONFIG
+    config = read_json(config_path)
+    selected = config.get("skills") if isinstance(config, dict) and config.get("schema") == 1 else None
+    if not isinstance(selected, list) or not selected or not all(isinstance(item, str) for item in selected):
+        raise CheckError(f"{config_path}: expected schema 1 with a non-empty skills list")
+    if selected != sorted(set(selected)):
+        raise CheckError(f"{config_path}: skills must be sorted and unique")
+    projection, _ = claude_projection(root)
+    missing = [skill_id for skill_id in selected if f"{skill_id}/SKILL.md" not in projection]
+    if missing:
+        raise CheckError(f"{config_path}: not an active skill: {', '.join(missing)}")
+    note = (root / CLAUDE_PLUGIN_DIR / "cloud-note.md").read_text(encoding="utf-8").strip()
+    files: dict[str, bytes] = {}
+    for relative, content in projection.items():
+        parts = PurePosixPath(relative).parts
+        if parts[0] not in selected or parts[1] == "agents":  # agents/ holds Codex metadata
+            continue
+        if parts[1:] == ("SKILL.md",):
+            lines, end = _claude_frontmatter_lines(content.decode("utf-8"))
+            header, body = "".join(lines[:end + 1]), "".join(lines[end + 1:])
+            content = f"{header}\n{note}\n\n{body.lstrip()}".encode("utf-8")
+        files[relative] = content
+    return files
+
+
+def _claude_plugin_changes(root: Path, desired: dict[str, bytes]) -> dict[str, str]:
+    target = root / CLAUDE_PLUGIN_DIR / "skills"
+    links = [path for path in (target, *target.rglob("*")) if path.is_symlink()]
+    if links:
+        raise CheckError(f"{links[0]}: generated plugin skills must not contain symlinks")
+    current = {path.relative_to(target).as_posix(): path.read_bytes() for path in files_under(target)}
+    plan = {relative: "add" for relative in desired.keys() - current.keys()}
+    plan.update({relative: "remove" for relative in current.keys() - desired.keys()})
+    plan.update({relative: "change" for relative in desired.keys() & current.keys() if desired[relative] != current[relative]})
+    return dict(sorted(plan.items()))
+
+
+def claude_plugin_plan(root: Path = ROOT) -> dict[str, str]:
+    """Return each plugin skill file that differs from its source, with the action that fixes it."""
+    return _claude_plugin_changes(root, claude_plugin_projection(root))
+
+
+def claude_plugin_apply(root: Path = ROOT) -> dict[str, str]:
+    target = root / CLAUDE_PLUGIN_DIR / "skills"
+    desired = claude_plugin_projection(root)
+    plan = _claude_plugin_changes(root, desired)
+    # Remove first, so a folder can give way to a file of the same name.
+    for relative, action in sorted(plan.items(), key=lambda item: item[1] != "remove"):
+        path = target / relative
+        if action == "remove":
+            path.unlink()
+            while path.parent != target and not any(path.parent.iterdir()):
+                path = path.parent
+                path.rmdir()
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(desired[relative])
+    return plan
 
 
 def _claude_rules(global_target: Path, routing: dict[str, list[str]]) -> str:
@@ -2543,6 +2623,21 @@ def command_catalog(args: argparse.Namespace) -> int:
     return 0
 
 
+def command_claude_plugin(args: argparse.Namespace) -> int:
+    try:
+        plan = claude_plugin_apply(ROOT) if args.apply else claude_plugin_plan(ROOT)
+    except (CheckError, OSError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    for relative, action in plan.items():
+        print(f"{action}: {(CLAUDE_PLUGIN_DIR / 'skills' / relative).as_posix()}")
+    if not plan:
+        print("Already current; no files changed.")
+    elif not args.apply:
+        print("Preview only; run again with --apply to write these files.")
+    return 0
+
+
 def command_sync(args: argparse.Namespace) -> int:
     try:
         config = runtime_config(ROOT)
@@ -2984,6 +3079,9 @@ def parser() -> argparse.ArgumentParser:
     catalog_command = commands.add_parser("catalog", help="preview or write the generated Skill catalogue and README workflow table")
     catalog_command.add_argument("--apply", action="store_true", help="write generated changes to the repository")
     catalog_command.set_defaults(func=command_catalog)
+    claude_plugin = commands.add_parser("claude-plugin", help="preview or write the skills in the ekit plugin for Claude cloud threads")
+    claude_plugin.add_argument("--apply", action="store_true", help="write generated changes to the repository")
+    claude_plugin.set_defaults(func=command_claude_plugin)
     sync = commands.add_parser("sync"); sync.add_argument("--apply", action="store_true"); sync.add_argument("--adopt-unmanaged", action="store_true", help="back up and replace an existing unmarked runtime during the one-time cutover"); sync.add_argument("--target"); sync.add_argument("--global-target"); sync.add_argument("--backup-root"); sync.set_defaults(func=command_sync)
     claude_sync = commands.add_parser("claude-sync", help="preview or apply the Claude Code skills and instruction projection")
     claude_sync.add_argument("--apply", action="store_true")
