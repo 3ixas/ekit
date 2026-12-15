@@ -106,6 +106,12 @@ T3 Code is Elias's primary development host. It is not a separate skill host: it
 
 Load inventory, 2026-11-18, T3 Code desktop 0.1.10 with Claude Opus 5.5 in auto mode, read-only: the thread loaded the shared instructions, generated routing rules, the project `AGENTS.md` through `CLAUDE.md`, about 175 skills including plugin skills, the Concise output style, a SessionStart hook, auto memory and the native Agent tool. Task-list tools and the elias-mods band were absent. This proves what loaded, not how the agent acts on it; the behavioral checks below remain to be run in T3.
 
+## Claude cloud threads
+
+A cloud thread in a Claude Project loads nothing from `~/.claude`, so none of the projections above reach it. It loads skills and plugins turned on for the Claude account, plus the attached repositories' `CLAUDE.md` and `.claude/` skills. The [`ekit` plugin](../plugins/ekit/README.md) packages a trial set of five skills for that route. Skills only: the shared instructions, Roles section and hooks don't travel with it, so each packaged skill opens with short cloud rules. Loading it in a cloud thread is untested.
+
+A thread that runs on the Mac through Remote Control uses the Claude Code projection instead and doesn't need the plugin.
+
 ## Antigravity
 
 Antigravity runs Gemini 4 Neon. In T3 Code it is a provider like Claude and Codex, started with a private `--gemini-dir`: `~/.t3/userdata/providers/antigravity/<sha256 of the instance id>`. That profile isolates credentials, hooks and MCP. Since T3 Code 0.1.11 (pingdotgg/t3code#39531), T3 links `~/.gemini/GEMINI.md` and `~/.gemini/AGENTS.md` into the profile root at session launch alongside the skill folders `~/.gemini/config/skills` and `~/.gemini/antigravity-cli/skills`; T3 never replaces an existing real file in a profile and removes a link whose target is gone. Antigravity never reads `~/.agents/skills` directly.
