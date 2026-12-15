@@ -110,7 +110,7 @@ Load inventory, 2026-11-18, T3 Code desktop 0.1.10 with Claude Opus 5.5 in auto 
 
 A cloud thread in a Claude Project loads nothing from `~/.claude`, so none of the projections above reach it. It loads skills and plugins turned on for the Claude account, plus the attached repositories' `CLAUDE.md` and `.claude/` skills. The [`ekit` plugin](../plugins/ekit/README.md) packages a trial set of five skills for that route. Skills only: the shared instructions, Roles section and hooks don't travel with it, so each packaged skill opens with short cloud rules. The [project instructions](../config/claude-project-instructions.md) are pasted into each Claude Project by hand and stand in for the shared instructions there. They have their own copy of the reviewer models, so update them when the Roles table changes. The plugin's README records the cloud runs so far and what they proved.
 
-A thread that runs on the Mac through Remote Control uses the Claude Code projection instead and doesn't need the plugin.
+A thread that runs on the Mac through Remote Control uses the Claude Code projection instead and doesn't need the plugin. It has no `delegate_task`, so `code-review` starts its Gemini and GPT reviewers [through the T3 Code connector](../skills/software-workflows/code-review/references/local-claude-review.md).
 
 ## Antigravity
 
