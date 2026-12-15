@@ -13,7 +13,7 @@ python3 scripts/skills.py claude-plugin          # preview
 python3 scripts/skills.py claude-plugin --apply  # write
 ```
 
-`skills.py check` fails while the copies are out of date. Each `SKILL.md` opens with `cloud-note.md`, which covers what differs in a cloud thread: skill names, roles, T3 Code, where to stop and where to leave evidence. Codex metadata, evals and `metadata.json` are left out; notices and licences stay with each skill.
+`skills.py check` fails while the copies are out of date. Each `SKILL.md` opens with `cloud-note.md`, which covers what differs in a cloud thread: skill names, roles, T3 Code, where to stop, what to record in the pull request and leaving out Claude's attribution lines. Codex metadata, evals and `metadata.json` are left out; notices and licences stay with each skill.
 
 `plugin.json` has no `version` on purpose: a pinned version that nobody bumps can hide new commits from the update check. `claude plugin validate` warns about it.
 
@@ -35,7 +35,12 @@ Start a cloud thread in a project that has a test repository and the `ekit` plug
 
 - its skill list has all five `ekit:` skills;
 - `ekit:implement` on a small ticket opens a pull request and leaves it unmerged;
+- it loaded `ekit:verify`, `ekit:code-review` and `ekit:pr` along the way;
 - the review ran in a fresh-context subagent and says which model reviewed;
+- the pull request lists every review finding;
+- the commits and the pull request carry no Claude attribution;
 - no T3 Code thread was started.
 
-None of this has been run in a cloud thread yet.
+The first run, on 2026-12-15, passed on the skill list, the unmerged pull request, the fresh-context review and T3 Code. It skipped `ekit:verify`, listed two of eight findings and added Claude attribution. `cloud-note.md` now covers those three. In a local replay with a cloud-style credit instruction, the old note let a `Co-Authored-By: Claude` line through and the new one didn't. The other two gaps didn't show up locally, and none of the three has been rerun in a cloud thread.
+
+A Mac's `attribution` setting doesn't reach cloud threads, which is why the note covers it.
