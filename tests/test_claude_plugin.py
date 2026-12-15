@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -139,6 +140,14 @@ class RepositoryPluginTests(unittest.TestCase):
         self.assertEqual(entry["description"], manifest["description"])
         self.assertNotIn("version", manifest)
         self.assertNotIn("version", entry)
+
+    def test_project_instructions_fit_and_name_current_reviewers(self) -> None:
+        text = (REPOSITORY_ROOT / "config" / "claude-project-instructions.md").read_text(encoding="utf-8")
+        self.assertLessEqual(len(text), 32_768, "the Claude app's limit for project instructions")
+        shared = (REPOSITORY_ROOT / "config" / "AGENTS.md").read_text(encoding="utf-8")
+        models = set(re.findall(r"`((?:gemini|gpt|claude)-\d[\w.-]*)`", text))
+        self.assertTrue(models)
+        self.assertEqual({model for model in models if f"`{model}`" not in shared}, set())
 
     def test_claude_lists_every_packaged_skill(self) -> None:
         if not shutil.which("claude"):
