@@ -19,7 +19,7 @@ Clarify, coordinate learning journeys, teach, preserve continuity, review the wo
 ## Common paths
 
 - Exhaustive shared understanding: `grilling`. Focused learning: `teach`. Multi-capability learning: `learn` → `teach` → evidence and route review.
-- One place per project to start and track work: the Claude Project's coordinator, which follows `config/claude-project-instructions.md` rather than a skill.
+- One place per project to start and track work: the Claude Project's coordinator. It needs no skill or project instructions.
 - Cross-session work: `handoff` → `pickup`. Taking over an inherited PR/branch also loads Pickup’s conditional intent, credit and continuation guidance; publishing and merge endpoints need their own authority.
 - Collection change: `skill-review` → `skill-authoring` → repository checks and sync.
 

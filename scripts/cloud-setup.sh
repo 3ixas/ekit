@@ -6,8 +6,8 @@ cd "$(dirname "$0")/.." || exit 1
 
 python3 scripts/skills.py sync --apply && python3 scripts/skills.py claude-sync --apply || exit 1
 
-# Cloud threads load rules files but didn't load the linked ~/.claude/CLAUDE.md, so the shared
-# instructions go in as a rules file. The link is removed so they can never load twice.
+# The shared instructions go in as one rules file, behind the cloud rules. An account instruction tells
+# project threads to read it; see docs/agent-portability.md. The link is removed so they never load twice.
 cat config/claude-cloud-rules.md <(echo) config/AGENTS.md > "$HOME/.claude/rules/ekit-shared-instructions.md" || exit 1
 rm -f "$HOME/.claude/CLAUDE.md"
 
