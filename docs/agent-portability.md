@@ -143,7 +143,7 @@ The script also installs FFmpeg and the system libraries Playwright's browsers n
 
 Anthropic caches the installed setup for roughly two days, so a merge to `main` reaches new threads within that time. To get it sooner, change the setup script, for example by adding a comment. Running threads keep what they started with. Hooks and the Claude plugins in this repository stay on the Mac.
 
-For a new project, create it, attach its repository and start. It needs no project instructions: facts about the code belong in the repository's `AGENTS.md`, and a preference for one project can be told to its coordinator, which remembers it.
+For a new project, create it and start. It can begin as an idea with no repository: a cloud session can create a private one when Elias asks (checked on 2026-12-16 up to the final request), and the coordinator can add it to the project when asked. The Claude GitHub App must cover the new repository, which it does when its access is set to all repositories. A project needs no project instructions: facts about the code belong in the repository's `AGENTS.md`, and a preference for one project can be told to its coordinator, which remembers it.
 
 To check a cloud thread, ask which model reviews a routine change and when it stops and waits. It should name the Roles section's first routine reviewer and an open pull request.
 
