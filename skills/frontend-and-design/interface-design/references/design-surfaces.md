@@ -9,7 +9,7 @@ Pick by the fidelity the question needs first; when two rows match, the higher-f
 | Situation | Surface |
 |---|---|
 | Options round or direction in a project repo | HTML file under `docs/design/prototypes/<YYYY-MM-DD>-<topic>/`, shown inline by path |
-| Options round with no project repo | Inline HTML only, not saved; where nothing renders inline, an HTML file linked by its absolute path |
+| Options round with no project repo | Inline HTML only, not saved; where nothing renders inline, a private artifact, or an HTML file linked by its absolute path |
 | The question depends on real data, real auth or app context | In-app `?variant=` route on a `prototype/*` branch, shown in the live preview |
 | Feel, motion or interaction only | HTML file in the same dated folder, with the interaction coded |
 | Approved at sign-off | Copy to the design mirror and link it from `DESIGN.md` |
@@ -17,7 +17,7 @@ Pick by the fidelity the question needs first; when two rows match, the higher-f
 | Elias asks for a canvas | The host's Design type, following its own instructions; `DESIGN.md` stays canonical and the repo HTML stays the source |
 | Small settled change | No new prototype or mirror entry: use the existing system, `ui-polish` and `verify` |
 
-In T3, show a repo file inline by passing its path to `html_preview`, then `html_render`; that reaches every provider and the phone. Elsewhere, link the file by its absolute path. Do not present options as screenshots; screenshots are the agent's own check evidence and `DESIGN.md` or PR illustrations.
+In T3, show a repo file inline by passing its path to `html_preview`, then `html_render`; that reaches every provider and the phone. In a Claude thread outside T3, publish the file as a private artifact and link it: that shows it in the app and on the phone, and the repo file stays the source. Republish the same artifact each round. Anywhere else, link the file by its absolute path. Do not present options as screenshots; screenshots are the agent's own check evidence and `DESIGN.md` or PR illustrations.
 
 ## Shape the prototype
 
@@ -54,7 +54,7 @@ A **design mirror** is a project's private Claude artifact holding a clean histo
 - **History.** A later approval, including a re-approval of an earlier direction, adds a new dated entry. Never overwrite an entry.
 - **Link.** `DESIGN.md` links the mirror.
 - **No artifact server** (a Codex or Antigravity thread, or the server is down): write `Design mirror: pending (<date>, <topic>)` in `DESIGN.md`, one line per approved entry. The next Claude session that opens the project's `DESIGN.md` adds each entry and replaces the lines with the mirror link.
-- **Work in progress** becomes an artifact only when Elias asks for comments or a link, never as a mirror entry.
+- **Work in progress** becomes an artifact only to show it in a Claude thread outside T3, or when Elias asks for comments or a link, and never as a mirror entry.
 
 ## Canvas on request
 

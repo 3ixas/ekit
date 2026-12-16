@@ -23,4 +23,4 @@ The reviewer runs on the same Mac, so it can read your worktree and staged chang
 
 A re-review starts a new thread with the fix-only brief.
 
-If a model is capped or unavailable, move to the next one in the review order. If the connector is missing or failing, T3 Code isn't running, or the repository has no T3 project, review in a fresh-context native subagent (two for a hard review), record it as `same-model` with that reason, and tell Elias what to fix.
+If a model is capped or unavailable, move to the next one in the review order. If the connector is missing or failing, T3 Code isn't running, or the repository has no T3 project, tell Elias what to fix. Then, for a routine review, go ahead in a fresh-context native subagent and record it as `same-model` with that reason. A hard review waits for the T3 reviewers, unless Elias says to go ahead without them.

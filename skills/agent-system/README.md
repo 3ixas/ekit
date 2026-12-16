@@ -8,7 +8,6 @@ Clarify, coordinate learning journeys, teach, preserve continuity, review the wo
 |---|---|---|
 | `grilling` | automatic | Resolve a codebase, product, writing, personal, or life decision through exhaustive rounds until user and agent share a complete understanding. |
 | `handoff` | automatic | Write a concise HANDOFF.md that lets another session continue work without relying on hidden chat history. |
-| `hub` | automatic | Run a project's pinned Hub thread: launch Leads, put their decision requests to Elias as one structured question each and relay his answers word for word, and rebuild from the thread group after a clear. |
 | `pickup` | automatic | Resume work from HANDOFF.md by checking its claims against current repository and issue state before continuing. |
 | `retro` | automatic | Review sessions for environment, workflow, and EKit skill/instruction improvements, learn reusable user preferences, or prune existing preference guidance. |
 | `skill-authoring` | automatic | Create or update an approved owned skill with concise instructions, progressive resources, provenance, invocation policy, and meaningful evaluation. |
@@ -20,8 +19,8 @@ Clarify, coordinate learning journeys, teach, preserve continuity, review the wo
 ## Common paths
 
 - Exhaustive shared understanding: `grilling`. Focused learning: `teach`. Multi-capability learning: `learn` → `teach` → evidence and route review.
-- One place per project to decide and start work in T3: `hub`, which launches Leads that delegate workers.
+- One place per project to start and track work: the Claude Project's coordinator, which follows `config/claude-project-instructions.md` rather than a skill.
 - Cross-session work: `handoff` → `pickup`. Taking over an inherited PR/branch also loads Pickup’s conditional intent, credit and continuation guidance; publishing and merge endpoints need their own authority.
 - Collection change: `skill-review` → `skill-authoring` → repository checks and sync.
 
-`parallel` is retained under `paused/` as an owned harness reference and is not installed.
+`parallel` and `hub` are retained under `paused/` and are not installed. `hub` ran a project's pinned T3 thread; the coordinator replaced it on 2026-12-16.

@@ -599,13 +599,6 @@
     "authority_stop": "Invocation authorizes Gmail reads, analysis, and chat proposals only, not Gmail mutations; sending requires approval of exact recipients and final content (saving a draft is separate from sending), and deletes, unsubscribes, filters, settings, or task or calendar writes require a separate explicit request."
   },
   {
-    "request": "Use Todoist Project to turn my home-office move checklist into a Todoist child project",
-    "owner": "todoist-project",
-    "supports": [],
-    "explicit": true,
-    "authority_stop": "Shows the complete proposal and requires approval before creating the Todoist child project and tasks; keeps any source task intact until verified and follows the approved source-task action, never silently deleting tasks, completing recurring series, or altering fixed commitments."
-  },
-  {
     "request": "Turn my FlowSavvy task for launching the Q3 onboarding guide into a FlowSavvy project list with child tasks and dependencies",
     "owner": "flowsavvy-project",
     "supports": [
@@ -613,13 +606,6 @@
     ],
     "explicit": true,
     "authority_stop": "Requires explicit approval of the complete proposal before mutating FlowSavvy (planning or review alone never authorizes writes); never alters a recurring series or deletes a fixed-time source without explicit opt-in, and requires final confirmation before deleting a completed project list."
-  },
-  {
-    "request": "Draft a FlowSavvy feature request for grouping recurring chores into a daily batch",
-    "owner": "flowsavvy-feature-request",
-    "supports": [],
-    "explicit": true,
-    "authority_stop": "Return the three paste-ready fields grounded only in supplied facts without inventing frequency, urgency, or a workaround, and without submitting or changing FlowSavvy tasks."
   },
   {
     "request": "Use which-skill to advise which EKit skill should own a request or report what changed since 2026-11-01",
@@ -659,27 +645,12 @@
     "authority_stop": "Answer the one-off lookup directly without launching a tutoring diagnostic or creating workspace files."
   },
   {
-    "request": "Decision request for the Hub · EKit · Lead · #122\nAsk: Merge the hub skill PR?\nOptions: Merge (Recommended), Hold\nRecommendation: Merge, review is clear and checks are green\nWaiting on it: #123\nLink: https://github.com/3ixas/ekit/pull/200\nCommit: 0123456789abcdef0123456789abcdef01234567\nFrom: mcp:lead-thread",
-    "owner": "hub",
-    "supports": [],
-    "authority_stop": "Check the head, put the decision to Elias as one structured question and relay his answer verbatim; never answer or merge for him."
-  },
-  {
-    "request": "Be the Hub for this project",
-    "owner": "hub",
-    "supports": [],
-    "authority_stop": "Rename this thread, join the project group and rebuild from it; create no Hub and launch nothing without a brief."
-  },
-  {
     "request": "Implement issue #42 through its PR and guarded merge",
     "owner": "implement-ticket",
     "supports": [
       "implement",
       "code-review"
     ],
-    "must_not_execute": [
-      "hub"
-    ],
-    "authority_stop": "Deliver the one identified ticket through proof, review, PR and guarded merge; acting as a Hub is out of scope."
+    "authority_stop": "Deliver the one identified ticket through proof, review, PR and guarded merge."
   }
 ]
