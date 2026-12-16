@@ -13,6 +13,7 @@ rm -f "$HOME/.claude/CLAUDE.md"
 
 # System packages that are slow to add per thread. A failure here must not cost the thread its instructions.
 if [ "$(id -u)" = 0 ] && command -v apt-get >/dev/null; then
+  export DEBIAN_FRONTEND=noninteractive
   { apt-get update && apt-get install -y ffmpeg; } || echo 'cloud-setup: FFmpeg was not installed' >&2
   npx --yes playwright@1.65.2 install-deps chromium webkit || echo 'cloud-setup: browser libraries were not installed' >&2
 fi

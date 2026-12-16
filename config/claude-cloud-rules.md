@@ -10,7 +10,7 @@ This session runs on one of Anthropic's cloud machines, not on Elias's Mac. It h
 
 ## Working here
 
-- **GitHub:** `gh pr`, `gh issue` and GraphQL don't work, even where a skill uses them. Use the built-in GitHub tools or `gh api repos/<owner>/<repo>/...`. They reach only attached repositories, so add one, such as `3ixas/ekit-plans` for a handoff, when the task needs it.
+- **GitHub:** `gh pr`, `gh issue` and GraphQL don't work, even where a skill uses them. Use the built-in GitHub tools or `gh api repos/<owner>/<repo>/...`. They reach only attached repositories, so add one, such as `3ixas/ekit-plans` for a handoff, when the task needs it. If you can't add it, put the handoff in the pull request or your final message.
 - **Node:** 22 is the default. When `.nvmrc` or `package.json` asks for another version, put it first on `PATH` in every command, because `PATH` doesn't carry over. Node 24 is in `/opt/node24/bin`. Download any other version from `nodejs.org` into `/opt` and check it against the published SHA-256.
 - **Browsers:** install the one the repository's Playwright version needs with `npx playwright install <browser>`. The system libraries for Chromium and WebKit are normally there already; if they're missing, add `--with-deps`.
 - **The Mac's limits don't apply**, such as one worker at a time or no full builds. Reviews still queue on the Mac.
@@ -33,6 +33,8 @@ The reviewers run on Elias's Mac through the T3 Code connector. This is standing
 6. List every finding in the pull request, optional ones included, with what you did about each. Their number must match the raised count on the `Routing:` line. Then mark the pull request ready.
 
 If the Mac or the connector is unreachable, or the repository has no T3 project: do a routine review in a fresh-context subagent, recorded as `same-model` with the reason. A hard review waits: keep the draft, alert Elias, and continue when Elias says the Mac is awake.
+
+Codex's automatic review on GitHub is an extra check and doesn't replace this one.
 
 ## Attribution
 

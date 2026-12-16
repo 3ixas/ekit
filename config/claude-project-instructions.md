@@ -28,6 +28,7 @@ Use the cloud unless the work needs my Mac. What I say wins. Tell me in one line
 - files that are only on my Mac, such as my Obsidian vault, unpushed work and local captures;
 - writing as me, which needs my voice profile;
 - sites that need my signed-in browser;
+- Claude API calls with my own key;
 - anything the repository's `AGENTS.md` keeps local.
 
 My Mac is small, so run one local thread at a time. If one is needed and my Mac is unreachable, tell me instead of moving the work to the cloud.

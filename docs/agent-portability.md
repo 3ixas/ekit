@@ -113,7 +113,7 @@ The Claude app is Elias's main development host, mostly through Claude Projects.
 | Where it runs | What it loads |
 |---|---|
 | Local thread, on the Mac | The whole Claude Code projection (`~/.claude`), the account's connectors and the project instructions |
-| Cloud thread | The same skills and shared instructions, installed by `scripts/cloud-setup.sh`, plus the [cloud thread rules](../config/claude-cloud-rules.md), the account's connectors and the attached repositories' `CLAUDE.md` |
+| Cloud thread | The same skills and shared instructions, installed by `scripts/cloud-setup.sh`, plus the [cloud thread rules](../config/claude-cloud-rules.md), the account's connectors, the attached repositories' `CLAUDE.md` and the project instructions |
 | Coordinator | The project instructions. Whether it loads skills is unproven, so no rule depends on it |
 
 **Telling it apart from T3.** A local thread signed in to the T3 Code connector sees `t3_thread_launch`, `t3_thread_organize`, `watch_pull_request` and more, but they act on T3's own threads. `delegate_task` comes only from the server T3 gives its own threads. Skills therefore treat a thread as T3 only when `delegate_task` is in its tool list.
