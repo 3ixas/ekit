@@ -122,7 +122,7 @@ python3 scripts/skills.py antigravity-sync
 
 These commands show the proposed changes without applying them. Review additions, changes, removals, global instructions and the rollback path before using `--apply`. Application requires a marked runtime and creates a timestamped backup. The one-time `sync --apply --adopt-unmanaged` migration also backs up an existing unmarked runtime.
 
-See the [portability guide](docs/agent-portability.md) for setup, rollback and fresh-session checks. The Claude plugins, [elias-mods](plugins/elias-mods/README.md) for Desktop and [ekit-context](plugins/ekit-context/README.md) for any Claude host, are installed and updated separately. The [ekit](plugins/ekit/README.md) plugin carries a few of these skills to Claude cloud threads, which load nothing from the Mac; run `python3 scripts/skills.py claude-plugin --apply` after changing a skill it includes.
+See the [portability guide](docs/agent-portability.md) for setup, rollback and fresh-session checks. The Claude plugins, [elias-mods](plugins/elias-mods/README.md) for Desktop and [ekit-context](plugins/ekit-context/README.md) for any Claude host, are installed and updated separately. Claude cloud threads get the same skills and shared instructions as the Mac from [`scripts/cloud-setup.sh`](scripts/cloud-setup.sh).
 
 <details>
 <summary>Health checks and upstream updates</summary>

@@ -113,16 +113,41 @@ The Claude app is Elias's main development host, mostly through Claude Projects.
 | Where it runs | What it loads |
 |---|---|
 | Local thread, on the Mac | The whole Claude Code projection (`~/.claude`), the account's connectors and the project instructions |
-| Cloud thread | The `ekit` plugin, the account's skills and connectors, the attached repositories and the project instructions |
+| Cloud thread | The same skills and shared instructions, installed by `scripts/cloud-setup.sh`, plus the [cloud thread rules](../config/claude-cloud-rules.md), the account's connectors, the attached repositories' `CLAUDE.md` and the project instructions |
 | Coordinator | The project instructions. Whether it loads skills is unproven, so no rule depends on it |
 
 **Telling it apart from T3.** A local thread signed in to the T3 Code connector sees `t3_thread_launch`, `t3_thread_organize`, `watch_pull_request` and more, but they act on T3's own threads. `delegate_task` comes only from the server T3 gives its own threads. Skills therefore treat a thread as T3 only when `delegate_task` is in its tool list.
 
 ## Claude cloud threads
 
-A cloud thread in a Claude Project loads nothing from `~/.claude`, so none of the projections above reach it. It loads skills and plugins turned on for the Claude account, plus the attached repositories' `CLAUDE.md` and `.claude/` skills. The [`ekit` plugin](../plugins/ekit/README.md) packages the skills that work without the Mac for that route. Skills only: the shared instructions, Roles section and hooks don't travel with it, so each packaged skill opens with short cloud rules. The [project instructions](../config/claude-project-instructions.md) are pasted into each Claude Project by hand and stand in for the shared instructions there. They have their own copy of the reviewer models, so update them when the Roles table changes. The plugin's README records the cloud runs so far and what they proved.
+Every cloud thread gets EKit from its cloud environment. One environment, **Default**, serves every project, so a new project needs no setup of its own. Set it up once in the Claude app under **Settings > Code > Cloud environments**:
 
-A thread that runs on the Mac through Remote Control uses the Claude Code projection instead and doesn't need the plugin. It has no `delegate_task`, so `code-review` starts its Gemini and GPT reviewers [through the T3 Code connector](../skills/software-workflows/code-review/references/local-claude-review.md).
+- **Network access:** Limited, with package managers on, plus `cdn.playwright.dev` and `playwright.download.prss.microsoft.com` for browsers.
+- **Environment variable:** `SLASH_COMMAND_TOOL_CHAR_BUDGET=40000`, so Claude doesn't shorten the skill descriptions.
+- **Setup script:**
+
+  ```bash
+  #!/bin/bash
+  export HOME=/root
+  rm -rf /opt/ekit
+  git clone --depth 1 https://github.com/3ixas/ekit /opt/ekit && cd /opt/ekit || exit 0
+  bash scripts/cloud-setup.sh
+  exit 0
+  ```
+
+[`scripts/cloud-setup.sh`](../scripts/cloud-setup.sh) runs the same `sync` and `claude-sync` as the Mac, then writes [`config/claude-cloud-rules.md`](../config/claude-cloud-rules.md) and the shared instructions to `~/.claude/rules/ekit-shared-instructions.md`. They go in as a rules file because the first run, on 2026-12-16, loaded the skills and the rules folder but not the linked `~/.claude/CLAUDE.md`. The script also installs FFmpeg and the system libraries Playwright's browsers need.
+
+Anthropic caches the result for roughly two days, so a merge to `main` reaches new threads within that time. To get it sooner, change the setup script, for example by adding a comment. Running threads keep what they started with. Hooks and the Claude plugins in this repository stay on the Mac.
+
+For a new project: create it, attach its repository and send the coordinator this once:
+
+> Set your project instructions to the contents of https://raw.githubusercontent.com/3ixas/ekit/main/config/claude-project-instructions.md
+
+They hold the coordinator's rules only, such as what runs in the cloud and what runs on the Mac. Facts about a repository belong in its `AGENTS.md`.
+
+To check a cloud thread, ask it, without searching any files, whether it has `implement` and `planning` as skills and whether its loaded instructions include "Cloud thread rules", "Personal agent preferences" and "Writing as me". The last one is the final section, so it shows that nothing was cut off.
+
+A thread that runs on the Mac through Remote Control uses the Claude Code projection instead. It has no `delegate_task`, so `code-review` starts its Gemini and GPT reviewers [through the T3 Code connector](../skills/software-workflows/code-review/references/local-claude-review.md).
 
 ## Antigravity
 

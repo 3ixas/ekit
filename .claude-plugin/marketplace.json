@@ -5,11 +5,6 @@
   "owner": { "name": "Elias" },
   "plugins": [
     {
-      "name": "ekit",
-      "description": "Elias's EKit skills for Claude cloud threads: everything that works without a Mac, from planning to a reviewed pull request",
-      "source": "./plugins/ekit"
-    },
-    {
       "name": "elias-mods",
       "description": "Elias's personal Claude Code mods for the Desktop app: a shared band above the prompt that each feature adds a row to",
       "source": "./plugins/elias-mods"

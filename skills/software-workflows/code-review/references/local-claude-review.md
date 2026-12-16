@@ -2,7 +2,7 @@
 
 Use this in a Claude thread on Elias's Mac that runs outside T3 Code: the Claude app, Claude Code Desktop or a terminal. Such a thread has no `delegate_task`, but a session signed in to claude.ai has the T3 Code connector, whose tools end in `t3_thread_launch`, `t3_thread_wait`, `t3_thread_read`, `t3_thread_organize` and `t3_project_list`. Load them with the host's tool search if they aren't listed.
 
-A thread inside T3 Code uses `delegate_task` instead. A cloud thread follows its project instructions instead.
+A thread inside T3 Code uses `delegate_task` instead. A cloud thread follows the cloud thread rules loaded with the shared instructions.
 
 The reviewer runs on the same Mac, so it can read your worktree and staged changes. Nothing needs to be pushed first.
 
