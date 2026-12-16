@@ -48,7 +48,9 @@
   "dependencies": {
     "skills": [
       "research",
-      "prototype"
+      "prototype",
+      "grilling",
+      "domain-modeling"
     ],
     "tools": [
       "github"

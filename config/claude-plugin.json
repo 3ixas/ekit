@@ -1,4 +1,21 @@
 {
   "schema": 1,
-  "skills": ["code-review", "debug", "implement", "pr", "verify"]
+  "skills": [
+    "accessibility", "api-design", "app-audit", "architecture", "babysit-pr", "blast-radius", "ci",
+    "code-review", "compare", "craft-review", "data-analysis", "data-visualization", "debug", "defend",
+    "dinner-decider", "doc-review", "dogfood", "domain-modeling", "flowsavvy", "flowsavvy-project",
+    "full-send", "full-stop", "grill-with-docs", "grilling", "handoff", "hill-climb", "how", "ideate",
+    "implement", "implement-series", "implement-ticket", "interface-design", "libraries-dev", "migration",
+    "modernize", "motion", "nextjs", "observability", "openai", "payments", "performance", "pickup",
+    "postgres", "pr", "pr-feedback", "product-thinking", "prototype", "python", "react", "refactor",
+    "research", "security", "security-audit", "shadcn", "skill-authoring", "skill-review", "strategy",
+    "supabase", "tdd", "to-questionnaire", "to-spec", "to-tickets", "triage", "typescript", "ui-polish",
+    "user-research", "vercel", "verify", "wait-what", "wayfinder", "why", "writing-for-agents"
+  ],
+  "mac_only": {
+    "obsidian": "needs Elias's vault",
+    "release": "pushes tags and uses the Mac's keyring",
+    "retro": "reads transcripts and the vault on the Mac",
+    "writing": "needs the voice profile in Elias's vault"
+  }
 }

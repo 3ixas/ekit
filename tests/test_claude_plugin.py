@@ -109,6 +109,27 @@ class ClaudePluginProjectionTests(unittest.TestCase):
                 with self.assertRaisesRegex(skills.CheckError, message):
                     skills.claude_plugin_projection(self.root)
 
+    def test_needed_skills_are_packaged_or_listed_as_mac_only(self) -> None:
+        make_plugin_repo(self.root, ["alpha"])
+        metadata = self.root / "skills" / "software-workflows" / "alpha" / "metadata.json"
+        metadata.write_text(json.dumps({**json.loads(metadata.read_text(encoding="utf-8")), "dependencies": {"skills": ["beta"], "tools": []}}), encoding="utf-8")
+        config = self.root / "config" / "claude-plugin.json"
+        for selected, mac_only, message in (
+            (["alpha"], {}, r"list them under mac_only: beta \(needed by alpha\)"),
+            (["alpha"], {"beta": " "}, "must map each skill to the reason"),
+            (["alpha"], ["beta"], "must map each skill to the reason"),
+            (["alpha", "beta"], {"beta": "needs the vault"}, "no packaged skill is missing: beta"),
+            (["alpha"], {"beta": "needs the vault"}, None),
+            (["alpha", "beta"], {}, None),
+        ):
+            with self.subTest(selected=selected, mac_only=mac_only):
+                config.write_text(json.dumps({"schema": 1, "skills": selected, "mac_only": mac_only}), encoding="utf-8")
+                if message is None:
+                    self.assertEqual({Path(path).parts[0] for path in skills.claude_plugin_projection(self.root)}, set(selected))
+                else:
+                    with self.assertRaisesRegex(skills.CheckError, message):
+                        skills.claude_plugin_projection(self.root)
+
     def test_refuses_to_write_through_a_symlink(self) -> None:
         make_plugin_repo(self.root, ["alpha"])
         outside = self.root / "outside"

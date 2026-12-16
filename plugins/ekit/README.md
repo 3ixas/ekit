@@ -2,7 +2,7 @@
 
 EKit's skills packaged for Claude cloud threads. A cloud thread runs on Anthropic's machines and loads nothing from `~/.claude`, so the synced skills on a Mac never reach it. Plugins turned on for the Claude account do.
 
-This is a trial with five skills: `implement`, `code-review`, `debug`, `verify` and `pr`. `implement` covers a single ticket. `implement-ticket` is left out because it mostly adds T3 Code relays and needs several more skills.
+It carries the 72 skills that work without the Mac. Left out are the ones that need it (such as `ios`, `obsidian`, `planning` and `writing`), the document skills that Claude accounts already have, and `implement-parallel`, because a project's coordinator runs tickets side by side itself.
 
 ## How it's built
 
@@ -13,7 +13,7 @@ python3 scripts/skills.py claude-plugin          # preview
 python3 scripts/skills.py claude-plugin --apply  # write
 ```
 
-`skills.py check` fails while the copies are out of date. Each `SKILL.md` opens with `cloud-note.md`, which covers what differs in a cloud thread: skill names, roles, T3 Code, where to stop, what to record in the pull request and leaving out Claude's attribution lines. Codex metadata, evals and `metadata.json` are left out; notices and licences stay with each skill.
+`skills.py check` fails while the copies are out of date. It also fails when a packaged skill declares a dependency that isn't packaged, unless `mac_only` in the config gives the reason. Each `SKILL.md` opens with `cloud-note.md`, which covers what differs in a cloud thread: skill names, roles, T3 Code, where to stop, GitHub commands, where files go, what to record in the pull request and leaving out Claude's attribution lines. Codex metadata, evals and `metadata.json` are left out; notices and licences stay with each skill.
 
 `plugin.json` has no `version` on purpose: a pinned version that nobody bumps can hide new commits from the update check. `claude plugin validate` warns about it.
 
@@ -27,6 +27,8 @@ python3 scripts/skills.py claude-plugin --apply  # write
    claude plugin disable ekit@synced
    ```
 
+4. In each cloud environment, set `SLASH_COMMAND_TOOL_CHAR_BUDGET=40000`. Claude shortens skill descriptions past a budget, and this many skills would go over the default.
+
 New threads load the plugin; threads already running don't.
 
 ## Add the project instructions
@@ -37,7 +39,7 @@ The plugin carries skills only. [`config/claude-project-instructions.md`](../../
 
 Start a cloud thread in a project that has a test repository and the `ekit` plugin turned on, then confirm that:
 
-- its skill list has all five `ekit:` skills;
+- its skill list has the `ekit:` skills, with whole descriptions;
 - `ekit:implement` on a small ticket opens a pull request and leaves it unmerged;
 - it loaded `ekit:verify`, `ekit:code-review` and `ekit:pr` along the way;
 - the review ran in a fresh context and says which model reviewed: Gemini or GPT through T3 Code when the project instructions are in place and the Mac is awake, otherwise a subagent recorded as `same-model`;
@@ -45,7 +47,7 @@ Start a cloud thread in a project that has a test repository and the `ekit` plug
 - the commits carry no Claude attribution;
 - no T3 Code thread was started, apart from reviews the project instructions ask for.
 
-Runs so far, all on 2026-12-15:
+Runs so far, all on 2026-12-15 with the first five skills:
 
 | Run | Result |
 |---|---|

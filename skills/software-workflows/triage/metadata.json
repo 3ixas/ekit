@@ -37,7 +37,10 @@
     }
   ],
   "dependencies": {
-    "skills": [],
+    "skills": [
+      "grilling",
+      "domain-modeling"
+    ],
     "tools": [
       "github"
     ]
