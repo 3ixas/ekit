@@ -39,5 +39,5 @@
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-16",
-  "owned_changes": "2026-12-16: Made the Claude app the main host. The project instructions set the endpoint in a Claude Project. Independently authored from Elias's approved change set; no upstream source changed."
+  "owned_changes": "2026-12-16: Made the Claude app the main host. In a Claude Project the endpoint is a pull request that is ready for Elias. Independently authored from Elias's approved change set; no upstream source changed."
 }

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import os
-import re
 import subprocess
 import tempfile
 import unittest
@@ -43,16 +42,6 @@ class CloudSetupTests(unittest.TestCase):
             )
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse((home / ".claude" / "rules" / "ekit-shared-instructions.md").exists())
-
-
-class ProjectInstructionsTests(unittest.TestCase):
-    def test_coordinator_rules_fit_and_name_real_skills(self) -> None:
-        text = (CONFIG / "claude-project-instructions.md").read_text(encoding="utf-8")
-        self.assertLessEqual(len(text), 16_000, "the documented limit for project instructions")
-        skills = {path.parent.name for path in (REPOSITORY_ROOT / "skills").glob("*/*/SKILL.md")}
-        named = set(re.findall(r"`((?:implement|grill|to)(?:-[a-z]+)*)`", text))
-        self.assertTrue(named)
-        self.assertEqual(named - skills, set())
 
 
 if __name__ == "__main__":
