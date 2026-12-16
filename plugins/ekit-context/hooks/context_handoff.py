@@ -49,8 +49,9 @@ def message(percent: int, tokens: int, window: int) -> str:
     return (
         f"Context for this conversation is at {percent}% ({tokens:,} of {window:,} tokens), past Elias's handoff threshold. "
         "Along with this turn's answer, offer Elias a handoff with the handoff skill. "
-        "In T3 Code, once Elias approves and the handoff file is written, open a new thread with t3_thread_launch "
-        "whose prompt asks it to use the pickup skill on that file, and give Elias the thread."
+        "Only in T3 Code (delegate_task is in your tool list), once Elias approves and the handoff file is written, open a new thread "
+        "with t3_thread_launch whose prompt asks it to use the pickup skill on that file, and give Elias the thread. "
+        "Anywhere else, give Elias the resume command and launch nothing."
     )
 
 

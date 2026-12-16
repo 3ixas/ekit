@@ -2224,7 +2224,7 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
-      "bundle": "skills/knowledge-and-productivity/flowsavvy-feature-request",
+      "bundle": "paused/knowledge-and-productivity/flowsavvy-feature-request",
       "repository": "https://www.youtube.com/watch?v=5Bmp9cz1JN8",
       "ref": "video:5Bmp9cz1JN8;published:2026-10-26",
       "path": "transcript#t=1527-1613,1681-1697",
@@ -2260,7 +2260,7 @@
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
-      "bundle": "skills/knowledge-and-productivity/todoist-project",
+      "bundle": "paused/knowledge-and-productivity/todoist-project",
       "repository": "https://www.youtube.com/watch?v=5Bmp9cz1JN8",
       "ref": "video:5Bmp9cz1JN8;published:2026-10-26",
       "path": "transcript#t=1527-1613,1681-1697",

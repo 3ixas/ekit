@@ -6,7 +6,7 @@ In T3 Code, each ticket runs in its own thread on the role selected by the Roles
 
 Relay is the default when all of these hold:
 
-- The host provides `t3_thread_launch` (T3 Code). Other hosts keep the in-thread loop unchanged.
+- This thread runs in T3 Code, which means `delegate_task` is in its tool list (a Claude app or terminal thread can also see `t3_thread_launch`, through the T3 Code connector, and that doesn't count). Other hosts don't relay.
 - Elias has not asked to keep the run in one thread ("stay in this thread", "no relay").
 - Either (a) this is the initial ready ticket in a thread whose role does not match the ticket's selected role (or a successor whose live-selected ticket requires a different role), or (b) the current ticket's merge is verified, its post-merge activation is complete, its tracker state is reconciled, and the graph and target branch are refreshed.
 - At least one ticket is now ready. When the graph is complete, give the final run report here instead. When the remaining tickets are all blocked, report the blocker and resume state as step 5 describes; do not launch a thread just to wait.

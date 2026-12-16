@@ -31,4 +31,6 @@ Report PR URL, final head/base, outcome, observed proof/review/checks, authorize
 
 ## Host note
 
-In T3 Code, watch with `watch_pull_request` from the thread that owns the PR and stop with `unwatch_pull_request`; see [T3 Code PR watching](references/t3-code.md). On Claude Code Desktop, use its PR monitor when present; elsewhere, use the bounded active checking above.
+- **T3 Code** (`delegate_task` is in this thread's tool list): watch with `watch_pull_request` from the thread that owns the PR and stop with `unwatch_pull_request`; see [T3 Code PR watching](references/t3-code.md).
+- **A Claude cloud thread** in a project watches its own pull request and wakes when checks finish or comments arrive. Make the pass when it wakes; add no second watcher. It doesn't notice a conflict caused by the base moving, so check that each pass.
+- **Anywhere else**, including a local Claude app thread: use the app's own PR monitor when present, otherwise the bounded active checking above. Never use the T3 Code connector's `watch_pull_request`; it wakes a T3 thread, not this one.

@@ -6,20 +6,18 @@ In T3 Code, when `implement-ticket` starts in a Lead thread, the Lead confirms t
 
 Relay to a fresh implementing thread is the default when all of these hold:
 
-- The host provides `t3_thread_launch` (T3 Code) and the current thread is running as the **Lead**.
+- This thread runs in T3 Code, which means `delegate_task` is in its tool list (a Claude app or terminal thread can also see `t3_thread_launch`, through the T3 Code connector, and that doesn't count), and the thread is running as the **Lead**.
 - The selected role (per the Roles section precedence) is not the Lead, and Elias has not asked to keep the work in this thread ("stay in this thread", "no relay").
 - The Lead is not resuming an Engineer's `Escalation:` handoff; an escalated ticket is delivered by the Lead thread that received it.
 - The ticket is resolved from live tracker state, its scope and endpoint are established, and its readiness is verified: every blocker has a verified merge satisfying it (an open or queued PR, armed auto-merge or closed issue alone is not proof), no open product ambiguity blocks it, and existing PRs and branches have been checked to avoid duplicate work. If blocked, ambiguous or already delivered, report that here and do not launch a thread.
 
-Under a Hub (the Lead's brief names one), do not relay, launch an `Escalation:` or `Quota:` thread, or settle: follow the shared instructions' rule for a Lead under a Hub, delegate the ticket to a fresh-context worker on the selected role in its own worktree (`delegate_task` with `isolation: "worktree"`), and keep the PR here through guarded merge. The brief's "stay in this thread" means this delegation, not implementing in the Lead thread.
-
-When the current thread is already running as the ticket's selected implementing role (`Engineer` or `Lead`, including the launched successor or its role-table fallback for this ticket) and Elias did not ask for another role, when a Lead thread was explicitly asked for the Lead or to stay in-thread, or on hosts without `t3_thread_launch`, deliver the ticket directly in this thread. If this thread does not match the ticket's selected role (for example an explicit override to **Lead** or **Engineer** from another role's thread), do not silently implement on the wrong role: launch a fresh worktree thread on the selected role using the same relay contract when `t3_thread_launch` is available, or report the mismatch and ask before continuing.
+When the current thread is already running as the ticket's selected implementing role (`Engineer` or `Lead`, including the launched successor or its role-table fallback for this ticket) and Elias did not ask for another role, when a Lead thread was explicitly asked for the Lead or to stay in-thread, or outside T3 Code, deliver the ticket directly in this thread. If this thread does not match the ticket's selected role (for example an explicit override to **Lead** or **Engineer** from another role's thread), do not silently implement on the wrong role: launch a fresh worktree thread on the selected role using the same relay contract in T3 Code, or elsewhere report the mismatch and ask before continuing.
 
 A deliberate `implement-ticket` request in T3 is Elias's request for this successor thread. It authorizes writing the relay handoff, launching the worktree thread and settling the predecessor thread without separate approval. It grants the successor no authority beyond the original request.
 
 ## Relay handoff contract
 
-A relay handoff is an ordinary `handoff` document saved to `~/.agents/handoffs/<project>/<YYYY-MM-DD-HHMM>-ticket-<ticket-slug>.md` whose first line is exactly `Relay: implement-ticket`. Include:
+A relay handoff is an ordinary `handoff` document saved where that skill says, named `<YYYY-MM-DD-HHMM>-ticket-<ticket-slug>.md`, whose first line is exactly `Relay: implement-ticket`. Include:
 
 - the ticket reference/URL, title, spec/context pointers, target branch and selected endpoint (verified merge by default, Full Stop, or explicit local-only);
 - the original request's authority, quoted briefly, and any user choices that shape delivery (deadlines, waiting budget, existing PR or branch when resuming);

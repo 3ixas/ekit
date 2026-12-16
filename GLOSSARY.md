@@ -49,7 +49,7 @@ The preserved original skill-repository history and associated records retained 
 _Avoid_: Public backup branch, discarded history
 
 **Lead**:
-The role that owns judgement-heavy and open-ended work: orchestrating ticket graphs, grilling, specs, ideas, tickets, architecture and product design, research and diagnosis that ends in a decision, complex implementation, long interactive sessions and escalations. The role table names the model that fills it. A Lead thread under a Hub fills the Lead role for one ticket or effort.
+The role that owns judgement-heavy and open-ended work: orchestrating ticket graphs, grilling, specs, ideas, tickets, architecture and product design, research and diagnosis that ends in a decision, complex implementation, long interactive sessions and escalations. The role table names the model that fills it.
 _Avoid_: Main model, orchestrator model, Opus (when meaning the role)
 
 **Engineer**:
@@ -64,17 +64,17 @@ _Avoid_: Neon, Astra or Opus (when meaning the role), Codex reviewer
 The role the Lead brings in for a decision or diagnosis it cannot settle alone: Wayfinder-scale framing, a failure the Lead reproduces but cannot isolate, or conflicting evidence blocking a consequential decision. It returns the decision, evidence and a verification plan, and never takes over implementation, review or orchestration. The role table names the model that fills it.
 _Avoid_: Fable (when meaning the role), advisor
 
-**Hub**:
-The one pinned thread Elias talks to for a project, titled `<Project> · Hub`. It launches Leads, puts their decision requests to him and relays his answers verbatim; it never implements, reviews, merges or answers for him. It is a seat of the Lead role, not a separate role.
-_Avoid_: Decision Desk, Desk, main thread, coordinator thread
+**Coordinator**:
+The main chat of a Claude Project. It starts a thread per ticket, says whether it runs in the cloud or on Elias's Mac, tracks the threads and reports. It never plans a feature, implements or reviews.
+_Avoid_: Hub, Lead (when meaning the project's main chat)
+
+**Cloud thread**, **local thread**:
+A Claude Project thread that runs on Anthropic's machines, or on Elias's Mac. A T3 thread is neither.
+_Avoid_: Remote thread, session
 
 **Worker**:
-An Engineer or Reviewer a Lead delegates to: a fresh-context child that returns its questions to the Lead rather than asking Elias or the Hub.
+An Engineer or Reviewer a Lead delegates to: a fresh-context child that returns its questions to the Lead rather than asking Elias.
 _Avoid_: Sub-agent (when meaning the role), child thread
-
-**Decision request**:
-The fixed-shape message a Lead sends its Hub so the Hub can ask Elias one structured question: the ask, the recommendation, what is waiting, a link, and the PR and head commit for a merge.
-_Avoid_: Card (when meaning the Lead's message), ping, prose ask
 
 **Role table**:
 The single mapping from each role to the provider, model and reasoning level that fill it, plus the fallback when that provider is unavailable. Skills name roles, never models.

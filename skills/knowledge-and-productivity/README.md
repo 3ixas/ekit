@@ -9,8 +9,6 @@ Use FlowSavvy for current tasks and the schedule, read goals and milestones from
 | `email-assistant` | explicit | Review personal Gmail, prepare replies and cleanup, offer clickable decisions, and verify expressly approved changes. |
 | `flowsavvy` | explicit | Read, plan, create, update, reschedule, complete, or review FlowSavvy tasks using live configuration and verified connector state. |
 | `flowsavvy-project` | explicit | Turn eligible `WORK` or `CURRENT FOCUS` tasks into approved project lists with structured child tasks and dependencies. |
-| `todoist-project` | explicit | Shape an existing Todoist task or fresh idea into an approved child project and actionable tasks. |
-| `flowsavvy-feature-request` | explicit | Turn a rough FlowSavvy product idea into the service's exact three-field feature-request form without changing tasks or schedule. |
 | `obsidian` | automatic | Retrieve, create, update and validate Obsidian knowledge, direction and current focus. |
 | `planning` | explicit | Run the Sunday review and plan tomorrow on FlowSavvy within the vault's weekly hours, with Things goals and calendar commitments; apply agreed changes once and read them back. |
 

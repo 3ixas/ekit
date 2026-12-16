@@ -4,9 +4,9 @@
 
 This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity and harness migration. Only the **active** collection is projected into `~/.agents/skills`. Candidate and paused bundles remain source-owned but unavailable to normal routing.
 
-- Active: **94** skills
+- Active: **91** skills
 - Candidates: **1** skill
-- Paused: **2** skills
+- Paused: **5** skills
 
 ## Software Workflows
 
@@ -115,8 +115,6 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | `email-assistant` | explicit | adapted |
 | `flowsavvy` | explicit | original |
 | `flowsavvy-project` | explicit | original |
-| `todoist-project` | explicit | original |
-| `flowsavvy-feature-request` | explicit | original |
 | `obsidian` | automatic | adapted |
 
 ## Personal Workflows
@@ -131,7 +129,6 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 |---|---|---|
 | `grilling` | automatic | imported |
 | `handoff` | automatic | adapted |
-| `hub` | automatic | original |
 | `pickup` | automatic | synthesized |
 | `retro` | automatic | adapted |
 | `skill-authoring` | automatic | synthesized |
@@ -147,6 +144,9 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 |---|---|---|---|
 | research-and-decisions | `defuddle` | imported | Paused: executable absent and no observed use; source retained. |
 | agent-system | `parallel` | adapted | Owned source retained for future use; excluded from runtime because it is a harness concern. |
+| agent-system | `hub` | original | A Claude Project's coordinator replaced the pinned T3 thread on 2026-12-16. |
+| knowledge-and-productivity | `todoist-project` | original | FlowSavvy owns tasks now. |
+| knowledge-and-productivity | `flowsavvy-feature-request` | original | No observed use. |
 
 ## Candidate disposition
 

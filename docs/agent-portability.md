@@ -89,7 +89,7 @@ For the approved free Motion documentation and shadcn integrations, see [compone
 
 ## T3 Code
 
-T3 Code is Elias's primary development host. It is not a separate skill host: it runs Claude through the Claude Agent SDK with `~/.claude`, and Codex through its app server with `~/.codex`, including `~/.codex/AGENTS.md`. Its threads therefore receive the Claude Code and Codex projections above. T3 adds its own `t3-code` tools to every thread, including `delegate_task`, `t3_thread_launch`, `watch_pull_request`, `preview_*` and scheduled tasks, plus orchestration instructions of its own.
+T3 Code runs Gemini and GPT for Elias, mainly for reviews, and is the fallback when Claude's weekly limit runs out. The Claude app has been his main host since 2026-12-16. T3 is not a separate skill host: it runs Claude through the Claude Agent SDK with `~/.claude`, and Codex through its app server with `~/.codex`, including `~/.codex/AGENTS.md`. Its threads therefore receive the Claude Code and Codex projections above. T3 adds its own `t3-code` tools to every thread, including `delegate_task`, `t3_thread_launch`, `watch_pull_request`, `preview_*` and scheduled tasks, plus orchestration instructions of its own.
 
 | Behavior in T3 | Consequence |
 |---|---|
@@ -105,6 +105,18 @@ T3 Code is Elias's primary development host. It is not a separate skill host: it
 `t3-sync` keeps the T3 settings EKit manages, listed in `config/t3-settings.json`: provider environment variables such as `CLAUDE_CODE_ENABLE_TODO_TOOLS=1`, default and fallback models, favorites, the default permission mode, worktree cleanup and per-project default models. T3 rewrites its settings file whenever Elias changes something in the app, so `t3-sync` merges only those keys and leaves every other key as it is. It resolves projects by folder through a read-only, consistent snapshot of T3's state database and skips a project T3 has not added yet. T3 watches the file and keeps an external edit, so applying while the app runs is supported; each apply saves the previous file under `~/.t3/ekit-backups`. `t3-doctor` fails when a managed key has drifted and warns about skipped projects and about worktrees under `~/.t3/worktrees` whose branch was deleted upstream, as GitHub does after a merged PR. Squash merges leave no local trace, so a branch still on GitHub is not reported.
 
 Load inventory, 2026-11-18, T3 Code desktop 0.1.10 with Claude Opus 5.5 in auto mode, read-only: the thread loaded the shared instructions, generated routing rules, the project `AGENTS.md` through `CLAUDE.md`, about 175 skills including plugin skills, the Concise output style, a SessionStart hook, auto memory and the native Agent tool. Task-list tools and the elias-mods band were absent. This proves what loaded, not how the agent acts on it; the behavioral checks below remain to be run in T3.
+
+## Claude app
+
+The Claude app is Elias's main development host, mostly through Claude Projects. A project's coordinator starts one thread per ticket, in the cloud or on the Mac.
+
+| Where it runs | What it loads |
+|---|---|
+| Local thread, on the Mac | The whole Claude Code projection (`~/.claude`), the account's connectors and the project instructions |
+| Cloud thread | The `ekit` plugin, the account's skills and connectors, the attached repositories and the project instructions |
+| Coordinator | The project instructions. Whether it loads skills is unproven, so no rule depends on it |
+
+**Telling it apart from T3.** A local thread signed in to the T3 Code connector sees `t3_thread_launch`, `t3_thread_organize`, `watch_pull_request` and more, but they act on T3's own threads. `delegate_task` comes only from the server T3 gives its own threads. Skills therefore treat a thread as T3 only when `delegate_task` is in its tool list.
 
 ## Claude cloud threads
 
