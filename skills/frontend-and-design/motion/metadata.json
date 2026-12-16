@@ -200,7 +200,8 @@
   ],
   "dependencies": {
     "skills": [
-      "accessibility"
+      "accessibility",
+      "interface-design"
     ],
     "tools": [
       "browser"

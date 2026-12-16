@@ -1215,6 +1215,25 @@ def claude_projection(root: Path = ROOT) -> tuple[dict[str, bytes], dict[str, li
     return files, _invocation_routing(invocation_by_id, {skill_id: metadata["role"] for skill_id, metadata in metadata_by_id.items()})
 
 
+def _check_plugin_dependencies(config_path: Path, config: dict[str, Any], selected: list[str], root: Path) -> None:
+    """Every skill a packaged skill declares must be packaged too, or listed under mac_only with the reason."""
+    mac_only = config.get("mac_only", {})
+    if not isinstance(mac_only, dict) or not all(isinstance(reason, str) and reason.strip() for reason in mac_only.values()):
+        raise CheckError(f"{config_path}: mac_only must map each skill to the reason it stays on the Mac")
+    bundles = {item["id"]: item["path"] for item in discover(root) if item["lifecycle"] == "skills"}
+    needed: dict[str, list[str]] = {}
+    for skill_id in selected:
+        for dependency in read_json(bundles[skill_id] / "metadata.json").get("dependencies", {}).get("skills", []):
+            if dependency not in selected:
+                needed.setdefault(dependency, []).append(skill_id)
+    absent = [f"{dependency} (needed by {', '.join(users)})" for dependency, users in sorted(needed.items()) if dependency not in mac_only]
+    if absent:
+        raise CheckError(f"{config_path}: package these skills or list them under mac_only: {'; '.join(absent)}")
+    unused = sorted(set(mac_only) - set(needed))
+    if unused:
+        raise CheckError(f"{config_path}: mac_only lists skills no packaged skill is missing: {', '.join(unused)}")
+
+
 def claude_plugin_projection(root: Path = ROOT) -> dict[str, bytes]:
     """Build the plugin's skills: the Claude copies of the configured skills, opening with the cloud thread rules."""
     config_path = root / CLAUDE_PLUGIN_CONFIG
@@ -1228,6 +1247,7 @@ def claude_plugin_projection(root: Path = ROOT) -> dict[str, bytes]:
     missing = [skill_id for skill_id in selected if f"{skill_id}/SKILL.md" not in projection]
     if missing:
         raise CheckError(f"{config_path}: not an active skill: {', '.join(missing)}")
+    _check_plugin_dependencies(config_path, config, selected, root)
     note = (root / CLAUDE_PLUGIN_DIR / "cloud-note.md").read_text(encoding="utf-8").strip()
     files: dict[str, bytes] = {}
     for relative, content in projection.items():

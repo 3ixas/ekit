@@ -19,7 +19,8 @@
   ],
   "dependencies": {
     "skills": [
-      "research"
+      "research",
+      "grilling"
     ],
     "tools": []
   },

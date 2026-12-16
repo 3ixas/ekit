@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "ekit",
-      "description": "Elias's EKit skills for Claude cloud threads: implement, code-review, debug, verify and pr",
+      "description": "Elias's EKit skills for Claude cloud threads: everything that works without a Mac, from planning to a reviewed pull request",
       "source": "./plugins/ekit"
     },
     {
