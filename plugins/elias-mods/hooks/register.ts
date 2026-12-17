@@ -20,6 +20,7 @@ import {
   guardReport,
   judgeLoad,
   loadPolicy,
+  ownedId,
   readGuardLog,
   routeRow,
   type LoadedPolicy,
@@ -263,7 +264,7 @@ export function register(on: On, options: PluginOptions) {
   // skill_guard_refuse is on). Never approves anything.
   on('tool.call', { tool: 'Skill' }, async ($, e, next) => {
     if (!isOn('skill_route')) return next(e)
-    const skill = e.skill
+    const skill = ownedId(e.skill)
     if (!inTurn && e.agentId) {
       backgroundLoads.add(skill)
       const result = await next(e)
@@ -292,9 +293,10 @@ export function register(on: On, options: PluginOptions) {
 
   // Every skill expansion, typed (/name), loaded by the model, or preloaded
   on('skill.prompt', async ($, e, next) => {
-    if (!isOn('skill_route') || backgroundLoads.delete(e.skill)) return next(e)
+    const skill = ownedId(e.skill)
+    if (!isOn('skill_route') || backgroundLoads.delete(skill)) return next(e)
     const { policy } = await policyOf($)
-    addLoad($, { skill: e.skill, warned: pendingWarn.delete(e.skill) }, policy)
+    addLoad($, { skill, warned: pendingWarn.delete(skill) }, policy)
     return next(e)
   })
 

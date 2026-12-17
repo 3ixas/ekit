@@ -36,6 +36,7 @@ SECRET_PATTERNS = (re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"), re.compile(r"\bgh[pou
 RUNTIME_ENTRIES = {"SKILL.md", "agents", "references", "scripts", "assets", "LICENSE.txt", "NOTICE.txt"}
 BUNDLE_ENTRIES = RUNTIME_ENTRIES | {"metadata.json", "evals"}
 MARKER = ".elias-agent-skills.json"
+CLAUDE_PLUGIN_DIR = Path("plugins/ekit")
 MARKER_SCHEMA = 1
 OPENCODE_FILE_MARKER = re.compile(rb"^<!-- elias-agent-skills opencode managed v1 sha256:([0-9a-f]{64}) -->\n")
 ANTIGRAVITY_FILE_MARKER = re.compile(rb"^<!-- ekit antigravity managed v1 sha256:([0-9a-f]{64}) -->\n")
@@ -739,6 +740,17 @@ def check_repo(root: Path = ROOT) -> list[str]:
                     errors.append(
                         f"{catalogue_path}: generated Skill catalogue is stale; run `python3 scripts/skills.py catalog --apply`"
                     )
+    if not errors and (root / CLAUDE_PLUGIN_DIR / ".claude-plugin" / "plugin.json").is_file():
+        try:
+            stale = claude_plugin_plan(root)
+        except (CheckError, OSError) as exc:
+            errors.append(str(exc))
+        else:
+            if stale:
+                errors.append(
+                    f"{root / CLAUDE_PLUGIN_DIR / 'skills'}: generated plugin skills are stale ({len(stale)} file(s)); "
+                    "run `python3 scripts/skills.py claude-plugin --apply`"
+                )
     return sorted(set(errors))
 
 
@@ -1202,6 +1214,69 @@ def claude_projection(root: Path = ROOT) -> tuple[dict[str, bytes], dict[str, li
     return files, _invocation_routing(invocation_by_id, {skill_id: metadata["role"] for skill_id, metadata in metadata_by_id.items()})
 
 
+def claude_installed_projection(root: Path = ROOT) -> tuple[dict[str, bytes], dict[str, list[str]]]:
+    """What claude-sync installs under ~/.claude: no skill files, since Claude gets the skills from the ekit plugin."""
+    return {}, _skill_routing(root)
+
+
+def claude_plugin_projection(root: Path = ROOT) -> dict[str, bytes]:
+    """The ekit plugin's skills: the Claude copy of every active skill, without the Codex-only agents/ metadata."""
+    projection, _ = claude_projection(root)
+    return {
+        relative: content for relative, content in projection.items()
+        if PurePosixPath(relative).parts[1] != "agents"
+    }
+
+
+def _claude_plugin_changes(root: Path, desired: dict[str, bytes]) -> dict[str, str]:
+    target = root / CLAUDE_PLUGIN_DIR / "skills"
+    links = [path for path in (target, *target.rglob("*")) if path.is_symlink()]
+    if links:
+        raise CheckError(f"{links[0]}: generated plugin skills must not contain symlinks")
+    current = {path.relative_to(target).as_posix(): path.read_bytes() for path in files_under(target)} if target.is_dir() else {}
+    plan = {relative: "add" for relative in desired.keys() - current.keys()}
+    plan.update({relative: "remove" for relative in current.keys() - desired.keys()})
+    plan.update({relative: "change" for relative in desired.keys() & current.keys() if desired[relative] != current[relative]})
+    return dict(sorted(plan.items()))
+
+
+def claude_plugin_plan(root: Path = ROOT) -> dict[str, str]:
+    """Return each plugin skill file that differs from its source, with the action that fixes it."""
+    return _claude_plugin_changes(root, claude_plugin_projection(root))
+
+
+def claude_plugin_apply(root: Path = ROOT) -> dict[str, str]:
+    target = root / CLAUDE_PLUGIN_DIR / "skills"
+    desired = claude_plugin_projection(root)
+    plan = _claude_plugin_changes(root, desired)
+    sources = active_projection(root)
+    # Remove first, so a folder can give way to a file of the same name.
+    for relative, action in sorted(plan.items(), key=lambda item: item[1] != "remove"):
+        path = target / relative
+        if action == "remove":
+            path.unlink()
+            while path.parent != target and not any(path.parent.iterdir()):
+                path = path.parent
+                path.rmdir()
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(desired[relative])
+            shutil.copymode(sources[relative], path)
+    return plan
+
+
+def claude_plugin_settings_errors(settings_path: Path) -> list[str]:
+    """The Mac must load the ekit plugin from this checkout's marketplace, and not the account's copy as well."""
+    settings = read_json(settings_path) if settings_path.is_file() else {}
+    enabled = settings.get("enabledPlugins", {}) if isinstance(settings, dict) else {}
+    errors = []
+    if not isinstance(enabled, dict) or enabled.get("ekit@elias-agent-skills") is not True:
+        errors.append("the ekit plugin is not enabled: run `claude plugin install ekit@elias-agent-skills`")
+    if isinstance(enabled, dict) and enabled.get("ekit@synced") is not False:
+        errors.append("the account's copy of the ekit plugin is not turned off here: run `claude plugin disable ekit@synced`")
+    return errors
+
+
 def _claude_rules(global_target: Path, routing: dict[str, list[str]]) -> str:
     def list_ids(values: list[str]) -> str:
         return ", ".join(f"`{skill_id}`" for skill_id in values) if values else "(none)"
@@ -1212,6 +1287,7 @@ def _claude_rules(global_target: Path, routing: dict[str, list[str]]) -> str:
         "Generated by `ekit`; update the canonical instructions or skill metadata instead of editing this file.\n\n"
         f"`~/.claude/CLAUDE.md` is a managed link to `{global_target.resolve(strict=False)}`, the canonical shared user guidance. Keep its meaning intact. "
         "The skill sources live in the `ekit` repository (GitHub `3ixas/ekit`); the old `elias-agent-skills` repository is archived and is not a source. Installed skill files are generated copies.\n\n"
+        "EKit's skills come from the `ekit` plugin, so Claude lists them as `ekit:<name>`. A skill named in these instructions or in another skill, such as `verify`, means `ekit:verify`: load that copy, not a built-in or another plugin's skill of the same name.\n\n"
         "For each project, follow its `AGENTS.md`. If Claude has not loaded it through native AGENTS support or a project `CLAUDE.md` import, read the root `AGENTS.md` before work and relevant nested `AGENTS.md` files before editing their scope.\n\n"
         "## Invocation policy\n\n"
         f"- Automatically selectable skills: {list_ids(routing['automatic'])}. These may own a request when relevant.\n"
@@ -2049,7 +2125,7 @@ def claude_sync_status(
     global_target = _absolute_claude_path(global_target)
     codex_skills_target = _absolute_claude_path(codex_skills_target)
     backup_root = _absolute_claude_path(backup_root) if backup_root else None
-    desired_content, routing = claude_projection(root)
+    desired_content, routing = claude_installed_projection(root)
     desired = {relative: _claude_hash_bytes(content) for relative, content in desired_content.items()}
     current = _runtime_hashes(runtime_target)
     marker, runtime_errors = _claude_manifest(runtime_target)
@@ -2161,7 +2237,7 @@ def _verify_claude_runtime(
     global_target: Path,
     global_link: Path | None = None,
 ) -> None:
-    expected_content, routing = claude_projection(root)
+    expected_content, routing = claude_installed_projection(root)
     expected = {relative: _claude_hash_bytes(content) for relative, content in expected_content.items()}
     actual = _runtime_hashes(runtime_target)
     if actual != expected:
@@ -2214,7 +2290,7 @@ def claude_sync_apply(
     if not changed:
         return None
 
-    desired_content, routing = claude_projection(root)
+    desired_content, routing = claude_installed_projection(root)
     rules_content = _claude_rules(global_target, routing)
     touched_links = sorted(set(status.skill_links_adds + status.skill_links_changes + status.skill_links_removes))
     original_links = {
@@ -2570,6 +2646,19 @@ def command_sync(args: argparse.Namespace) -> int:
     print(f"Applied. Rollback snapshot: {backup}"); return 0
 
 
+def command_claude_plugin(args: argparse.Namespace) -> int:
+    try:
+        plan = claude_plugin_apply(ROOT) if args.apply else claude_plugin_plan(ROOT)
+    except (CheckError, OSError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    for relative, action in plan.items():
+        print(f"{action}: {relative}")
+    verb = "Updated" if args.apply else "Would update"
+    print(f"{verb} {len(plan)} file(s) in {CLAUDE_PLUGIN_DIR / 'skills'}." if plan else "The ekit plugin's skills are current.")
+    return 0
+
+
 def command_claude_sync(args: argparse.Namespace) -> int:
     try:
         config = claude_runtime_config(ROOT)
@@ -2908,6 +2997,8 @@ def command_claude_doctor(_: argparse.Namespace) -> int:
             config["claude_rules"], config["global_agents"], config["skills"],
             backup_root=config["claude_backups"],
         )
+        if "claude_settings" in config:
+            errors = sorted(set(errors) | set(claude_plugin_settings_errors(config["claude_settings"])))
     except (CheckError, OSError) as exc:
         errors = [str(exc)]
         status = None
@@ -2925,7 +3016,7 @@ def command_claude_doctor(_: argparse.Namespace) -> int:
         for error in errors:
             print(f"- {error}")
         return 1
-    print("Claude doctor passed: generated skills, routing rules, and managed links agree with the canonical source.")
+    print("Claude doctor passed: the ekit plugin is enabled, and the routing rules and managed links agree with the canonical source.")
     return 0
 
 
@@ -2990,7 +3081,10 @@ def parser() -> argparse.ArgumentParser:
     catalog_command.add_argument("--apply", action="store_true", help="write generated changes to the repository")
     catalog_command.set_defaults(func=command_catalog)
     sync = commands.add_parser("sync"); sync.add_argument("--apply", action="store_true"); sync.add_argument("--adopt-unmanaged", action="store_true", help="back up and replace an existing unmarked runtime during the one-time cutover"); sync.add_argument("--target"); sync.add_argument("--global-target"); sync.add_argument("--backup-root"); sync.set_defaults(func=command_sync)
-    claude_sync = commands.add_parser("claude-sync", help="preview or apply the Claude Code skills and instruction projection")
+    claude_plugin = commands.add_parser("claude-plugin", help="preview or write the ekit plugin's skills, the Claude copy of every active skill")
+    claude_plugin.add_argument("--apply", action="store_true", help="write generated changes to the repository")
+    claude_plugin.set_defaults(func=command_claude_plugin)
+    claude_sync = commands.add_parser("claude-sync", help="preview or apply the Claude Code routing rules and instruction link; skills come from the ekit plugin")
     claude_sync.add_argument("--apply", action="store_true")
     claude_sync.add_argument("--skills-target")
     claude_sync.add_argument("--runtime-target")

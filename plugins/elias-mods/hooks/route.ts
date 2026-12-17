@@ -22,6 +22,11 @@ export function classify(invocation: readonly string[]): Invocation {
   return 'primary'
 }
 
+// EKit's skills reach Claude through the ekit plugin, so they load as ekit:<id>
+export function ownedId(skill: string): string {
+  return skill.startsWith('ekit:') ? skill.slice('ekit:'.length) : skill
+}
+
 // Builds the policy from each skill's metadata.json text; unreadable entries are skipped
 export function buildPolicy(metadata: readonly string[]): RoutePolicy {
   const policy = new Map<string, Invocation>()

@@ -6,6 +6,7 @@ import {
   classify,
   guardReport,
   loadPolicy,
+  ownedId,
   policyFromProjection,
   projectionPath,
   readGuardLog,
@@ -105,6 +106,14 @@ test('a supporting skill with no primary this turn is warned and logged, not ref
   // Names and times only: no prompt text, no session
   expect(Object.keys(log[0] ?? {}).sort()).toEqual(['at', 'kind', 'skill'])
   expect(log[0]).toMatchObject({ skill: 'domain-modeling', kind: 'supporting-without-primary' })
+})
+
+test('skills from the ekit plugin are judged by their owned id', async ($, on) => {
+  const store = stubEngine(on)
+  await begin($)
+  expect((await load($, 'ekit:tdd')).deny).toBeUndefined()
+  expect((await chip($))?.text).toBe('skills ⚠ tdd')
+  expect(store.get('guardLog')).toMatchObject([{ skill: 'tdd', kind: 'supporting-without-primary' }])
 })
 
 test('skill_guard_refuse turns the warning into a deny Claude can act on', { options: { skill_guard_refuse: true } }, async ($, on) => {
@@ -349,4 +358,10 @@ test('policy, chip and report helpers', () => {
   expect(guardReport([], true, undefined)).toBe(
     'Skill guard: refuse mode\nSupporting-only loads with no primary skill: none\nHistorical explicit-only redirects (no longer enforced): none',
   )
+})
+
+test('the ekit plugin prefix maps back to the owned skill id', () => {
+  expect(ownedId('ekit:tdd')).toBe('tdd')
+  expect(ownedId('tdd')).toBe('tdd')
+  expect(ownedId('vercel:deploy')).toBe('vercel:deploy')
 })
