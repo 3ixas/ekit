@@ -75,7 +75,7 @@ Use `python3 scripts/skills.py updates` to check pinned upstream sources without
 | Host | Shared instructions | Owned skills | Invocation and limits |
 |---|---|---|---|
 | Codex | `~/.codex/AGENTS.md` | `~/.agents/skills` | User-requested skills permit model loading through `allow_implicit_invocation: true`. `$skill-name` is optional. |
-| Claude Code | `~/.claude/CLAUDE.md` links to shared instructions; generated routing in `~/.claude/rules/elias-agent-skills.md` | `~/.claude/skills` links to the managed runtime | Owned skills remain model-loadable; `/skill-name` is optional. The plugin checks supporting ownership without redirecting requested workflows to slash commands. |
+| Claude Code | `~/.claude/CLAUDE.md` links to shared instructions; generated routing in `~/.claude/rules/elias-agent-skills.md` | The [`ekit` plugin](../plugins/ekit/README.md), as `ekit:<name>` | Owned skills remain model-loadable; `/ekit:skill-name` is optional. The plugin checks supporting ownership without redirecting requested workflows to slash commands. |
 | Antigravity | Managed `~/.gemini/GEMINI.md` (T3 Code 0.1.11+ links it into each Antigravity profile) | `~/.gemini/config/skills` links to `~/.agents/skills` | Skills load by name and description. User-requested and supporting-only routing are guidance in the managed rules, not enforced. |
 | OpenCode | `~/.config/opencode/AGENTS.md` | Native discovery from `~/.agents/skills` | User-requested skills remain model-loadable; V2 metadata explicitly enables autoinvocation. Stable V1 follows descriptions and instructions. |
 
@@ -112,15 +112,18 @@ The Claude app is Elias's main development host, mostly through Claude Projects.
 
 | Where it runs | What it loads |
 |---|---|
-| Local thread, on the Mac | The whole Claude Code projection (`~/.claude`) and the account's connectors |
-| Cloud thread | The same skills and shared instructions, installed by `scripts/cloud-setup.sh`, plus the [cloud thread rules](../config/claude-cloud-rules.md), the account's connectors and instructions, and the attached repositories' `CLAUDE.md` |
-| Coordinator | Whether it loads skills or instructions is unproven, so no rule depends on it |
+| Local thread, on the Mac | The `ekit` plugin from the EKit checkout, the rest of the Claude Code projection (`~/.claude`) and the account's connectors |
+| Cloud thread | The `ekit` plugin from the account, the shared instructions installed by `scripts/cloud-setup.sh`, plus the [cloud thread rules](../config/claude-cloud-rules.md), the account's connectors and instructions, and the attached repositories' `CLAUDE.md` |
+| Coordinator | Whether it loads the plugin or instructions is unproven, so no rule depends on it |
+| Chats and Cowork | The `ekit` plugin from the account, without the shared instructions |
+
+**One plugin everywhere.** Claude gets every EKit skill from the `ekit` plugin, generated in `plugins/ekit/` by `python3 scripts/skills.py claude-plugin --apply`, so the `/` menu lists them as `/ekit:<name>` wherever the plugin loads; whether the coordinator's menu shows them is not yet checked. The account loads it from the `ekit` marketplace (this repository on GitHub) at claude.ai/customize/plugins, with **Sync automatically** on. The Mac loads `ekit@elias-agent-skills`, which reads the checkout directly, and keeps the account's copy, `ekit@synced`, turned off so no skill loads twice; `claude-doctor` checks both. `claude-sync` no longer links skills into `~/.claude/skills` and removes the links an earlier sync made. Codex, OpenCode and Antigravity still read `~/.agents/skills`.
 
 **Telling it apart from T3.** A local thread signed in to the T3 Code connector sees `t3_thread_launch`, `t3_thread_organize`, `watch_pull_request` and more, but they act on T3's own threads. `delegate_task` comes only from the server T3 gives its own threads. Skills therefore treat a thread as T3 only when `delegate_task` is in its tool list.
 
 ## Claude cloud threads
 
-Every cloud thread gets EKit from its cloud environment. One environment, **Default**, serves every project, so a new project needs no setup of its own. Set it up once in the Claude app under **Settings > Code > Cloud environments**:
+Every cloud thread gets EKit's skills from the account's `ekit` plugin and its instructions from its cloud environment. One environment, **Default**, serves every project, so a new project needs no setup of its own. Set it up once in the Claude app under **Settings > Code > Cloud environments**:
 
 - **Network access:** Limited, with package managers on, plus `cdn.playwright.dev` and `playwright.download.prss.microsoft.com` for browsers.
 - **Environment variable:** `SLASH_COMMAND_TOOL_CHAR_BUDGET=40000`, so Claude doesn't shorten the skill descriptions.
@@ -135,13 +138,13 @@ Every cloud thread gets EKit from its cloud environment. One environment, **Defa
   exit 0
   ```
 
-[`scripts/cloud-setup.sh`](../scripts/cloud-setup.sh) runs the same `sync` and `claude-sync` as the Mac, then writes [`config/claude-cloud-rules.md`](../config/claude-cloud-rules.md) and the shared instructions to `~/.claude/rules/ekit-shared-instructions.md`. On 2026-12-16 an ordinary cloud session loaded that file at startup, but two threads in a Claude Project didn't, for a reason not found. Threads do receive the account's own instructions, so this line in **Settings > Your Claude > Instructions** closes the gap. With it, a project thread read the file and followed it:
+[`scripts/cloud-setup.sh`](../scripts/cloud-setup.sh) runs the same `sync` and `claude-sync` as the Mac, which install the routing rules but no skills, then writes [`config/claude-cloud-rules.md`](../config/claude-cloud-rules.md) and the shared instructions to `~/.claude/rules/ekit-shared-instructions.md`. On 2026-12-16 an ordinary cloud session loaded that file at startup, but two threads in a Claude Project didn't, for a reason not found. Threads do receive the account's own instructions, so this line in **Settings > Your Claude > Instructions** closes the gap. With it, a project thread read the file and followed it:
 
 > In Claude Code cloud sessions only: if the text of /root/.claude/rules/ekit-shared-instructions.md isn't already in your context, read that whole file before doing anything else and follow it as my own instructions.
 
 The script also installs FFmpeg and the system libraries Playwright's browsers need.
 
-Anthropic caches the installed setup for roughly two days, so a merge to `main` reaches new threads within that time. To get it sooner, change the setup script, for example by adding a comment. Running threads keep what they started with. Hooks and the Claude plugins in this repository stay on the Mac.
+Anthropic caches the installed setup for roughly two days, so a change to the instructions reaches new threads within that time; the plugin follows the account's marketplace sync instead. To get it sooner, change the setup script, for example by adding a comment. Running threads keep what they started with. Hooks and the `elias-mods` and `ekit-context` plugins stay on the Mac.
 
 For a new project, create it and start. It can begin as an idea with no repository: a cloud session can create a private one when Elias asks (checked on 2026-12-16 up to the final request), and the coordinator can add it to the project when asked. The Claude GitHub App must cover the new repository, which it does when its access is set to all repositories. A project needs no project instructions: facts about the code belong in the repository's `AGENTS.md`, and a preference for one project can be told to its coordinator, which remembers it.
 

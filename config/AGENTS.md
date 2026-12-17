@@ -54,7 +54,7 @@ For my personal knowledge and durable notes, use the Obsidian vault at `/Users/e
 
 ## My agent skills
 
-My own agent skills, their routing and these shared instructions live in the ekit repository: `/Users/elias/_LifeOS/03_ENGINEERING/repos/personal/ekit` (GitHub `3ixas/ekit`). It is the only source; change a skill there, in a worktree, never in the generated copies under `~/.claude/skills`, `~/.claude/agent-skills-runtime` or `~/.agents/skills`. The old `elias-agent-skills` repository is archived: do not read, edit or recommend it.
+My own agent skills, their routing and these shared instructions live in the ekit repository: `/Users/elias/_LifeOS/03_ENGINEERING/repos/personal/ekit` (GitHub `3ixas/ekit`). It is the only source; change a skill there, in a worktree, never in the generated copies in `plugins/ekit` or under `~/.agents/skills`. The old `elias-agent-skills` repository is archived: do not read, edit or recommend it.
 
 ## Roles
 

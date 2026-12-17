@@ -1,0 +1,1 @@
+Published peer-reviewed research papers and reviews, read for their findings. Ideas only: the owned guidance turns the reported findings into independently written rules, names each paper in metadata.json, and copies no text, figures or tables from it. This record grants no licence to redistribute the papers.

@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -573,51 +574,57 @@ class ClaudeSyncTests(unittest.TestCase):
             self.global_target, self.codex_runtime, self.backups,
         )
 
-    def test_preview_maps_invocation_and_preserves_unmanaged_skill_entries(self) -> None:
+    def test_preview_installs_no_skills_and_leaves_unmanaged_entries(self) -> None:
         status = self.sync()
-        self.assertIn("explicit-only/SKILL.md", status.adds)
-        self.assertEqual(status.skill_links_adds, ["automatic-supporting", "explicit-only", "supporting-only"])
-        self.assertEqual(status.skill_links_changes, ["automatic"])
+        self.assertEqual(status.adds, [])
+        self.assertEqual((status.skill_links_adds, status.skill_links_changes, status.skill_links_removes), ([], [], []))
         self.assertEqual(status.unsupported, ["supporting-only"])
         self.assertEqual(status.rule_changed, True)
         self.assertEqual(status.conflicts, [])
 
-    def test_apply_projects_policy_rules_and_preserves_unmanaged_entries(self) -> None:
-        canonical_explicit = (self.explicit / "SKILL.md").read_text()
-        binary_asset = self.auto / "assets" / "test.png"
-        binary_asset.parent.mkdir()
-        binary_asset.write_bytes(b"\x89PNG\x00\xff")
-        helper_script = self.auto / "scripts" / "run.sh"
-        helper_script.parent.mkdir()
-        helper_script.write_text("#!/bin/sh\nexit 0\n")
-        helper_script.chmod(0o755)
-        self.assertEqual(
-            skills.claude_projection(self.root)[0]["automatic/assets/test.png"],
-            b"\x89PNG\x00\xff",
-        )
+    def test_apply_writes_the_rules_and_leaves_skills_to_the_plugin(self) -> None:
         backup = self.apply()
         self.assertIsNotNone(backup)
-        self.assertNotIn("disable-model-invocation", (self.runtime_target / "explicit-only" / "SKILL.md").read_text())
-        self.assertNotIn("disable-model-invocation", (self.runtime_target / "automatic" / "SKILL.md").read_text())
-        self.assertNotIn("disable-model-invocation", (self.runtime_target / "automatic-supporting" / "SKILL.md").read_text())
-        self.assertEqual((self.explicit / "SKILL.md").read_text(), canonical_explicit)
-        self.assertTrue((self.runtime_target / "automatic" / "scripts" / "run.sh").stat().st_mode & 0o111)
-        self.assertEqual((self.skills_target / "automatic").resolve(), (self.runtime_target / "automatic").resolve())
+        self.assertEqual(list(skills.files_under(self.runtime_target)), [self.runtime_target / skills.MARKER])
+        self.assertEqual((self.skills_target / "automatic").readlink(), self.codex_runtime / "automatic")
         self.assertTrue((self.skills_target / "private-user-skill" / "SKILL.md").is_file())
         self.assertEqual((self.skills_target / "old-dangling-link").readlink(), self.home / "missing" / "old-skill")
         rule = self.rules_target.read_text()
         self.assertFalse(rule.startswith("@"), "the rules file must not import AGENTS.md; CLAUDE.md links to it")
         self.assertIn(f"managed link to `{self.global_target.resolve()}`", rule)
+        self.assertIn("`ekit:verify`", rule)
         self.assertIn("supporting-only", rule)
         self.assertIn("no native supporting-only invocation mode", rule)
         self.assertIn("read the root `AGENTS.md` before work", rule)
-        snapshot = skills.read_json(backup / "snapshot.json")
-        self.assertEqual(snapshot["skill_links"]["automatic"], str(self.codex_runtime / "automatic"))
-        self.assertFalse(snapshot["runtime_existed"])
-        self.assertEqual(skills.claude_doctor(
+        self.assertFalse(skills.read_json(backup / "snapshot.json")["runtime_existed"])
+        doctor = lambda: skills.claude_doctor(
             self.root, self.skills_target, self.runtime_target, self.rules_target,
             self.global_target, self.codex_runtime, backup_root=self.backups,
-        ), [])
+        )
+        self.assertEqual(len(doctor()), 1)
+        self.assertIn("load twice beside the ekit plugin: automatic", doctor()[0])
+        (self.skills_target / "automatic").unlink()
+        self.assertEqual(doctor(), [])
+
+    def test_apply_removes_the_skill_links_an_earlier_sync_made(self) -> None:
+        with mock.patch.object(skills, "claude_installed_projection", side_effect=skills.claude_projection):
+            self.apply()
+        self.assertEqual((self.skills_target / "supporting-only").resolve(), (self.runtime_target / "supporting-only").resolve())
+        status = self.sync()
+        self.assertEqual(status.skill_links_removes, ["automatic", "automatic-supporting", "explicit-only", "supporting-only"])
+        self.assertIn("supporting-only/SKILL.md", status.removes)
+        self.assertTrue(any("settings path" in item for item in status.prerequisites))
+        settings = self.home / ".claude" / "settings.json"
+        write_json(settings, {"enabledPlugins": {"ekit@elias-agent-skills": True, "ekit@synced": False}})
+        skills.claude_sync_apply(
+            self.root, self.skills_target, self.runtime_target, self.rules_target,
+            self.global_target, self.codex_runtime, self.backups, None, settings,
+        )
+        for skill_id in ("automatic", "automatic-supporting", "explicit-only", "supporting-only"):
+            self.assertFalse((self.skills_target / skill_id).exists() or (self.skills_target / skill_id).is_symlink(), skill_id)
+        self.assertEqual(list(skills.files_under(self.runtime_target)), [self.runtime_target / skills.MARKER])
+        self.assertTrue((self.skills_target / "private-user-skill" / "SKILL.md").is_file())
+        self.assertIsNone(self.apply())
 
     def test_apply_is_idempotent(self) -> None:
         self.apply()
@@ -627,7 +634,7 @@ class ClaudeSyncTests(unittest.TestCase):
         self.assertEqual(self.sync().skill_links_adds, [])
         self.assertFalse(self.sync().rule_changed)
 
-    def test_relative_target_paths_create_absolute_skill_links(self) -> None:
+    def test_relative_target_paths_write_absolute_rules(self) -> None:
         previous = Path.cwd()
         os.chdir(self.base)
         try:
@@ -642,17 +649,13 @@ class ClaudeSyncTests(unittest.TestCase):
             )
         finally:
             os.chdir(previous)
-        self.assertEqual(
-            (self.skills_target / "supporting-only").resolve(),
-            (self.runtime_target / "supporting-only").resolve(),
-        )
+        self.assertEqual(Path(skills.read_json(self.runtime_target / skills.MARKER)["rules_target"]).resolve(), self.rules_target.resolve())
+        self.assertTrue(Path(skills.read_json(self.runtime_target / skills.MARKER)["rules_target"]).is_absolute())
 
-    def test_apply_refuses_unmanaged_colliding_skill_directory(self) -> None:
+    def test_a_skill_folder_with_an_ekit_name_is_left_alone(self) -> None:
         (self.skills_target / "supporting-only").mkdir()
-        status = self.sync()
-        self.assertTrue(any("supporting-only" in conflict for conflict in status.conflicts))
-        with self.assertRaisesRegex(skills.CheckError, "Claude sync conflict"):
-            self.apply()
+        self.assertEqual(self.sync().conflicts, [])
+        self.apply()
         self.assertTrue((self.skills_target / "supporting-only").is_dir())
 
     def test_apply_links_claude_global_instructions_to_agents(self) -> None:
@@ -665,6 +668,7 @@ class ClaudeSyncTests(unittest.TestCase):
         self.assertTrue(link.is_symlink())
         self.assertEqual(link.resolve(), self.global_target.resolve())
         self.assertFalse(self.sync_with_link(link).global_link_changed)
+        (self.skills_target / "automatic").unlink()  # the Codex-era link would load the skill twice
         self.assertEqual(skills.claude_doctor(
             self.root, self.skills_target, self.runtime_target, self.rules_target,
             self.global_target, self.codex_runtime, backup_root=self.backups, global_link=link,
@@ -707,16 +711,6 @@ class ClaudeSyncTests(unittest.TestCase):
             self.apply()
         self.assertEqual(self.rules_target.read_text(), "user-owned Claude rules\n")
 
-    def test_apply_refuses_an_unrelated_symlink_at_an_active_skill_path(self) -> None:
-        unrelated = self.home / "private-skill"
-        unrelated.mkdir()
-        (self.skills_target / "supporting-only").symlink_to(unrelated)
-        status = self.sync()
-        self.assertTrue(any("supporting-only" in conflict for conflict in status.conflicts))
-        with self.assertRaisesRegex(skills.CheckError, "Claude sync conflict"):
-            self.apply()
-        self.assertEqual((self.skills_target / "supporting-only").resolve(), unrelated.resolve())
-
     def test_apply_refuses_overlapping_managed_and_backup_targets(self) -> None:
         status = skills.claude_sync_status(
             self.root, self.skills_target, self.skills_target / "runtime",
@@ -753,14 +747,8 @@ class ClaudeSyncTests(unittest.TestCase):
             )
         self.assertEqual(list(actual.iterdir()), [])
 
-    def test_apply_refuses_runtime_drift_and_hand_edited_rule(self) -> None:
+    def test_apply_refuses_a_hand_edited_rule(self) -> None:
         self.apply()
-        (self.runtime_target / "automatic" / "SKILL.md").write_text("manual edit\n")
-        with self.assertRaisesRegex(skills.CheckError, "Claude runtime drift"):
-            self.apply()
-        (self.runtime_target / "automatic" / "SKILL.md").write_text(
-            (self.root / "skills" / "agent-system" / "automatic" / "SKILL.md").read_text()
-        )
         self.rules_target.write_text("manual rule edit\n")
         with self.assertRaisesRegex(skills.CheckError, "Claude rule file drift"):
             self.apply()
@@ -775,30 +763,41 @@ class ClaudeSyncTests(unittest.TestCase):
             self.apply()
         self.assertTrue(extra.is_dir())
 
-    def test_failed_verification_restores_runtime_rules_and_legacy_link(self) -> None:
-        self.apply()
+    def test_removing_earlier_links_waits_for_the_plugin(self) -> None:
+        with mock.patch.object(skills, "claude_installed_projection", side_effect=skills.claude_projection):
+            self.apply()
+        settings = self.home / ".claude" / "settings.json"
+        with self.assertRaisesRegex(skills.CheckError, "the ekit plugin is not enabled"):
+            skills.claude_sync_apply(
+                self.root, self.skills_target, self.runtime_target, self.rules_target,
+                self.global_target, self.codex_runtime, self.backups, None, settings,
+            )
+        self.assertTrue((self.skills_target / "supporting-only").is_symlink())
+        self.assertTrue((self.runtime_target / "supporting-only" / "SKILL.md").is_file())
+        write_json(settings, {"enabledPlugins": {"ekit@elias-agent-skills": True, "ekit@synced": False}})
+        skills.claude_sync_apply(
+            self.root, self.skills_target, self.runtime_target, self.rules_target,
+            self.global_target, self.codex_runtime, self.backups, None, settings,
+        )
+        self.assertFalse((self.skills_target / "supporting-only").is_symlink())
+
+    def test_failed_verification_restores_runtime_rules_and_links(self) -> None:
+        with mock.patch.object(skills, "claude_installed_projection", side_effect=skills.claude_projection):
+            self.apply()
         previous_runtime = (self.runtime_target / "automatic" / "SKILL.md").read_text()
         previous_rules = self.rules_target.read_text()
         previous_link = (self.skills_target / "automatic").readlink()
-        (self.auto / "SKILL.md").write_text(previous_runtime + "updated\n")
+        settings = self.home / ".claude" / "settings.json"
+        write_json(settings, {"enabledPlugins": {"ekit@elias-agent-skills": True, "ekit@synced": False}})
         with mock.patch.object(skills, "_verify_claude_runtime", side_effect=skills.CheckError("injected")):
             with self.assertRaisesRegex(skills.CheckError, "injected"):
-                self.apply()
+                skills.claude_sync_apply(
+                    self.root, self.skills_target, self.runtime_target, self.rules_target,
+                    self.global_target, self.codex_runtime, self.backups, None, settings,
+                )
         self.assertEqual((self.runtime_target / "automatic" / "SKILL.md").read_text(), previous_runtime)
         self.assertEqual(self.rules_target.read_text(), previous_rules)
         self.assertEqual((self.skills_target / "automatic").readlink(), previous_link)
-        self.assertTrue((self.skills_target / "private-user-skill" / "SKILL.md").is_file())
-
-    def test_removed_active_skill_only_removes_its_managed_projection_and_link(self) -> None:
-        self.apply()
-        paused = self.root / "candidates" / "agent-system" / "automatic"
-        self.auto.rename(paused)
-        status = self.sync()
-        self.assertEqual(status.skill_links_removes, ["automatic"])
-        self.assertEqual(status.removes, ["automatic/SKILL.md"])
-        self.apply()
-        self.assertFalse((self.skills_target / "automatic").exists())
-        self.assertFalse((self.runtime_target / "automatic").exists())
         self.assertTrue((self.skills_target / "private-user-skill" / "SKILL.md").is_file())
 
     def test_requires_synced_canonical_global_instructions_before_apply(self) -> None:
@@ -807,6 +806,107 @@ class ClaudeSyncTests(unittest.TestCase):
         self.assertTrue(any("global AGENTS.md" in error for error in status.prerequisites))
         with self.assertRaisesRegex(skills.CheckError, "global AGENTS.md must be synced"):
             self.apply()
+
+
+class ClaudePluginTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temporary = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary.name)
+        make_repo(self.root)
+        self.auto = add_skill(self.root, "automatic")
+        self.explicit = add_skill(self.root, "explicit-only", invocation=["explicit"])
+        add_skill(self.root, "paused-skill", lifecycle="paused")
+        (self.explicit / "SKILL.md").write_text(
+            (self.explicit / "SKILL.md").read_text().replace("description: Exercise", "disable-model-invocation: false\ndescription: Exercise"),
+            encoding="utf-8",
+        )
+        (self.auto / "agents").mkdir()
+        (self.auto / "agents" / "openai.yaml").write_text("codex only\n", encoding="utf-8")
+        script = self.auto / "scripts" / "run.sh"
+        script.parent.mkdir()
+        script.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        script.chmod(0o755)
+        manifest = self.root / skills.CLAUDE_PLUGIN_DIR / ".claude-plugin" / "plugin.json"
+        manifest.parent.mkdir(parents=True)
+        write_json(manifest, {"name": "ekit"})
+
+    def tearDown(self) -> None:
+        self.temporary.cleanup()
+
+    def test_packages_every_active_skill_as_claude_reads_it(self) -> None:
+        self.assertTrue(any("plugin skills are stale" in error for error in skills.check_repo(self.root)))
+        skills.claude_plugin_apply(self.root)
+        target = self.root / skills.CLAUDE_PLUGIN_DIR / "skills"
+        self.assertEqual(sorted(path.name for path in target.iterdir()), ["automatic", "explicit-only"])
+        self.assertNotIn("disable-model-invocation", (target / "explicit-only" / "SKILL.md").read_text())
+        self.assertIn("load `ekit:verify`", (target / "explicit-only" / "SKILL.md").read_text())
+        self.assertTrue((target / "explicit-only" / "SKILL.md").read_text().startswith("---\n"))
+        self.assertFalse((target / "automatic" / "agents").exists())
+        self.assertTrue((target / "automatic" / "scripts" / "run.sh").stat().st_mode & 0o111)
+        self.assertEqual(skills.claude_plugin_plan(self.root), {})
+        self.assertFalse(any("plugin skills are stale" in error for error in skills.check_repo(self.root)))
+
+    def test_removes_the_copy_of_a_skill_that_is_no_longer_active(self) -> None:
+        skills.claude_plugin_apply(self.root)
+        self.explicit.rename(self.root / "paused" / "agent-system" / "explicit-only")
+        self.assertEqual(set(skills.claude_plugin_plan(self.root).values()), {"remove"})
+        skills.claude_plugin_apply(self.root)
+        self.assertFalse((self.root / skills.CLAUDE_PLUGIN_DIR / "skills" / "explicit-only").exists())
+
+    def test_refuses_a_symlinked_plugin_folder_and_writes_nothing_outside(self) -> None:
+        outside = self.root.parent / f"{self.root.name}-outside"
+        (outside / "ekit" / "skills" / "keep").mkdir(parents=True)
+        (outside / "ekit" / "skills" / "keep" / "file.md").write_text("not ours\n", encoding="utf-8")
+        shutil.rmtree(self.root / "plugins")
+        (self.root / "plugins").symlink_to(outside)
+        self.addCleanup(shutil.rmtree, outside)
+        with self.assertRaisesRegex(skills.CheckError, "must not contain symlinks"):
+            skills.claude_plugin_apply(self.root)
+        self.assertEqual((outside / "ekit" / "skills" / "keep" / "file.md").read_text(), "not ours\n")
+        self.assertFalse((outside / "ekit" / "skills" / "automatic").exists())
+
+    def test_a_hard_linked_copy_elsewhere_keeps_its_content(self) -> None:
+        skills.claude_plugin_apply(self.root)
+        generated = self.root / skills.CLAUDE_PLUGIN_DIR / "skills" / "automatic" / "SKILL.md"
+        elsewhere = self.root / "hard-link.md"
+        os.link(generated, elsewhere)
+        before = elsewhere.read_bytes()
+        (self.auto / "SKILL.md").write_text((self.auto / "SKILL.md").read_text() + "\nMore.\n", encoding="utf-8")
+        skills.claude_plugin_apply(self.root)
+        self.assertEqual(elsewhere.read_bytes(), before)
+        self.assertIn("More.", generated.read_text())
+
+    def test_a_generated_file_named_like_a_temporary_one_survives(self) -> None:
+        (self.auto / "scripts" / ".run.sh.generated").write_text("a real file\n", encoding="utf-8")
+        skills.claude_plugin_apply(self.root)
+        target = self.root / skills.CLAUDE_PLUGIN_DIR / "skills" / "automatic" / "scripts"
+        (self.auto / "scripts" / "run.sh").write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+        skills.claude_plugin_apply(self.root)
+        self.assertEqual((target / ".run.sh.generated").read_text(), "a real file\n")
+        self.assertIn("exit 1", (target / "run.sh").read_text())
+        self.assertEqual(skills.claude_plugin_plan(self.root), {})
+
+    def test_losing_one_execute_bit_is_planned(self) -> None:
+        skills.claude_plugin_apply(self.root)
+        generated = self.root / skills.CLAUDE_PLUGIN_DIR / "skills" / "automatic" / "scripts" / "run.sh"
+        generated.chmod(0o655)
+        self.assertEqual(skills.claude_plugin_plan(self.root), {"automatic/scripts/run.sh": "change"})
+
+    def test_a_mode_only_change_is_planned_and_fixed(self) -> None:
+        skills.claude_plugin_apply(self.root)
+        generated = self.root / skills.CLAUDE_PLUGIN_DIR / "skills" / "automatic" / "scripts" / "run.sh"
+        generated.chmod(0o644)
+        self.assertEqual(skills.claude_plugin_plan(self.root), {"automatic/scripts/run.sh": "change"})
+        skills.claude_plugin_apply(self.root)
+        self.assertTrue(generated.stat().st_mode & 0o111)
+
+    def test_the_mac_loads_the_local_plugin_and_not_the_accounts_copy(self) -> None:
+        settings = self.root / "settings.json"
+        self.assertEqual(len(skills.claude_plugin_settings_errors(settings)), 2)
+        write_json(settings, {"enabledPlugins": {"ekit@elias-agent-skills": True, "ekit@synced": True}})
+        self.assertEqual(len(skills.claude_plugin_settings_errors(settings)), 1)
+        write_json(settings, {"enabledPlugins": {"ekit@elias-agent-skills": True, "ekit@synced": False}})
+        self.assertEqual(skills.claude_plugin_settings_errors(settings), [])
 
 
 class AntigravitySyncTests(unittest.TestCase):

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Installs EKit on a Claude cloud machine, before Claude starts.
+# Installs EKit's instructions on a Claude cloud machine, before Claude starts. The skills come from the
+# account's ekit plugin, so claude-sync writes only the routing rules here.
 # The cloud environment's setup script clones this repository and runs this file; see docs/agent-portability.md.
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1

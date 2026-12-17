@@ -12,7 +12,7 @@ CONFIG = REPOSITORY_ROOT / "config"
 
 class CloudSetupTests(unittest.TestCase):
     @unittest.skipIf(os.geteuid() == 0, "as root the script also installs system packages")
-    def test_installs_every_skill_and_the_shared_instructions(self) -> None:
+    def test_installs_the_instructions_and_leaves_skills_to_the_plugin(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary).resolve()
             environment = {"HOME": str(home), "PATH": os.environ["PATH"], "LANG": "C.UTF-8"}
@@ -23,15 +23,15 @@ class CloudSetupTests(unittest.TestCase):
                         capture_output=True, text=True, timeout=120, env=environment, cwd=home,
                     )
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                    expected = {path.parent.name for path in (REPOSITORY_ROOT / "skills").glob("*/*/SKILL.md")}
-                    self.assertEqual({path.parent.name for path in (home / ".claude" / "skills").glob("*/SKILL.md")}, expected)
+                    self.assertEqual(list((home / ".claude" / "skills").glob("*/SKILL.md")), [])
+                    self.assertIn("`ekit:verify`", (home / ".claude" / "rules" / "elias-agent-skills.md").read_text(encoding="utf-8"))
                     installed = (home / ".claude" / "rules" / "ekit-shared-instructions.md").read_text(encoding="utf-8")
                     rules = (CONFIG / "claude-cloud-rules.md").read_text(encoding="utf-8")
                     shared = (CONFIG / "AGENTS.md").read_text(encoding="utf-8")
                     self.assertEqual(installed, f"{rules}\n{shared}")
                     self.assertFalse(os.path.lexists(home / ".claude" / "CLAUDE.md"))
 
-    def test_fails_when_the_skills_cannot_be_installed(self) -> None:
+    def test_fails_when_the_sync_cannot_run(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary).resolve()
             (home / ".agents").write_text("in the way\n", encoding="utf-8")
