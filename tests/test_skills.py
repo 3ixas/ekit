@@ -609,7 +609,13 @@ class ClaudeSyncTests(unittest.TestCase):
         status = self.sync()
         self.assertEqual(status.skill_links_removes, ["automatic", "automatic-supporting", "explicit-only", "supporting-only"])
         self.assertIn("supporting-only/SKILL.md", status.removes)
-        self.apply()
+        self.assertTrue(any("settings path" in item for item in status.prerequisites))
+        settings = self.home / ".claude" / "settings.json"
+        write_json(settings, {"enabledPlugins": {"ekit@elias-agent-skills": True, "ekit@synced": False}})
+        skills.claude_sync_apply(
+            self.root, self.skills_target, self.runtime_target, self.rules_target,
+            self.global_target, self.codex_runtime, self.backups, None, settings,
+        )
         for skill_id in ("automatic", "automatic-supporting", "explicit-only", "supporting-only"):
             self.assertFalse((self.skills_target / skill_id).exists() or (self.skills_target / skill_id).is_symlink(), skill_id)
         self.assertEqual(list(skills.files_under(self.runtime_target)), [self.runtime_target / skills.MARKER])
@@ -776,9 +782,14 @@ class ClaudeSyncTests(unittest.TestCase):
         previous_runtime = (self.runtime_target / "automatic" / "SKILL.md").read_text()
         previous_rules = self.rules_target.read_text()
         previous_link = (self.skills_target / "automatic").readlink()
+        settings = self.home / ".claude" / "settings.json"
+        write_json(settings, {"enabledPlugins": {"ekit@elias-agent-skills": True, "ekit@synced": False}})
         with mock.patch.object(skills, "_verify_claude_runtime", side_effect=skills.CheckError("injected")):
             with self.assertRaisesRegex(skills.CheckError, "injected"):
-                self.apply()
+                skills.claude_sync_apply(
+                    self.root, self.skills_target, self.runtime_target, self.rules_target,
+                    self.global_target, self.codex_runtime, self.backups, None, settings,
+                )
         self.assertEqual((self.runtime_target / "automatic" / "SKILL.md").read_text(), previous_runtime)
         self.assertEqual(self.rules_target.read_text(), previous_rules)
         self.assertEqual((self.skills_target / "automatic").readlink(), previous_link)
@@ -857,6 +868,22 @@ class ClaudePluginTests(unittest.TestCase):
         skills.claude_plugin_apply(self.root)
         self.assertEqual(elsewhere.read_bytes(), before)
         self.assertIn("More.", generated.read_text())
+
+    def test_a_generated_file_named_like_a_temporary_one_survives(self) -> None:
+        (self.auto / "scripts" / ".run.sh.generated").write_text("a real file\n", encoding="utf-8")
+        skills.claude_plugin_apply(self.root)
+        target = self.root / skills.CLAUDE_PLUGIN_DIR / "skills" / "automatic" / "scripts"
+        (self.auto / "scripts" / "run.sh").write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+        skills.claude_plugin_apply(self.root)
+        self.assertEqual((target / ".run.sh.generated").read_text(), "a real file\n")
+        self.assertIn("exit 1", (target / "run.sh").read_text())
+        self.assertEqual(skills.claude_plugin_plan(self.root), {})
+
+    def test_losing_one_execute_bit_is_planned(self) -> None:
+        skills.claude_plugin_apply(self.root)
+        generated = self.root / skills.CLAUDE_PLUGIN_DIR / "skills" / "automatic" / "scripts" / "run.sh"
+        generated.chmod(0o655)
+        self.assertEqual(skills.claude_plugin_plan(self.root), {"automatic/scripts/run.sh": "change"})
 
     def test_a_mode_only_change_is_planned_and_fixed(self) -> None:
         skills.claude_plugin_apply(self.root)

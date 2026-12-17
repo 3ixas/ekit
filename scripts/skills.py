@@ -1228,8 +1228,8 @@ def claude_plugin_projection(root: Path = ROOT) -> dict[str, bytes]:
     }
 
 
-def _executable(path: Path) -> bool:
-    return bool(path.stat().st_mode & 0o111)
+def _execute_bits(path: Path) -> int:
+    return path.stat().st_mode & 0o111
 
 
 def _claude_plugin_changes(root: Path, desired: dict[str, bytes]) -> dict[str, str]:
@@ -1246,7 +1246,7 @@ def _claude_plugin_changes(root: Path, desired: dict[str, bytes]) -> dict[str, s
     plan.update({
         relative: "change" for relative in desired.keys() & current.keys()
         if desired[relative] != current[relative].read_bytes()
-        or _executable(current[relative]) != _executable(sources[relative])
+        or _execute_bits(current[relative]) != _execute_bits(sources[relative])
     })
     return dict(sorted(plan.items()))
 
@@ -1272,10 +1272,15 @@ def claude_plugin_apply(root: Path = ROOT) -> dict[str, str]:
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             # A new file swapped in, so a hard link elsewhere keeps its content.
-            temporary = path.parent / f".{path.name}.generated"
-            temporary.write_bytes(desired[relative])
-            shutil.copymode(sources[relative], temporary)
-            os.replace(temporary, path)
+            handle, name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+            temporary = Path(name)
+            try:
+                with os.fdopen(handle, "wb") as stream:
+                    stream.write(desired[relative])
+                shutil.copymode(sources[relative], temporary)
+                os.replace(temporary, path)
+            finally:
+                temporary.unlink(missing_ok=True)
     return plan
 
 
@@ -2222,9 +2227,12 @@ def claude_sync_status(
             runtime_errors.append("Claude rule file drift: managed rules file was edited or removed")
     rule_changed = rule_hash != _claude_hash_text(rule_content)
 
-    if plugin_settings is not None and link_removes:
+    if link_removes:
         # Removing the old skill links is safe only once the plugin replaces them.
-        prerequisites.extend(claude_plugin_settings_errors(_absolute_claude_path(plugin_settings)))
+        if plugin_settings is None:
+            prerequisites.append("removing the earlier skill links needs the Claude settings path, to check the ekit plugin is enabled")
+        else:
+            prerequisites.extend(claude_plugin_settings_errors(_absolute_claude_path(plugin_settings)))
     if global_target.is_symlink() or not global_target.is_file():
         prerequisites.append("global AGENTS.md must be synced before Claude Code")
     elif file_hash(global_target) != file_hash(root / "config" / "AGENTS.md"):
