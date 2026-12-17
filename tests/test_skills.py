@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -751,6 +752,24 @@ class ClaudeSyncTests(unittest.TestCase):
             self.apply()
         self.assertTrue(extra.is_dir())
 
+    def test_removing_earlier_links_waits_for_the_plugin(self) -> None:
+        with mock.patch.object(skills, "claude_installed_projection", side_effect=skills.claude_projection):
+            self.apply()
+        settings = self.home / ".claude" / "settings.json"
+        with self.assertRaisesRegex(skills.CheckError, "the ekit plugin is not enabled"):
+            skills.claude_sync_apply(
+                self.root, self.skills_target, self.runtime_target, self.rules_target,
+                self.global_target, self.codex_runtime, self.backups, None, settings,
+            )
+        self.assertTrue((self.skills_target / "supporting-only").is_symlink())
+        self.assertTrue((self.runtime_target / "supporting-only" / "SKILL.md").is_file())
+        write_json(settings, {"enabledPlugins": {"ekit@elias-agent-skills": True, "ekit@synced": False}})
+        skills.claude_sync_apply(
+            self.root, self.skills_target, self.runtime_target, self.rules_target,
+            self.global_target, self.codex_runtime, self.backups, None, settings,
+        )
+        self.assertFalse((self.skills_target / "supporting-only").is_symlink())
+
     def test_failed_verification_restores_runtime_rules_and_links(self) -> None:
         with mock.patch.object(skills, "claude_installed_projection", side_effect=skills.claude_projection):
             self.apply()
@@ -815,6 +834,37 @@ class ClaudePluginTests(unittest.TestCase):
         self.assertEqual(set(skills.claude_plugin_plan(self.root).values()), {"remove"})
         skills.claude_plugin_apply(self.root)
         self.assertFalse((self.root / skills.CLAUDE_PLUGIN_DIR / "skills" / "explicit-only").exists())
+
+    def test_refuses_a_symlinked_plugin_folder_and_writes_nothing_outside(self) -> None:
+        outside = self.root.parent / f"{self.root.name}-outside"
+        (outside / "ekit" / "skills" / "keep").mkdir(parents=True)
+        (outside / "ekit" / "skills" / "keep" / "file.md").write_text("not ours\n", encoding="utf-8")
+        shutil.rmtree(self.root / "plugins")
+        (self.root / "plugins").symlink_to(outside)
+        self.addCleanup(shutil.rmtree, outside)
+        with self.assertRaisesRegex(skills.CheckError, "must not contain symlinks"):
+            skills.claude_plugin_apply(self.root)
+        self.assertEqual((outside / "ekit" / "skills" / "keep" / "file.md").read_text(), "not ours\n")
+        self.assertFalse((outside / "ekit" / "skills" / "automatic").exists())
+
+    def test_a_hard_linked_copy_elsewhere_keeps_its_content(self) -> None:
+        skills.claude_plugin_apply(self.root)
+        generated = self.root / skills.CLAUDE_PLUGIN_DIR / "skills" / "automatic" / "SKILL.md"
+        elsewhere = self.root / "hard-link.md"
+        os.link(generated, elsewhere)
+        before = elsewhere.read_bytes()
+        (self.auto / "SKILL.md").write_text((self.auto / "SKILL.md").read_text() + "\nMore.\n", encoding="utf-8")
+        skills.claude_plugin_apply(self.root)
+        self.assertEqual(elsewhere.read_bytes(), before)
+        self.assertIn("More.", generated.read_text())
+
+    def test_a_mode_only_change_is_planned_and_fixed(self) -> None:
+        skills.claude_plugin_apply(self.root)
+        generated = self.root / skills.CLAUDE_PLUGIN_DIR / "skills" / "automatic" / "scripts" / "run.sh"
+        generated.chmod(0o644)
+        self.assertEqual(skills.claude_plugin_plan(self.root), {"automatic/scripts/run.sh": "change"})
+        skills.claude_plugin_apply(self.root)
+        self.assertTrue(generated.stat().st_mode & 0o111)
 
     def test_the_mac_loads_the_local_plugin_and_not_the_accounts_copy(self) -> None:
         settings = self.root / "settings.json"

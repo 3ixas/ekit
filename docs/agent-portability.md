@@ -144,7 +144,7 @@ Every cloud thread gets EKit's skills from the account's `ekit` plugin and its i
 
 The script also installs FFmpeg and the system libraries Playwright's browsers need.
 
-Anthropic caches the installed setup for roughly two days, so a change to the instructions reaches new threads within that time; the plugin follows the account's marketplace sync instead. To get it sooner, change the setup script, for example by adding a comment. Running threads keep what they started with. Hooks and the Claude plugins in this repository stay on the Mac.
+Anthropic caches the installed setup for roughly two days, so a change to the instructions reaches new threads within that time; the plugin follows the account's marketplace sync instead. To get it sooner, change the setup script, for example by adding a comment. Running threads keep what they started with. Hooks and the `elias-mods` and `ekit-context` plugins stay on the Mac.
 
 For a new project, create it and start. It can begin as an idea with no repository: a cloud session can create a private one when Elias asks (checked on 2026-12-16 up to the final request), and the coordinator can add it to the project when asked. The Claude GitHub App must cover the new repository, which it does when its access is set to all repositories. A project needs no project instructions: facts about the code belong in the repository's `AGENTS.md`, and a preference for one project can be told to its coordinator, which remembers it.
 

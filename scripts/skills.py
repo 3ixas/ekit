@@ -1228,15 +1228,26 @@ def claude_plugin_projection(root: Path = ROOT) -> dict[str, bytes]:
     }
 
 
+def _executable(path: Path) -> bool:
+    return bool(path.stat().st_mode & 0o111)
+
+
 def _claude_plugin_changes(root: Path, desired: dict[str, bytes]) -> dict[str, str]:
     target = root / CLAUDE_PLUGIN_DIR / "skills"
-    links = [path for path in (target, *target.rglob("*")) if path.is_symlink()]
+    # Every folder from the repository down must be real, so the generator can't reach outside it.
+    ancestors = [root / part for part in [*reversed(CLAUDE_PLUGIN_DIR.parents[:-1]), CLAUDE_PLUGIN_DIR]]
+    links = [path for path in (*ancestors, target, *(target.rglob("*") if target.is_dir() else ())) if path.is_symlink()]
     if links:
-        raise CheckError(f"{links[0]}: generated plugin skills must not contain symlinks")
-    current = {path.relative_to(target).as_posix(): path.read_bytes() for path in files_under(target)} if target.is_dir() else {}
+        raise CheckError(f"{links[0]}: the plugin folder and its generated skills must not contain symlinks")
+    current = {path.relative_to(target).as_posix(): path for path in files_under(target)} if target.is_dir() else {}
+    sources = active_projection(root)
     plan = {relative: "add" for relative in desired.keys() - current.keys()}
     plan.update({relative: "remove" for relative in current.keys() - desired.keys()})
-    plan.update({relative: "change" for relative in desired.keys() & current.keys() if desired[relative] != current[relative]})
+    plan.update({
+        relative: "change" for relative in desired.keys() & current.keys()
+        if desired[relative] != current[relative].read_bytes()
+        or _executable(current[relative]) != _executable(sources[relative])
+    })
     return dict(sorted(plan.items()))
 
 
@@ -1260,8 +1271,11 @@ def claude_plugin_apply(root: Path = ROOT) -> dict[str, str]:
                 path.rmdir()
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(desired[relative])
-            shutil.copymode(sources[relative], path)
+            # A new file swapped in, so a hard link elsewhere keeps its content.
+            temporary = path.parent / f".{path.name}.generated"
+            temporary.write_bytes(desired[relative])
+            shutil.copymode(sources[relative], temporary)
+            os.replace(temporary, path)
     return plan
 
 
@@ -2118,6 +2132,7 @@ def claude_sync_status(
     *,
     backup_root: Path | None = None,
     global_link: Path | None = None,
+    plugin_settings: Path | None = None,
 ) -> ClaudeSyncStatus:
     skills_target = _absolute_claude_path(skills_target)
     runtime_target = _absolute_claude_path(runtime_target)
@@ -2207,6 +2222,9 @@ def claude_sync_status(
             runtime_errors.append("Claude rule file drift: managed rules file was edited or removed")
     rule_changed = rule_hash != _claude_hash_text(rule_content)
 
+    if plugin_settings is not None and link_removes:
+        # Removing the old skill links is safe only once the plugin replaces them.
+        prerequisites.extend(claude_plugin_settings_errors(_absolute_claude_path(plugin_settings)))
     if global_target.is_symlink() or not global_target.is_file():
         prerequisites.append("global AGENTS.md must be synced before Claude Code")
     elif file_hash(global_target) != file_hash(root / "config" / "AGENTS.md"):
@@ -2265,6 +2283,7 @@ def claude_sync_apply(
     codex_skills_target: Path,
     backup_root: Path,
     global_link: Path | None = None,
+    plugin_settings: Path | None = None,
 ) -> Path | None:
     skills_target = _absolute_claude_path(skills_target)
     runtime_target = _absolute_claude_path(runtime_target)
@@ -2278,14 +2297,14 @@ def claude_sync_apply(
     global_link = _absolute_claude_path(global_link) if global_link else None
     status = claude_sync_status(
         root, skills_target, runtime_target, rules_target, global_target, codex_skills_target,
-        backup_root=backup_root, global_link=global_link,
+        backup_root=backup_root, global_link=global_link, plugin_settings=plugin_settings,
     )
     if status.drift:
         raise CheckError("Claude runtime drift must be resolved before apply: " + "; ".join(status.drift))
     if status.conflicts:
         raise CheckError("Claude sync conflict: " + "; ".join(status.conflicts))
     if status.prerequisites:
-        raise CheckError("global AGENTS.md must be synced before Claude Code")
+        raise CheckError("Claude sync prerequisites are not met: " + "; ".join(status.prerequisites))
     changed = bool(status.adds or status.changes or status.removes or status.skill_links_adds or status.skill_links_changes or status.skill_links_removes or status.rule_changed or status.global_link_changed)
     if not changed:
         return None
@@ -2675,6 +2694,7 @@ def command_claude_sync(args: argparse.Namespace) -> int:
         status = claude_sync_status(
             ROOT, skills_target, runtime_target, rules_target, global_target,
             codex_skills_target, backup_root=backup_root, global_link=global_link,
+            plugin_settings=config.get("claude_settings"),
         )
         print(f"Claude skills: {skills_target}")
         print(f"Claude generated runtime: {runtime_target}")
@@ -2701,7 +2721,7 @@ def command_claude_sync(args: argparse.Namespace) -> int:
             return 1 if status.drift or status.conflicts or status.prerequisites else 0
         backup = claude_sync_apply(
             ROOT, skills_target, runtime_target, rules_target, global_target,
-            codex_skills_target, backup_root, global_link,
+            codex_skills_target, backup_root, global_link, config.get("claude_settings"),
         )
     except (CheckError, OSError) as exc:
         print(str(exc), file=sys.stderr)
