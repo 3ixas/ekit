@@ -10,7 +10,7 @@ This session runs on one of Anthropic's cloud machines, not on Elias's Mac. It h
 
 ## Working here
 
-- **Skill names:** EKit's skills come from the `ekit` plugin, so Claude lists them as `ekit:<name>`. A skill named below or in the shared instructions, such as `verify`, means `ekit:verify`.
+- **Skill names:** EKit's skills come from the `ekit` plugin, so Claude lists them as `ekit:<name>`. An EKit skill named below or in the shared instructions, such as `verify`, means `ekit:verify`.
 - **GitHub:** `gh pr`, `gh issue` and GraphQL don't work, even where a skill uses them. Use the built-in GitHub tools or `gh api repos/<owner>/<repo>/...`. Apart from creating a repository, they reach only attached ones, so add one, such as `3ixas/ekit-plans` for a handoff, when the task needs it. If you can't add it, put the handoff in the pull request or your final message.
 - **No repository yet:** projects often start as an idea. Deliver specs and notes to the project as files. When Elias says to create the repository, run `gh api user/repos -f name=<name> -F private=true`; only private ones can be made from here. Add it to this thread, commit and push the files there, then ask for it to be added to the project so later threads start with it.
 - **Node:** 22 is the default. When `.nvmrc` or `package.json` asks for another version, put it first on `PATH` in every command, because `PATH` doesn't carry over. Node 24 is in `/opt/node24/bin`. Download any other version from `nodejs.org` into `/opt` and check it against the published SHA-256.
