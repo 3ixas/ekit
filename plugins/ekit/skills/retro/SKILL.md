@@ -3,6 +3,8 @@ name: retro
 description: "Review one or more sessions for environment, workflow, EKit skill and shared-instruction improvements, and reusable user preferences; learn from corrections or prune preference guidance. Use the relevant design, writing or engineering skill to change the work itself, or skill-review for external skill intake."
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 Suggest evidence-backed improvements to future runs across three areas: the target repository's environment and workflow, EKit skills and shared instructions, and reusable user preferences. A focused request to review sessions for EKit improvements runs the EKit branch directly without repo-local boilerplate; a focused request to learn from corrections or prune preference guidance runs that branch without a full environment review.
 
 ## Steps

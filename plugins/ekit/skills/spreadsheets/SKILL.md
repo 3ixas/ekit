@@ -3,6 +3,8 @@ name: spreadsheets
 description: Create, edit, analyze, or verify spreadsheet files with formulas, tables, charts, formatting, and recalculation evidence.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Spreadsheets
 
 Create or edit an auditable workbook, then establish that its saved formulas, results and presentation support the requested use. Read [workbook operations](references/workflow.md) for model preservation, recalculation and rendering branches.

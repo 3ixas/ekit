@@ -3,6 +3,8 @@ name: motion
 description: Design and improve meaningful interface motion, gestures, transitions, timing, springs, sequencing, reduced-motion behaviour, and runtime performance, and direct animation or video rendered from code (launch videos, loops, Remotion, Three.js).
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Motion
 
 ## Outcome

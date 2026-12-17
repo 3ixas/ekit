@@ -1219,13 +1219,27 @@ def claude_installed_projection(root: Path = ROOT) -> tuple[dict[str, bytes], di
     return {}, _skill_routing(root)
 
 
+CLAUDE_PLUGIN_NOTE = (
+    "> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, "
+    "such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.\n"
+)
+
+
 def claude_plugin_projection(root: Path = ROOT) -> dict[str, bytes]:
-    """The ekit plugin's skills: the Claude copy of every active skill, without the Codex-only agents/ metadata."""
+    """The ekit plugin's skills: the Claude copy of every active skill, without the Codex-only agents/ metadata.
+    Each SKILL.md opens with a note on the ekit: names, because chats and Cowork load no EKit instructions."""
     projection, _ = claude_projection(root)
-    return {
-        relative: content for relative, content in projection.items()
-        if PurePosixPath(relative).parts[1] != "agents"
-    }
+    files: dict[str, bytes] = {}
+    for relative, content in projection.items():
+        parts = PurePosixPath(relative).parts
+        if parts[1] == "agents":
+            continue
+        if parts[1:] == ("SKILL.md",):
+            lines, end = _claude_frontmatter_lines(content.decode("utf-8"))
+            header, body = "".join(lines[:end + 1]), "".join(lines[end + 1:])
+            content = f"{header}\n{CLAUDE_PLUGIN_NOTE}\n{body.lstrip()}".encode("utf-8")
+        files[relative] = content
+    return files
 
 
 def _execute_bits(path: Path) -> int:
@@ -2459,6 +2473,13 @@ def claude_doctor(
         errors.append("Claude routing rules differ from canonical invocation metadata")
     if status.global_link_changed:
         errors.append("Claude global CLAUDE.md link is missing")
+    if not status.skill_links_removes:
+        doubles = sorted(
+            skill_id for skill_id in {relative.split("/", 1)[0] for relative in active_projection(root)}
+            if os.path.lexists(_absolute_claude_path(skills_target) / skill_id)
+        )
+        if doubles:
+            errors.append(f"these skills also load from {skills_target}, so they load twice beside the ekit plugin: {', '.join(doubles)}")
     return sorted(set(errors))
 
 

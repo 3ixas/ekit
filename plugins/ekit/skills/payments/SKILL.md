@@ -3,6 +3,8 @@ name: payments
 description: Design, implement, review, or verify payment and subscription flows using current provider documentation and strict money, webhook, and idempotency rules.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Payments
 
 ## Outcome

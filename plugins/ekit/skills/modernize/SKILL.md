@@ -3,6 +3,8 @@ name: modernize
 description: "Use when Elias explicitly asks to modernize or rebase an aging PR: reassess its intent against the current base, then update only a still-useful branch within authority."
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Modernize
 
 Decide whether the original goal still belongs before updating the branch. A request to assess an old PR is read-only; a deliberate request to modernize/rebase it authorizes that task's branch update, not merge, closure, changed base or a product rewrite.

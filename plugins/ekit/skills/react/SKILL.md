@@ -3,6 +3,8 @@ name: react
 description: Build or review React components, composition, state, effects, accessibility, and performance using the project's version and architecture.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # React
 
 ## Outcome

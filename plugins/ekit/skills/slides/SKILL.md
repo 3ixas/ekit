@@ -3,6 +3,8 @@ name: slides
 description: Create, revise, or inspect presentation decks with a coherent narrative, slide-specific composition, and rendered overflow checks.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Slides
 
 Build an editable presentation that helps its audience do something specific, then inspect every rendered slide. Read [presentation workflow](references/workflow.md) for story, construction and rendering checks.

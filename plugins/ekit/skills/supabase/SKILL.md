@@ -3,6 +3,8 @@ name: supabase
 description: Operate Supabase projects across migrations, Auth, row-level security, Storage, Edge Functions, logs, and local or remote tooling.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Supabase
 
 ## Outcome

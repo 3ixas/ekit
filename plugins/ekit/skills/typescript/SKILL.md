@@ -4,6 +4,8 @@ description: TypeScript best practices. Use when reading or editing any .ts or .
 paths: ["**/*.ts", "**/*.tsx"]
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # TypeScript best practices
 
 Read [type boundaries](references/type-boundaries.md) before applying the rules below: it defines the domain-modeling, runtime-validation, compiler, and narrow-contract principles used here. Those principles are included in this bundle; no separate principle skill is required.

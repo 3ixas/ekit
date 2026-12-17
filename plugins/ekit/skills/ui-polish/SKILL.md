@@ -3,6 +3,8 @@ name: ui-polish
 description: Refine an existing coherent interface across hierarchy, typography, colour, layout, surfaces, states, interface copy, native feel, resilience, and light motion. Also use to stress-test or break a component or screen with realistic worst-case data.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Ui Polish
 
 ## Outcome

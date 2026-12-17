@@ -3,6 +3,8 @@ name: debug
 description: Diagnose and fix unexpected software behaviour through reproduction, causal evidence, root-cause correction, and regression proof. Use when the cause of a bug is not yet known.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Debug
 
 ## Outcome

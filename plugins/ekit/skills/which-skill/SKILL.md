@@ -4,6 +4,8 @@ description: "Use only when Elias explicitly asks which EKit skill to use for a 
 argument-hint: "What task, current thread, or date are you asking about?"
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 Explicit means user-requested. Ordinary language and dictation count; slash/dollar syntax is optional. Load only when Elias asks which EKit skill fits a task, whether this thread is using the right skill or missed one, what skills changed since a date, or invokes `which-skill` directly. Discussion, quoted mentions, negation, and ordinary task requests do not invoke it. Loading this skill grants no action authority.
 
 ## Grounding

@@ -3,6 +3,8 @@ name: swift
 description: Apply Swift language, concurrency, testing, API, ownership, and performance guidance using the project's deployment target and toolchain.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Swift
 
 ## Outcome

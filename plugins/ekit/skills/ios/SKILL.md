@@ -3,6 +3,8 @@ name: ios
 description: Build, run, debug, profile, and verify iOS or SwiftUI applications with Xcode and simulator evidence.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # IOS
 
 ## Outcome

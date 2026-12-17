@@ -3,6 +3,8 @@ name: obsidian
 description: Retrieve, create, update, or validate Obsidian knowledge; review personal direction and current focus using live vault context, dated checkpoints and bounded evidence.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Obsidian
 
 ## Outcome

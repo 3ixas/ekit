@@ -3,6 +3,8 @@ name: writing
 description: Develop, draft, edit, review, humanize, or finalize emails, essays, posts, technical prose, and other writing while preserving facts, voice, audience, and uncertainty.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Writing
 
 ## Outcome

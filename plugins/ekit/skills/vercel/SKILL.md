@@ -3,6 +3,8 @@ name: vercel
 description: Operate Vercel-linked projects across configuration, deployments, functions, caching, environment variables, logs, storage, and platform diagnostics.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Vercel
 
 ## Outcome

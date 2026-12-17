@@ -3,6 +3,8 @@ name: implement-series
 description: "Use when Elias requests Implement Series or asks to deliver an approved ticket graph sequentially or without specifying concurrency, one ticket at a time and one PR per ticket; use implement-parallel when concurrency is requested."
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Implement Series
 
 Use when Elias requests Implement Series or asks to deliver an identified, approved ticket graph sequentially or without specifying concurrency. Ordinary language counts; a single-ticket or “next ticket” request alone does not select the sequence. Work on one ticket at a time in this run; do not dispatch tickets to parallel implementer subagents. A deliberate request for this workflow authorizes task-branch work, PR creation and updates, necessary review replies, CI reruns, PR auto-merge/queue management, and guarded merge for each ticket in that graph unless Full Stop is requested. It authorizes tracker updates needed to record those completed tickets under the configured workflow, not unrelated tracker changes, deployment, production operations, deletion of valuable data, paid actions or unrelated services. Higher-priority instructions and host approvals still apply.

@@ -597,10 +597,14 @@ class ClaudeSyncTests(unittest.TestCase):
         self.assertIn("no native supporting-only invocation mode", rule)
         self.assertIn("read the root `AGENTS.md` before work", rule)
         self.assertFalse(skills.read_json(backup / "snapshot.json")["runtime_existed"])
-        self.assertEqual(skills.claude_doctor(
+        doctor = lambda: skills.claude_doctor(
             self.root, self.skills_target, self.runtime_target, self.rules_target,
             self.global_target, self.codex_runtime, backup_root=self.backups,
-        ), [])
+        )
+        self.assertEqual(len(doctor()), 1)
+        self.assertIn("load twice beside the ekit plugin: automatic", doctor()[0])
+        (self.skills_target / "automatic").unlink()
+        self.assertEqual(doctor(), [])
 
     def test_apply_removes_the_skill_links_an_earlier_sync_made(self) -> None:
         with mock.patch.object(skills, "claude_installed_projection", side_effect=skills.claude_projection):
@@ -664,6 +668,7 @@ class ClaudeSyncTests(unittest.TestCase):
         self.assertTrue(link.is_symlink())
         self.assertEqual(link.resolve(), self.global_target.resolve())
         self.assertFalse(self.sync_with_link(link).global_link_changed)
+        (self.skills_target / "automatic").unlink()  # the Codex-era link would load the skill twice
         self.assertEqual(skills.claude_doctor(
             self.root, self.skills_target, self.runtime_target, self.rules_target,
             self.global_target, self.codex_runtime, backup_root=self.backups, global_link=link,
@@ -834,6 +839,8 @@ class ClaudePluginTests(unittest.TestCase):
         target = self.root / skills.CLAUDE_PLUGIN_DIR / "skills"
         self.assertEqual(sorted(path.name for path in target.iterdir()), ["automatic", "explicit-only"])
         self.assertNotIn("disable-model-invocation", (target / "explicit-only" / "SKILL.md").read_text())
+        self.assertIn("load `ekit:verify`", (target / "explicit-only" / "SKILL.md").read_text())
+        self.assertTrue((target / "explicit-only" / "SKILL.md").read_text().startswith("---\n"))
         self.assertFalse((target / "automatic" / "agents").exists())
         self.assertTrue((target / "automatic" / "scripts" / "run.sh").stat().st_mode & 0o111)
         self.assertEqual(skills.claude_plugin_plan(self.root), {})

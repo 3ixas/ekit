@@ -3,6 +3,8 @@ name: product-thinking
 description: Pressure-test one product idea before building it through hard, attributed questions drawn from proven product thinkers, ending in a build, test-first, reshape, or drop verdict with the riskiest assumption and cheapest test named. Use when Elias brings a product or startup idea to validate, asks whether something is worth building, or wants an idea challenged. Not for generating ideas (ideate), writing STRATEGY.md (strategy), or planning a research study (user-research).
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Product Thinking
 
 ## Outcome

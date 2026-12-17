@@ -4,6 +4,8 @@ description: Compact the current conversation into a handoff document for anothe
 argument-hint: "What will the next session be used for?"
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 Write a handoff document summarising the current conversation so a fresh agent can continue the work.
 
 Save it as `<project>/<YYYY-MM-DD-HHMM>-<topic>.md` in the **handoff folder**, not the current workspace. The shared or project instructions name that folder; when they name none, use `~/.agents/handoffs/`. When it sits in a Git repository, pull first, commit only this file, push straight to that repository's default branch, and confirm the push: another machine or a cloud thread can't read it until then. If the push fails, say so. `<project>` is the main checkout's directory name, which is the same from any worktree (`basename "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"`), or the current directory's name outside a repository. `<topic>` is a short kebab-case slug. Create the folder if needed, and never overwrite or delete an earlier handoff.

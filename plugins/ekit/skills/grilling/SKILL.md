@@ -3,6 +3,8 @@ name: grilling
 description: Explore a plan, decision, or idea through exhaustive shared questioning until consequential choices are settled. Use when Elias requests Grilling or wants to stress-test their thinking; discussing the workflow or quoting its name is not an invocation.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 Explore until you reach a shared understanding and the user is better equipped to reason about similar decisions themselves. Map this as a **design tree**: every consequential decision branches into the decisions that hang off it.
 
 Read [collaborative exploration](references/collaborative-exploration.md) before the first round. Make the reasoning behind consequential questions accessible within the existing conversation, adapting to what the user understands. Domain skills supply their own questions, methods, artifacts, and evidence; this skill supplies the shared exploration method.

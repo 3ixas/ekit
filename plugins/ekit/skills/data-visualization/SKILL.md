@@ -3,6 +3,8 @@ name: data-visualization
 description: Design, generate, and verify truthful accessible charts, figures, or analytical dashboards for a defined question and audience.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Data Visualization
 
 ## Outcome

@@ -3,6 +3,8 @@ name: app-audit
 description: "Use for a whole-app readiness pass with local fixes, rechecking and lasting CI gates across web or mobile surfaces: when Elias asks, and at the checkpoints in his instructions (before a first release or deploy, before calling an app-launch task done, before the PR for an initial build). Do not select for a focused bug fix or design question."
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # App Audit
 
 ## Outcome

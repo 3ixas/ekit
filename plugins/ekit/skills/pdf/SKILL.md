@@ -3,6 +3,8 @@ name: pdf
 description: Read, create, transform, inspect, or fill PDFs with extraction and rendered-page verification.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # PDF
 
 Choose a PDF operation, preserve its intended content, and verify the saved result as both data and pages. Read [PDF operation checks](references/workflow.md) for geometry, forms, text extraction and failure cases.

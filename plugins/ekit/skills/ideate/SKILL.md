@@ -3,6 +3,8 @@ name: ideate
 description: "Generate and evaluate grounded ideas, then present the strongest as an options round to pick, combine, or reject. Use when the user wants ideas, improvements, or surprising directions before choosing one to develop. Not for validating an idea they already have (product-thinking) or shaping a settled one (grill-with-docs)."
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Ideate
 
 ## Outcome

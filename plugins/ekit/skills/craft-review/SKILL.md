@@ -3,6 +3,8 @@ name: craft-review
 description: "Use when explicitly asked for a diagnostic craftsmanship review, why a working web interface feels unfinished, or a prioritised craft critique. Produce an evidenced improvement brief. Focused fixes belong to ui-polish, new direction to interface-design, and whole-app readiness/remediation to app-audit."
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Craft Review
 
 ## Outcome

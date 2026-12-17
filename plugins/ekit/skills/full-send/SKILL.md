@@ -3,6 +3,8 @@ name: full-send
 description: "Carry approved work through proof, PR creation, CI and review fixes, and guarded merge when Elias requests implementation or Full Send, or as the supporting delivery method for an implementation coordinator."
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Full Send
 
 Follow the shared delivery lifecycle in the owned `implement` skill's `references/delivery-lifecycle.md` with endpoint **verified merge**. This selects the shared method, not Full Stop's entrypoint or its no-merge endpoint.

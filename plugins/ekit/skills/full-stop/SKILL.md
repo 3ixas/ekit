@@ -3,6 +3,8 @@ name: full-stop
 description: "Use only when Elias explicitly requests Full Stop: carry approved work through implementation, proof, PR creation, CI and review fixes, then leave the PR ready for human merging."
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Full Stop
 
 Own the approved work until the PR is ready for Elias to merge. Use the shared delivery lifecycle in the owned `implement` skill's `references/delivery-lifecycle.md` for every invocation, with endpoint **human merge**. Never merge, enable auto-merge, enter a merge queue, push to the base/default branch, or delegate those actions.

@@ -3,6 +3,8 @@ name: security
 description: Threat-model, harden, or review software involving trust boundaries, credentials, permissions, input, sensitive data, dependencies, or public attack surface.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Security
 
 ## Outcome

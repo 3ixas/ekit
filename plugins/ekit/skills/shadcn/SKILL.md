@@ -3,6 +3,8 @@ name: shadcn
 description: Install, inspect, and adapt shadcn/ui components when a project uses shadcn or a chosen reference requires one of its primitives.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Shadcn
 
 ## Outcome

@@ -3,6 +3,8 @@ name: accessibility
 description: Design, implement, or audit accessible interfaces across semantics, keyboard and focus, forms, errors, layout, media, motion, and assistive technology.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Accessibility
 
 ## Outcome

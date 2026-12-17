@@ -3,6 +3,8 @@ name: documents
 description: Create, edit, inspect, or redline Word documents when pagination, styles, comments, tracked changes, or rendered layout matter.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Documents
 
 Produce an editable Word document and evidence that its saved structure and pages satisfy the request. Read [document operations and verification](references/workflow.md) for editing, revision, and layout branches.

@@ -4,6 +4,8 @@ description: "Create or update STRATEGY.md. Use when starting a product, adding 
 argument-hint: "[optional: section to revisit, e.g. 'metrics' or 'approach']"
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Product Strategy
 
 Use the current session date when dating the document.

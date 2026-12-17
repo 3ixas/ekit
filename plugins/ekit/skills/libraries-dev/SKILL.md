@@ -3,6 +3,8 @@ name: libraries-dev
 description: "Use the Libraries.dev UI effect packages (border-beam, thinking-orbs, liquid-gooey, voice-glow, bot-avatars, metal-fx, img-fx) correctly, and find where they fit in a project: AI thinking or loading states, animated borders, voice visualizers, agent avatars, metallic controls, image-generation placeholders and gooey menus."
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Libraries.dev
 
 Seven UI effect libraries for AI-era interfaces, each an npm package with a

@@ -3,6 +3,8 @@ name: skill-authoring
 description: Create or update an approved owned skill with concise instructions, progressive resources, provenance, invocation policy, and meaningful evaluation.
 ---
 
+> **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
 # Skill Authoring
 
 ## Outcome
