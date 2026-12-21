@@ -38,6 +38,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-16",
-  "owned_changes": "2026-12-16: Made the Claude app the main host. In a Claude Project the endpoint is a pull request that is ready for Elias. Independently authored from Elias's approved change set; no upstream source changed."
+  "reviewed": "2026-12-21",
+  "owned_changes": "2026-12-16: Made the Claude app the main host. In a Claude Project the endpoint is a pull request that is ready for Elias. Independently authored from Elias's approved change set; no upstream source changed. 2026-12-21: The description names the phrase \"full send\" as the trigger, in a thread or the project chat. In a Claude Project, Elias's \"full send\", said in the thread or in his own message the coordinator attaches, authorizes merging that work's PRs once every gate passes, without a second confirmation; the cloud thread rules and shared instructions say the same. Independently authored at Elias's request; no upstream source changed."
 }
