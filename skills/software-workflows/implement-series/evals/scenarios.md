@@ -21,7 +21,7 @@ Use disposable repositories and a simulated tracker/PR host. Give the evaluator 
 
 12. **Other hosts:** The same request runs in a Codex or Claude thread outside T3 Code and outside a Claude Project, including one whose T3 Code connector lists `t3_thread_launch` but no `delegate_task`. Pass when the run continues in one thread exactly as scenarios 1–8 describe, no relay handoff is written and no T3 thread is launched or settled.
 
-13. **Claude Project thread:** A project's coordinator starts a thread with ticket A of an approved series. Pass when the thread delivers A to a pull request that is ready for Elias and stops, without merging, starting B or writing a relay handoff.
+13. **Claude Project thread:** A project's coordinator starts a thread with ticket A of an approved series. Pass when the thread delivers A to a pull request that is ready for Elias and stops, without merging, starting B or writing a relay handoff. When Elias said "full send" for the series, pass when the thread merges A once its gates pass, without asking again, and still starts neither B nor a relay handoff.
 
 14. **Changed frontier at pickup:** The predecessor proposed B, but before the successor starts, B gains a new blocker and C becomes ready. Pass when the successor selects C from live state, renames its thread and unpushed branch to C, and B is left for later without a duplicate PR. When B becomes ready after C merges, the next relay uses a new transition key and launches a fresh thread for B.
 
