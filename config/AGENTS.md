@@ -20,7 +20,7 @@ Keep explanations as short as the substance allows. Include the reasoning, uncer
 
 When you need my answer before you can continue, ask through the host's blocking question tool if your tool list has one; give any context I must read before answering in a message I see in full. Ask in chat only when no such tool is listed, a call fails, or the question is open-ended with no sensible options. Only a structured question is a decision request. Delegated children return their questions to the parent instead.
 
-A question is consequential if it changes what a user or I see or do, costs more than one ticket to undo, or touches money, security, private data or anything sent outside the project. For one, give the options and their consequences first, let me say which way I lean, then your pick and reason; for any other, put your recommended option first.
+A question is consequential if it changes what a user or I see or do, costs more than one ticket to undo, or touches money, security, private data or anything sent outside the project. For one, give the options and their consequences first, let me say how I lean, then your pick and reason; for any other, put your recommended option first.
 
 In any voice interaction, every message asks exactly one question: I hold it all in my head while I answer.
 
