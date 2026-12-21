@@ -314,6 +314,8 @@ class RepositoryValidationTests(unittest.TestCase):
             self.assertIn("push", warning)
             codex.write_text(codex.read_text() + "network_access = true\n")
             self.assertNotIn("network", skills.codex_handoff_warnings(codex, repo)[0])
+            codex.write_text('sandbox_mode = "read-only"\napproval_policy = "on-request"\n')
+            self.assertEqual(skills.codex_handoff_warnings(codex, repo), [])
             for mode, count in (("read-only", 1), ("danger-full-access", 0)):
                 codex.write_text(f'sandbox_mode = "{mode}"\napproval_policy = "never"\n')
                 self.assertEqual(len(skills.codex_handoff_warnings(codex, repo)), count)
@@ -321,6 +323,25 @@ class RepositoryValidationTests(unittest.TestCase):
             settings.write_text(json.dumps({"permissions": {"allow": [f"Read({handoffs}/**)"]}}), encoding="utf-8")
             self.assertEqual(skills.claude_permission_warnings(settings, "Read", [handoffs], "x"), [])
             self.assertEqual(len(skills.claude_permission_warnings(settings, "Edit", [handoffs], "x")), 1)
+
+    def test_claude_doctor_only_requires_read_for_legacy_handoffs(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            config = skills.claude_runtime_config(REPOSITORY_ROOT)
+            config["claude_settings"] = Path(temporary) / "settings.json"
+            output = io.StringIO()
+            with (
+                mock.patch.object(skills, "claude_runtime_config", return_value=config),
+                mock.patch.object(skills, "claude_doctor", return_value=[]),
+                mock.patch.object(skills, "claude_sync_status", return_value=None),
+                mock.patch.object(skills, "claude_plugin_settings_errors", return_value=[]),
+                contextlib.redirect_stdout(output),
+            ):
+                self.assertEqual(skills.command_claude_doctor(skills.argparse.Namespace()), 0)
+            warnings = output.getvalue()
+            for tool in ("Read", "Edit"):
+                self.assertIn(f"{tool} on {config['handoff_repo'] / 'handoffs'}", warnings)
+            self.assertIn(f"Read on {config['legacy_handoffs']}", warnings)
+            self.assertNotIn(f"Edit on {config['legacy_handoffs']}", warnings)
 
     def test_source_schema_and_license_are_validated(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
