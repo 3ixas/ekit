@@ -10,12 +10,13 @@ Ground every candidate in a specific turn, tool outcome, handoff, escalation, or
 
 ## Diagnostic lenses
 
-Inspect how EKit itself performed across five areas:
+Inspect how EKit itself performed across six areas:
 
 - **Skill routing and triggers**: Did the wrong skill load, did no skill load when an active EKit skill should have owned the request, was a supporting skill missed, or did an explicit-only trigger fail to match how the user naturally asks? Check whether an apparent routing or behaviour failure was actually host sync drift (either the installed skill listing disagrees with the Skill catalogue/canonical source, or the installed skill content lags behind the canonical source).
 - **Skill behaviour and handoffs**: Did a loaded skill have a missing step, ambiguous completion criterion, poor default, stale host/tool assumption (across Codex, Claude Code, OpenCode, Antigravity, or T3 Code), no-op or bloated rule, or awkward seam between skills in a workflow path (for example `grill-with-docs` → `to-spec` → `to-tickets` → `implement` → `verify`)?
 - **Shared instructions**: Did a rule in EKit's shared global instructions (`config/AGENTS.md`) miss a recurring cross-project failure, conflict with a skill, go unread, or belong inside a specific skill or repo standard instead of global context?
 - **Role and delegation friction**: Did a role handoff, escalation brief, cross-role review loop, or delegation instruction cause avoidable rework? Record workflow and brief defects as concrete skill or instruction candidates. Keep actual model swaps and Role Table changes with the Lead's `Routing:` review process — note a run as input to the next routing review rather than proposing a Role Table change from one session.
+- **Repeated review findings**: when the same finding recurs across EKit's own PRs, apply Step 3's rule: propose a repository check or unit test rather than another written rule.
 - **Capability gaps**: Did the session(s) expose a recurring cross-project workflow that no active skill owns (or where a candidate or paused skill fits)? Propose a `skill-review` intake candidate rather than inventing a new skill from a one-off task.
 
 ## Inspect the actual source before proposing

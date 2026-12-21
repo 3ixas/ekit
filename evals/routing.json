@@ -623,6 +623,14 @@
     "authority_stop": "State exact session coverage, inspect the actual EKit source before proposing changes, and recommend numbered candidates without editing EKit files, filing issues, opening PRs, or running syncs until approved."
   },
   {
+    "request": "A new Gemini Neon version is out. Check whether EKit's rules still hold up for it",
+    "owner": "retro",
+    "supports": [
+      "writing-for-agents"
+    ],
+    "authority_stop": "Read the maker's official guidance first, list what affects EKit, test old rules one at a time, and recommend changes without editing EKit, changing the role table, or launching a large batch evaluation without confirmation."
+  },
+  {
     "request": "Assess this external skill repository to decide whether we should adapt or import any of its skills into EKit",
     "owner": "skill-review",
     "supports": [],
