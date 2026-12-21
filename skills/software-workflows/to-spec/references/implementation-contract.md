@@ -8,7 +8,7 @@ Use architecture or domain modeling only where responsibilities, boundaries, or 
 
 ## Specify what an implementer needs
 
-A complete specification describes:
+A complete specification settles, as decisions or acceptance checks, each of these that the change touches; leave out the rest rather than writing "not applicable":
 
 - the trigger and before/after behavior;
 - affected user, API, CLI, job, or data flows;
@@ -20,7 +20,7 @@ A complete specification describes:
 - acceptance claims and the surface that proves each one;
 - exclusions and deferred work.
 
-Use concrete signatures, schemas, sequence diagrams, or examples when they remove ambiguity. Do not prescribe line-by-line code or freeze incidental file names unless they are contractually important.
+Use concrete signatures, schemas, sequence diagrams, or examples when they remove ambiguity, and keep the spec short: a point already settled in the glossary, a decision record, `DESIGN.md` or a test is linked, not restated. Do not prescribe line-by-line code or freeze incidental file names unless they are contractually important.
 
 ## Readiness check
 

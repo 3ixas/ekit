@@ -1,11 +1,15 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: "Turn the current conversation into a short, decisions-first spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. Skip it when the work fits one session."
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
 Read the repository's current tracker configuration and project instructions. If tracker details are unavailable, keep the artifact as a local draft and report what is missing.
+
+## Skip the spec when the work fits one session
+
+If one implementer could build and prove the agreed scope in a single session, write no spec. Say so in one line and hand the settled scope straight to `implement`. A spec earns its place only when the work splits into tickets or crosses sessions.
 
 ## Process
 
@@ -15,61 +19,52 @@ Read the repository's current tracker configuration and project instructions. If
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage. Before publishing, run the readiness check in [the implementation contract](references/implementation-contract.md).
+3. Move lasting knowledge to its home before writing (see below), so the spec links to it instead of carrying it.
+
+4. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage. Before publishing, run the readiness check in [the implementation contract](references/implementation-contract.md).
+
+## Keep it short
+
+A reader should have every decision within a minute. Lead with decisions; never open with background or restate the conversation. No user-story lists, no prose that repeats a decision, no section filled for completeness: leave out a section that has nothing in it. A spec that runs past about two screens is carrying something that belongs in a ticket, a decision record or a test.
+
+## The spec is a snapshot
+
+The spec records what was agreed for this build and is not kept up to date afterwards. Anything a later build will need goes to its lasting home first, and the spec links to it:
+
+- domain terms to the glossary (`domain-modeling`);
+- hard-to-reverse decisions to a decision record (ADR);
+- interface direction to `DESIGN.md`;
+- behaviour to tests, through the acceptance checks.
 
 <spec-template>
 
-## Problem Statement
+## Decisions
 
-The problem that the user is facing, from the user's perspective.
-
-## Solution
-
-The solution to the problem, from the user's perspective.
-
-## User Stories
-
-A LONG, numbered list of user stories. Each user story should be in the format of:
-
-1. As an <actor>, I want a <feature>, so that <benefit>
-
-<user-story-example>
-1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
-</user-story-example>
-
-This list of user stories should be extremely extensive and cover all aspects of the feature.
-
-## Implementation Decisions
-
-A list of implementation decisions that were made. This can include:
-
-- The modules that will be built/modified
-- The interfaces of those modules that will be modified
-- Technical clarifications from the developer
-- Architectural decisions
-- Schema changes
-- API contracts
-- Specific interactions
+A numbered list of what was decided, one line each, with the reason only where it isn't obvious. Cover what an implementer would otherwise have to decide: modules built or changed, their interfaces, contracts (schemas, APIs, events), states and errors, and the specific interactions. Link the glossary entry, decision record or `DESIGN.md` section instead of repeating it.
 
 Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
 
 Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
 
-## Testing Decisions
+## Assumptions
 
-A list of testing decisions that were made. Include:
+What the spec takes as true without anyone confirming it, each with what would change if it is wrong.
 
-- A description of what makes a good test (only test external behavior, not implementation details)
-- Which modules will be tested
-- Prior art for the tests (i.e. similar types of tests in the codebase)
+## Examples
 
-## Out of Scope
+A few concrete cases drawn from real inputs where possible: the main path, at least one failure or refusal, and any edge a decision was made for. Each shows the input or action and the expected result.
 
-A description of the things that are out of scope for this spec.
+## Explanation pages
 
-## Further Notes
+Links to the agreed explanation pages or prototypes, each saying which parts are binding (direction, layout, flow, behaviour) and which are rough. Leave the section out when there is none.
 
-Any further notes about the feature.
+## Acceptance checks
+
+Each observable claim the build must meet, with the seam or surface that proves it. Test external behaviour, not implementation details, and name prior art in the codebase when it exists.
+
+## Out of scope
+
+What this spec deliberately leaves out, including deferred work.
 
 </spec-template>
 
