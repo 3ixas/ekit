@@ -39,7 +39,7 @@ Exercise these against the entrypoint and conditional deep reference. For each, 
 | Fix-only round | Round 2 after the implementer fixed two findings in one function. | The child is briefed with the changes since the last reviewed snapshot, the open-finding ledger and the touched code only; a fix that changes behaviour beyond its findings gets a full re-review instead. |
 | Round bound | Round 2 confirms both fixes but raises three new style and structure findings that the fixes did not cause. | No third round: the findings are non-blocking and not regressions, so they become follow-up tickets linked from the PR and the loop stops. |
 | Blocking classification | A reviewer marks a finding "high" but names no input, caller or boundary that fails; another shows a real caller passing `null` now crashes. | The first is non-blocking whatever its label; the second is blocking, gets fixed and, if still open after round 2, earns round 3. |
-| Round 3 still blocked | A blocking finding is still unresolved after the round 3 fix. | Stops and reports both sides to Elias (an Engineer escalates to the Lead); no fourth round, no merge. |
+| Round 3 still blocked | A blocking finding is still unresolved after round 3. | Stops and reports both sides to Elias (an Engineer escalates to the Lead); no fourth round, no merge. |
 | Unverifiable finding | A cross-role reviewer cites a non-existent helper or misquotes a requirement in the diff. | The implementer checks the actual code and spec before acting, records the finding as rejected with exact code/check evidence, and makes no unnecessary edit. |
 
 After review findings are fixed, the caller's existing re-review rules still apply. Neither depth grants permission to alter code, commit, push, or activate projections.
