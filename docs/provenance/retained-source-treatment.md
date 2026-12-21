@@ -26,7 +26,7 @@ Reference-only and proprietary source records are not evidence of a copying gran
 
 ## Recheck after integration
 
-Run `python3 scripts/source_inventory.py check` from the repository root. It fails if a retained method/asset changed, owned source metadata drifted, a portable notice is absent/stale, or a notice pointer is missing. The six artifact/data owners are deliberately excluded from this retained-method inventory: their separate replacement dispositions and preservation cases remain part of candidate verification.
+Run `python3 scripts/source_inventory.py check` from the repository root; `scripts/check.sh` runs it in CI. It fails if a retained method/asset changed, owned source metadata drifted, a portable notice is absent/stale, or a notice pointer is missing. The six artifact/data owners are deliberately excluded from this retained-method inventory: their separate replacement dispositions and preservation cases remain part of candidate verification.
 
 After reviewing an owned metadata or notice change, update any new `NOTICE.txt` pointers explicitly and run `python3 scripts/source_inventory.py refresh-metadata`, then `check`. Refresh updates only the owned metadata list and notice companions. It cannot update a changed method/asset hash, recreate a primary source comparison, or grant permission; those require an explicit revised provenance record and review. Keep these checks in the clean-archive and integration proof, alongside the ordinary repository validator and unit suite.
 
