@@ -67,8 +67,8 @@
       "path": "skills/engineering/tdd/SKILL.md",
       "digest": "git-blob:2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
       "license": "mit-mattpocock",
-      "use": "informed-by",
-      "changes": "Adopted upstream #1580's mock-drift anti-pattern bullet verbatim beside the existing implementation-coupled and tautological anti-patterns."
+      "use": "adapted",
+      "changes": "Copied upstream #1580's mock-drift anti-pattern bullet verbatim into SKILL.md beside the existing implementation-coupled and tautological anti-patterns. MIT notice already retained."
     }
   ],
   "dependencies": {

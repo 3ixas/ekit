@@ -52,6 +52,18 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/agent-system/grilling",
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "path": "skills/productivity/grilling/SKILL.md",
+      "digest": "git-blob:bfbc297f16d840487f8682b91d40cd8004b1f8ce",
+      "license": "mit-mattpocock",
+      "use": "informed-by",
+      "changes": "Independently written adaptation of upstream #1553 and #1574: wait for running fact-finding before the next round, and a session is done only once every fact the decisions rest on is looked up; unknowns no lookup can settle may still be deferred with a reason or test. Checked against the planned consequential-question grilling changes (ekit-plans #18): no conflict.",
+      "notice": "references/licenses/mit-mattpocock.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/agent-system/handoff",
       "repository": "https://github.com/mattpocock/skills",
       "ref": "3cca18b368ae95cdbdebbff572ccafa662551015",
@@ -1900,6 +1912,18 @@
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
+      "bundle": "skills/frontend-and-design/prototype",
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "328fd0e646d0e2dc2dc3ed9cbee6d88bf99be9c7",
+      "path": "skills/engineering/prototype/SKILL.md",
+      "digest": "git-blob:ef68f24204c3062ddf76c6450f7fa0713854f77d",
+      "license": "mit-mattpocock",
+      "use": "informed-by",
+      "changes": "Independently written adaptation of upstream #1545: the branch list now only points to LOGIC.md or UI.md and says to read it before building. The owned UI-variant rules that lived in the summary (named axis, fully working, no production change before a pick, Mobbin precedent) moved into UI.md.",
+      "notice": "references/licenses/mit-mattpocock.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/frontend-and-design/ui-polish",
       "repository": "https://github.com/Nutlope/hallmark",
       "ref": "7ec868225c6caa040558c321ee0fefa0e73f83a8",
@@ -2224,18 +2248,6 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
-      "bundle": "paused/knowledge-and-productivity/flowsavvy-feature-request",
-      "repository": "https://www.youtube.com/watch?v=5Bmp9cz1JN8",
-      "ref": "video:5Bmp9cz1JN8;published:2026-10-26",
-      "path": "transcript#t=1527-1613,1681-1697",
-      "digest": "sha256:3e073bc9fa97ba8b33f1b700cd2bb450bfe843ed279f347dbb15924f888e0ffa",
-      "license": "reference-only-no-copied-text",
-      "use": "informed-by",
-      "changes": "Theo, These 3 skills changed my life (2026-10-26), YouTube 5Bmp9cz1JN8. Transcript inspected 25:27–26:53 and 28:01–28:17. Trigger descriptions and model-loadable workflows; optional command syntax. Independently written adaptation; no transcript text copied. Digest identifies this bounded evidence note, not video bytes or a full transcript.",
-      "notice": "references/licenses/reference-only-no-copied-text.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
       "bundle": "skills/knowledge-and-productivity/flowsavvy-project",
       "repository": "https://www.youtube.com/watch?v=5Bmp9cz1JN8",
       "ref": "video:5Bmp9cz1JN8;published:2026-10-26",
@@ -2258,18 +2270,6 @@
       "changes": "Methods selectively consolidated into Elias's owned obsidian capability; vendor routing and unrelated framework assumptions removed.",
       "notice": "references/licenses/mit-kepano.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "paused/knowledge-and-productivity/todoist-project",
-      "repository": "https://www.youtube.com/watch?v=5Bmp9cz1JN8",
-      "ref": "video:5Bmp9cz1JN8;published:2026-10-26",
-      "path": "transcript#t=1527-1613,1681-1697",
-      "digest": "sha256:3e073bc9fa97ba8b33f1b700cd2bb450bfe843ed279f347dbb15924f888e0ffa",
-      "license": "reference-only-no-copied-text",
-      "use": "informed-by",
-      "changes": "Theo, These 3 skills changed my life (2026-10-26), YouTube 5Bmp9cz1JN8. Transcript inspected 25:27–26:53 and 28:01–28:17. Trigger descriptions and model-loadable workflows; optional command syntax. Independently written adaptation; no transcript text copied. Digest identifies this bounded evidence note, not video bytes or a full transcript.",
-      "notice": "references/licenses/reference-only-no-copied-text.txt",
-      "disposition": "reference-only; no copying grant asserted"
     },
     {
       "bundle": "skills/research-and-decisions/compare",
@@ -3256,6 +3256,18 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/software-workflows/code-review",
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "665a2d04a818b88e57e5f535f958794134857c25",
+      "path": "skills/engineering/code-review/SKILL.md",
+      "digest": "git-blob:fff8fcd6ef95b61c3d7deaa2b6d65b5be1a71ef5",
+      "license": "mit-mattpocock",
+      "use": "informed-by",
+      "changes": "Independently written adaptation of upstream #1605: dropped the 400-word cap from the Standards and Spec reviewer briefs, which silently dropped findings on large diffs; reviewers report every finding, material ones first, and state any coverage limit.",
+      "notice": "references/licenses/mit-mattpocock.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/software-workflows/debug",
       "repository": "https://github.com/mattpocock/skills",
       "ref": "24fe0ef7737efae15c87225755e9f6f5965e4888",
@@ -4012,6 +4024,18 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/software-workflows/tdd",
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "5bcbabacf49c8158152a05ce361e0b5b846dd888",
+      "path": "skills/engineering/tdd/SKILL.md",
+      "digest": "git-blob:2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
+      "license": "mit-mattpocock",
+      "use": "adapted",
+      "changes": "Copied upstream #1580's mock-drift anti-pattern bullet verbatim into SKILL.md beside the existing implementation-coupled and tautological anti-patterns. MIT notice already retained.",
+      "notice": "references/licenses/mit-mattpocock.txt",
+      "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
       "bundle": "skills/software-workflows/to-spec",
       "repository": "https://github.com/mattpocock/skills",
       "ref": "3cca18b368ae95cdbdebbff572ccafa662551015",
@@ -4324,6 +4348,18 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/software-workflows/wayfinder",
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "e007eb33b5fe650cfbadfac8568a49e453a6204a",
+      "path": "skills/engineering/wayfinder/SKILL.md",
+      "digest": "git-blob:ae9a3a3884a978e7661e65bf3b08c30699659e27",
+      "license": "mit-mattpocock",
+      "use": "informed-by",
+      "changes": "Independently written adaptation of upstream #1549: a Prototype ticket loads the owned prototype skill, which decides what to build, instead of following wayfinder's own summary of prototype forms. Later upstream wayfinder changes (#1620, #1621) were not reviewed here.",
+      "notice": "references/licenses/mit-mattpocock.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/writing-and-artifacts/images",
       "repository": "openai://curated-skills",
       "ref": "reviewed-2026-09-14",
@@ -4538,6 +4574,30 @@
       "changes": "Retained local derivative compared against the pinned source, not claimed as an exact upstream version. Source paths, blob identities, complete local comparison diffs and file hashes are in docs/provenance/retained-sources.json; historical authorship of each delta is not asserted. MIT notice retained.",
       "notice": "references/licenses/mit-pstack.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
+      "bundle": "paused/knowledge-and-productivity/flowsavvy-feature-request",
+      "repository": "https://www.youtube.com/watch?v=5Bmp9cz1JN8",
+      "ref": "video:5Bmp9cz1JN8;published:2026-10-26",
+      "path": "transcript#t=1527-1613,1681-1697",
+      "digest": "sha256:3e073bc9fa97ba8b33f1b700cd2bb450bfe843ed279f347dbb15924f888e0ffa",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Theo, These 3 skills changed my life (2026-10-26), YouTube 5Bmp9cz1JN8. Transcript inspected 25:27–26:53 and 28:01–28:17. Trigger descriptions and model-loadable workflows; optional command syntax. Independently written adaptation; no transcript text copied. Digest identifies this bounded evidence note, not video bytes or a full transcript.",
+      "notice": "references/licenses/reference-only-no-copied-text.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "paused/knowledge-and-productivity/todoist-project",
+      "repository": "https://www.youtube.com/watch?v=5Bmp9cz1JN8",
+      "ref": "video:5Bmp9cz1JN8;published:2026-10-26",
+      "path": "transcript#t=1527-1613,1681-1697",
+      "digest": "sha256:3e073bc9fa97ba8b33f1b700cd2bb450bfe843ed279f347dbb15924f888e0ffa",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Theo, These 3 skills changed my life (2026-10-26), YouTube 5Bmp9cz1JN8. Transcript inspected 25:27–26:53 and 28:01–28:17. Trigger descriptions and model-loadable workflows; optional command syntax. Independently written adaptation; no transcript text copied. Digest identifies this bounded evidence note, not video bytes or a full transcript.",
+      "notice": "references/licenses/reference-only-no-copied-text.txt",
+      "disposition": "reference-only; no copying grant asserted"
     },
     {
       "bundle": "paused/research-and-decisions/defuddle",
