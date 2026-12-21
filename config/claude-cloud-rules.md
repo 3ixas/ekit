@@ -4,7 +4,7 @@ This session runs on one of Anthropic's cloud machines, not on Elias's Mac. It h
 
 ## What isn't here
 
-- **Elias's Mac and its files.** Paths under `/Users/elias/` don't exist on this machine: the Obsidian vault, the voice profile, iOS and Simulator work, VoiceOver, real Safari and sites that need Elias's sign-in. When this thread is linked to the Mac (`list_devices` shows it reachable), do that step there: an approved folder to read or edit files, Remote Control for commands, builds and the Simulator, and the Claude app's built-in browser for signed-in sites. Heavy local work still waits for the Mac Mini. When it isn't linked, do the rest, then say which part needs a local thread. Don't improvise a substitute, such as writing as Elias without the voice profile.
+- **Elias's Mac and its files.** Paths under `/Users/elias/` don't exist on this machine: the Obsidian vault, the voice profile, iOS and Simulator work, VoiceOver, real Safari and sites that need Elias's sign-in. When this thread is linked to the Mac (`list_devices` shows it reachable), do that step there: an approved folder to read or edit files, Remote Control for local commands, and the Claude app's built-in browser for signed-in sites. Heavy local work, such as the iOS Simulator and full builds, still waits for the Mac Mini. When it isn't linked, do the rest, then say which part needs a local thread. Don't improvise a substitute, such as writing as Elias without the voice profile.
 - **Aside** isn't here. Where the shared instructions say Aside, use the linked Mac's built-in browser, otherwise the repository's Playwright, without looking for `aside-browser` or reporting that it's missing.
 - **Files you leave behind.** Only pushed commits and files delivered to the project last. Put evidence in the pull request, and nothing that matters under `~/` or in an untracked folder.
 - **This copy of EKit is generated** and can be about two days old. Change a skill only in a checkout of `3ixas/ekit`, through a pull request.
@@ -35,9 +35,9 @@ The reviewers run on Elias's Mac through the T3 Code connector. This is standing
 5. After a fix, push and start a new review of the fix and the open findings only.
 6. List every finding in the pull request, optional ones included, with what you did about each. Their number must match the raised count on the `Routing:` line. Then mark the pull request ready.
 
-If the Mac or the connector is unreachable, or the repository has no T3 project: do a routine review in a fresh-context subagent, recorded as `same-model` with the reason. A hard review waits: keep the draft, alert Elias, and schedule your own re-checks with `send_later`, each further apart (30 minutes, then 1, 2 and 4 hours). Start the review once T3 answers, or when Elias says the Mac is awake. After the fourth failed check, stop and tell Elias what the review is waiting on.
+If the Mac or the connector is unreachable, or the repository has no T3 project: do a routine review in a fresh-context subagent, recorded as `same-model` with the reason. A hard review waits: keep the draft, alert Elias, and schedule your own re-checks with `send_later`, each further apart (30 minutes, then 1, 2 and 4 hours). Start the review once T3 answers and the project is there, or when Elias says the Mac is awake. After the fourth failed re-check, stop and tell Elias what the review is waiting on.
 
-A Codex delegation runs the same way as step 2, in a T3 thread with that table's model and effort, read-only for a browser check. For an image, brief it as the shared instructions describe, and to commit the saved file to a new branch you name and push it; then fetch that branch and inspect the image here.
+A Codex delegation runs the same way as steps 2 and 4, in a T3 thread with that table's model and effort, read-only for a browser check. For an image, brief it as the shared instructions describe, and tell it to commit the saved file to a new branch you name and push it; then fetch that branch and inspect the image here.
 
 Codex's automatic review on GitHub is an extra check and doesn't replace this one.
 
