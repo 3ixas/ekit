@@ -1,4 +1,4 @@
 interface:
   display_name: "to-spec"
-  short_description: "Convert confirmed scope into one implementation contract with behaviour, interfaces, constraints"
+  short_description: "Turn confirmed scope into a short, decisions-first spec; skip it for one-session work"
   default_prompt: "Use $to-spec for this request."
