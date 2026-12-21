@@ -18,6 +18,7 @@ Identify which question is being answered, using the user's prompt, the surround
 
 - **"Does this logic / state model feel right?"** → read [LOGIC.md](references/source-companions/LOGIC.md).
 - **"What should this look like?"** → read [UI.md](references/source-companions/UI.md).
+- **"What does this decision do, as Elias will see it?"** (a predict-then-reveal page for a grilling check) → read [explanation pages](references/explanation-pages.md). An agreed page is kept as the build's reference, not thrown away.
 
 Read the branch file before building; it holds the method, and building from a summary skips it.
 

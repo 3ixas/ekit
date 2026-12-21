@@ -37,5 +37,5 @@ A session that settled consequential decisions ends with one check, before the c
 
 - A decision that later decisions build on is checked the same way straight after it is settled, not at the end.
 - A wrong prediction reopens the decision it exposed: ask it again as a consequential question, naming what the miss showed.
-- Ask the check in chat as an open question; offered outcomes would give the answer away.
+- When the decision has something to see or click, run the check on an explanation page made in this thread with the `prototype` skill's `references/explanation-pages.md`. Otherwise ask it in chat as an open question; offered outcomes would give the answer away. Elias can ask for a page at any time.
 - Keep to the closing check and those foundation checks; never quiz every decision.

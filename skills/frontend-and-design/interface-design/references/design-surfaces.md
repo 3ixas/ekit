@@ -1,6 +1,6 @@
 # Design surfaces
 
-The one rule for where a design direction or visual prototype is made, reviewed and kept. `interface-design`, `prototype` and `grilling`'s options rounds all follow it. A **design surface** is where an option or prototype is rendered for review: an in-repo HTML file (the default), an inline render of that file, the design mirror, or a canvas on request.
+The one rule for where a design direction or visual prototype is made, reviewed and kept. `interface-design`, `prototype`, `grilling`'s options rounds and explanation pages all follow it. A **design surface** is where an option or prototype is rendered for review: an in-repo HTML file (the default), an inline render of that file, the design mirror, or a canvas on request.
 
 ## Choose the surface
 
@@ -10,6 +10,7 @@ Pick by the fidelity the question needs first; when two rows match, the higher-f
 |---|---|
 | Options round or direction in a project repo | HTML file under `docs/design/prototypes/<YYYY-MM-DD>-<topic>/`, shown inline by path |
 | Options round with no project repo | Inline HTML only, not saved; where nothing renders inline, a private artifact, or an HTML file linked by its absolute path |
+| Predict-then-reveal check on a visible decision during grilling | An explanation page the grilling thread makes with the `prototype` skill's `references/explanation-pages.md`: a private artifact, with its HTML in the dated folder in a project repo, and that HTML file alone on hosts without artifacts |
 | The question depends on real data, real auth or app context | In-app `?variant=` route on a `prototype/*` branch, shown in the live preview |
 | Feel, motion or interaction only | HTML file in the same dated folder, with the interaction coded |
 | Approved at sign-off | Copy to the design mirror and link it from `DESIGN.md` |
@@ -43,7 +44,7 @@ If rendering is unavailable, say so plainly and present the direction as unrende
 
 - **Static direction files** belong on main under `docs/design/prototypes/<YYYY-MM-DD>-<topic>/`, with their screenshots beside them, as `DESIGN.md` evidence. Commit them when the task's authority covers commits; otherwise leave them in the working tree and say so.
 - **Code prototypes inside the app** live on `prototype/*` branches and never land on main.
-- **Pruning.** Once a direction is approved, keep the files the exploration trail cites, chosen and rejected, with their screenshots, and delete the rest.
+- **Pruning.** Once a direction is approved, keep the files the exploration trail cites, chosen and rejected, with their screenshots, and delete the rest. Keep every agreed explanation page: it is the build's reference.
 
 ## Design mirror
 
@@ -54,7 +55,7 @@ A **design mirror** is a project's private Claude artifact holding a clean histo
 - **History.** A later approval, including a re-approval of an earlier direction, adds a new dated entry. Never overwrite an entry.
 - **Link.** `DESIGN.md` links the mirror.
 - **No artifact server** (a Codex or Antigravity thread, or the server is down): write `Design mirror: pending (<date>, <topic>)` in `DESIGN.md`, one line per approved entry. The next Claude session that opens the project's `DESIGN.md` adds each entry and replaces the lines with the mirror link.
-- **Work in progress** becomes an artifact only to show it in a Claude thread outside T3, or when Elias asks for comments or a link, and never as a mirror entry.
+- **Work in progress** becomes an artifact only to show it in a Claude thread outside T3, as an explanation page, or when Elias asks for comments or a link, and never as a mirror entry.
 
 ## Canvas on request
 
