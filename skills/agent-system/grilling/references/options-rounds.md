@@ -18,7 +18,7 @@ Show **three options side by side**, never one after another.
 
 - Each option diverges from the others on an axis you can name in a phrase: audience, tone, ambition, interaction model, density, business model, and so on. Near-identical options fail.
 - Exactly one is a **stretch option**: bolder than Elias is likely to have considered, there to widen the range. If the decision is too narrow for one (a label, a single spacing value), say so and show three grounded options.
-- Give a recommendation and the one-line reason, as with any grilling question.
+- Give a recommendation and the one-line reason, as with any grilling question: up front for a routine decision, after the user leans for a consequential one ([consequential questions](consequential-questions.md)).
 - Invite a reply in any of these forms: pick one, combine named parts ("A's audience with C's tone"), or reject all and say why. A rejection shapes the next round as much as a pick does.
 - With a question tool, show the options, then ask for the pick through it as [asking through the question tool](question-tool.md) describes; its free-text answer takes combinations and rejections. Without one, use the chat shape below.
 
@@ -30,7 +30,7 @@ Show **three options side by side**, never one after another.
 | Axis | <what A varies> | <what B varies> | <what C varies> |
 | <option content, per the ladder below> | … | … | … |
 
-➡️ <recommended option and why>. Pick, combine, or reject all.
+➡️ <recommended option and why; for a consequential decision, ask which way the user leans and give this after>. Pick, combine, or reject all.
 ```
 
 ## Ladder

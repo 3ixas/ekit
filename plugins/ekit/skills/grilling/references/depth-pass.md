@@ -17,7 +17,7 @@ Answer each from evidence where you can; investigate before guessing.
 The pass produces inputs, not decisions:
 
 - An answer that is a **fact** becomes an investigation (dispatch it, as `grilling` describes).
-- An answer that **changes scope, ambition, or cost** (raising the altitude, adopting the expert target, adding an expert method) becomes a frontier question with your recommendation. Elias decides; never adopt it silently.
+- An answer that **changes scope, ambition, or cost** (raising the altitude, adopting the expert target, adding an expert method) becomes a frontier question, asked as a consequential one ([consequential questions](consequential-questions.md)). Elias decides; never adopt it silently.
 - The answer to question 5 becomes part of the definition of done in the closing agreement.
 
 Skip a question that plainly does not apply and say why in one line. For a personal or life decision, keep questions 1, 3, and 5 and drop the expert-method and target questions unless Elias is optimising a measurable outcome.
