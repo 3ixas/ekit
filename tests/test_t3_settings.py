@@ -16,7 +16,7 @@ sys.path.insert(0, str(REPOSITORY_ROOT / "scripts"))
 
 import t3_settings  # noqa: E402
 
-SELECTION = {"instanceId": "claudeAgent", "model": "claude-opus-5-5", "options": [{"id": "effort", "value": "medium"}]}
+SELECTION = {"instanceId": "claudeAgent", "model": "claude-opus-5-6", "options": [{"id": "effort", "value": "medium"}]}
 
 
 class T3SettingsTests(unittest.TestCase):
@@ -139,7 +139,7 @@ class T3SettingsTests(unittest.TestCase):
         self.assertIn('add defaultRuntimeMode: "auto"', t3_settings.plan(self.root, self.paths).changes)
 
     def test_favorites_are_added_without_removing_app_choices(self) -> None:
-        self.managed["settings"]["favorites"] = [{"provider": "claudeAgent", "model": "claude-opus-5-5"}]
+        self.managed["settings"]["favorites"] = [{"provider": "claudeAgent", "model": "claude-opus-5-6"}]
         (self.root / "config" / "t3-settings.json").write_text(json.dumps(self.managed), encoding="utf-8")
         settings = self.settings()
         settings["favorites"] = [{"provider": "codex", "model": "app-starred"}]
@@ -147,7 +147,7 @@ class T3SettingsTests(unittest.TestCase):
         t3_settings.apply(self.root, self.paths)
         self.assertEqual(self.settings()["favorites"], [
             {"provider": "codex", "model": "app-starred"},
-            {"provider": "claudeAgent", "model": "claude-opus-5-5"},
+            {"provider": "claudeAgent", "model": "claude-opus-5-6"},
         ])
         self.assertEqual(t3_settings.doctor(self.root, self.paths)[0], [])
 

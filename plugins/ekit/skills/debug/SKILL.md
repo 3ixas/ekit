@@ -21,7 +21,7 @@ For a suspected state or transition failure, use the state-machine investigation
 
 Read [references/causal-debugging.md](references/causal-debugging.md) for intermittent, multi-layer, production-only, or repeatedly misdiagnosed failures.
 
-When the Lead can reproduce the failure but still cannot isolate the cause, ask a fresh **Principal** child at `high` for the diagnosis, its evidence and a verification plan, as the Roles section of the shared instructions sets out; the fix stays with the Lead or Engineer.
+When the Lead can reproduce the failure but still cannot isolate the cause, ask a fresh **Principal** child for the diagnosis, its evidence and a verification plan, as the Roles section of the shared instructions sets out; the fix stays with the Lead or Engineer.
 
 ## Boundaries
 
