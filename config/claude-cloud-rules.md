@@ -21,7 +21,7 @@ This session runs on one of Anthropic's cloud machines, not on Elias's Mac. It h
 
 ## Where to stop
 
-Stop at a pull request that is open and ready for Elias, in `full-send`, `implement-ticket` and `implement-series` too. Merge, arm auto-merge or join a merge queue only when Elias says so in this thread.
+Stop at a pull request that is open and ready for Elias, in `implement-ticket` and `implement-series` too. Merge, arm auto-merge or join a merge queue only when Elias says so in this thread, or in his own message that the coordinator attaches. "Full send" from him, in either place, says so for the PRs of the work it names: load `full-send` and merge each one once every check, review and gate passes, without asking again.
 
 ## Review
 
