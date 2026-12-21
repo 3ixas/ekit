@@ -22,9 +22,11 @@ Identify which question is being answered, using the user's prompt, the surround
 
 Read the branch file before building; it holds the method, and building from a summary skips it.
 
-The two branches produce very different artifacts, so getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn't reachable, default to whichever branch better matches the surrounding code (a backend module → logic; a page or component → UI) and state the assumption at the top of the prototype.
+The logic and UI branches produce very different artifacts, so getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn't reachable, default to whichever branch better matches the surrounding code (a backend module → logic; a page or component → UI) and state the assumption at the top of the prototype.
 
-## Rules that apply to both
+## Rules for logic and UI prototypes
+
+An explanation page follows its own reference instead: it is kept once agreed, and holds each outcome behind a reveal rather than surfacing the state up front.
 
 1. **Throwaway from day one, and clearly marked as such.** A static HTML prototype lives in its dated design folder, as [UI.md](references/source-companions/UI.md) describes. Locate in-app prototype code close to where it will actually be used (next to the module or page it's prototyping for) so context is obvious, but name it so a casual reader can see it's a prototype, not production. For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure.
 2. **Trivial to run.** A static HTML prototype or logic demo is a single file that opens directly. An in-app UI prototype starts from one command in the project's task runner: `pnpm <name>`, `python <path>`, `bun <path>`, etc. Either way, no thinking required to start it.

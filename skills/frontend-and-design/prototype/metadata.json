@@ -6,6 +6,7 @@
     "automatic"
   ],
   "role": "either",
+  "authority_stop": "Never authorizes external writes, paid actions, or private-data disclosure on its own, except creating and updating private artifacts for explanation pages and design work; sharing any page beyond Elias needs his yes and the NDA/client provider check still applies.",
   "sources": [
     {
       "repository": "https://github.com/mattpocock/skills",

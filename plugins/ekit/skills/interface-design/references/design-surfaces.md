@@ -18,7 +18,7 @@ Pick by the fidelity the question needs first; when two rows match, the higher-f
 | Elias asks for a canvas | The host's Design type, following its own instructions; `DESIGN.md` stays canonical and the repo HTML stays the source |
 | Small settled change | No new prototype or mirror entry: use the existing system, `ui-polish` and `verify` |
 
-In T3, show a repo file inline by passing its path to `html_preview`, then `html_render`; that reaches every provider and the phone. In a Claude thread outside T3, publish the file as a private artifact and link it: that shows it in the app and on the phone, and the repo file stays the source. Republish the same artifact each round. Anywhere else, link the file by its absolute path. Do not present options as screenshots; screenshots are the agent's own check evidence and `DESIGN.md` or PR illustrations.
+For directions and options rounds: in T3, show a repo file inline by passing its path to `html_preview`, then `html_render`; that reaches every provider and the phone. In a Claude thread outside T3, publish the file as a private artifact and link it: that shows it in the app and on the phone, and the repo file stays the source. Republish the same artifact each round. Anywhere else, link the file by its absolute path. An explanation page is a private artifact wherever the host can publish one, in T3 too, and falls back to these routes only where it can't. Do not present options as screenshots; screenshots are the agent's own check evidence and `DESIGN.md` or PR illustrations.
 
 ## Shape the prototype
 
