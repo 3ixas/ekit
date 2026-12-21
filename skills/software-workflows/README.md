@@ -31,7 +31,7 @@ GitHub issue and pull-request state is handled through the local `gh` CLI or its
 | `refactor` | automatic, supporting | Improve code structure or simplify settled code while preserving intended behaviour and proving equivalence. |
 | `release` | explicit | Prepare and execute an authorized software release, pull request, deployment, or publication with exact-target evidence and rollback thinking. |
 | `grill-with-docs` | automatic | Define nontrivial software work through exhaustive clarification and repository evidence, then write durable agreed scope. Use when the problem or product behaviour is not yet clear enough to implement. |
-| `to-spec` | automatic | Convert confirmed scope into one implementation contract with behaviour, interfaces, constraints, acceptance evidence, and explicit exclusions. |
+| `to-spec` | automatic | Convert confirmed scope into a short, decisions-first spec with assumptions, examples, explanation-page links, acceptance checks, and exclusions; skipped when the work fits one session. |
 | `tdd` | supporting | Use a meaningful red-green-refactor loop when test-first evidence will clarify behaviour or prevent regression. |
 | `to-tickets` | automatic | Split an approved specification into dependency-aware vertical slices and prepare GitHub Issues with observable acceptance evidence. |
 | `triage` | automatic | Triage GitHub issues or pull requests by validating evidence, finding duplicates, reproducing when needed, and recommending the accountable next action. |
