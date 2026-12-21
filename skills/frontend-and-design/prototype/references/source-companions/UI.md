@@ -4,6 +4,13 @@ Generate **several radically different UI variations**, switchable from a floati
 
 If the question is about logic/state rather than what something looks like, this is the wrong branch. Use [LOGIC.md](LOGIC.md).
 
+## What every variant must do
+
+- Diverge on an axis you can name in a phrase: layout, density, personality, motion, or interaction model (Emil Kowalski).
+- Fully work with realistic content, never a static shell.
+- Leave production code untouched until one variant is chosen.
+- Rest on real precedent: search Mobbin for the screen or flow with the interface-design skill's `references/reference-sources.md#mobbin` method, and name each variant's references.
+
 ## When this is the right shape
 
 - "What should this page look like?"

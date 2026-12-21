@@ -43,6 +43,15 @@
       "license": "mit-mattpocock",
       "use": "informed-by",
       "changes": "Independently written adaptation of v1.3.2: isolate research worker context, use real tracker IDs, preserve ticket type, and avoid research PRs and ready-for-agent labels."
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "e007eb33b5fe650cfbadfac8568a49e453a6204a",
+      "path": "skills/engineering/wayfinder/SKILL.md",
+      "digest": "git-blob:ae9a3a3884a978e7661e65bf3b08c30699659e27",
+      "license": "mit-mattpocock",
+      "use": "informed-by",
+      "changes": "Independently written adaptation of upstream #1549: a Prototype ticket loads the owned prototype skill, which decides what to build, instead of following wayfinder's own summary of prototype forms. Later upstream wayfinder changes (#1620, #1621) were not reviewed here."
     }
   ],
   "dependencies": {
@@ -57,6 +66,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-03",
-  "owned_changes": "\n\n2026-11-12 follow-up: User-requested extension for rough-goal preparation, difficult feature/fix experiments, existing-owner handoffs and proactive recommendations. Outcomes and acceptance proof are settled before looping; ordinary-work and planning authority stay intact. Independently authored from the current user instructions; no new external source or retained snapshot changed. Candidate remains inactive.\n\n2026-12-03: Declared the `principal` role so a Wayfinder phase nudges toward the Principal (Fable) at `medium`. Independently authored from Elias's Claude Max 5x routing handoff; no upstream source changed."
+  "reviewed": "2026-12-21",
+  "owned_changes": "\n\n2026-11-12 follow-up: User-requested extension for rough-goal preparation, difficult feature/fix experiments, existing-owner handoffs and proactive recommendations. Outcomes and acceptance proof are settled before looping; ordinary-work and planning authority stay intact. Independently authored from the current user instructions; no new external source or retained snapshot changed. Candidate remains inactive.\n\n2026-12-03: Declared the `principal` role so a Wayfinder phase nudges toward the Principal (Fable) at `medium`. Independently authored from Elias's Claude Max 5x routing handoff; no upstream source changed.\n\n2026-12-21: Upstream skill-review intake (ekit-plans #17); see the matching mattpocock/skills source entry."
 }

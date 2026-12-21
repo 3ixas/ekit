@@ -60,6 +60,15 @@
       "license": "cc-by-sa-4.0-trailofbits",
       "use": "informed-by",
       "changes": "Independently written regression failure attribution guidance."
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "5bcbabacf49c8158152a05ce361e0b5b846dd888",
+      "path": "skills/engineering/tdd/SKILL.md",
+      "digest": "git-blob:2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
+      "license": "mit-mattpocock",
+      "use": "informed-by",
+      "changes": "Adopted upstream #1580's mock-drift anti-pattern bullet verbatim beside the existing implementation-coupled and tautological anti-patterns."
     }
   ],
   "dependencies": {
@@ -69,5 +78,5 @@
     "tools": []
   },
   "added": "2026-10-27",
-  "reviewed": "2026-11-01"
+  "reviewed": "2026-12-21"
 }
