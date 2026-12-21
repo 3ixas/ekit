@@ -288,15 +288,35 @@ class RepositoryValidationTests(unittest.TestCase):
             (bundle / "scripts" / "setup.sh").write_text("#!/bin/sh\n", encoding="utf-8")
             self.assertFalse(any("names missing bundle file" in error for error in skills.check_repo(root)))
 
+    def test_handoff_runtime_paths(self) -> None:
+        config = skills.claude_runtime_config(REPOSITORY_ROOT)
+        self.assertEqual(config["handoff_repo"], Path.home() / "_LifeOS/03_ENGINEERING/repos/personal/ekit-plans")
+        self.assertEqual(config["legacy_handoffs"], Path.home() / ".agents/handoffs")
+
     def test_handoff_permission_warnings(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary)
             handoffs = home / ".agents" / "handoffs"
             codex = home / "config.toml"
-            codex.write_text('sandbox_mode = "workspace-write"\n', encoding="utf-8")
-            self.assertEqual(len(skills.codex_handoff_warnings(codex, handoffs)), 1)
-            codex.write_text(f'sandbox_mode = "workspace-write"\n[sandbox_workspace_write]\nwritable_roots = ["{handoffs}"]\n', encoding="utf-8")
-            self.assertEqual(skills.codex_handoff_warnings(codex, handoffs), [])
+            repo = home / "personal" / "ekit-plans"
+            for root in (handoffs, repo / "handoffs", repo, repo.parent):
+                with self.subTest(root=root):
+                    codex.write_text(f'sandbox_mode = "workspace-write"\napproval_policy = "on-request"\n[sandbox_workspace_write]\nwritable_roots = ["{root}"]\n')
+                    warnings = skills.codex_handoff_warnings(codex, repo)
+                    if root in (handoffs, repo / "handoffs"):
+                        self.assertEqual(len(warnings), 1)
+                        self.assertIn(str(repo.resolve()), warnings[0])
+                    else:
+                        self.assertEqual(warnings, [])
+            codex.write_text(f'sandbox_mode = "workspace-write"\napproval_policy = "never"\n[sandbox_workspace_write]\nwritable_roots = ["{repo}"]\n')
+            warning, = skills.codex_handoff_warnings(codex, repo)
+            self.assertIn(".git", warning)
+            self.assertIn("push", warning)
+            codex.write_text(codex.read_text() + "network_access = true\n")
+            self.assertNotIn("network", skills.codex_handoff_warnings(codex, repo)[0])
+            for mode, count in (("read-only", 1), ("danger-full-access", 0)):
+                codex.write_text(f'sandbox_mode = "{mode}"\napproval_policy = "never"\n')
+                self.assertEqual(len(skills.codex_handoff_warnings(codex, repo)), count)
             settings = home / "settings.json"
             settings.write_text(json.dumps({"permissions": {"allow": [f"Read({handoffs}/**)"]}}), encoding="utf-8")
             self.assertEqual(skills.claude_permission_warnings(settings, "Read", [handoffs], "x"), [])

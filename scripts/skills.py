@@ -903,7 +903,7 @@ def claude_runtime_config(root: Path = ROOT) -> dict[str, Path]:
     if not isinstance(raw, dict) or not required <= set(raw) or not all(isinstance(raw.get(key), str) for key in required):
         raise CheckError(f"{root / 'config' / 'runtime.json'}: missing Claude runtime paths")
     config = {key: _absolute_claude_path(Path(raw[key])) for key in required}
-    for optional in ("claude_global", "claude_settings", "handoffs"):
+    for optional in ("claude_global", "claude_settings", "handoff_repo", "legacy_handoffs"):
         if isinstance(raw.get(optional), str):
             config[optional] = _absolute_claude_path(Path(raw[optional]))
     return config
@@ -2944,8 +2944,8 @@ def command_updates(_: argparse.Namespace) -> int:
     return 1 if failures else 0
 
 
-def codex_handoff_warnings(codex_config: Path, handoffs: Path) -> list[str]:
-    """Warn when the Codex sandbox cannot write the shared handoff directory."""
+def codex_handoff_warnings(codex_config: Path, handoff_repo: Path) -> list[str]:
+    """Check handoff file access separately from Git permissions."""
     try:
         import tomllib
 
@@ -2954,14 +2954,23 @@ def codex_handoff_warnings(codex_config: Path, handoffs: Path) -> list[str]:
         return [f"Codex config could not be read: {codex_config} ({exc})"]
     if data.get("sandbox_mode") in (None, "danger-full-access"):
         return []
-    roots = (data.get("sandbox_workspace_write") or {}).get("writable_roots") or []
-    target = _absolute_path(handoffs).resolve(strict=False)
-    for root in roots:
-        base = _absolute_path(Path(os.path.expanduser(str(root)))).resolve(strict=False)
-        if target == base or base in target.parents:
-            return []
-    rule_path = str(handoffs).replace(str(Path.home()), "~", 1)
-    return [f"Codex sandbox cannot write {handoffs}; handoff will fail. Add \"{rule_path}\" to [sandbox_workspace_write] writable_roots in {codex_config}."]
+    no_approval = data.get("approval_policy") == "never"
+    if data.get("sandbox_mode") == "read-only":
+        if no_approval:
+            return [f"Codex is read-only and approvals are disabled. Allow approval to write and commit handoffs in {handoff_repo}."]
+        return []
+    workspace = data.get("sandbox_workspace_write") or {}
+    target = _absolute_path(handoff_repo).resolve(strict=False)
+    roots = [_absolute_path(Path(root)).resolve(strict=False) for root in workspace.get("writable_roots", [])]
+    warnings = []
+    if not any(target.is_relative_to(root) for root in roots):
+        warnings.append(f'Codex lacks a writable root for handoffs. Add "{target}" to [sandbox_workspace_write] writable_roots in {codex_config}.')
+    if no_approval:
+        reason = f"workspace-write protects {target}/.git"
+        if not workspace.get("network_access", False):
+            reason += " and blocks network access for pull and push"
+        warnings.append(f'Codex cannot publish handoffs because {reason}. Set approval_policy to "on-request" to approve Git commands.')
+    return warnings
 
 
 def command_doctor(args: argparse.Namespace) -> int:
@@ -2970,8 +2979,8 @@ def command_doctor(args: argparse.Namespace) -> int:
     except (CheckError, OSError) as exc:
         errors = [str(exc)]
     raw = read_json(ROOT / "config" / "runtime.json")
-    if isinstance(raw.get("handoffs"), str) and isinstance(raw.get("codex_config"), str):
-        for warning in codex_handoff_warnings(Path(os.path.expanduser(raw["codex_config"])), Path(os.path.expanduser(raw["handoffs"]))):
+    if isinstance(raw.get("handoff_repo"), str) and isinstance(raw.get("codex_config"), str):
+        for warning in codex_handoff_warnings(Path(os.path.expanduser(raw["codex_config"])), Path(os.path.expanduser(raw["handoff_repo"]))):
             print(f"Warning: {warning}")
     if args.smoke: print("Smoke routing scenarios require a fresh Codex task; structural discovery is checked here.")
     if errors:
@@ -3056,9 +3065,13 @@ def command_claude_doctor(_: argparse.Namespace) -> int:
     if "config" in locals() and "claude_settings" in config:
         for warning in claude_read_permission_warnings(config["claude_settings"], [config["claude_skills"], config["claude_runtime"]]):
             print(f"Warning: {warning}")
-        if "handoffs" in config:
-            for tool in ("Read", "Edit"):  # Claude applies Edit rules to every file-writing tool
-                for warning in claude_permission_warnings(config["claude_settings"], tool, [config["handoffs"]], "handoff and pickup will prompt or fail"):
+        if "handoff_repo" in config:
+            handoffs = config["handoff_repo"] / "handoffs"
+            for tool in ("Read", "Edit"):
+                targets = [handoffs]
+                if tool == "Read" and "legacy_handoffs" in config:
+                    targets.append(config["legacy_handoffs"])
+                for warning in claude_permission_warnings(config["claude_settings"], tool, targets, "handoff or pickup may prompt or fail"):
                     print(f"Warning: {warning}")
     if errors:
         print("Claude doctor found issues:")
