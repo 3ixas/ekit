@@ -9,7 +9,7 @@ A thread on the Lead's model (an Engineer or a Lead) that hits its Claude quota 
 Escalate when either holds during an Engineer run of `implement`, alone or under a coordinator:
 
 - **Unsettled decision:** the next step needs a choice the approved brief, spec, ticket and repository instructions do not settle, such as a product behaviour, a scope boundary, a contract with no stated owner or two credible designs with different consequences. A routine, reversible implementation choice is not a trigger; make it and record it.
-- **Review stall:** the same finding survives two fix attempts, a dismissed actionable finding returns, two successive review rounds fail to reduce confirmed findings, or required review remains incomplete at a user-set limit (the `code-review` review-loop stop conditions).
+- **Review stall:** a blocking finding is still unresolved after the third review round, a dismissed blocking finding returns, or required review remains incomplete at a user-set limit (the `code-review` review-loop stop conditions).
 
 Do not guess past a trigger, and do not start `grill-with-docs` from an Engineer thread. In T3 Code, do not ask Elias directly either: the Lead decides whether the question is his.
 
