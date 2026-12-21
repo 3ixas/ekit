@@ -125,7 +125,7 @@ Active skills: 91
 
 | Skill | Invocation | Role | Added | Reviewed | Purpose | Brings in | Authority stop |
 |---|---|---|---|---|---|---|---|
-| `grilling` | automatic | lead | 2026-10-27 | 2026-12-14 | Explore a plan, decision, or idea through exhaustive shared questioning until consequential choices are settled. Use when Elias requests Grilling or wants to stress-test their thinking; discussing the workflow or quoting its name is not an invocation. | none | No external side effects |
+| `grilling` | automatic | lead | 2026-10-27 | 2026-12-21 | Explore a plan, decision, or idea through exhaustive shared questioning until consequential choices are settled. Use when Elias requests Grilling or wants to stress-test their thinking; discussing the workflow or quoting its name is not an invocation. | none | No external side effects |
 | `handoff` | automatic | either | 2026-10-27 | 2026-12-16 | Compact the current conversation into a handoff document for another agent to pick up. | none | No external side effects |
 | `learn` | explicit | either | 2026-10-27 | 2026-12-05 | Use when Elias requests Learn or a sustained multi-capability learning journey with tracks, learner records, and route reviews. Do not select for a brief explanation or a standalone lesson. | `grilling`, `research`, `teach`, `verify` | No external side effects |
 | `pickup` | automatic | either | 2026-10-27 | 2026-12-16 | Resume or take over handed-off work, a PR, branch or agent chat by checking intent, current source state, contributor credit and authorized continuation. | `modernize`, `verify` | No external side effects |
