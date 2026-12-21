@@ -32,5 +32,7 @@ fi
 
 echo 'Checking skills'
 python3 scripts/skills.py check
+echo 'Checking retained source inventory'
+python3 scripts/source_inventory.py check
 echo 'Running unit tests (conditional skips are reported below)'
 python3 -m unittest discover -s tests -v
