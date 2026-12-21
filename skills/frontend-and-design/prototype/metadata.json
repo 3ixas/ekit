@@ -51,6 +51,15 @@
       "license": "mit-emilkowalski",
       "use": "adapted",
       "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; named-axis divergence, fully working variants, and no production changes before selection added to the UI branch. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "328fd0e646d0e2dc2dc3ed9cbee6d88bf99be9c7",
+      "path": "skills/engineering/prototype/SKILL.md",
+      "digest": "git-blob:ef68f24204c3062ddf76c6450f7fa0713854f77d",
+      "license": "mit-mattpocock",
+      "use": "informed-by",
+      "changes": "Independently written adaptation of upstream #1545: the branch list now only points to LOGIC.md or UI.md and says to read it before building. The owned UI-variant rules that lived in the summary (named axis, fully working, no production change before a pick, Mobbin precedent) moved into UI.md."
     }
   ],
   "dependencies": {
@@ -64,6 +73,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-14",
-  "owned_changes": "2026-11-19: Show visual work to the user as a live page, not screenshots: T3's html_render with any provider first, then a Claude artifact or a linked HTML file; an artifact in T3 when phone review, element comments or sharing is wanted.\n\n2026-12-04: Mobbin as primary reference library; ground UI variants in Mobbin precedent, using interface-design's Mobbin method.\n\n2026-12-14: Follows interface-design's design-surfaces reference (#130): the UI branch defaults to one self-contained HTML file with a switcher under docs/design/prototypes/<YYYY-MM-DD>-<topic>/, and the in-app ?variant= route (Emil's sub-shape A) is kept for questions that need real data, auth or app context. Rule 6 splits: static direction files stay on main in the dated folder, pruned after approval; code prototypes go on prototype/* branches. The logic branch is unchanged. Independently authored from Elias's grill-with-docs session; no retained snapshot changed."
+  "reviewed": "2026-12-21",
+  "owned_changes": "2026-11-19: Show visual work to the user as a live page, not screenshots: T3's html_render with any provider first, then a Claude artifact or a linked HTML file; an artifact in T3 when phone review, element comments or sharing is wanted.\n\n2026-12-04: Mobbin as primary reference library; ground UI variants in Mobbin precedent, using interface-design's Mobbin method.\n\n2026-12-14: Follows interface-design's design-surfaces reference (#130): the UI branch defaults to one self-contained HTML file with a switcher under docs/design/prototypes/<YYYY-MM-DD>-<topic>/, and the in-app ?variant= route (Emil's sub-shape A) is kept for questions that need real data, auth or app context. Rule 6 splits: static direction files stay on main in the dated folder, pruned after approval; code prototypes go on prototype/* branches. The logic branch is unchanged. Independently authored from Elias's grill-with-docs session; no retained snapshot changed.\n\n2026-12-21: Upstream skill-review intake (ekit-plans #17); see the matching mattpocock/skills source entry."
 }
