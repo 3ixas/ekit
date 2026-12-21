@@ -58,7 +58,7 @@ A few concrete cases drawn from real inputs where possible: the main path, at le
 
 ## Explanation pages
 
-Links to the agreed explanation pages or prototypes, each saying which parts are binding (direction, layout, flow, behaviour) and which are rough. Leave the section out when there is none.
+Links to the agreed explanation pages or prototypes, each saying which parts are binding (direction, layout, flow, behaviour) and which are rough. An agreed page is the build's reference for its binding parts only: rough parts are never the target, and the build is expected to be more polished than the page. Leave the section out when there is none.
 
 ## Acceptance checks
 

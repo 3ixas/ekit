@@ -34,7 +34,7 @@ Label every part on the page, visibly, as one of:
 - **Binding:** direction, layout, flow and behaviour the decision settled. The build must match these.
 - **Rough:** everything else, such as exact copy, spacing, colours and sample content, unless the decision was about them.
 
-The build is expected to be more polished than the page. Rough parts are never the target.
+The build is expected to be more polished than the page. Rough parts are never the target. Specs and tickets link the agreed page, the Spec reviewer checks the build against its binding parts only, and the PR lists and explains any difference from them.
 
 ## Surface
 

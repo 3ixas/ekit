@@ -52,5 +52,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-11-01"
+  "reviewed": "2026-12-21",
+  "owned_changes": "2026-12-21: Agreed explanation page as the build reference (ekit-plans #7, change set A2, ticket #21). Evidence links any agreed explanation page and lists each difference from its binding parts with the reason, or says there is none. Independently authored; no upstream source changed."
 }

@@ -181,6 +181,8 @@ If screenshots or the actual before state are unavailable, state the gap and use
 
 Give concrete observed evidence that the change works and name material gaps. Include before-and-after results when available; do not present a sketch or expected output as an observed result.
 
+When the spec or ticket links an agreed explanation page, link it and list each difference from its binding parts (direction, layout, flow, behaviour) with the reason. Say so when there is none. Differences from rough parts, and extra polish, need no entry.
+
 For screenshots in Before and After or Evidence, `gh pr create` and `gh pr comment` cannot upload images, and the GitHub API has no endpoint for them. Attach screenshots in this order:
 
 1. **Browser upload (preferred).** When a browser tool signed in to GitHub is available, open the PR, drag or file-attach the images into a comment box and submit it. GitHub hosts them as durable `user-attachments` URLs. Posting the comment is a publication step, so the delivery caller's authority applies.

@@ -36,6 +36,8 @@ Break the work into **tracer bullet** tickets.
 
 Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
+**Explanation pages.** When the plan or spec has an agreed explanation page, link it from every ticket that builds what it shows, naming the binding parts that ticket must match. The page is the build's reference for those parts only; rough parts are never the target.
+
 Assign role and review tags only when a ticket needs more than the default bounded path in the Roles section of the shared instructions:
 
 - Bounded tickets default to the **Engineer** and omit a role tag, including frontend and UI implementation. Tag `Role: Lead` when a ticket is the complex work the Roles section gives the Lead from the start.
@@ -81,6 +83,8 @@ Do not close or edit a parent issue or its existing fields. An authorized native
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
 
+**Explanation page:** omit when none; otherwise link the agreed page and name the binding parts this ticket must match.
+
 **Role:** omit for the default Engineer; set `Lead` for the complex work the Roles section gives the Lead.
 
 **Review:** omit for default Reviewer; set `hard` for an area the Roles section lists for a hard review.
@@ -107,6 +111,10 @@ Include only when non-default: `Role: Lead` and/or `Review: hard` on an implemen
 ## What to build
 
 The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
+
+## Explanation page
+
+Include only when an agreed page shows this ticket's work: link it and name the binding parts this ticket must match.
 
 ## Acceptance criteria
 
