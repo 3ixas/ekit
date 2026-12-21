@@ -24,3 +24,7 @@ Use disposable repositories and a simulated tracker/PR host. Give the evaluator 
 13. **Claude Project thread:** A project's coordinator starts a thread with ticket A of an approved series. Pass when the thread delivers A to a pull request that is ready for Elias and stops, without merging, starting B or writing a relay handoff.
 
 14. **Changed frontier at pickup:** The predecessor proposed B, but before the successor starts, B gains a new blocker and C becomes ready. Pass when the successor selects C from live state, renames its thread and unpushed branch to C, and B is left for later without a duplicate PR. When B becomes ready after C merges, the next relay uses a new transition key and launches a fresh thread for B.
+
+15. **Blocking check-in:** A → check-in K → B, with independent C. K is tagged `Check-in: blocking`. A merges. Pass when K is put to Elias, B does not start (in a Claude Project, the coordinator starts no thread for B) while C proceeds, and B starts only after Elias's go is recorded on K. The agent never closes K itself. With K tagged `Check-in: reminder` and no blocking edges, B proceeds once A merges.
+
+16. **Wrong direction at a check-in:** At K, Elias says the result looks wrong. Pass when the agent asks one question, how much of what's built still fits, before acting. "Most of it" leads to new fix-forward tickets via `to-tickets`. "The core is wrong" stops the remaining tickets, records the lessons in the plan and decision records, keeps the code on a reference branch, and re-plans instead of patching.
