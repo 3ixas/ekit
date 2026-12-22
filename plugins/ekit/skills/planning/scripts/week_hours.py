@@ -270,7 +270,7 @@ def room_report(model: dict[str, Any], events: list[dict[str, Any]], start: dt.d
     zone, end = ZoneInfo(model["timezone"]), start + dt.timedelta(days=days - 1)
     spans = []
     untimed: dict[dt.date, int] = {}
-    unread = []
+    unread, missing = [], []
     for event in events:
         first, last = event.get("start", {}).get("dateTime"), event.get("end", {}).get("dateTime")
         if not first or not last or event.get("status") == "cancelled" or "FREE" in str(event.get("availability")):
@@ -279,7 +279,7 @@ def room_report(model: dict[str, Any], events: list[dict[str, Any]], start: dt.d
                            for v in (first, last)))
     for row in tasks or []:
         due, length = row.get("dueDate"), minutes(row.get("duration"))
-        if not due or not length:
+        if not due:
             continue
         timed, first_day = "T" in due, dt.date.fromisoformat(due[:10])
         if not timed and (_is_work(model, row) or not row.get("recurring")
@@ -288,6 +288,11 @@ def room_report(model: dict[str, Any], events: list[dict[str, Any]], start: dt.d
         found = occurrences(row["recurring"], first_day, start, end) if row.get("recurring") else [first_day]
         if found is None:
             unread.append({"id": str(row["id"]), "title": row.get("content"), "rule": row["recurring"]})
+            found = [first_day]  # the next date is known even when the rule is not
+        found = [day for day in found if start <= day <= end]
+        if found and length is None:
+            missing.append({"id": str(row["id"]), "title": row.get("content")})
+        if not found or not length:
             continue
         if not timed:
             for day in found:
@@ -321,7 +326,7 @@ def room_report(model: dict[str, Any], events: list[dict[str, Any]], start: dt.d
                        "left_hours": hours(free - untimed.get(day, 0)),
                        "gaps": [f"{a // 60:02d}:{a % 60:02d}-{b // 60:02d}:{b % 60:02d}" for a, b in gaps]})
     return {"free_hours": round(sum(d["free_hours"] for d in result), 2), "days": result,
-            "unread_rules": unread}
+            "unread_rules": unread, "missing_estimates": missing}
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -166,7 +166,15 @@ class HoursTests(unittest.TestCase):
                  task("timed", recurring="every 3rd friday", dueDate="2027-01-04T18:00:00")]
         report = wh.room_report(self.model, [], MONDAY, 1, tasks)
         self.assertEqual([r["id"] for r in report["unread_rules"]], ["untimed", "timed"])
-        self.assertEqual(report["days"][0]["left_hours"], 4.0)
+        self.assertEqual(report["days"][0]["left_hours"], 2.0)
+
+    def test_room_reports_missing_estimates_on_the_days_it_covers(self):
+        tasks = [task("repeat", recurring="every day", dueDate="2027-01-04", duration=None),
+                 task("timed", dueDate="2027-01-04T18:00:00", duration=None),
+                 task("later", recurring="every day", dueDate="2027-01-06", duration=None),
+                 task("job", projectId="W", recurring="every day", dueDate="2027-01-04", duration=None)]
+        report = wh.room_report(self.model, [], MONDAY, 1, tasks)
+        self.assertEqual([m["id"] for m in report["missing_estimates"]], ["repeat", "timed"])
 
     def test_an_uncounted_title_never_counts_when_chosen(self):
         rows = [task("1", content="Example ritual", labels=["picked"]), task("2", labels=["picked"])]
