@@ -152,6 +152,20 @@ class HoursTests(unittest.TestCase):
                                 dt.date(2027, 1, 9), 2)
         self.assertEqual([d["free_hours"] for d in report["days"]], [12.0, 0])
 
+    def test_room_leaves_space_for_untimed_repeats(self):
+        tasks = [task("daily", recurring="every day", dueDate="2027-01-04"),
+                 task("job", projectId="W", recurring="every day", dueDate="2027-01-04"),
+                 task("marker", recurring="every 4 jan", dueDate="2027-01-04",
+                      description="When this comes up, create a one-off with that deadline."),
+                 task("one-off", dueDate="2027-01-04")]
+        day = wh.room_report(self.model, [], MONDAY, 1, tasks)["days"][0]
+        self.assertEqual((day["free_hours"], day["untimed_repeat_hours"], day["left_hours"]), (4.0, 1.0, 3.0))
+
+    def test_an_uncounted_title_never_counts_when_chosen(self):
+        rows = [task("1", content="Example ritual", labels=["picked"]), task("2", labels=["picked"])]
+        report = wh.week_report(self.model, rows, MONDAY)
+        self.assertEqual((report["total_hours"], report["by_quadrant"]["Goals"]), (1.0, 1.0))
+
     def test_a_leave_day_gets_saturday_hours(self):
         report = wh.room_report(self.model, [], MONDAY, 2, None, [MONDAY])
         self.assertEqual([d["free_hours"] for d in report["days"]], [14.0, 4.0])

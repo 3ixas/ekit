@@ -11,6 +11,7 @@ from the vault's registry note. It never calls a service, writes a file or holds
   room  --registry NOTE --start DAY [--days N] --busy FILE [FILE...] [--tasks FILE...]
         [--leave DAY...]
         Free time inside the personal hours, less events and tasks that have a clock time.
+        With --tasks it also takes out personal repeats due that day without a clock time (left_hours).
         --leave names days off work, which get Saturday's hours.
 
 --chosen is a JSON object of task ID to estimate ("45m", or null to use Todoist's), and replaces the
@@ -200,6 +201,8 @@ def week_report(model: dict[str, Any], tasks: list[dict[str, Any]], start: dt.da
         if picked:
             override = chosen.get(task_id) if chosen else None
             each = minutes(override or row.get("duration"))
+            if title in uncounted:
+                each = 0  # never counted when ticked, so never counted when planned
             if each is None:
                 out["missing_estimates"].append(item)
             chosen_total += each or 0
@@ -266,6 +269,7 @@ def room_report(model: dict[str, Any], events: list[dict[str, Any]], start: dt.d
                 tasks: list[dict[str, Any]] | None = None, leave: list[dt.date] | None = None) -> dict[str, Any]:
     zone, end = ZoneInfo(model["timezone"]), start + dt.timedelta(days=days - 1)
     spans = []
+    untimed: dict[dt.date, int] = {}
     for event in events:
         first, last = event.get("start", {}).get("dateTime"), event.get("end", {}).get("dateTime")
         if not first or not last or event.get("status") == "cancelled" or "FREE" in str(event.get("availability")):
@@ -274,8 +278,14 @@ def room_report(model: dict[str, Any], events: list[dict[str, Any]], start: dt.d
                            for v in (first, last)))
     for row in tasks or []:
         due, length = row.get("dueDate"), minutes(row.get("duration"))
-        if not due or "T" not in due or not length:
-            continue  # connector due times are local wall-clock times, whatever suffix they carry
+        if not due or not length:
+            continue
+        if "T" not in due:
+            if row.get("recurring") and not _is_work(model, row) and model["split_repeat_note"].lower() not in _note(row).lower():
+                for day in occurrences(row["recurring"], dt.date.fromisoformat(due), start, end) or []:
+                    untimed[day] = untimed.get(day, 0) + length
+            continue
+        # Connector due times are local wall-clock times, whatever suffix they carry.
         clock = dt.time.fromisoformat(due[11:16])
         found = occurrences(row["recurring"], dt.date.fromisoformat(due[:10]), start, end) if row.get("recurring") else None
         for day in found if found is not None else [dt.date.fromisoformat(due[:10])]:
@@ -299,7 +309,9 @@ def room_report(model: dict[str, Any], events: list[dict[str, Any]], start: dt.d
                 cursor = max(cursor, b)
             if cursor < close:
                 gaps.append((cursor, close))
-        result.append({"day": day.isoformat(), "free_hours": hours(sum(b - a for a, b in gaps)),
+        free = sum(b - a for a, b in gaps)
+        result.append({"day": day.isoformat(), "free_hours": hours(free), "untimed_repeat_hours": hours(untimed.get(day, 0)),
+                       "left_hours": hours(free - untimed.get(day, 0)),
                        "gaps": [f"{a // 60:02d}:{a % 60:02d}-{b // 60:02d}:{b % 60:02d}" for a, b in gaps]})
     return {"free_hours": round(sum(d["free_hours"] for d in result), 2), "days": result}
 
