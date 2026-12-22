@@ -1,6 +1,6 @@
 # Rendered motion
 
-Independently written for this repository, informed by Florence's "Opus 5.5 Motion Lab" (@flxrnc, 2026-09-30). Use it when the deliverable is an animation or video drawn by code and recorded frame by frame: a launch video, a looping social clip, a product shot, an explainer. Interface motion inside a running product follows [motion design](motion-design.md); where the two differ (exit easing, durations), the interface rules govern interface work.
+Independently written for this repository, informed by Florence's "Opus 5.5 Motion Lab" (@flxrnc, 2026-09-30) and Alex Albert's prompt for 3D games and videos (@alexalbert__, 2026-12-21). Use it when the deliverable is an animation or video drawn by code and recorded frame by frame: a launch video, a looping social clip, a product shot, an explainer. Interface motion inside a running product follows [motion design](motion-design.md); where the two differ (exit easing, durations), the interface rules govern interface work.
 
 ## Direct with numbers, not adjectives
 
@@ -18,6 +18,8 @@ Name the defaults to avoid explicitly. A general "avoid the AI look" swaps one d
 Fill every line before generating:
 
 - **Goal:** one sentence on what the viewer should feel or do. If it cannot be written, no curve will rescue the piece.
+- **Bar:** name who does this for a living and should be impressed, such as a title designer or an environment artist, and what they would spot first.
+- **References:** real footage, photos or published work of the same thing. Study them before the first render and compare against them, not memory.
 - **Output:** live in the browser (with its frame-rate target) or rendered offline, then engine, canvas size, fps, and frame count ("Remotion composition, 1920×1080, 30 fps, 450 frames"). Pick the canvas first; changing it later re-directs every shot.
 - **Shots:** for each, a frame range, one hero move, and a handoff (a cut on the beat by default; a match cut or wipe only as a decision).
 - **Look:** palette, type, materials, light, camera.
@@ -50,7 +52,7 @@ Render by driving a headless browser to each frame, saving the frames, and assem
 
 ## Review loop
 
-The first render is a draft; two to four rounds is normal.
+Get a rough version working end to end, then spend most of the time in this loop. The first render is a draft; two to four rounds is normal.
 
 For a final clip, hero poster, or reported stutter, use [video diagnostics](video-diagnostics.md) to inspect decoded frame changes and the actual page separately. The optional local helper reports measurements without judging intentional holds or declaring visual quality.
 
@@ -58,7 +60,10 @@ For a final clip, hero poster, or reported stutter, use [video diagnostics](vide
 2. Write notes that name frames and numbers, not feelings ("the punch at frame 84 peaks two frames late"). Translate feelings first: "make it pop" becomes a 1.0 → 1.08 → 1.0 scale over six frames peaking on the beat; "it drags" becomes holds shortened by one beat; "it looks like AI" becomes the defaults it used, named and banned.
 3. Change one or two things per round and re-render only what changed.
 4. When the prompt pins numbers (labels lighting on frame 69, a landing on frame 140), audit the scene against them numerically across every frame, not only by eye.
-5. When a fix does not hold, render the frames either side of the problem and describe the difference.
+5. When a fix does not hold, render the frames either side of the problem and describe the difference. If a flaw survives two fixes, rebuild that element.
+6. Check consecutive frames for flicker and odd motion, and background details as closely as the hero. If the piece is interactive, play it.
+7. When it seems finished, have a fresh subagent critique the frames as the person named in the bar. Check its points against the frames, then do another full pass.
+8. Inspect the final export and report what is still weak or unchecked.
 
 ## Engine choice
 
