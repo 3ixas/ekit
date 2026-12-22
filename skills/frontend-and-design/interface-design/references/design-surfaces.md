@@ -24,7 +24,7 @@ For directions and options rounds: in T3, show a repo file inline by passing its
 
 - **One self-contained file.** By default a single HTML file, needing no build step or running app, shows every direction, reachable through a switcher bar (arrow keys too) or laid side by side. Either counts as side by side for an options round: every option arrives together, one click apart. It opens on its own, including on a phone.
 - **Real material.** Use the project's real CSS, fonts and tokens where they exist, copied into the file's own `<style>`, with small images and fonts embedded as data URIs: T3's `html_preview` does not load relative files. Use the real brand assets, and realistic content with the states the direction must cover. No placeholders.
-- **Generation method.** Write the HTML as [generator prompting](generator-prompting.md) describes: reproduce an existing screen before varying it, describe structure, refine after selection.
+- **Generation method.** Write the HTML as [generator prompting](generator-prompting.md) describes: reproduce an existing screen before varying it, describe structure, refine after selection. Read it again when feedback arrives as a marked-up screenshot.
 - **In-app route only when needed.** Use `prototype`'s in-app `?variant=` route only when the answer depends on real data, auth or app context that a static file cannot fake honestly.
 
 ## Render-critique loop

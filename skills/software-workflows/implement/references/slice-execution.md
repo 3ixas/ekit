@@ -4,6 +4,8 @@
 
 Read the whole target issue or request, its parent spec, project instructions, and affected code. If the target is a GitHub issue, load it with `gh issue view <number-or-url> --json number,title,body,state,labels,url` using the exact repository; prefer the most efficient supported GitHub capability for issue reading. State the observable completion conditions and, for each, the independent check that will prove it; this is the proof plan `SKILL.md` asks for. If behavior is unresolved, return to `grill-with-docs` (as an Engineer, [escalate](escalation.md) instead); if the request is clear but technically incomplete, investigate and make routine implementation choices.
 
+When the work comes from more than one source (ticket, spec, screenshots, `DESIGN.md`), list where they disagree before editing. Settle routine differences and say how; treat a consequential one as unresolved behavior.
+
 Inspect existing patterns at the entry point, boundary, data owner, and tests. Check current repository status and preserve unrelated changes. Identify the smallest coherent diff that delivers the requested behavior through every necessary layer.
 
 Before introducing a helper, component, service or dependency, search the affected area and likely shared modules for an existing implementation. Check suitable project utilities and installed dependencies, then standard-library or platform features, before writing new code. Choose what satisfies the full behaviour and the project's conventions with the least maintenance burden. A shorter option that loses required semantics, safety, accessibility or approved design is not equivalent. Keep the search proportional to the change; do not map the whole repository for a local edit.
