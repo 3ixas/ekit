@@ -93,6 +93,17 @@ class HoursTests(unittest.TestCase):
         with self.assertRaisesRegex(wh.PlanningError, "gone"):
             wh.week_report(self.model, rows, MONDAY, {"gone": None})
 
+    def test_a_proposal_can_hold_tasks_that_do_not_exist_yet(self):
+        note = "Finish by the 24th. When this comes up, create a one-off with that deadline."
+        rows = [task("repeat", recurring="every 6 jan", dueDate="2027-01-06", description=note), task("old")]
+        gift = {"title": "Buy gift", "priority": "p3", "estimate": "30m"}
+        report = wh.week_report(self.model, rows, MONDAY, {"old": None, "new-1": gift})
+        self.assertEqual((report["total_hours"], report["by_quadrant"]["Upkeep"]), (1.5, 0.5))
+        self.assertEqual([c["title"] for c in report["chosen"]], ["Task old", "Buy gift"])
+        for bad in ({"repeat": None}, {"old": gift}, {"new-1": {"title": "No priority"}}):
+            with self.subTest(bad=bad), self.assertRaises(wh.PlanningError):
+                wh.week_report(self.model, rows, MONDAY, bad)
+
     def test_a_starting_repeat_is_listed_and_never_counted(self):
         note = "Finish by 24 January each time. When this comes up, create a one-off with that deadline."
         rows = [task("now", recurring="every 6 jan", dueDate="2027-01-06", description=note),
@@ -164,6 +175,13 @@ class InputTests(unittest.TestCase):
             self.assertIn("not one complete read", err)
             code, out, _ = self.run_cli(*base, first, last)
             self.assertEqual((code, json.loads(out)["chosen_hours"]), (0, 2.0))
+            _, out, _ = self.run_cli(*base, first, last, "--weekly-hours", "7.5")
+            self.assertEqual((json.loads(out)["weekly_hours"], json.loads(out)["left_hours"]), (7.5, 5.5))
+            ticks = Path(folder, "ticks.json")
+            ticks.write_text(json.dumps({"events": [], "hasMore": False}))
+            _, out, _ = self.run_cli("done", "--registry", REGISTRY, "--start", "2027-01-04", "--activity", ticks,
+                                     "--weekly-hours", "7.5")
+            self.assertEqual(json.loads(out)["weekly_hours"], 7.5)
             self.assertEqual(self.run_cli("week", "--registry", REGISTRY, "--start", "2027-01-05", "--tasks", last)[0], 1)
 
     def test_a_registry_without_a_needed_key_stops(self):

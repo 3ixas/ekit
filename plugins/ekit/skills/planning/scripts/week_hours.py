@@ -4,9 +4,9 @@
 Reads JSON the agent saved from the connected Todoist and calendar tools, and the planning model
 from the vault's registry note. It never calls a service, writes a file or holds a personal rule.
 
-  week  --registry NOTE --start MONDAY --tasks FILE [FILE...] [--chosen FILE]
+  week  --registry NOTE --start MONDAY --tasks FILE [FILE...] [--chosen FILE] [--weekly-hours N]
         Hours of the week's repeats plus the chosen one-offs, against the planned hours.
-  done  --registry NOTE --start MONDAY --activity FILE [FILE...]
+  done  --registry NOTE --start MONDAY --activity FILE [FILE...] [--weekly-hours N]
         Hours of tasks ticked that week, counting each at its estimate.
   room  --registry NOTE --start DAY [--days N] --busy FILE [FILE...] [--tasks FILE...]
         [--leave DAY...]
@@ -14,7 +14,10 @@ from the vault's registry note. It never calls a service, writes a file or holds
         --leave names days off work, which get Saturday's hours.
 
 --chosen is a JSON object of task ID to estimate ("45m", or null to use Todoist's), and replaces the
-chosen label, so a proposal can be added up before anything is written.
+chosen label, so a proposal can be added up before anything is written. A task that does not exist yet
+goes in under any unused key as {"title": "...", "priority": "p2", "estimate": "45m"}.
+
+--weekly-hours is the figure in force when a weekly note has changed it from the registry's.
 """
 from __future__ import annotations
 
@@ -144,17 +147,27 @@ def _is_work(model: dict[str, Any], row: dict[str, Any], key: str = "projectId")
 
 
 def week_report(model: dict[str, Any], tasks: list[dict[str, Any]], start: dt.date,
-                chosen: dict[str, str | None] | None = None) -> dict[str, Any]:
+                chosen: dict[str, Any] | None = None) -> dict[str, Any]:
     end = start + dt.timedelta(days=6)
     label, uncounted = model["chosen_label"], set(model["uncounted_titles"])
-    known = {str(row["id"]) for row in tasks}
-    if chosen is not None and set(chosen) - known:
-        raise PlanningError(f"chosen tasks not in the saved read: {', '.join(sorted(set(chosen) - known))}")
+    known = {str(row["id"]): row for row in tasks}
+    new = []
+    for key, value in (chosen or {}).items():
+        if isinstance(value, dict):
+            if key in known or not value.get("title") or value.get("priority") not in model["quadrants"]:
+                raise PlanningError(f"new task {key!r} needs an unused key, a title and a priority")
+            new.append({"id": key, "content": value["title"], "priority": value["priority"], "duration": value.get("estimate")})
+        elif key not in known:
+            raise PlanningError(f"chosen task {key!r} is not in the saved read; give a new task a title, priority and estimate")
+        elif known[key].get("recurring"):
+            raise PlanningError(f"{key!r} is a repeat, which is never chosen; add its one-off as a new task")
+    chosen = {k: v for k, v in chosen.items() if not isinstance(v, dict)} if chosen is not None else None
+    proposed = {row["id"] for row in new}
     out: dict[str, Any] = {k: [] for k in ("repeats", "starting_repeats", "chosen", "missing_estimates",
                                            "deadlines_not_chosen", "work_flags", "unread_rules")}
     quadrants = {name: 0 for name in model["quadrants"].values()}
     repeat_total = chosen_total = 0
-    for row in tasks:
+    for row in tasks + new:
         task_id, title, due = str(row["id"]), row.get("content"), _date(row, "dueDate")
         deadline = _date(row, "deadlineDate")
         item = {"id": task_id, "title": title, "quadrant": model["quadrants"].get(row.get("priority", "p4"))}
@@ -183,7 +196,7 @@ def week_report(model: dict[str, Any], tasks: list[dict[str, Any]], start: dt.da
             quadrants[item["quadrant"]] += total
             out["repeats"].append({**item, "times": len(days), "hours": hours(total)})
             continue
-        picked = task_id in chosen if chosen is not None else label in (row.get("labels") or [])
+        picked = task_id in proposed or task_id in chosen if chosen is not None else label in (row.get("labels") or [])
         if picked:
             override = chosen.get(task_id) if chosen else None
             each = minutes(override or row.get("duration"))
@@ -302,8 +315,10 @@ def main(argv: list[str] | None = None) -> int:
             sub.add_argument("--tasks", type=Path, nargs="+", required=name == "week", default=[])
         if name == "week":
             sub.add_argument("--chosen", type=Path)
+            sub.add_argument("--weekly-hours", type=float)
         elif name == "done":
             sub.add_argument("--activity", type=Path, nargs="+", required=True)
+            sub.add_argument("--weekly-hours", type=float)
         else:
             sub.add_argument("--busy", type=Path, nargs="+", required=True)
             sub.add_argument("--days", type=int, default=7)
@@ -313,6 +328,10 @@ def main(argv: list[str] | None = None) -> int:
         model = load_model(args.registry)
         if args.command != "room" and args.start.weekday():
             raise PlanningError("--start must be a Monday")
+        if getattr(args, "weekly_hours", None) is not None:
+            if args.weekly_hours <= 0:
+                raise PlanningError("--weekly-hours must be above zero")
+            model["budget"]["weekly_hours"] = args.weekly_hours
         if args.command == "week":
             chosen = json.loads(args.chosen.read_text(encoding="utf-8")) if args.chosen else None
             report = week_report(model, load_pages(args.tasks, "tasks"), args.start, chosen)

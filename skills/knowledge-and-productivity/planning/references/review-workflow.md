@@ -15,7 +15,7 @@ Use the `grilling` skill as a supporting method, adapted for operational plannin
 
 Run these in order. Nothing is prepared ahead.
 
-1. **Read, before any question.** Things (see [Goals in Things](#goals-in-things)); every open Todoist task and last week's ticks; the coming week's events in every calendar the vault's calendar registry counts as busy; the last weekly note. Run `week_hours.py` `done` for last week, and `week` and `room` for the coming one, with `--leave` for weekdays Elias is off work.
+1. **Read, before any question.** Things (see [Goals in Things](#goals-in-things)); every open Todoist task and last week's ticks; the coming week's events in every calendar the vault's calendar registry counts as busy; the last weekly note. Run `week_hours.py` `done` for last week, and `week` and `room` for the coming one, with `--leave` for weekdays Elias is off work. When the last weekly note has changed the weekly hours, pass its figure to `done` and `week` as `--weekly-hours`.
 2. **Report**, briefly:
    - Hours ticked against the weekly hours, and where the registry's correction rule now stands. Ticks count at their estimate and work done without ticking is missing; say so when the figure decides the rule.
    - Last week's chosen tasks: finished, and not finished.
@@ -28,7 +28,7 @@ Run these in order. Nothing is prepared ahead.
    - Tasks past the registry's ageing limit, a few at a time: keep or delete.
    - A milestone with nothing backing it. Backing means a named repeat, fixed ritual, chosen task or new task.
 5. **Propose one-offs from starting repeats** (`starting_repeats`), as in [Todoist reads and writes](todoist.md#repeats-with-a-work-window). They join the proposal like any other task.
-6. **One proposal table**: task, area, quadrant, estimate, day if there is one, and running total. Repeats come first as one line. One-offs then claim the hours in this order: real deadlines that fall in the week, tasks backing milestones, unfinished tasks chosen again, then Goals, Upkeep and Wants from the tasks not yet chosen. Mark each estimate you suggested or would change, with the reason in a few words. Wants, repeats included, stay within the registry's Wants hours. Run `week --chosen` on the table before showing it, so the total is computed.
+6. **One proposal table**: task, area, quadrant, estimate, day if there is one, and running total. Repeats come first as one line. One-offs then claim the hours in this order: real deadlines that fall in the week, tasks backing milestones, unfinished tasks chosen again, then Goals, Upkeep and Wants from the tasks not yet chosen. Mark each estimate you suggested or would change, with the reason in a few words. Wants, repeats included, stay within the registry's Wants hours. Run `week --chosen` on the table before showing it, so the total is computed; one-offs not created yet go in as new tasks.
 7. **Overflow.** If deadlines and milestones alone exceed the weekly hours, show by how much and offer: leave a chosen task out, push a Want out, or skip a repeat this week only. Elias chooses. Never go over without saying so.
 8. **Apply once, after Elias's yes**: Things; then in Todoist the old labels off, the new labels, estimates, dates and deadlines on, and the new one-offs created. Read back with `week` and confirm the total matches the agreed table.
 9. **Record**: the Things snapshot, then the weekly note.
