@@ -161,6 +161,13 @@ class HoursTests(unittest.TestCase):
         day = wh.room_report(self.model, [], MONDAY, 1, tasks)["days"][0]
         self.assertEqual((day["free_hours"], day["untimed_repeat_hours"], day["left_hours"]), (4.0, 1.0, 3.0))
 
+    def test_room_reports_a_rule_it_cannot_read(self):
+        tasks = [task("untimed", recurring="every 3rd friday", dueDate="2027-01-04"),
+                 task("timed", recurring="every 3rd friday", dueDate="2027-01-04T18:00:00")]
+        report = wh.room_report(self.model, [], MONDAY, 1, tasks)
+        self.assertEqual([r["id"] for r in report["unread_rules"]], ["untimed", "timed"])
+        self.assertEqual(report["days"][0]["left_hours"], 4.0)
+
     def test_an_uncounted_title_never_counts_when_chosen(self):
         rows = [task("1", content="Example ritual", labels=["picked"]), task("2", labels=["picked"])]
         report = wh.week_report(self.model, rows, MONDAY)

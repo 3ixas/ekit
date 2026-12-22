@@ -15,7 +15,7 @@ Filters cannot test an estimate. Due times come back as local clock times whatev
 
 `scripts/week_hours.py` only does arithmetic on saved files. `week`, `done` and `room` are described in its `--help`. It reads the registry's model block, which must hold `timezone`, `chosen_label`, `quadrants` (`p1` to `p4`), `budget` (`weekly_hours`, `wants_hours`), `personal_hours` (per weekday, lists of `["HH:MM", "HH:MM"]`), `work_projects` (`name`, `id`), `uncounted_titles` and `split_repeat_note`. A missing key stops it: fix the vault record, never supply a remembered value.
 
-Act on what it lists as well as the totals: `missing_estimates`, `deadlines_not_chosen`, `starting_repeats`, `work_flags`, and `unread_rules` (repeats whose rule it could not read, left out of the total; count those by hand and say so).
+Act on what it lists as well as the totals: `missing_estimates`, `deadlines_not_chosen`, `starting_repeats`, `work_flags`, and `unread_rules` (repeats whose rule it could not read, left out of the totals and free time; count those by hand and say so).
 
 If the host cannot save tool results to files, write the needed fields to JSON yourself: `id`, `content`, `description`, `projectId`, `priority`, `duration`, `dueDate`, `deadlineDate`, `recurring`, `labels`.
 

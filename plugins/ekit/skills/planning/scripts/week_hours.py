@@ -270,6 +270,7 @@ def room_report(model: dict[str, Any], events: list[dict[str, Any]], start: dt.d
     zone, end = ZoneInfo(model["timezone"]), start + dt.timedelta(days=days - 1)
     spans = []
     untimed: dict[dt.date, int] = {}
+    unread = []
     for event in events:
         first, last = event.get("start", {}).get("dateTime"), event.get("end", {}).get("dateTime")
         if not first or not last or event.get("status") == "cancelled" or "FREE" in str(event.get("availability")):
@@ -280,15 +281,21 @@ def room_report(model: dict[str, Any], events: list[dict[str, Any]], start: dt.d
         due, length = row.get("dueDate"), minutes(row.get("duration"))
         if not due or not length:
             continue
-        if "T" not in due:
-            if row.get("recurring") and not _is_work(model, row) and model["split_repeat_note"].lower() not in _note(row).lower():
-                for day in occurrences(row["recurring"], dt.date.fromisoformat(due), start, end) or []:
-                    untimed[day] = untimed.get(day, 0) + length
+        timed, first_day = "T" in due, dt.date.fromisoformat(due[:10])
+        if not timed and (_is_work(model, row) or not row.get("recurring")
+                          or model["split_repeat_note"].lower() in _note(row).lower()):
+            continue
+        found = occurrences(row["recurring"], first_day, start, end) if row.get("recurring") else [first_day]
+        if found is None:
+            unread.append({"id": str(row["id"]), "title": row.get("content"), "rule": row["recurring"]})
+            continue
+        if not timed:
+            for day in found:
+                untimed[day] = untimed.get(day, 0) + length
             continue
         # Connector due times are local wall-clock times, whatever suffix they carry.
         clock = dt.time.fromisoformat(due[11:16])
-        found = occurrences(row["recurring"], dt.date.fromisoformat(due[:10]), start, end) if row.get("recurring") else None
-        for day in found if found is not None else [dt.date.fromisoformat(due[:10])]:
+        for day in found:
             begin = dt.datetime.combine(day, clock)
             spans.append((begin, begin + dt.timedelta(minutes=length)))
     result = []
@@ -313,7 +320,8 @@ def room_report(model: dict[str, Any], events: list[dict[str, Any]], start: dt.d
         result.append({"day": day.isoformat(), "free_hours": hours(free), "untimed_repeat_hours": hours(untimed.get(day, 0)),
                        "left_hours": hours(free - untimed.get(day, 0)),
                        "gaps": [f"{a // 60:02d}:{a % 60:02d}-{b // 60:02d}:{b % 60:02d}" for a, b in gaps]})
-    return {"free_hours": round(sum(d["free_hours"] for d in result), 2), "days": result}
+    return {"free_hours": round(sum(d["free_hours"] for d in result), 2), "days": result,
+            "unread_rules": unread}
 
 
 def main(argv: list[str] | None = None) -> int:
