@@ -1588,6 +1588,30 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/frontend-and-design/interface-design",
+      "repository": "https://github.com/smmd999/product-design-rules",
+      "ref": "9fb33d6ae0517364027daaaa69c8687cc9a31554",
+      "path": "PRODUCT-DESIGN-RULES.md",
+      "digest": "git-blob:a844fa32402a8c46f9e8692af839ec5ddf8521af",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-22. The repository states no licence. Its composer rules and core-working-screen rule informed the AI chat screen lens in screenshot-critique.md and the main-working-screen sentence in SKILL.md. Independently written; the mandatory bans, reference quota, kits and self-update were not adopted. No text or images copied.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/frontend-and-design/interface-design",
+      "repository": "https://github.com/smmd999/product-design-rules",
+      "ref": "9fb33d6ae0517364027daaaa69c8687cc9a31554",
+      "path": "avoid",
+      "digest": "git-tree:bb35e555fa93de7dd87186b790207f19923d326b",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-22. The repository states no licence. Its annotated screenshots informed three questions in ai-default-patterns.md: the AI sparkle, three cards under the message box and grey detail on every row. Independently written as questions, not bans. No text or images copied.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/frontend-and-design/libraries-dev",
       "repository": "https://github.com/Jakubantalik/Libraries.dev",
       "ref": "f20116327f4e3b28d0fb70b04437dfd092bf88fe",

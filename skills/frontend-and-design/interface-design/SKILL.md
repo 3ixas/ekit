@@ -25,7 +25,7 @@ Show the examples and explain what could transfer **before proposing directions*
 
 ## 2. Explore directions
 
-Translate the agreed qualities into product-specific directions using realistic content and reachable states. Keep copy that helps people understand, decide, act or avoid errors. Omit decorative eyebrows and redundant subheadings or helper text.
+Translate the agreed qualities into product-specific directions using realistic content and reachable states. Unless the request is for one named screen, every direction shows the main working screen, where people do the product's core job with real content in it; a home or empty screen alone cannot carry a direction. Keep copy that helps people understand, decide, act or avoid errors. Omit decorative eyebrows and redundant subheadings or helper text.
 
 For an unresolved consequential visual decision, show three concrete directions side by side on named axes, with their references and a recommendation. Include a stretch where appropriate. Invite the user to pick, combine or reject them. Reuse the round when it also answers the screen decision. Use `grilling` when exhaustive exploration is warranted or requested.
 
