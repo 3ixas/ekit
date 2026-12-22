@@ -1,6 +1,6 @@
 # New-model update
 
-Use when a model in the role table gets a new version, or when the user asks to check EKit against a new model. This updates EKit's rules, skills and workflows for that model. Which model fills which role stays with the Lead's routing review (Routing review in `config/AGENTS.md`); this routine never proposes role-table changes beyond the mechanical ones below. Both run when a new version arrives, with separate reports.
+Use when a model in the role table gets a new version, or when the user asks to check EKit against a new model. This updates EKit's rules, skills and workflows for that model. Which model fills which role stays with the Lead's [routing review](routing-review.md); this routine never proposes role-table changes beyond the mechanical ones below. Both run when a new version arrives, with separate reports.
 
 ## 1. Read the maker's guidance first
 
