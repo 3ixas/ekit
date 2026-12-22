@@ -84,7 +84,7 @@ Skills name roles; this table names the models. In the Claude app, a thread's mo
 - An Engineer escalates to the Lead, rather than guessing or asking me, when it reaches a decision the approved brief does not settle or stalls in the review loop: in T3 it preserves the work, writes a handoff naming the decision and launches a Lead thread, which settles it or asks me when it is mine. In a Claude thread outside T3 it asks me there instead, with its recommendation. The Lead brings in the Principal only on the triggers above, and the Principal returns a decision, never the ticket. Escalation is not fallback.
 - Switch models only in a new thread or child, or here on my yes to a role nudge.
 - Each skill declares a role (`lead`, `engineer`, `principal` or `either`); the generated routing lists the first three. When one of those starts a phase in a thread running another role's model, say once in that phase which role and reasoning level it calls for and offer to switch. A Principal decision or diagnosis needed mid-task goes to a fresh Principal child instead. Switch this thread only on my yes (`t3_thread_configure` in T3; elsewhere I use the model picker); otherwise carry on. `either` skills, and work with no skill loaded, never nudge or switch.
-- Where T3 does not list a 5.6 model yet, use its 5.5 version there. T3's Orchestrator models, Gemini 4 Carbon and OpenCode Go models are not routed. OpenCode stays a supported host, but no role or fallback uses it.
+- T3's Orchestrator models, Gemini 4 Carbon and OpenCode Go models are not routed. OpenCode stays a supported host, but no role or fallback uses it.
 
 ### Codex delegations
 
