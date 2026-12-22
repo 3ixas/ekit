@@ -59,7 +59,7 @@ No work task details.
 1. Read today's and overdue tasks, tomorrow's, the chosen tasks, the Inbox, tomorrow's events, and Today in Things (read only; daily planning changes nothing in Things). Run `room` with `--tasks` for tomorrow, and settle any estimate it reports missing before using its figures.
 2. **Settle what is left.** Ask what happened to anything overdue or unticked today; do not assume failure. Each gets a new day, goes back to having no day, or is ticked or dropped. A missed repeat moves to its next date with no catch-up.
 3. **Empty the Inbox**: propose an area, quadrant and estimate for each.
-4. **Pick tomorrow** from the chosen tasks, within `left_hours`, which already allows for tomorrow's repeats: nearest deadline first, then quadrant order, leaving slack. Say plainly when tomorrow's estimates exceed the room, and what to drop.
+4. **Pick tomorrow** from the chosen tasks, within `left_hours`, which already allows for tomorrow's repeats and anything with a clock time that day, so do not count a chosen task that is already timed again: nearest deadline first, then quadrant order, leaving slack. Say plainly when tomorrow's estimates exceed the room, and what to drop.
 5. **Give clock times to at most the registry's limit of tasks**, in real gaps: the ones that would otherwise slip. The rest keep a day only.
 6. Flag any task that is not chosen and has a deadline within the registry's at-risk window.
 7. Apply what Elias agrees and read it back.
