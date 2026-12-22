@@ -4,7 +4,7 @@ description: "Use when Elias requests Learn or a sustained multi-capability lear
 argument-hint: "What larger learning destination are you working toward?"
 ---
 
-Explicit means user-requested. Ordinary language and dictation count; slash/dollar syntax is optional. Load only for a clear request for this workflow or a supporting handoff within an authorized workflow. Discussion, quoted mentions, negation, and adjacent questions do not request execution. Loading this skill grants no additional action authority.
+Loading this skill grants no additional action authority.
 
 The user has invoked `learn` for a destination that needs several connected capabilities. Coordinate the journey; do not become a second teaching engine. `teach` teaches each bounded track.
 

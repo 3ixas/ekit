@@ -3,7 +3,7 @@ name: migration
 description: "Use as supporting expertise when Elias requests Migration or a substantial staged data, API, or cross-system migration within the owning workflow. Do not initiate a migration from a compatibility question."
 ---
 
-Explicit means user-requested. Ordinary language and dictation count; slash/dollar syntax is optional. Load only for a clear request for this workflow or a supporting handoff within an authorized workflow. Discussion, quoted mentions, negation, and adjacent questions do not request execution. Loading this skill grants no additional action authority.
+Loading this skill grants no additional action authority.
 
 # Migration
 

@@ -6,7 +6,7 @@ argument-hint: "What would you like to learn about?"
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
 
-Explicit means user-requested. Ordinary language and dictation count; slash/dollar syntax is optional. Load only for a clear request for this workflow or a supporting handoff within an authorized workflow. Discussion, quoted mentions, negation, and adjacent questions do not request execution. Loading this skill grants no additional action authority.
+Loading this skill grants no additional action authority.
 
 Teach one coherent topic to real, durable mastery: practice from the first sitting, checks graded against a key written first, and levels earned across spaced sittings rather than in one good session.
 

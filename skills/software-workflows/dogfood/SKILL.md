@@ -3,7 +3,7 @@ name: dogfood
 description: "Use when Elias requests Dogfood or asks to exercise a running product as a real user for experience and coherence problems beyond functional checks. Do not select for a code-only review."
 ---
 
-Explicit means user-requested. Ordinary language and dictation count; slash/dollar syntax is optional. Load only for a clear request for this workflow or a supporting handoff within an authorized workflow. Discussion, quoted mentions, negation, and adjacent questions do not request execution. Loading this skill grants no additional action authority.
+Loading this skill grants no additional action authority.
 
 # Dogfood
 
