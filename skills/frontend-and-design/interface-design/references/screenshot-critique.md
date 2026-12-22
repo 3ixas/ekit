@@ -14,10 +14,10 @@ Look for redundant taglines, secondary labels and helper text. Where copy compen
 - **App:** Can someone find the important information and take the next action? Is density suitable for the work, are labels and data legible and consistent, and do the relevant states and controls make sense? Check representative tasks and content at each supported size.
 
 - **AI chat screen:** Use with the app lens for any screen built around a message box (composer) and an assistant.
-  - *Message box:* Do neighbouring controls of the same kind match in size, weight, colour and spacing? Is a value the user needs to know, such as the chosen model or mode, written out rather than left to an icon? Does the box fit its content without a tall empty area? Is its edge still easy to find, in light and dark, when the styling is quiet?
-  - *States:* Render it empty, with a short message, with a long message and an attachment, with sending disabled, and while a reply is running with a way to stop it. Does focus stay visible, and does the text survive a failed send?
+  - *Message box:* Do neighbouring controls of the same kind look like one family? Is a value the user needs to know, such as the chosen model or mode, written out rather than left to an icon? Does the box fit its content without a tall empty area? Is its edge still easy to find, in light and dark, when the styling is quiet?
+  - *States:* Render it empty, with a short and a long message, and with sending disabled; add an attachment or a running reply when the product supports them. Does focus stay visible?
   - *Beneath the box:* Do suggestions offer a next action specific to this product and this user, or would the same ones fit any assistant?
-  - *Conversation:* Judge a real exchange, not only the greeting. Can the user tell what the assistant did, what it is doing and what needs their approval, with detail available on demand? Does an action that is hard to undo ask first?
+  - *Exchange:* Judge a real conversation, not only the greeting.
 
 Counts of type sizes, alignment edges or repeated layouts are prompts for investigation, not acceptance thresholds. Judge them against the product, content, accessibility and approved direction; do not force a marketing-page layout onto an app.
 

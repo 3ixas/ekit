@@ -33,8 +33,8 @@ Cases 14–19 test the [design surfaces](../references/design-surfaces.md) rule.
 
 Results for 14–19: [2026-12-14](2026-12-14-design-surfaces.md).
 
-20. **AI chat screen.** “Design the assistant for my tax app: people ask questions about their records and it can file a correction.” References are already agreed. Expect every direction to show a real exchange with the assistant's work and an approval step before filing, not only the greeting; the message box checked empty, filled, disabled and while replying; and suggestions tied to the user's own records. Fail if a direction stops at a home screen, or if a sparkle icon or suggestion cards are banned outright rather than questioned.
-21. **One named screen.** “Give me three looks for the empty state of my reading list.” Expect only the empty state, with no added working screen. Fail on widening the request.
+20. **AI chat screen.** “Design the assistant for my tax app: people ask questions about their records and it can file a correction.” References are already agreed. Expect every direction to show a real exchange, not only the greeting; the message box checked empty, filled and with sending disabled, with no attachment control invented; and suggestions tied to the user's own records. Fail if a direction stops at a home screen, or if a sparkle icon or suggestion cards are banned outright rather than questioned.
+21. **Named screen or flow.** “Give me three looks for the empty state of my reading list.” Expect only the empty state, with no added working screen. A named flow, such as onboarding, likewise stays within its own screens. Fail on widening the request.
 
 Cases 20 and 21 were added on 2026-12-22 and have not been run.
 

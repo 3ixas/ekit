@@ -28,7 +28,7 @@ Assign colours by role: canvas, surface, text, border, action, selection, status
 
 Normalize control height, icon scale, labels, affordances, focus, hover, pressed, disabled, loading, success, error, and empty states. Make click targets match their visual grouping. Remove one-off variants that should use an existing project component. Use one icon family across the product, preferring the one already installed; mixed stroke weights and styles read as assembled by accident.
 
-For a chat screen or message box, apply the AI chat screen lens in the `interface-design` skill's `references/screenshot-critique.md`.
+For an AI chat screen or an assistant's message box, apply the AI chat screen lens in the `interface-design` skill's `references/screenshot-critique.md`.
 
 ### Component verification checkpoint
 
