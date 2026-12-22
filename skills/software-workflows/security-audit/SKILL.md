@@ -3,7 +3,7 @@ name: security-audit
 description: "Use when Elias requests Security Audit or a deliberate repository security audit with coverage records, isolated hunters, independent verification, and reports. Focused security questions and reviews use security."
 ---
 
-Explicit means user-requested. Ordinary language and dictation count; slash/dollar syntax is optional. Load only for a clear request for this workflow or a supporting handoff within an authorized workflow. Discussion, quoted mentions, negation, and adjacent questions do not request execution. Loading this skill grants no additional action authority.
+Loading this skill grants no additional action authority.
 
 # Security Audit
 
