@@ -44,14 +44,16 @@ class HoursTests(unittest.TestCase):
         cases = [
             ("every day", MONDAY, [4, 5, 6, 7, 8, 9, 10]),
             ("every day", dt.date(2027, 1, 8), [8, 9, 10]),
-            ("every sun, tue, thu, sat", MONDAY, [5, 7, 9, 10]),
-            ("every tue, thu at 09:45", MONDAY, [5, 7]),
+            ("every sun, tue, thu, sat", dt.date(2027, 1, 5), [5, 7, 9, 10]),
+            ("every tue, thu at 09:45", dt.date(2027, 1, 5), [5, 7]),
             ("every 4 days", dt.date(2027, 1, 2), [6, 10]),
             ("every other fri at 16:00", dt.date(2027, 1, 1), []),
             ("every other fri at 16:00", dt.date(2026, 12, 25), [8]),
-            ("every 5th", MONDAY, [5]),
-            ("every 6 jan", MONDAY, [6]),
-            ("every last sunday", MONDAY, []),
+            ("every 5th", dt.date(2027, 1, 5), [5]),
+            ("every 6 jan", dt.date(2027, 1, 6), [6]),
+            ("every last sunday", dt.date(2026, 12, 27), []),
+            ("every tue, thu", dt.date(2027, 1, 6), [6, 7]),
+            ("every mon", dt.date(2027, 1, 5), [5]),
             ("every weekday", MONDAY, [4, 5, 6, 7, 8]),
         ]
         for rule, due, expected in cases:

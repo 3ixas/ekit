@@ -100,7 +100,14 @@ def _month_day(year: int, month: int, day: int) -> dt.date:
 
 
 def occurrences(rule: str, due: dt.date, start: dt.date, end: dt.date) -> list[dt.date] | None:
-    """Dates a repeat falls on from its next due date, within start to end. None if the rule is not understood."""
+    """Dates a repeat falls on from its next due date, within start to end. None if the rule is not understood.
+
+    The due date always counts, since rescheduling can move it off the rule's usual day."""
+    found = _rule_dates(rule, due, start, end)
+    return found if found is None or not start <= due <= end else sorted({due, *found})
+
+
+def _rule_dates(rule: str, due: dt.date, start: dt.date, end: dt.date) -> list[dt.date] | None:
     text = re.sub(r"\s+at\s+\d.*$", "", rule.lower().replace("every!", "every")).strip()
     span = [start + dt.timedelta(days=i) for i in range((end - start).days + 1)]
     span = [day for day in span if day >= due]
