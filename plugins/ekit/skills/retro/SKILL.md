@@ -5,7 +5,7 @@ description: "Review one or more sessions for environment, workflow, EKit skill 
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
 
-Suggest evidence-backed improvements to future runs across three areas: the target repository's environment and workflow, EKit skills and shared instructions, and reusable user preferences. A focused request to review sessions for EKit improvements runs the EKit branch directly without repo-local boilerplate; a focused request to learn from corrections or prune preference guidance runs that branch without a full environment review. When a model in the role table gets a new version, or the user asks to check EKit against a new model, follow [new-model update](references/new-model-update.md) instead of Steps 2 to 5, then present and apply through Steps 6 and 7.
+Suggest evidence-backed improvements to future runs across three areas: the target repository's environment and workflow, EKit skills and shared instructions, and reusable user preferences. A focused request to review sessions for EKit improvements runs the EKit branch directly without repo-local boilerplate; a focused request to learn from corrections or prune preference guidance runs that branch without a full environment review. When a model in the role table gets a new version, or the user asks to check EKit against a new model, follow [new-model update](references/new-model-update.md) instead of Steps 2 to 5, then present and apply through Steps 6 and 7. For a review of which model fills which role, follow [routing review](references/routing-review.md) instead of all the steps below.
 
 ## Steps
 

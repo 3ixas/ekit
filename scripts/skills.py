@@ -41,6 +41,8 @@ MARKER_SCHEMA = 1
 OPENCODE_FILE_MARKER = re.compile(rb"^<!-- elias-agent-skills opencode managed v1 sha256:([0-9a-f]{64}) -->\n")
 ANTIGRAVITY_FILE_MARKER = re.compile(rb"^<!-- ekit antigravity managed v1 sha256:([0-9a-f]{64}) -->\n")
 ANTIGRAVITY_RULE_BYTES = 24_000
+# Sections of config/AGENTS.md that only Claude threads use.
+ANTIGRAVITY_OMITTED_SECTIONS = ("Claude Code",)
 WORKFLOW_PATHS_FILE = Path("config/paths.json")
 README_PATHS_START = "<!-- ekit workflow-paths:start -->"
 README_PATHS_END = "<!-- ekit workflow-paths:end -->"
@@ -1360,7 +1362,16 @@ def _role_phases(routing: dict[str, list[str]], heading: str) -> str:
     )
 
 
-def _managed_routing_instructions(root: Path, heading: str, discovery: str, policy: str) -> tuple[bytes, dict[str, list[str]]]:
+def _without_sections(text: str, headings: tuple[str, ...]) -> str:
+    """Drop each named level-two section, up to the next level-two heading or the end."""
+    for heading in headings:
+        text = re.sub(rf"^## {re.escape(heading)}\n.*?(?=^## |\Z)", "", text, flags=re.MULTILINE | re.DOTALL)
+    return text
+
+
+def _managed_routing_instructions(
+    root: Path, heading: str, discovery: str, policy: str, omit: tuple[str, ...] = (),
+) -> tuple[bytes, dict[str, list[str]]]:
     routing = _skill_routing(root)
 
     def list_ids(values: list[str]) -> str:
@@ -1382,7 +1393,7 @@ def _managed_routing_instructions(root: Path, heading: str, discovery: str, poli
         f"{explicit}\n\n"
         f"{_role_phases(routing, '### Role phases')}"
     )
-    canonical = (root / "config" / "AGENTS.md").read_bytes()
+    canonical = _without_sections((root / "config" / "AGENTS.md").read_text(encoding="utf-8"), omit).encode("utf-8")
     ending = b"\n" if not canonical.endswith(b"\n") else b""
     return canonical + ending + b"\n" + suffix.encode("utf-8"), routing
 
@@ -1602,6 +1613,7 @@ def antigravity_instructions(root: Path = ROOT) -> tuple[bytes, dict[str, list[s
         "Managed Antigravity skill routing",
         "Owned skills reach Antigravity through `~/.gemini/config/skills`, a link to the shared `~/.agents/skills` runtime; this setup does not create a second skill catalog. Where a skill names Codex or Claude Code syntax, such as `$skill` or `/skill`, load the skill by name instead.",
         "Antigravity has no native supporting-only or user-requested-only policy; these rules are guidance, not enforced routing.",
+        omit=ANTIGRAVITY_OMITTED_SECTIONS,
     )
 
 

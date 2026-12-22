@@ -223,6 +223,19 @@ class RepositoryValidationTests(unittest.TestCase):
         body, _ = skills.antigravity_instructions(REPOSITORY_ROOT)
         self.assertLessEqual(len(skills._antigravity_managed_content(body)), skills.ANTIGRAVITY_RULE_BYTES)
 
+    def test_antigravity_rule_omits_only_the_claude_section(self) -> None:
+        canonical = (REPOSITORY_ROOT / "config" / "AGENTS.md").read_text(encoding="utf-8")
+        start = canonical.index("## Claude Code\n")
+        end = canonical.index("\n## ", start) + 1
+        antigravity = skills.antigravity_instructions(REPOSITORY_ROOT)[0].decode()
+        self.assertTrue(antigravity.startswith(canonical[:start] + canonical[end:]))
+        self.assertTrue(skills.opencode_instructions(REPOSITORY_ROOT)[0].decode().startswith(canonical))
+
+    def test_omitted_section_at_the_end_or_absent(self) -> None:
+        text = "# Rules\n\n## Keep\n\nA\n\n### Claude Code\n\nB\n\n## Claude Code\n\nC\n"
+        self.assertEqual(skills._without_sections(text, ("Claude Code",)), text[:text.index("## Claude Code\n\nC")])
+        self.assertEqual(skills._without_sections(text, ("Absent",)), text)
+
     def test_explicit_skill_requires_policy(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); make_repo(root)
