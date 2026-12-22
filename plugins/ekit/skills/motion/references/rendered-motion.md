@@ -80,6 +80,8 @@ Check each licence against the project before use.
 ## Sound and export
 
 - The picture must work muted; feeds autoplay silently.
-- Synthesized or licensed sound only. Land each sound one frame after its visual hit, never before. Mix to about −14 LUFS with peaks at −1 dBTP. A model cannot listen, so verify sync and levels by measuring the decoded file.
+- Synthesized or licensed sound only. Land each sound one frame after its visual hit, never before. Mix to about −14 LUFS with peaks at −1 dBTP. Verify levels and exact sync by measuring the decoded file.
+- Before calling a video or game with sound finished, have GPT-6.3 Astra listen to it (the Codex delegations table in the shared instructions). Give it the exported file, or for a game a screen recording with sound, and say what should be heard and when. Ask it to listen directly, without measuring, and list each missing, late or wrong sound with its time. Its times are approximate, so measure any fault it reports before fixing it.
+- If Astra can't be reached, for example because the Mac is asleep, hold the work as "sound not checked", open the report with that, and retry later.
 - MP4 for posts; GIF for inline loops, with one palette for the whole GIF. GIF delays are stored in hundredths of a second, so at 24 fps use five 40 ms frames then one 50 ms frame, repeating, to keep the loop's length exact.
 - Check the target platform's current size, duration, and frame limits before export rather than relying on remembered figures.

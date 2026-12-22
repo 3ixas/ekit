@@ -99,7 +99,7 @@ These are provider assignments, not roles. Codex uses `low` unless you set its e
 | Job | Model | Effort |
 |---|---|---|
 | Images (generation, editing, mockups) | `gpt-6.3-astra` (`codex`, option `reasoningEffort`) | `medium` |
-| Read-only checks in a rendered browser or desktop interface, including through Aside | `gpt-6.3-astra` (`codex`, option `reasoningEffort`) | `medium` |
+| Read-only checks in a rendered browser or desktop interface, including through Aside; the sound of every finished video or game | As above | `medium` |
 
 Every web-research brief ends with a `Not covered or not verified` section, and the calling thread judges the result by how much relevant detail it covers, not only by whether the questions were answered.
 
