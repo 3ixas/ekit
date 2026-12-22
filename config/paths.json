@@ -297,7 +297,7 @@
       "situation": "Tasks and scheduling",
       "steps": [
         {
-          "text": "FlowSavvy for current tasks and the schedule"
+          "text": "Todoist for current tasks, through its connected tools"
         }
       ],
       "notes": "weekly and daily planning runs through `planning`"

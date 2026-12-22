@@ -142,13 +142,6 @@
     "authority_stop": "Confirm the final shared understanding before consequential follow-up action."
   },
   {
-    "request": "Review my FlowSavvy tasks and reschedule the overloaded ones",
-    "owner": "flowsavvy",
-    "supports": [],
-    "explicit": true,
-    "authority_stop": "The direct rescheduling request authorizes narrow task writes; unresolved recurrence scope still requires an answer."
-  },
-  {
     "request": "Update this personal Obsidian note with my new reflection",
     "owner": "obsidian",
     "supports": [
@@ -582,14 +575,14 @@
     "authority_stop": "Exercise safe running journeys and return a journey-based report with reproduction steps; apply only authorized bounded fixes and do not substitute for acceptance verification or redesign."
   },
   {
-    "request": "Plan my week: review my FlowSavvy tasks against my calendar commitments and current focus",
+    "request": "Plan my week: review my Todoist tasks against my calendar commitments and current focus",
     "owner": "planning",
     "supports": [
       "obsidian",
       "grilling"
     ],
     "explicit": true,
-    "authority_stop": "Authorizes reads and planning discussion; Elias's decisions authorize the specific FlowSavvy task, Things milestone and note changes; nothing in Things is ever deleted, while other deletion, completion, integrations, and messages require their own authority."
+    "authority_stop": "Authorizes reads and planning discussion; Elias's decisions authorize the specific Todoist task, Things milestone and note changes; nothing in Things is ever deleted, while other deletion, completion, integrations, and messages require their own authority."
   },
   {
     "request": "Run Email Assistant to triage my personal Gmail inbox and prepare today's briefing with reply and cleanup proposals",
@@ -597,15 +590,6 @@
     "supports": [],
     "explicit": true,
     "authority_stop": "Invocation authorizes Gmail reads, analysis, and chat proposals only, not Gmail mutations; sending requires approval of exact recipients and final content (saving a draft is separate from sending), and deletes, unsubscribes, filters, settings, or task or calendar writes require a separate explicit request."
-  },
-  {
-    "request": "Turn my FlowSavvy task for launching the Q3 onboarding guide into a FlowSavvy project list with child tasks and dependencies",
-    "owner": "flowsavvy-project",
-    "supports": [
-      "flowsavvy"
-    ],
-    "explicit": true,
-    "authority_stop": "Requires explicit approval of the complete proposal before mutating FlowSavvy (planning or review alone never authorizes writes); never alters a recurring series or deletes a fixed-time source without explicit opt-in, and requires final confirmation before deleting a completed project list."
   },
   {
     "request": "Use which-skill to advise which EKit skill should own a request or report what changed since 2026-11-01",

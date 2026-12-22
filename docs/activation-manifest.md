@@ -113,8 +113,6 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | Skill | Invocation | Origin |
 |---|---|---|
 | `email-assistant` | explicit | adapted |
-| `flowsavvy` | explicit | original |
-| `flowsavvy-project` | explicit | original |
 | `obsidian` | automatic | adapted |
 
 ## Personal Workflows
@@ -145,7 +143,9 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | research-and-decisions | `defuddle` | imported | Paused: executable absent and no observed use; source retained. |
 | agent-system | `parallel` | adapted | Owned source retained for future use; excluded from runtime because it is a harness concern. |
 | agent-system | `hub` | original | A Claude Project's coordinator replaced the pinned T3 thread on 2026-12-16. |
-| knowledge-and-productivity | `todoist-project` | original | FlowSavvy owns tasks now. |
+| knowledge-and-productivity | `todoist-project` | original | Paused when FlowSavvy owned tasks; Todoist does again since 2026-12-22, so it can be reconsidered. |
+| knowledge-and-productivity | `flowsavvy` | original | Todoist owns tasks since 2026-12-22. |
+| knowledge-and-productivity | `flowsavvy-project` | original | Todoist owns tasks since 2026-12-22. |
 | knowledge-and-productivity | `flowsavvy-feature-request` | original | No observed use. |
 
 ## Candidate disposition

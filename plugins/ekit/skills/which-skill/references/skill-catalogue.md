@@ -1,7 +1,7 @@
 # EKit Skill Catalogue
 
 Generated: 2026-12-22 (the latest added or reviewed date among active skills; as fresh as the last EKit sync).
-Active skills: 91
+Active skills: 89
 
 ## Active skills
 
@@ -110,10 +110,8 @@ Active skills: 91
 | Skill | Invocation | Role | Added | Reviewed | Purpose | Brings in | Authority stop |
 |---|---|---|---|---|---|---|---|
 | `email-assistant` | explicit | either | 2026-10-27 | 2026-10-26 | Use when Elias requests Email Assistant or an on-demand personal Gmail triage and briefing with prepared replies and cleanup proposals. Do not select for an isolated writing request or a discussion of email workflows. | none | Invocation authorizes Gmail reads, analysis, and chat proposals only, not Gmail mutations; sending requires approval of exact recipients and final content (saving a draft is separate from sending), and deletes, unsubscribes, filters, settings, or task/calendar writes require a separate explicit request. |
-| `flowsavvy` | explicit | either | 2026-10-27 | 2026-12-11 | Use when Elias asks to read, review, plan, create, update, reschedule, or complete FlowSavvy tasks. Do not select for general productivity advice or historical Todoist context. | none | A direct instruction to create, update, complete, or reschedule authorizes that narrow FlowSavvy write (after resolving recurring-series scope); review or planning alone does not authorize mutation. |
-| `flowsavvy-project` | explicit | either | 2026-10-27 | 2026-10-26 | Use when Elias asks to develop a FlowSavvy task into a project list with structured child tasks and dependencies. Do not select for a routine task update. | `flowsavvy` | Requires explicit approval of the complete proposal before mutating FlowSavvy (planning or review alone never authorizes writes); never alters a recurring series or deletes a fixed-time source without explicit opt-in, and requires final confirmation before deleting a completed project list. |
 | `obsidian` | automatic | either | 2026-10-27 | 2026-12-11 | Retrieve, create, update, or validate Obsidian knowledge; review personal direction and current focus using live vault context, dated checkpoints and bounded evidence. | none | A direct instruction to create or update a resolved note authorizes that scoped vault write; previews consequential structural changes first, and leaves task or Calendar mutations to separately authorized provider actions. |
-| `planning` | explicit | either | 2026-10-27 | 2026-12-11 | Use when Elias asks to plan tomorrow, plan the week, or run a personal daily or weekly planning review; support direction and focus reviews requested through planning. Runs the Sunday review and the plan-tomorrow check on FlowSavvy against the vault's operating model, Things goals and calendar commitments, proposing one plan within the weekly hours. Not for ordinary task edits, general productivity advice, or developing a FlowSavvy project. | `grilling`, `obsidian` | Authorizes reads and planning discussion; Elias's decisions authorize the specific FlowSavvy task, Things milestone and note changes; nothing in Things is ever deleted, while other deletion, completion, integrations, and messages require their own authority. |
+| `planning` | explicit | either | 2026-10-27 | 2026-12-22 | Use when Elias asks to plan tomorrow, plan the week, or run a personal daily or weekly planning review; support direction and focus reviews requested through planning. Runs the Sunday review and the plan-tomorrow check on Todoist against the vault's operating model, Things goals and calendar commitments, proposing one plan within the weekly hours. Not for ordinary task edits or general productivity advice. | `grilling`, `obsidian` | Authorizes reads and planning discussion; Elias's decisions authorize the specific Todoist task, Things milestone and note changes; nothing in Things is ever deleted, while other deletion, completion, integrations, and messages require their own authority. |
 
 ### personal-workflows
 
@@ -162,6 +160,6 @@ Active skills: 91
 | Multi-capability learning journey | `learn` → `teach` → evidence and route review |
 | Understand completed work | `defend` |
 | Resume later | `handoff` → `pickup` |
-| Tasks and scheduling | FlowSavvy for current tasks and the schedule; weekly and daily planning runs through `planning` |
+| Tasks and scheduling | Todoist for current tasks, through its connected tools; weekly and daily planning runs through `planning` |
 | Personal facts and notes | `obsidian` |
 | Change this skill system | `skill-review` → `skill-authoring` |

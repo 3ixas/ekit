@@ -1,43 +1,68 @@
 # Review workflow
 
-FlowSavvy is the task authority and scheduler. The vault's registry note (`planning_workflow.registry`, its "Machine-readable model" block) holds the operating model: which lists are counted, which is the work list, each list's default scheduling hours, the weekly and planned hours, the correction rule, the dated-Inbox window, the Inbox ageing limit, the Do ASAP age limit, the rollover limit, the repeats outside the count and the personal repeats that run at High. Read them live; quote them from the registry when reporting. The helper is `scripts/flowsavvy_planning.py --vault <vault>`; see [private state](private-state.md) for its commands.
+Todoist is the task authority. The vault's registry note (`planning_workflow.registry`) defines the model in prose and in its "Machine-readable model" block. Read it live and quote it when reporting. In outline:
+
+- **Areas are projects; priority is the quadrant** (Must, Goals, Upkeep, Wants). It says why a task matters, not when it happens.
+- **The chosen label** marks the one-offs picked for this week. Repeats show by date and never carry it.
+- **The date** is the day Elias will do it, or the day it can start. **The deadline** is a real outside cut-off and nothing else.
+- **Nothing moves by itself.** An unfinished one-off stays overdue until Elias decides.
 
 ## Questioning
 
-Use the `grilling` skill as a supporting method, adapted for operational planning: investigate facts first; ask only what Elias must decide; group independent questions into one numbered round with a recommendation each; wait for answers before forming the next round. Do not turn the task inventory into a questionnaire: the proposal is one table, not an item-by-item pass. If Elias prefers one question at a time, follow that.
+Use the `grilling` skill as a supporting method, adapted for operational planning: investigate facts first; ask only what Elias must decide; group independent questions into one numbered round with a recommendation each; wait for answers before forming the next round. Do not turn the task inventory into a questionnaire: the proposal is one table, not an item-by-item pass. If Elias prefers one question at a time, or is on a voice call, ask one at a time.
 
 ## Sunday review
 
 Run these in order. Nothing is prepared ahead.
 
-1. **Read, before any question.** Things (every goal, its milestones, Today; see [Goals in Things](#goals-in-things)); FlowSavvy through `dry-run` (lists, Inbox, open tasks, last week's completed blocks, next week's schedule); the coming week's fixed commitments in Google Calendar; the review state. Pass the IDs of tasks backing this week's milestones with `--backing` once they are known; rerun the dry run after the rollover if they change.
-2. **Report.** From the dry run: counted personal hours completed against the weekly budget and where the correction rule stands; what the reserve went on; priority raises since the last review (promotions excluded); Low tasks completed against returned; work-list hours completed and any work task that is overdue or Do ASAP past the registry's age limit (FlowSavvy's warnings are not in the API: ask Elias or look in the app); any personal Do ASAP task past that limit; any repeat with auto-ignore back on, or at a level the registry's repeat rule does not give it; a coming week whose fixed commitments leave less room in the counted lists' scheduling hours than the plan needs (`room_next_week`), checked against Google Calendar.
+1. **Read, before any question.** Things (see [Goals in Things](#goals-in-things)); every open Todoist task and last week's ticks; the coming week's events in every calendar the vault's calendar registry counts as busy; the last weekly note. Run `week_hours.py` `done` for last week, and `week` and `room` for the coming one, with `--leave` for weekdays Elias is off work. When the last weekly note has changed the weekly hours, pass its figure to `done` and `week` as `--weekly-hours`.
+2. **Report**, briefly:
+   - Hours ticked against the weekly hours, and where the registry's correction rule now stands. Ticks count at their estimate and work done without ticking is missing; say so when the figure decides the rule.
+   - Last week's chosen tasks: finished, and not finished.
+   - Work projects: anything overdue. Flags only.
+   - Free hours in the coming week, when there are fewer than the plan needs.
 3. **Things rollover**, as in [Goals in Things](#goals-in-things).
-4. **Judgement calls**, before the proposal: milestones with nothing backing them (backing means naming a repeat, a fixed ritual, an active task, an Inbox task to promote or a new task to create); tasks that have reached the registry's rollover limit; Inbox tasks parked longer than the ageing limit (keeping one resets its clock).
-5. **One proposal table**, never above the planned hours without saying so. After the counted repeats, one-offs claim hours in this order: real deadlines whose start date falls this week (including dated Inbox tasks being filed), tasks backing this week's milestones, unfinished Normal, High and Do ASAP tasks still in lists, then the Inbox ladder from Do ASAP down, oldest first within a level. Unfinished Low tasks are proposed for return to the Inbox. At promotion a task becomes Normal unless it meets the High test; its Inbox level is dropped.
-6. **Overflow.** If the hard-to-refuse items exceed the planned hours, show by how much and offer: return a rollover, thin a repeat for this week only, or plan into the reserve on purpose. Elias chooses.
-7. **Apply once, after Elias's yes**: Things changes, then FlowSavvy moves, hours and priorities through `apply`. Read both back. The helper stops at the first failed or mismatched write; report it and do not retry blindly.
-8. **Record**: the Things snapshot, a short weekly note under `planning_workflow.weekly_note_root` covering last week's result and this week's plan (it names a backing item for every milestone and holds no work task details), and the review state: park, promote, rollover, keep and forget operations for what changed, then `close-review` with every active task's and personal repeat's level and the updated budget streaks.
+4. **Clear the decks.** Put these to Elias together:
+   - Each unfinished chosen task: choose again, return it (label and date off, deadline kept), complete or delete. One already chosen the registry's limit of times running gets a real decision: keep, park, split or delete.
+   - Anything in the Inbox: an area and a quadrant.
+   - Tasks past the registry's ageing limit, a few at a time: keep or delete.
+   - A milestone with nothing backing it. Backing means a named repeat, fixed ritual, chosen task or new task.
+5. **Propose one-offs from starting repeats** (`starting_repeats`), as in [Todoist reads and writes](todoist.md#repeats-with-a-work-window). They join the proposal like any other task.
+6. **One proposal table**: task, area, quadrant, estimate, day if there is one, and running total. Repeats come first as one line. One-offs then claim the hours in this order: real deadlines that fall in the week, tasks backing milestones, unfinished tasks chosen again, then Goals, Upkeep and Wants from the tasks not yet chosen. Mark each estimate you suggested or would change, with the reason in a few words. Wants, repeats included, stay within the registry's Wants hours. Run `week --chosen` on the table before showing it, so the total is computed; one-offs not created yet go in as new tasks.
+7. **Overflow.** If deadlines and milestones alone exceed the weekly hours, show by how much and offer: leave a chosen task out, push a Want out, or skip a repeat this week only. Elias chooses. Never go over without saying so.
+8. **Apply once, after Elias's yes**: Things; then in Todoist the old labels off, the new labels, estimates, dates and deadlines on, and the new one-offs created. Read back with `week` and confirm the total matches the agreed table.
+9. **Record**: the Things snapshot, then the weekly note.
+
+If a review was missed, nothing moved. The next one covers the gap and counts it once.
+
+## The weekly note
+
+One short note under `planning_workflow.weekly_note_root`, named and linked as the existing ones are. It is the review's only memory, so it always holds:
+
+- **Last week**: what happened, in two or three sentences.
+- **Hours line**: ticked hours, weekly hours, weeks running under them, weeks running at or over them, and the weekly hours now in force. The registry's figure applies until a note changes it.
+- **Chosen**: a table of the chosen one-offs with a task link, quadrant, estimate and times chosen running. Next Sunday reads this to see what was finished and what has been carried.
+- **Milestones**: each with what backs it.
+
+No work task details.
 
 ## Rules the review carries
 
-- **Dated Inbox tasks** are filed into their list when their start date is within the registry's dated-Inbox window, or at once if they have a due date and no start date. Further-off ones stay in the Inbox and are listed in the report. The home list comes from the state's Inbox entry when recorded; otherwise propose one.
-- **Repeating series are never parked in the Inbox.** The helper refuses that write; a series found there is reported for moving back.
-- **Promotion** always sets the list, the list's scheduling hours and the priority in one write; hours do not follow an API move.
-- **No raising priority to get time.** A raise is recorded with its date; the review reports every raise since the last review.
-- **Rollover.** An unfinished Low task returns to the Inbox by default. Unfinished Normal and High tasks stay active and their remaining hours count first. Rollover counts rise once per review held, not per week missed.
-- **Missed Sunday:** nothing moves. The next review covers the gap.
-- **Outside the count:** the work list, lists the registry marks not counted, fixed-time tasks and the registry's uncounted repeat titles. An unticked block in an uncounted, non-work list means nothing: no catch-up, no chasing.
-- **Completed hours** come from FlowSavvy's completed blocks, which undercount work done without ticking. Say so when the figure decides the correction rule.
+- **Hours counted**: repeats and chosen one-offs in personal projects. Not counted: work projects and the registry's uncounted titles. An unticked uncounted task means nothing: no catch-up, no chasing.
+- **Estimates** cover the work left, not the whole task. When Elias says something ran long or short, use that for similar tasks.
+- **No raising priority to win time.** Choosing a task decides whether it happens; the quadrant changes only when its importance or urgency really has.
+- **Midweek arrivals.** A task that cannot wait is chosen at once and pushes a Want back; anything else waits for Sunday.
+- **Structure stays put.** Do not add projects, labels, filters or sections during a review.
 
 ## Plan tomorrow
 
-Check and adjust; FlowSavvy keeps choosing the times and nothing is pinned by hand.
-
-1. Run `tomorrow`: today's unticked task blocks, tomorrow's placed blocks, Do ASAP tasks past the age limit, the dated-Inbox sweep and the reserve room left this week. Read tomorrow's fixed commitments in Google Calendar and Today in Things (read only; daily planning changes nothing in Things).
-2. Ask what happened to anything unticked today; do not assume failure. Flag clashes between commitments and placed blocks, warnings Elias reports, and Do ASAP tasks past the age limit.
-3. File the dated Inbox tasks the sweep found. Offer an Inbox task only when the reserve has room for it.
-4. Apply what Elias agrees through `apply`, read it back, and record any priority raise (`raise`) and any filed or promoted task in the state for Sunday's count.
+1. Read today's and overdue tasks, tomorrow's, the chosen tasks, the Inbox, tomorrow's events, and Today in Things (read only; daily planning changes nothing in Things). Run `room` with `--tasks` for tomorrow, and settle any estimate it reports missing before using its figures.
+2. **Settle what is left.** Ask what happened to anything overdue or unticked today; do not assume failure. Each gets a new day, goes back to having no day, or is ticked or dropped. A missed repeat moves to its next date with no catch-up.
+3. **Empty the Inbox**: propose an area, quadrant and estimate for each.
+4. **Pick tomorrow** from the chosen tasks, within `left_hours`, which already allows for tomorrow's repeats and anything with a clock time that day, so do not count a chosen task that is already timed again: nearest deadline first, then quadrant order, leaving slack. Say plainly when tomorrow's estimates exceed the room, and what to drop.
+5. **Give clock times to at most the registry's limit of tasks**, in real gaps: the ones that would otherwise slip. The rest keep a day only.
+6. Flag any task that is not chosen and has a deadline within the registry's at-risk window.
+7. Apply what Elias agrees and read it back.
 
 ## Goals in Things
 

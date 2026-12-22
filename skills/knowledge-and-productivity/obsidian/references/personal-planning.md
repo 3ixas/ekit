@@ -25,7 +25,7 @@ Produce a short changed/unchanged decision and its consequence for the week. Rec
 
 ## Operational planning
 
-The dedicated `planning` skill owns the FlowSavvy review: the Sunday review, plan tomorrow, Inbox and priority checks, and the weekly proposal. When supporting it, supply the live Obsidian direction, current focus, standing defaults and relevant weekly note. Do not run a competing shortlist-only planning workflow.
+The dedicated `planning` skill owns the Todoist review: the Sunday review, plan tomorrow, Inbox and priority checks, and the weekly proposal. When supporting it, supply the live Obsidian direction, current focus, standing defaults and relevant weekly note. Do not run a competing shortlist-only planning workflow.
 
 ## Review, adjust and save
 
