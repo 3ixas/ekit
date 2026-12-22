@@ -35,6 +35,7 @@ Before Elias sees any direction:
 2. Critique each screenshot against the recorded references (open the Mobbin screens beside it), `DESIGN.md` and the [AI-default patterns](ai-default-patterns.md), using the [screenshot critique](screenshot-critique.md) checks.
 3. For motion or interaction, also capture a frame sequence or short recording and drive the interaction; a still screenshot cannot judge feel.
 4. Fix the material problems and render again.
+5. Before the last round, give a fresh subagent only the screenshots, the brief and the references, and ask it to critique them as a picky expert would. Check its points against the render, then fix the ones that hold.
 
 Run at most three rounds; most of the gain comes in rounds one to three. Stop earlier when no material problem remains. After round three, stop and list the remaining minor issues rather than drift. Report what each round changed in one line per round. Save the final screenshots beside the HTML file, or on the `prototype/*` branch for an in-app route. Never commit screenshots of personal or account data to main.
 

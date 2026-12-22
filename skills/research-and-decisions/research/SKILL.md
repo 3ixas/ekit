@@ -9,7 +9,7 @@ Pick the method for the kind of question from [research modes](references/resear
 
 Its job:
 
-1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
+1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it. Use narrow searches and read the section you need, widening only when the first look misses. Where sources disagree, say so and show both.
 2. Write the findings to a single Markdown file, citing each claim's source. For web research, require a **"Not covered or not verified"** section naming relevant angles, sources, or details the investigation did not cover or could not verify.
 3. Inside a repository, save it where the repo already keeps such notes; match the existing convention, and if there is none, put it somewhere sensible. Outside a repository, return the findings instead of saving them.
 
