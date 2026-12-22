@@ -1,6 +1,6 @@
 # Explainer Prompt Template
 
-Build the explainer subagent's prompt from this template. Fill in the placeholders.
+Follow this guide when you write the explanation yourself; for a simple question there are no explorer findings. When a child writes it, fill in the placeholders and pass it on.
 
 ---
 
