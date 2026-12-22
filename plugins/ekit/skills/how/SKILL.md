@@ -34,10 +34,10 @@ Identify the scope. If ambiguous, state your best-guess interpretation before ex
 
 **Assess complexity to decide the approach:**
 
-- **Simple** (a single module, a small utility, a narrow question like "how does function X work"): skip explorer agents; the explainer explores and explains in a single pass. Go to Step 2b.
-- **Complex** (a subsystem spanning multiple files/services, a cross-cutting feature, a full architectural overview): spawn parallel explorer agents first, then hand off to the explainer. Go to Step 2a.
+- **Simple** (a single module, a small utility, a narrow question like "how does function X work"): skip subagents; explore and explain it yourself in a single pass. Go to Step 2b.
+- **Complex** (a subsystem spanning multiple files/services, a cross-cutting feature, a full architectural overview): spawn parallel explorer agents first, then combine their findings yourself. Go to Step 2a.
 
-When in doubt, lean simple. You can always spawn explorers if the explainer hits a wall.
+When in doubt, lean simple. You can always spawn explorers if you hit a wall.
 
 ### Step 2a. Explore (complex questions only)
 
@@ -60,31 +60,23 @@ Each explorer gets the same base prompt from `references/explorer-prompt.md` plu
 - Stop when it can describe the full path from input to output (or trigger to effect) without hand-waving any step
 - Note things that are surprising, non-obvious, or that a newcomer would get wrong
 
-Each explorer returns structured findings: components found, flow traced, files read, anything non-obvious. Overlap between explorers is fine; the explainer reconciles.
+Each explorer returns structured findings: components found, flow traced, files read, anything non-obvious. Overlap between explorers is fine; you reconcile it in Step 3.
 
 Then proceed to Step 3.
 
 ### Step 2b. Direct Explain (simple questions)
 
-Spawn a single Task subagent that explores and explains in one pass:
-
-- Access: read-only; the subagent must not edit files.
-
-The agent does its own exploration (Glob, Grep, Read) and writes the explanation directly. Read `references/explainer-prompt.md` for the communication style and output format. Same structure, just no explorer findings as input.
+Explore and explain in one pass in this thread, without editing files. Read `references/explainer-prompt.md` for the communication style and output format. Same structure, just no explorer findings as input.
 
 Proceed to Step 4.
 
 ### Step 3. Synthesize (complex questions only)
 
-Once all explorers return, spawn a single Task subagent to synthesize their findings into one coherent explanation:
-
-- Access: read-only; the subagent must not edit files.
-
-The explainer gets all explorers' findings and writes the human-facing explanation (output format below). Read `references/explainer-prompt.md` for the full prompt template. The explainer reconciles overlapping findings, resolves contradictions, and weaves the slices into a unified picture.
+Once all explorers return, write the human-facing explanation yourself from their findings (output format below). Read `references/explainer-prompt.md` for the style. Reconcile overlapping findings, resolve contradictions, and weave the slices into a unified picture.
 
 ### Step 4. Present
 
-For each claim the explanation or decision rests on, open the cited lines and confirm they say what is claimed (a citation that merely exists is not enough); correct or drop any claim that does not hold, and say so. Then present the explainer's output to the user. You may lightly edit for clarity or add context from the conversation, but don't substantially rewrite. The explainer's communication is the product.
+For each claim the explanation or decision rests on, open the cited lines and confirm they say what is claimed (a citation that merely exists is not enough); correct or drop any claim that does not hold, and say so. Then present the explanation to the user. If a child wrote it, edit lightly for clarity but don't substantially rewrite it.
 
 ### Output Format
 
@@ -125,7 +117,7 @@ Read `references/critic-prompt.md` for the prompt template. Each critic gets:
 
 ### Step 3. Lead Judgment
 
-Judge like `code-review`'s lead: you are a pragmatic lead, not an aggregator. Verify each finding against the code before accepting it.
+You are a pragmatic lead, not an aggregator. Verify each finding against the code before accepting it.
 
 Categorize findings:
 - **Act on.** Architectural problems worth fixing now

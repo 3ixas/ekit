@@ -19,9 +19,9 @@ See [tests.md](references/source-companions/tests.md) for examples and [mocking.
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
+**Test only at chosen seams.** Before writing any test, write down the seams under test. Seams settled in the spec or ticket are already agreed. Otherwise pick the highest existing seam, say which and why, and carry on. Ask the user only when the choice would change a public interface or the agreed scope. You can't test everything, so choosing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
 
-For each proposed seam, briefly state what it can catch and what it cannot. Ask: "What's the public interface, and which seams should we test?"
+For each proposed seam, briefly state what it can catch and what it cannot.
 
 When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), load the owned `architecture` skill and consult its `matt-codebase-design` source snapshot for the vocabulary when choosing that seam. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
 
