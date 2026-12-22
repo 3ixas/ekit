@@ -24,6 +24,15 @@
       "license": "design-resource-reference",
       "use": "informed-by",
       "changes": "Brand-kit method informed independently written DESIGN.md-to-image brief handoff; service adoption deferred, no page prose/assets copied."
+    },
+    {
+      "repository": "https://x.com/alexalbert__",
+      "ref": "status-2135109365401309225",
+      "path": "status/2135109365401309225",
+      "digest": "version:status-2135109365401309225",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-22. Informed the full-size professional inspection step. Independently written; the post's open-ended time allowance and make-the-calls-yourself instruction were left out. The status identifies a public post, not an immutable content digest."
     }
   ],
   "dependencies": {
@@ -33,5 +42,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-26"
+  "reviewed": "2026-12-22",
+  "owned_changes": "2026-12-22: Returned images are inspected at full size, background and edges included, as a professional in that medium would. Independently written from Elias's approved proposal, informed by Alex Albert's post (see sources)."
 }

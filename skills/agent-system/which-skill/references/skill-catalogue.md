@@ -98,7 +98,7 @@ Active skills: 91
 | Skill | Invocation | Role | Added | Reviewed | Purpose | Brings in | Authority stop |
 |---|---|---|---|---|---|---|---|
 | `documents` | automatic | either | 2026-10-27 | 2026-10-27 | Create, edit, inspect, or redline Word documents when pagination, styles, comments, tracked changes, or rendered layout matter. | `writing` | No external side effects |
-| `images` | automatic | either | 2026-10-27 | 2026-10-26 | Generate or edit raster images from a clear brief and supplied references, then inspect the actual result against the requested target. | none | No external side effects |
+| `images` | automatic | either | 2026-10-27 | 2026-12-22 | Generate or edit raster images from a clear brief and supplied references, then inspect the actual result against the requested target. | none | No external side effects |
 | `pdf` | automatic | either | 2026-10-27 | 2026-10-27 | Read, create, transform, inspect, or fill PDFs with extraction and rendered-page verification. | none | No external side effects |
 | `slides` | automatic | either | 2026-10-27 | 2026-10-27 | Create, revise, or inspect presentation decks with a coherent narrative, slide-specific composition, and rendered overflow checks. | `writing` | No external side effects |
 | `spreadsheets` | automatic | either | 2026-10-27 | 2026-10-27 | Create, edit, analyze, or verify spreadsheet files with formulas, tables, charts, formatting, and recalculation evidence. | `data-analysis` | No external side effects |

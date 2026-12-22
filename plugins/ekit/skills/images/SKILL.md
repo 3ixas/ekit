@@ -13,7 +13,7 @@ A generated image that matches composition, subject, style, constraints, and int
 
 ## Method
 
-Clarify output and aspect ratio from context; use all required reference images; write a concrete visual prompt; generate or edit through ImageGen; inspect the returned image; compare identity, layout, text, artifacts, and requested changes; iterate only on observed gaps.
+Clarify output and aspect ratio from context; use all required reference images; write a concrete visual prompt; generate or edit through ImageGen; inspect the returned image at full size, background and edges included, as a professional in that medium would; compare identity, layout, text, artifacts, and requested changes; iterate only on observed gaps.
 
 ## Brand and placement handoff
 

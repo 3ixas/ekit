@@ -196,6 +196,15 @@
       "license": "mit-emilkowalski",
       "use": "adapted",
       "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; one entrance per container, frequent-surface, together-by-default, leaving-element, exit, interruption and reduced-motion checks paraphrased into motion-design.md as review questions with starting values rather than bans."
+    },
+    {
+      "repository": "https://x.com/alexalbert__",
+      "ref": "status-2135109365401309225",
+      "path": "status/2135109365401309225",
+      "digest": "version:status-2135109365401309225",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-22. Informed the bar and references lines in rendered-motion.md's brief, and its review loop's consecutive-frame check, rebuild rule, fresh critic and final-export report. Independently written; the post's open-ended time allowance and make-the-calls-yourself instruction were left out. The status identifies a public post, not an immutable content digest."
     }
   ],
   "dependencies": {
@@ -209,5 +218,5 @@
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-22",
-  "owned_changes": "2026-12-11: Added checks for elements that animate together (one entrance per container, together by default, leaving elements, exits, reduced motion) as questions with starting values, the choreograph source method, and the longer-duration exception for modals, drawers, sheets and toasts; refreshed the Emil source methods.\n\n2026-12-22: The rendered-motion brief's output line now says whether the piece runs live, with a frame-rate target, or is rendered offline. Independently authored from Elias's approved Opus 5.6 instruction review, informed by Addy Osmani's guide (https://claude.dev/blog/getting-the-most-out-of-opus-5-6/, read 2026-12-22); no text copied and no retained upstream source changed."
+  "owned_changes": "2026-12-11: Added checks for elements that animate together (one entrance per container, together by default, leaving elements, exits, reduced motion) as questions with starting values, the choreograph source method, and the longer-duration exception for modals, drawers, sheets and toasts; refreshed the Emil source methods.\n\n2026-12-22: The rendered-motion brief's output line now says whether the piece runs live, with a frame-rate target, or is rendered offline. Independently authored from Elias's approved Opus 5.6 instruction review, informed by Addy Osmani's guide (https://claude.dev/blog/getting-the-most-out-of-opus-5-6/, read 2026-12-22); no text copied and no retained upstream source changed.\n\n2026-12-22: The rendered-motion brief names a professional to impress and its references, and the review loop checks consecutive frames and backgrounds, rebuilds a flaw that survives two fixes, adds a fresh critic and reports what is still weak. Independently written from Elias's approved proposal, informed by Alex Albert's post (see sources)."
 }

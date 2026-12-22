@@ -1576,6 +1576,18 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/frontend-and-design/interface-design",
+      "repository": "https://x.com/alexalbert__",
+      "ref": "status-2135109365401309225",
+      "path": "status/2135109365401309225",
+      "digest": "version:status-2135109365401309225",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-22. Informed the named practitioner, stopping test and rebuild rule in design-surfaces.md's render-critique loop. Independently written; the post's open-ended time allowance and make-the-calls-yourself instruction were left out. The status identifies a public post, not an immutable content digest.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/frontend-and-design/libraries-dev",
       "repository": "https://github.com/Jakubantalik/Libraries.dev",
       "ref": "f20116327f4e3b28d0fb70b04437dfd092bf88fe",
@@ -1850,6 +1862,18 @@
       "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; one entrance per container, frequent-surface, together-by-default, leaving-element, exit, interruption and reduced-motion checks paraphrased into motion-design.md as review questions with starting values rather than bans.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
+      "bundle": "skills/frontend-and-design/motion",
+      "repository": "https://x.com/alexalbert__",
+      "ref": "status-2135109365401309225",
+      "path": "status/2135109365401309225",
+      "digest": "version:status-2135109365401309225",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-22. Informed the bar and references lines in rendered-motion.md's brief, and its review loop's consecutive-frame check, rebuild rule, fresh critic and final-export report. Independently written; the post's open-ended time allowance and make-the-calls-yourself instruction were left out. The status identifies a public post, not an immutable content digest.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
     },
     {
       "bundle": "skills/frontend-and-design/prototype",
@@ -4381,6 +4405,18 @@
       "use": "informed-by",
       "changes": "Brand-kit method informed independently written DESIGN.md-to-image brief handoff; service adoption deferred, no page prose/assets copied.",
       "notice": "references/licenses/design-resource-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/writing-and-artifacts/images",
+      "repository": "https://x.com/alexalbert__",
+      "ref": "status-2135109365401309225",
+      "path": "status/2135109365401309225",
+      "digest": "version:status-2135109365401309225",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-22. Informed the full-size professional inspection step. Independently written; the post's open-ended time allowance and make-the-calls-yourself instruction were left out. The status identifies a public post, not an immutable content digest.",
+      "notice": "references/licenses/published-works-reference.txt",
       "disposition": "reference-only; no copying grant asserted"
     },
     {
