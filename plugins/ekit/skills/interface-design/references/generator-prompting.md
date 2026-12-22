@@ -19,6 +19,7 @@ When context runs short, trim to the rendering branch and the token summary rath
 - **Branch** only when Elias asks for alternatives or an options round calls for them.
 - **Selection ends branching.** Once a direction is chosen ("use this one", "continue with B"), later feedback refines that direction, however substantial, rather than spawning new alternatives.
 - **Fix defects directly.** Exact corrections (wrong copy, a broken link, overflow, a specific spacing value, malformed markup) are edits to the current screen, not regenerations. Regenerate only when the fix needs design judgement. When a request mixes both, put the exact constraints into the one refinement prompt.
+- **Marked-up screenshots.** When feedback arrives as a marked-up screenshot, change only what is marked. Everything else stays as it was, and the earlier checks still apply.
 
 ## Real brand assets render
 
