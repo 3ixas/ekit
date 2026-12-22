@@ -18,6 +18,6 @@ Do not create broad abstractions for one local use, rewrite neighboring code for
 
 ## Prove and report
 
-Run project-required checks, targeted tests, and the real acceptance surface. Inspect generated files, migrations, rendered UI, API responses, or CLI output rather than relying on exit codes alone. Use `verify` for the final behavioral proof.
+Run the project's full check and the real acceptance surface once, when the slice is finished. A check that already passed on the same inputs counts; don't run it again. Inspect generated files, migrations, rendered UI, API responses, or CLI output rather than relying on exit codes alone. Use `verify` for the final behavioral proof.
 
 Report the resulting behavior, consequential decisions, checks and observed results, and any limitation. Do not claim completion for a skipped or inaccessible acceptance surface.

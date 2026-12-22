@@ -43,7 +43,7 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 Assign role and review tags only when a ticket needs more than the default bounded path in the Roles section of the shared instructions:
 
 - Bounded tickets default to the **Engineer** and omit a role tag, including frontend and UI implementation. Tag `Role: Lead` when a ticket is the complex work the Roles section gives the Lead from the start.
-- Default review is **Reviewer** and omits a review tag. Tag `Review: hard` when a ticket touches an area the Roles section's review independence rule lists for a hard review, including on a `Role: Lead` ticket; `code-review` runs it as a hard review. Read a legacy `Review: Lead (hard review)` tag as `Review: hard`.
+- Default review is **Reviewer** and omits a review tag. Tag `Review: hard` when a ticket touches an area the Roles section's review independence rule lists for a hard review, including on a `Role: Lead` ticket; `code-review` runs it as a hard review.
 
 **Check-ins.** Where Elias should see the built work before more is built on it, cut a check-in ticket: what to look at and the question it answers. Apply the consequential test from the shared instructions to the work before it. If that work passes, tag `Check-in: blocking` and make it block only the tickets that build on that direction; independent tickets don't depend on it. Otherwise tag `Check-in: reminder` with no blocking edges. A check-in has no PR and no `ready-for-agent` label: no agent implements it. It is complete only when Elias's go is recorded on it.
 

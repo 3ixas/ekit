@@ -45,7 +45,7 @@ Update `DESIGN.md` with the selected direction, supporting evidence and gaps. Ob
 
 ## 4. Hand off and verify
 
-Give implementers the approved hierarchy, relevant tokens, assets, states, copy, accessibility, responsive behaviour and motion. Add a short project-instruction pointer to `DESIGN.md` after approval. A design-only request ends with the handoff.
+Give implementers the approved screenshots themselves, not a description of them, with the hierarchy, relevant tokens, assets, states, copy, accessibility, responsive behaviour and motion. Add a short project-instruction pointer to `DESIGN.md` after approval. A design-only request ends with the handoff.
 
 When the request includes implementation, use `implement`, relevant specialists and `verify` to check the actual interface and interactions at representative sizes and states. Inspect the production build as well as development output when a build exists. For web surfaces used on phones, use `ui-polish`'s mobile-web mode and actual iOS Safari evidence. Report unavailable checks. If evidence calls for a material direction change, reopen the affected decision and obtain approval before implementing the change.
 

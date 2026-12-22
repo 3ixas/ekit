@@ -15,7 +15,7 @@ Historical context spreads across seven evidence categories: source control hist
 
 ## Who investigates
 
-Investigation runs on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, coordinate the steps here with native subagents, keeping one investigator per category, on this thread's model rather than the model lines in Steps 3 and 4. Elsewhere, build the code anchor (Step 2) here, then run each investigator and the synthesizer as a fresh Lead child at `high` (in T3, `delegate_task`), in place of those model lines, with the inputs Steps 3 and 4 list; an investigator whose MCP only this thread can reach runs here instead, noting where each ran in Sources Consulted. For each claim the answer rests on, open the cited lines and confirm they support it. If no child can start, run the steps here on this thread's model and say so. Those model lines apply only on a host without the role table.
+Investigation runs on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, coordinate the steps here with native subagents, keeping one investigator per category, on this thread's model. Elsewhere, build the code anchor (Step 2) here, then run each investigator and the synthesizer as a fresh Lead child at `high` (in T3, `delegate_task`), with the inputs Steps 3 and 4 list; an investigator whose MCP only this thread can reach runs here instead, noting where each ran in Sources Consulted. For each claim the answer rests on, open the cited lines and confirm they support it. If no child can start, run the steps here on this thread's model and say so.
 
 ## Operating Posture
 
@@ -120,7 +120,6 @@ Aim for a complete **coverage map**, not a minimal one. A null result establishe
 Launch all matching investigators in a single message so they run concurrently. One investigator per category lets each specialize in one tool's query vocabulary and result shape. Don't ask one agent to cover multiple MCPs.
 
 Subagent config (each):
-- Model: a fast model where the host lets you choose; otherwise the host default.
 - Access: keep MCP and other evidence tools available, and do not edit files. Do not use a restricted read-only mode if it removes MCP access, because that disables MCP-backed investigators. Investigators still must not write anything; that is a posture, not a sandbox.
 
 Each investigator gets:
@@ -165,7 +164,6 @@ If your scope assessment suggests a single-commit trivial target where the PR de
 
 Spawn one synthesizer subagent:
 
-- Model: the strongest available model where the host lets you choose; otherwise the host default.
 - Access: keep MCP and other evidence tools available, and do not edit files. The synthesizer's quality check spot-verifies citations, which can require MCP access, so do not use a mode that removes it.
 
 The synthesizer gets:

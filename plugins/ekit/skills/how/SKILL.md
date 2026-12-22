@@ -17,7 +17,7 @@ Three modes:
 
 ## Who explores
 
-Open-ended exploration runs on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, run the steps here with native subagents on this thread's model. Elsewhere, after Step 1, hand Steps 2-3 to one fresh, read-only Lead child at `high` (in T3, `delegate_task`). A bounded question (trace a specific call path, locate files, gather primary evidence) can instead go to one fresh, read-only native subagent on the helper model that section names. Give the child the question, your stated interpretation, the repository path, this skill's method and its explorer and explainer prompts, and ask for the explanation in the output format below with `file:line` citations. The child explores and explains itself, fanning out to explorers only for a complex question where its host allows, and its subagents stay on its model. In Refresh mode, pick the document here (refresh Step 1), then pass it and [research refresh](references/research-refresh.md) to the child, which runs Steps 2-3 and returns cited corrections. For each claim a child's answer or correction rests on, open the cited lines and confirm they support it before presenting or making any authorized edit. If no child can start, run the steps here and say so. The model lines below apply only on a host without the role table. Critique Mode's critics keep their own model rule.
+Open-ended exploration runs on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, run the steps here with native subagents on this thread's model. Elsewhere, after Step 1, hand Steps 2-3 to one fresh, read-only Lead child at `high` (in T3, `delegate_task`). A bounded question (trace a specific call path, locate files, gather primary evidence) can instead go to one fresh, read-only native subagent on the helper model that section names. Give the child the question, your stated interpretation, the repository path, this skill's method and its explorer and explainer prompts, and ask for the explanation in the output format below with `file:line` citations. The child explores and explains itself, fanning out to explorers only for a complex question where its host allows, and its subagents stay on its model. In Refresh mode, pick the document here (refresh Step 1), then pass it and [research refresh](references/research-refresh.md) to the child, which runs Steps 2-3 and returns cited corrections. For each claim a child's answer or correction rests on, open the cited lines and confirm they support it before presenting or making any authorized edit. If no child can start, run the steps here and say so. Critique Mode's critics keep their own model rule.
 
 ## Explain Mode
 
@@ -51,7 +51,6 @@ The right decomposition depends on the question. Use your judgment. Narrow quest
 
 Spawn all explorers in a single message:
 
-- Model: a fast model where the host lets you choose; otherwise the host default.
 - Access: read-only; the subagent must not edit files.
 
 Each explorer gets the same base prompt from `references/explorer-prompt.md` plus a specific exploration angle naming its slice. Each explorer should:
@@ -69,7 +68,6 @@ Then proceed to Step 3.
 
 Spawn a single Task subagent that explores and explains in one pass:
 
-- Model: the strongest available model where the host lets you choose; otherwise the host default.
 - Access: read-only; the subagent must not edit files.
 
 The agent does its own exploration (Glob, Grep, Read) and writes the explanation directly. Read `references/explainer-prompt.md` for the communication style and output format. Same structure, just no explorer findings as input.
@@ -80,7 +78,6 @@ Proceed to Step 4.
 
 Once all explorers return, spawn a single Task subagent to synthesize their findings into one coherent explanation:
 
-- Model: the strongest available model where the host lets you choose; otherwise the host default.
 - Access: read-only; the subagent must not edit files.
 
 The explainer gets all explorers' findings and writes the human-facing explanation (output format below). Read `references/explainer-prompt.md` for the full prompt template. The explainer reconciles overlapping findings, resolves contradictions, and weaves the slices into a unified picture.

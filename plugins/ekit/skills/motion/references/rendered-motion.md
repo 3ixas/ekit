@@ -18,7 +18,7 @@ Name the defaults to avoid explicitly. A general "avoid the AI look" swaps one d
 Fill every line before generating:
 
 - **Goal:** one sentence on what the viewer should feel or do. If it cannot be written, no curve will rescue the piece.
-- **Output:** engine, canvas size, fps, and frame count ("Remotion composition, 1920×1080, 30 fps, 450 frames"). Pick the canvas first; changing it later re-directs every shot.
+- **Output:** live in the browser (with its frame-rate target) or rendered offline, then engine, canvas size, fps, and frame count ("Remotion composition, 1920×1080, 30 fps, 450 frames"). Pick the canvas first; changing it later re-directs every shot.
 - **Shots:** for each, a frame range, one hero move, and a handoff (a cut on the beat by default; a match cut or wipe only as a decision).
 - **Look:** palette, type, materials, light, camera.
 - **Preserve:** what must not change, such as a logo's or character's exact proportions.
