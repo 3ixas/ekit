@@ -41,7 +41,7 @@ A brief is Elias's message to the Hub asking for work, typed by him or passed on
    - a message holding Elias's brief verbatim, the evidence links, and the Lead brief from [formats](references/formats.md), which names this Hub's thread id.
 5. Tell Elias in one line what started, with the Lead's link.
 
-For grilling or Wayfinder, launch the same way (Wayfinder on the Principal's model from the role table). The brief says Elias works in that thread directly, so it asks him there and not through the Hub. Post its link here.
+For grilling or Wayfinder, launch the same way. The brief says Elias works in that thread directly, so it asks him there and not through the Hub. Post its link here.
 
 ## Decisions
 

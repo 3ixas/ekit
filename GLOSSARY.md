@@ -49,7 +49,7 @@ The preserved original skill-repository history and associated records retained 
 _Avoid_: Public backup branch, discarded history
 
 **Lead**:
-The role that owns judgement-heavy and open-ended work: orchestrating ticket graphs, grilling, specs, ideas, tickets, architecture and product design, research and diagnosis that ends in a decision, complex implementation, long interactive sessions and escalations. The role table names the model that fills it.
+The role that owns judgement-heavy and open-ended work: orchestrating ticket graphs, grilling, Wayfinder and long-horizon framing, specs, ideas, tickets, architecture and product design, research and diagnosis that ends in a decision, complex implementation, long interactive sessions and escalations. The role table names the model that fills it.
 _Avoid_: Main model, orchestrator model, Opus (when meaning the role)
 
 **Engineer**:
@@ -61,8 +61,8 @@ The role that reviews every implemented slice, including hard reviews, in a fres
 _Avoid_: Neon, Astra or Opus (when meaning the role), Codex reviewer
 
 **Principal**:
-The role the Lead brings in for a decision or diagnosis it cannot settle alone: Wayfinder-scale framing, a failure the Lead reproduces but cannot isolate, or conflicting evidence blocking a consequential decision. It returns the decision, evidence and a verification plan, and never takes over implementation, review or orchestration. The role table names the model that fills it.
-_Avoid_: Fable (when meaning the role), advisor
+The role the Lead brings in for a decision or diagnosis it cannot settle alone: a failure the Lead reproduces but cannot isolate, or conflicting evidence blocking a consequential decision. It returns the decision, evidence and a verification plan, and never takes over implementation, review or orchestration. The role table names the model that fills it.
+_Avoid_: Opus or Fable (when meaning the role), advisor
 
 **Coordinator**:
 The main chat of a Claude Project. It starts a thread per ticket, says whether it runs in the cloud or on Elias's Mac, tracks the threads and reports. It never plans a feature, implements or reviews.

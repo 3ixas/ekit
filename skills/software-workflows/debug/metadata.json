@@ -64,5 +64,5 @@
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-03",
-  "owned_changes": "2026-12-03: Added the Principal escalation for a failure the Lead reproduces but cannot isolate. Independently authored from Elias's Claude Max 5x routing handoff; no upstream source changed."
+  "owned_changes": "2026-12-03: Added the Principal escalation for a failure the Lead reproduces but cannot isolate. Independently authored from Elias's Claude Max 5x routing handoff; no upstream source changed.\n\n2026-12-21: Dropped the fixed Principal effort so the role table alone sets it. Independently authored from Elias's Opus 5.6 and Sonnet 5.6 routing decision; no upstream source changed."
 }
