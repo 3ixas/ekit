@@ -22,7 +22,7 @@ When showing options, name the design idea that separates them in plain words, w
 After a sign-off, or a rejection with a clear reason, offer at most three entries, together with the approval summary rather than as another round of questions. Offer none when the choices taught nothing new.
 
 - **Entry:** date, project, what he chose, what he chose it over, and why. Quote his reason. If he gave none, ask once or mark the guess as a *reading*. Mark a recommendation he accepted as agreed.
-- **Approval:** write only the entries he says yes to, following the note's own layout and that repository's rules.
+- **Approval:** write only the entries he says yes to, following the note's own layout and that repository's rules. A new entry goes in its table of choices by project, and also under choices seen in one project only when it teaches a design idea the note lacks.
 - **Pattern:** propose one only when a second, different project repeats the choice, and word it as a quality with its design idea, without values. His yes covers the wording.
 - **Disagreement:** when a choice goes against a pattern, record both and what differed about the job. Don't rewrite the pattern to fit.
 - **Privacy:** leave out client names, confidential work and personal details. Never copy the note's contents into a public repository, a prototype or a shared page.
