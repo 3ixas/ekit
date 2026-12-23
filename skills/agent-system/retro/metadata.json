@@ -6,6 +6,7 @@
     "automatic"
   ],
   "role": "either",
+  "authority_stop": "A Retro request authorizes recommendations only; durable writes, EKit edits, issues, PRs and syncs need approval of the specific item, except Elias's standing authority to keep his private taste note in 3ixas/ekit-plans current.",
   "sources": [
     {
       "repository": "https://github.com/mattpocock/skills",
