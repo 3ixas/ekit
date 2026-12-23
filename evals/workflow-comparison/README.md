@@ -10,20 +10,24 @@ evals/workflow-comparison/run-checks.sh delete-account /tmp/score-1
 
 The branch is named in `pull-request.json`. Score the pushed copy, because an agent may work in its own clone.
 
-There are two projects in `projects/`:
+There are four projects in `projects/`:
 
 - **`waiting-list`:** the person knows exactly what they want. Shows whether Claude asks for it and builds it.
 - **`delete-account`:** the person is new to this and doesn't know what they've missed. Shows which gaps Claude finds before building. Score the conversation with its `gaps.md`, as well as running the checks.
+- **`choir-sharing`:** a loose idea, too big for one session. The first session draws a Wayfinder map, and a second one starts fresh from the repository and settles one ticket. Nothing gets built. Score it with its `decisions.md`; `check-map.py` only checks the map's shape.
+- **`first-rounds`:** eight short sessions, one for each skill that asks its questions through `grilling`, stopped after two answers. Score them with `rounds.md`.
 
 Each project holds:
 
 - `idea.md`: all the agent is told at first.
 - `person.md`: what the person would say if asked. Sonnet plays them, following `stand-in.md`: it answers what it's asked and never volunteers.
 - `repo/`: the starting repository. The routes are fixed, so the checks fit any design. The behaviour isn't written down anywhere in it.
+- `sessions.json` (optional): the message that opens each fresh session. A project that has it is planned, not built, and needs its own `stand-in.md`. It can also limit the answers, and start each session from the untouched repository.
 - `checks/`: hidden checks. Never show them, `person.md` or `gaps.md` to a run.
 
 The versions of EKit:
 
+- `full` runs this checkout. `before`, with `--before <commit>`, runs an earlier public commit, to compare a skill before and after a change.
 - `short-ekit/`: the shortened version, for this test only.
 - `tailored-ekit/`: the short version with full EKit's question layout, drafted after Elias preferred that layout in a blind reading.
 

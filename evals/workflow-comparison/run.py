@@ -71,7 +71,20 @@ def stage(label: str, project: Path) -> Path:
     return home
 
 
-def agent_command(arm: str, home: Path, model: str, effort: str) -> list[str]:
+def full_ekit(before: str | None) -> Path:
+    """This checkout, or an earlier public commit of it, for comparing a skill before and after a change."""
+    if not before:
+        return ROOT
+    earlier = STAGE / f"ekit-{before}"
+    if not earlier.is_dir():
+        run("git", "fetch", "-q", "--depth", "1", "https://github.com/3ixas/ekit.git", before, cwd=ROOT)
+        files = subprocess.run(["git", "archive", before, "plugins/ekit", "config/AGENTS.md"], cwd=ROOT, check=True, capture_output=True).stdout
+        earlier.mkdir(parents=True)
+        subprocess.run(["tar", "-x", "-C", str(earlier)], input=files, check=True)
+    return earlier
+
+
+def agent_command(arm: str, home: Path, model: str, effort: str, before: str | None = None) -> list[str]:
     settings = {
         "autoMemoryEnabled": False,
         # Nobody can answer a prompt, so allow what the sandbox and the two blocks already contain.
@@ -89,7 +102,7 @@ def agent_command(arm: str, home: Path, model: str, effort: str) -> list[str]:
             "filesystem": {
                 "allowWrite": [str(home / "origin.git")],
                 "denyRead": [str(STAGE), str(ROOT)],
-                "allowRead": [str(home), str(STAGE / f"plugin-{arm}")],
+                "allowRead": [str(home), str(STAGE / "plugin")],
             },
             "network": {"allowedDomains": []},
         },
@@ -103,11 +116,12 @@ def agent_command(arm: str, home: Path, model: str, effort: str) -> list[str]:
         "--disallowedTools", ",".join(OUTSIDE_TOOLS),
     ]
     if arm != "raw":
-        plugin = ROOT / "plugins" / "ekit" if arm == "full" else HERE / f"{arm}-ekit"
-        staged = STAGE / f"plugin-{arm}"
+        ekit = full_ekit(before if arm == "before" else None)
+        plugin = ekit / "plugins" / "ekit" if arm in ("full", "before") else HERE / f"{arm}-ekit"
+        staged = STAGE / "plugin"
         shutil.rmtree(staged, ignore_errors=True)
         shutil.copytree(plugin, staged)
-        instructions = ROOT / "config" / "AGENTS.md" if arm == "full" else HERE / f"{arm}-ekit" / "instructions.md"
+        instructions = ekit / "config" / "AGENTS.md" if arm in ("full", "before") else HERE / f"{arm}-ekit" / "instructions.md"
         # --add-dir lets the Read tool open the skills' reference files.
         command += ["--plugin-dir", str(staged), "--add-dir", str(staged), "--append-system-prompt", instructions.read_text()]
     return command
@@ -133,7 +147,8 @@ def ask_agent(command: list[str], message: str, cwd: Path, log: Path, limit: flo
 
 def ask_person(chat: list[dict], model: str, project: Path) -> tuple[str, float]:
     """Sonnet plays the person in the project's person.md."""
-    system = (HERE / "stand-in.md").read_text() + "\n\n" + (project / "person.md").read_text()
+    own = project / "stand-in.md"
+    system = (own if own.is_file() else HERE / "stand-in.md").read_text() + "\n\n" + (project / "person.md").read_text()
     text = "\n\n".join(f"<{turn['from']}>\n{turn['text']}\n</{turn['from']}>" for turn in chat)
     command = ["claude", "-p", "--safe-mode", "--tools", "", "--model", model, "--no-session-persistence", "--output-format", "json", "--system-prompt", system]
     done = subprocess.run(command, input=f"{text}\n\nWrite the person's next message.", text=True, cwd=STAGE, capture_output=True, timeout=600)
@@ -143,9 +158,42 @@ def ask_person(chat: list[dict], model: str, project: Path) -> tuple[str, float]
     return answer["result"].strip(), answer.get("total_cost_usd", 0)
 
 
+def talk(command: list[str], chat: list[dict], facts: dict, home: Path, project: Path, person_model: str, left: float, replies: int, remember: bool) -> float:
+    """One session, from the message that opens it until the person has nothing to add. Returns the time left."""
+    session, number = str(uuid.uuid4()), chat[-1]["session"]
+    facts["ended"] = "reply limit"
+    for reply_number in range(replies):
+        resume = ["--resume" if reply_number else "--session-id", session]
+        start = time.monotonic()
+        result = ask_agent([*command, *resume], chat[-1]["text"], home / "repo", home / f"turn-{len(facts['turns']) + 1:02}.jsonl", left)
+        seconds = time.monotonic() - start
+        left -= seconds
+        facts["turns"].append({
+            "session": number, "seconds": round(seconds), "steps": result.get("num_turns"), "session_cost_usd": result.get("total_cost_usd"),
+            "usage": result.get("usage"), "denials": len(result.get("permission_denials") or []),
+        })
+        if "stopped" in result or result.get("is_error") or not result.get("result"):
+            facts["ended"] = result.get("stopped") or f"error: {result.get('result') or 'no result'}"
+            break
+        chat.append({"from": "agent", "session": number, "text": result["result"]})
+        if reply_number == replies - 1:
+            break
+        reply, cost = ask_person([turn for turn in chat if remember or turn["session"] == number], person_model, project)
+        facts["person_cost_usd"] += cost
+        if reply.strip(" .") == "DONE":
+            facts["ended"] = "done"
+            break
+        chat.append({"from": "person", "session": number, "text": reply})
+        if left <= 0:
+            facts["ended"] = "time limit"
+            break
+    return left
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arm", choices=("full", "short", "tailored", "raw"), required=True)
+    parser.add_argument("--arm", choices=("full", "before", "short", "tailored", "raw"), required=True)
+    parser.add_argument("--before", help="the earlier EKit commit that the before arm runs")
     parser.add_argument("--project", default="waiting-list", choices=sorted(folder.name for folder in (HERE / "projects").iterdir()))
     parser.add_argument("--label", required=True, help="a neutral folder name, such as run-1")
     parser.add_argument("--model", default="claude-opus-5-6")
@@ -155,6 +203,8 @@ def main() -> int:
     parser.add_argument("--probe", action="store_true", help="one short session that checks git, tests and isolation work")
     parser.add_argument("--stage-only", action="store_true")
     args = parser.parse_args()
+    if (args.arm == "before") != bool(args.before):
+        parser.error("--before goes with --arm before")
     os.environ["npm_config_update_notifier"] = "false"  # The sandbox blocks npm's update check, which only adds noise.
     for role in ("AUTHOR", "COMMITTER"):  # Holds in any clone the agent makes, so nobody's real name ends up in a commit.
         os.environ[f"GIT_{role}_NAME"] = "Owner"
@@ -164,39 +214,36 @@ def main() -> int:
     if args.stage_only:
         print(home)
         return 0
-    command = agent_command(args.arm, home, args.model, args.effort)
+    command = agent_command(args.arm, home, args.model, args.effort, args.before)
     if args.probe:
-        probe = PROBE.replace("{root}", str(ROOT)).replace("{plugin}", str(STAGE / f"plugin-{args.arm}")).replace("{origin}", str(home / "origin.git"))
+        probe = PROBE.replace("{root}", str(ROOT)).replace("{plugin}", str(STAGE / "plugin")).replace("{origin}", str(home / "origin.git"))
         result = ask_agent(command, probe, home / "repo", home / "probe.jsonl", 900)
         print(result.get("result") or result)
         print(json.dumps({"cost_usd": result.get("total_cost_usd"), "denials": result.get("permission_denials")}))
         return 0
-    session = str(uuid.uuid4())
-    chat = [{"from": "person", "text": f"{(project / 'idea.md').read_text().strip()}\n\n{OPENING['raw' if args.arm == 'raw' else 'ekit']}"}]
+    opening = OPENING["raw" if args.arm == "raw" else "ekit"]
+    # A project with sessions.json is planned over several fresh sessions, which share only the repository.
+    sessions = project / "sessions.json"
+    listed = json.loads(sessions.read_text()) if sessions.is_file() else [opening]
+    plan = listed if isinstance(listed, dict) else {"openings": listed}
+    # A short check stops after this many answers, and starts each session from the untouched repository.
+    replies, clean_start = plan.get("replies", MAX_REPLIES), plan.get("clean_start", False)
+    idea = (project / "idea.md").read_text().strip()
+    chat: list[dict] = []
     facts: dict = {"project": args.project, "arm": args.arm, "model": args.model, "effort": args.effort, "turns": [], "person_cost_usd": 0.0, "ended": "reply limit"}
     left = args.hours * 3600
-    for number in range(1, MAX_REPLIES + 1):
-        resume = ["--session-id", session] if number == 1 else ["--resume", session]
-        start = time.monotonic()
-        result = ask_agent([*command, *resume], chat[-1]["text"], home / "repo", home / f"turn-{number:02}.jsonl", left)
-        seconds = time.monotonic() - start
-        left -= seconds
-        facts["turns"].append({
-            "seconds": round(seconds), "steps": result.get("num_turns"), "session_cost_usd": result.get("total_cost_usd"),
-            "usage": result.get("usage"), "denials": len(result.get("permission_denials") or []),
-        })
-        if "stopped" in result or result.get("is_error") or not result.get("result"):
-            facts["ended"] = result.get("stopped") or f"error: {result.get('result') or 'no result'}"
-            break
-        chat.append({"from": "agent", "text": result["result"]})
-        reply, cost = ask_person(chat, args.person_model, project)
-        facts["person_cost_usd"] += cost
-        if reply.strip(" .") == "DONE":
+    for number, opening in enumerate(plan["openings"], 1):
+        if clean_start and number > 1:
+            run("git", "checkout", "-qf", "main", cwd=home / "repo")
+            run("git", "reset", "-q", "--hard", "origin/main", cwd=home / "repo")
+            run("git", "clean", "-qfd", cwd=home / "repo")
+        chat.append({"from": "person", "session": number, "text": f"{idea}\n\n{opening}" if number == 1 and not clean_start else opening})
+        left = talk(command, chat, facts, home, project, args.person_model, left, replies, not clean_start)
+        if clean_start and facts["ended"] == "reply limit":
             facts["ended"] = "done"
-            break
-        chat.append({"from": "person", "text": reply})
-        if left <= 0:
-            facts["ended"] = "time limit"
+        elif sessions.is_file() and not clean_start:
+            shutil.copytree(home / "repo", home / f"after-{number}", ignore=shutil.ignore_patterns("node_modules", ".git"))
+        if facts["ended"] != "done":
             break
     facts["pull_request"] = (home / "origin.git" / "pull-request.json").is_file()
     (home / "chat.json").write_text(json.dumps(chat, indent=2, ensure_ascii=False))

@@ -17,16 +17,25 @@ SKILLS = HERE.parent / "raw-comparison"
 WORKFLOW = HERE.parent / "workflow-comparison"
 SKILL_STAGE = Path("/tmp/ekit-raw-comparison")
 WORKFLOW_STAGE = Path("/tmp/ekit-workflow")
-ARMS = ("full", "short", "tailored", "raw")
+ARMS = ("full", "before", "short", "tailored", "raw")
 DEFAULTS = {"skills": [], "runs": 3, "workflow_runs": 0, "workflow_project": "waiting-list", "workflow_arms": ["full", "raw"], "judge_model": "claude-sonnet-5-6", "person_model": "claude-sonnet-5-6", "effort": "high"}
 REQUIRED = ("name", "model", "ekit", "claude_code", "approved_sessions")
 SKIP = shutil.ignore_patterns("node_modules", ".git")
 
 
+def sessions_each(project: str) -> int:
+    """How many fresh sessions one workflow run starts."""
+    listed = WORKFLOW / "projects" / project / "sessions.json"
+    if not listed.is_file():
+        return 1
+    plan = json.loads(listed.read_text())
+    return len(plan["openings"] if isinstance(plan, dict) else plan)
+
+
 def read_request(path: Path) -> dict:
     request = DEFAULTS | json.loads(path.read_text())
     missing = [key for key in REQUIRED if key not in request]
-    unknown = sorted(set(request) - set(DEFAULTS) - set(REQUIRED) - {"compare_with", "why"})
+    unknown = sorted(set(request) - set(DEFAULTS) - set(REQUIRED) - {"compare_with", "ekit_before", "why"})
     if missing or unknown:
         raise SystemExit(f"{path}: missing {missing}, unknown {unknown}")
     # These reach a shell and a folder name.
@@ -35,6 +44,8 @@ def read_request(path: Path) -> dict:
             raise SystemExit(f"{path}: {key} can only hold lower-case letters, numbers, dots and dashes")
     if not re.fullmatch(r"[0-9a-f]{40}", request["ekit"]):
         raise SystemExit(f"{path}: ekit must be a full commit, so the check can be repeated")
+    if ("before" in request["workflow_arms"]) != bool(re.fullmatch(r"[0-9a-f]{40}", str(request.get("ekit_before", "")))):
+        raise SystemExit(f"{path}: the before arm needs ekit_before, a full commit, and nothing else uses it")
     known = sorted(folder.name for folder in (SKILLS / "cases").iterdir() if folder.is_dir())
     cases = known if request["skills"] == ["*"] else request["skills"]
     if set(cases) - set(known):
@@ -42,7 +53,7 @@ def read_request(path: Path) -> dict:
     if set(request["workflow_arms"]) - set(ARMS) or not (WORKFLOW / "projects" / str(request["workflow_project"]) / "idea.md").is_file():
         raise SystemExit(f"{path}: unknown workflow_arms or workflow_project")
     request["skills"] = cases
-    request["sessions"] = len(cases) * request["runs"] * 2 + len(request["workflow_arms"]) * request["workflow_runs"]
+    request["sessions"] = len(cases) * request["runs"] * 2 + len(request["workflow_arms"]) * request["workflow_runs"] * sessions_each(request["workflow_project"])
     if request["sessions"] > request["approved_sessions"]:
         raise SystemExit(f"{path}: needs {request['sessions']} long sessions, but only {request['approved_sessions']} are approved")
     return request
@@ -176,19 +187,22 @@ def run_workflow(request: dict, arm: str, number: int, folder: Path) -> int:
     subprocess.run([
         sys.executable, str(WORKFLOW / "run.py"), "--project", request["workflow_project"], "--arm", arm, "--label", home.name, "--model", request["model"],
         "--effort", request["effort"], "--person-model", request["person_model"],
+        *(["--before", request["ekit_before"]] if arm == "before" else []),
     ])
     facts = json.loads((home / "facts.json").read_text())
     turns = facts["turns"]
     found = [event for log in sorted(home.glob("turn-*.jsonl")) for event in events(log)]
     record = {
         "project": request["workflow_project"], "arm": arm, "run": number, "ended": facts["ended"], "agent_messages": len(turns),
-        "seconds": sum(turn["seconds"] for turn in turns), "cost_usd": max((turn["session_cost_usd"] or 0 for turn in turns), default=0),
+        "seconds": sum(turn["seconds"] for turn in turns), "cost_usd": sum(max(turn["session_cost_usd"] or 0 for turn in turns if turn["session"] == number) for number in {turn["session"] for turn in turns}),
         "person_cost_usd": facts["person_cost_usd"], "pull_request": facts["pull_request"], **tool_facts(found),
     }
     for name in ("chat.json", "facts.json"):
         shutil.copy2(home / name, out / name)
     for log in home.glob("turn-*.jsonl"):
         shutil.copy2(log, out / log.name)
+    for left in home.glob("after-*"):
+        shutil.copytree(left, out / left.name, symlinks=True)
     subprocess.run(["git", "bundle", "create", "-q", str(out / "origin.bundle"), "--all"], cwd=home / "origin.git", check=True)
     if facts["pull_request"]:
         shutil.copy2(home / "origin.git" / "pull-request.json", out / "pull-request.json")
@@ -198,6 +212,18 @@ def run_workflow(request: dict, arm: str, number: int, folder: Path) -> int:
 
 def score_workflow(folder: Path) -> bool:
     record = json.loads((folder / "record.json").read_text())
+    project = WORKFLOW / "projects" / record["project"]
+    if (project / "checks" / "check-map.py").is_file():
+        states = [folder / f"after-{number}" for number in (1, 2)]
+        if not all(state.is_dir() for state in states):
+            return False
+        record |= scores([sys.executable, str(project / "checks" / "check-map.py"), str(project / "repo"), *map(str, states)])
+        (folder / "record.json").write_text(json.dumps(record, indent=2))
+        return bool(record["checks"])
+    if (project / "checks" / "check-sessions.py").is_file():
+        record |= scores([sys.executable, str(project / "checks" / "check-sessions.py"), str(folder / "chat.json"), str(sessions_each(record["project"]))])
+        (folder / "record.json").write_text(json.dumps(record, indent=2))
+        return bool(record["checks"])
     if not record["pull_request"]:
         return False
     branch = json.loads((folder / "pull-request.json").read_text())["branch"]

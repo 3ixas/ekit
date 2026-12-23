@@ -46,6 +46,17 @@ class ModelCheckTests(unittest.TestCase):
         labels = [part["label"] for part in check.parts(check.read_request(self.request(workflow_runs=1, workflow_arms=["full", "tailored", "raw"], approved_sessions=5)))]
         self.assertEqual(labels, ["skill-last-item", "workflow-full-1", "workflow-tailored-1", "workflow-raw-1"])
 
+    def test_counts_every_fresh_session_of_a_planning_project(self):
+        request = check.read_request(self.request(skills=[], runs=0, workflow_runs=3, workflow_project="choir-sharing", workflow_arms=["before", "full"], ekit_before="b" * 40, approved_sessions=12))
+        self.assertEqual((request["sessions"], len(check.parts(request))), (12, 6))
+        request = check.read_request(self.request(skills=[], runs=0, workflow_runs=1, workflow_project="first-rounds", workflow_arms=["before", "full"], ekit_before="b" * 40, approved_sessions=16))
+        self.assertEqual((request["sessions"], len(check.parts(request))), (16, 2))
+
+    def test_the_before_version_needs_its_commit(self):
+        for change in ({"workflow_arms": ["before"]}, {"ekit_before": "b" * 40}):
+            with self.subTest(change), self.assertRaisesRegex(SystemExit, "ekit_before"):
+                check.read_request(self.request(**change))
+
     def test_refuses_more_sessions_than_approved(self):
         with self.assertRaisesRegex(SystemExit, "needs 6 long sessions, but only 2 are approved"):
             check.read_request(self.request(runs=3))

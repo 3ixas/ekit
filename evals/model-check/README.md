@@ -6,7 +6,7 @@ The sessions run in parallel on GitHub, from Elias's private `ekit-plans` reposi
 
 ## Run one
 
-1. Count the long sessions: tasks × runs × 2, plus workflow versions × workflow runs. Ask Elias before going over 15, and put the number he approved in the request. A bigger check won't start.
+1. Count the long sessions: tasks × runs × 2, plus workflow versions × workflow runs × the fresh sessions in the project's `sessions.json`, if it has one. Ask Elias before going over 15, and put the number he approved in the request. A bigger check won't start.
 2. Add `model-checks/<date>-<model>/request.json` to `ekit-plans`:
 
 ```json
@@ -27,6 +27,8 @@ The sessions run in parallel on GitHub, from Elias's private `ekit-plans` reposi
 ```
 
 3. Read `SUMMARY.md` when it finishes, then the runs behind any difference. If a part failed, re-run the failed jobs from the GitHub page: the summary says when it's incomplete.
+
+To compare a skill before and after a change, use `"workflow_arms": ["before", "full"]` and add `"ekit_before": "<full commit>"`.
 
 `skills` takes task names, or `"*"` for all of them. Keep `claude_code` and the judge the same in both checks when you compare models, or say that they changed.
 
