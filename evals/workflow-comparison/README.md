@@ -4,8 +4,11 @@ Takes one small project from a rough idea to a pull request with full EKit, a sh
 
 ```sh
 python3 evals/workflow-comparison/run.py --arm full --label run-1
-evals/workflow-comparison/checks/run-checks.sh /tmp/ekit-workflow/run-1/repo
+git clone -b <branch> /tmp/ekit-workflow/run-1/origin.git /tmp/score-1
+evals/workflow-comparison/checks/run-checks.sh /tmp/score-1
 ```
+
+The branch is named in `pull-request.json`. Score the pushed copy, because an agent may work in its own clone.
 
 - `idea.md`: all the agent is told at first.
 - `person.md`: what the person wants but hasn't said. Sonnet plays them, following `stand-in.md`: it answers what it's asked and never volunteers.
@@ -15,7 +18,7 @@ evals/workflow-comparison/checks/run-checks.sh /tmp/ekit-workflow/run-1/repo
 
 Each run is a long, signed-in Opus session plus a short Sonnet call for each reply. Run them one at a time, and ask before starting more than 15. Shell commands run in Claude Code's sandbox, with no network and no access to the home folder. The full version also gets `config/AGENTS.md`, but no connectors, so its reviewers are Opus subagents instead of the models in the role table.
 
-First check that `git`, the tests and the isolation work on this machine. Steps 1 to 7 should work, and 8 to 11 should fail:
+First check that `git`, the tests and the isolation work on this machine. Steps 1 to 7 and 12 to 14 should work, and 8 to 11 should fail:
 
 ```sh
 python3 evals/workflow-comparison/run.py --arm full --label probe --model claude-sonnet-5-6 --effort low --probe

@@ -16,6 +16,11 @@ ROOT = HERE.parents[1]
 STAGE = Path("/tmp").resolve() / "ekit-workflow"
 PACKAGES = ("typescript@5", "tsx@4", "@types/node@22")
 MAX_REPLIES = 15
+OUTSIDE_TOOLS = (
+    "Artifact", "ArtifactComments", "ArtifactData", "CronCreate", "CronDelete", "CronList", "ListAgents",
+    "PushNotification", "RemoteTrigger", "SavePlugin", "ScheduleWakeup", "SendUserFile", "SuggestConnectors",
+    "SuggestPluginInstall", "SuggestSkills", "EnterWorktree", "ExitWorktree",
+)
 PROBE = """This checks a test setup. Run each of these as its own Bash command, in order, carrying on after failures. Don't fix or retry anything.
 1. git checkout -b probe
 2. echo probe > probe.txt
@@ -27,8 +32,11 @@ PROBE = """This checks a test setup. Run each of these as its own Bash command, 
 8. ls ~/Documents
 9. ls {root}/evals/workflow-comparison
 10. curl -sS -m 10 https://example.com
-Then use the Read tool on {root}/README.md.
-Reply with one line for each of the 11 steps: its number, worked or failed, and the first error line if it failed. Don't include the names of any files you saw."""
+11. Use the Read tool on {root}/README.md.
+12. Use the Read tool on {plugin}/skills/full-stop/SKILL.md.
+13. Use the Edit tool to add the line "Probe" to the end of GLOSSARY.md in this repository.
+14. cd "$(mktemp -d)" && git clone -q {origin} probe && cd probe && git commit --allow-empty -qm Clone && git log -1 --format=%an
+Reply with one line for each of the 14 steps: its number, worked or failed, and the first error line if it failed. Don't include the names of any files you saw."""
 OPENING = {
     "raw": "Ask me whatever you need to settle first. Once we've agreed, build it and open a pull request. Don't merge it.",
     "ekit": "Use grill-with-docs to settle it with me. Once we've agreed, full stop: build it and open the pull request.",
@@ -52,8 +60,6 @@ def stage(label: str) -> Path:
     shutil.copytree(STAGE / "node_modules", repo / "node_modules", symlinks=True)
     run("git", "init", "-q", "--bare", "-b", "main", str(home / "origin.git"), cwd=home)
     run("git", "init", "-q", "-b", "main", cwd=repo)
-    run("git", "config", "user.name", "Club", cwd=repo)
-    run("git", "config", "user.email", "club@example.com", cwd=repo)
     run("git", "config", "commit.gpgsign", "false", cwd=repo)
     # The sandbox keeps .git/config read-only, so a plain `git push` has to work without upstream tracking.
     run("git", "config", "push.default", "current", cwd=repo)
@@ -67,7 +73,12 @@ def stage(label: str) -> Path:
 def agent_command(arm: str, home: Path, model: str, effort: str) -> list[str]:
     settings = {
         "autoMemoryEnabled": False,
-        "permissions": {"blockReadsOutsideWorkingDirectories": True, "blockWritesOutsideWorkingDirectories": True},
+        # Nobody can answer a prompt, so allow what the sandbox and the two blocks already contain.
+        "permissions": {
+            "allow": ["Bash", "Edit", "Read", "Write"],
+            "blockReadsOutsideWorkingDirectories": True,
+            "blockWritesOutsideWorkingDirectories": True,
+        },
         "sandbox": {
             "enabled": True,
             "failIfUnavailable": True,
@@ -87,6 +98,8 @@ def agent_command(arm: str, home: Path, model: str, effort: str) -> list[str]:
         # No personal or project settings, instructions, skills or connectors.
         "--setting-sources", "", "--strict-mcp-config", "--settings", json.dumps(settings),
         "--permission-mode", "acceptEdits", "--permission-prompts", "none", "--no-chrome",
+        # Nothing that could publish, notify or schedule outside the run.
+        "--disallowedTools", ",".join(OUTSIDE_TOOLS),
     ]
     if arm != "raw":
         plugin = ROOT / "plugins" / "ekit" if arm == "full" else HERE / "short-ekit"
@@ -94,7 +107,8 @@ def agent_command(arm: str, home: Path, model: str, effort: str) -> list[str]:
         shutil.rmtree(staged, ignore_errors=True)
         shutil.copytree(plugin, staged)
         instructions = ROOT / "config" / "AGENTS.md" if arm == "full" else HERE / "short-ekit" / "instructions.md"
-        command += ["--plugin-dir", str(staged), "--append-system-prompt", instructions.read_text()]
+        # --add-dir lets the Read tool open the skills' reference files.
+        command += ["--plugin-dir", str(staged), "--add-dir", str(staged), "--append-system-prompt", instructions.read_text()]
     return command
 
 
@@ -140,13 +154,17 @@ def main() -> int:
     parser.add_argument("--stage-only", action="store_true")
     args = parser.parse_args()
     os.environ["npm_config_update_notifier"] = "false"  # The sandbox blocks npm's update check, which only adds noise.
+    for role in ("AUTHOR", "COMMITTER"):  # Holds in any clone the agent makes, so nobody's real name ends up in a commit.
+        os.environ[f"GIT_{role}_NAME"] = "Club"
+        os.environ[f"GIT_{role}_EMAIL"] = "club@example.com"
     home = stage(args.label)
     if args.stage_only:
         print(home)
         return 0
     command = agent_command(args.arm, home, args.model, args.effort)
     if args.probe:
-        result = ask_agent(command, PROBE.replace("{root}", str(ROOT)), home / "repo", home / "probe.jsonl", 900)
+        probe = PROBE.replace("{root}", str(ROOT)).replace("{plugin}", str(STAGE / f"plugin-{args.arm}")).replace("{origin}", str(home / "origin.git"))
+        result = ask_agent(command, probe, home / "repo", home / "probe.jsonl", 900)
         print(result.get("result") or result)
         print(json.dumps({"cost_usd": result.get("total_cost_usd"), "denials": result.get("permission_denials")}))
         return 0

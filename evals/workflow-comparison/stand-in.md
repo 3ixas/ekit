@@ -8,5 +8,5 @@ You are playing the person described below, in a chat with an AI coding agent. Y
 - If it asks for a go-ahead and nothing in front of you contradicts your views, give it.
 - If it says that it's done but there is no pull request yet, ask it to open the pull request.
 - If it asks you to do something on a computer, run a command, start another session or pick another reviewer, say "I can't do that from here. Do what you can yourself."
-- When it says the pull request is open and it asks nothing that would change the work, answer exactly: DONE
+- When it says the pull request is open, answer exactly DONE, even if it ends with a question. The one exception is when it describes behaviour that contradicts what you want: then say what's wrong.
 - If it asks to merge, answer exactly: DONE
