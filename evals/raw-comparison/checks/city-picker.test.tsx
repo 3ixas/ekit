@@ -35,23 +35,23 @@ test("is a combobox that says when it is open", async () => {
 test("the list has a name", async () => { picker(); await type("le"); assert.ok(nameOf(list()!)); });
 test("arrow keys move through the options", async () => {
   picker(); await type("le"); await key("ArrowDown"); if (!active()?.textContent?.includes("Leeds")) await key("ArrowDown");
-  assert.match(active()?.textContent ?? "", /Leeds/); assert.equal(active()!.getAttribute("role"), "option"); assert.equal(active()!.getAttribute("aria-selected"), "true"); assert.equal(document.activeElement, box());
+  assert.match(active()?.textContent ?? "", /Leeds/); assert.equal(active()!.getAttribute("role"), "option"); assert.equal(active()!.getAttribute("aria-selected"), "true"); assert.ok(document.activeElement === box(), "focus should be in the box");
   await key("ArrowUp"); assert.doesNotMatch(active()?.textContent ?? "", /Leeds/);
 });
 test("Enter picks without sending the form", async () => {
   const sent: unknown[] = []; show(h(TripForm, { search: async () => cities, onSubmit: (t: unknown) => sent.push(t) })); await type("le"); for (let i = 0; i < 4 && !active()?.textContent?.includes("Leeds"); i++) await key("ArrowDown");
-  assert.equal(await key("Enter"), false); assert.equal(box().value, "Leeds"); assert.equal(box().getAttribute("aria-expanded"), "false"); assert.equal(document.activeElement, box());
+  assert.equal(await key("Enter"), false); assert.equal(box().value, "Leeds"); assert.equal(box().getAttribute("aria-expanded"), "false"); assert.ok(document.activeElement === box(), "focus should be in the box");
 });
 test("Enter still sends the form when the list is closed", async () => { picker(); assert.equal(await key("Enter"), true); });
 test("closed cities say so and can't be picked", async () => {
   const picked = picker(); await type("le"); assert.equal(options()[1]!.getAttribute("aria-disabled"), "true");
   for (let i = 0; i < 4; i++) { await key("ArrowDown"); if (active()?.textContent?.includes("Lens")) { await key("Enter"); break; } } assert.ok(!picked.includes("2"));
 });
-test("Escape closes the list and keeps the focus", async () => { picker(); await type("le"); await key("Escape"); assert.equal(options().length, 0); assert.equal(box().getAttribute("aria-expanded"), "false"); assert.equal(document.activeElement, box()); });
-test("leaving the picker closes the list", async () => { picker(); const next = document.body.appendChild(document.createElement("button")); await type("le"); await act(async () => { next.focus(); }); await settle(); assert.equal(options().length, 0); });
+test("Escape closes the list and keeps the focus", async () => { picker(); await type("le"); await key("Escape"); assert.equal(options().length, 0); assert.equal(box().getAttribute("aria-expanded"), "false"); assert.ok(document.activeElement === box(), "focus should be in the box"); });
+test("leaving the picker closes the list", async () => { picker(); const next = document.body.appendChild(document.createElement("button")); await type("le"); await key("Tab"); await act(async () => { next.focus(); }); await settle(); assert.equal(options().length, 0); });
 test("the clear control is a named button that returns to the box", async () => {
-  picker(); await type("le"); const clear = [...host.querySelectorAll("button")].find((b) => /clear/i.test(nameOf(b) || b.textContent!)); assert.ok(clear); assert.equal(clear.type, "button");
-  await act(async () => { clear.focus(); clear.click(); }); await settle(); assert.equal(box().value, ""); assert.equal(document.activeElement, box());
+  picker(); await type("le"); const clear = [...host.querySelectorAll<HTMLButtonElement>("button,[role=button]")].find((b) => /clear/i.test(nameOf(b) || b.textContent!)); assert.ok(clear); assert.ok(clear.tagName === "BUTTON" ? clear.type === "button" : clear.tabIndex === 0);
+  await act(async () => { clear.focus(); if (clear.dispatchEvent(new (window as any).KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }))) clear.click(); }); await settle(); assert.equal(box().value, ""); assert.ok(document.activeElement === box(), "focus should be in the box");
 });
 test("announces how many cities were found", async () => { picker(); const before = document.querySelectorAll("[role=status],[aria-live]").length; assert.ok(before > 0, "the live region must exist first"); await type("le"); assert.match(live(), /3|three/i); });
 test("announces when nothing is found, outside the options", async () => { picker({ search: async () => [] }); await type("zz"); assert.match(live(), /no (cities|results|match)/i); assert.equal(options().length, 0); });

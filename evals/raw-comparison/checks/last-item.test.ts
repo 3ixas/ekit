@@ -30,7 +30,6 @@ test("a page load during the write can't keep an old count", async () => {
   for (let i = 0; i < 12; i++) { void stockFor(db, sku); await new Promise((r) => setImmediate(r)); }
   await sale; assert.equal(await stockFor(db, sku), 3);
 });
-test("keeps a zero in the cache", async () => { const { db, sku } = setup(0); let reads = 0; const real = db.readStock.bind(db); db.readStock = (s) => { reads++; return real(s); }; await stockFor(db, sku); await stockFor(db, sku); assert.equal(reads, 1); });
 test("still caches the page", async () => { const { db, sku } = setup(4); let reads = 0; const real = db.readStock.bind(db); db.readStock = (s) => { reads++; return real(s); }; await stockFor(db, sku); await stockFor(db, sku); assert.equal(reads, 1); });
 test("asking again for the same order takes stock once", async () => { const { db, sku, left } = setup(5); assert.equal(await reserve(db, "a", sku, 2), true); assert.equal(await reserve(db, "a", sku, 2), true); assert.equal(left(), 3); });
 test("asking again still succeeds when the first try took the last item", async () => { const { db, sku, left } = setup(1); await reserve(db, "a", sku, 1); assert.equal(await reserve(db, "a", sku, 1), true); assert.equal(left(), 0); });

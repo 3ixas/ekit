@@ -23,3 +23,5 @@ Use Node 22 or later. Start each round with one case and one run, and confirm th
 `git` does not work in these runs on macOS: `/usr/bin/git` needs a cache folder that the sandbox blocks, and neither a changed `PATH` nor a `ZDOTDIR` startup file fixed it. Don't use this runner for skills that depend on `git`.
 
 Before running both sides, check that the raw model fails part of the task. In round 1 both sides passed nearly every check, so the tasks could not separate them.
+
+The macOS sandbox also refuses local servers, so `guest-files` can't run its own tests there. Give a new case tests that don't open a port.
