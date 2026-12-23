@@ -33,7 +33,7 @@ Elias has given standing permission (2026-12-23) to update the note during any d
 - **Size:** merge overlapping patterns and shorten old rows before the note becomes long to read.
 - **Privacy:** leave out client names, confidential work and personal details. Never copy the note's contents into a public repository, a prototype or a shared page.
 
-**How to save it.** Fetch again just before writing, and make the smallest edit to the version on `origin/main`, never to one read earlier. Work in a temporary detached worktree of `origin/main` so uncommitted work in the main checkout is left alone, commit only the note, push with `git push origin HEAD:main` without force, and remove the worktree once the push lands. Through the GitHub API, send the file's current `sha`. If the push or update is refused, fetch, reapply your edit to the new version and try again; keep every entry another session added. If you can't write there, put the entry in your final message.
+**How to save it.** Fetch again just before writing, and make the smallest edit to the version on `origin/main`, never to one read earlier. Work in a temporary detached worktree of `origin/main` so uncommitted work in the main checkout is left alone, commit only the note, push with `git push origin HEAD:main` without force, and remove the worktree once the push lands. Through the GitHub API, send the file's current `sha`. If the push or update is refused, fetch, reapply your edit to the new version and try again; keep every entry another session added. If you can't write there, put the entry in your final message, marked as not saved.
 
 **Tell him.** Say in one line what changed, such as “Taste note: added your pick of B, and reworded the pattern on spacing.” He can correct or undo any of it, and his correction wins.
 
@@ -43,6 +43,6 @@ A cloud thread whose project doesn't include `3ixas/ekit-plans` attaches it for 
 
 1. Tell Elias first, in the thread: adding `ekit-plans` to this project lets his design choices save here, and every later thread in the project could then read and change his private plans and handoffs.
 2. Call `add_repo` once more with `access: "push"` and `save_to_project: true`, which shows him a card to allow or decline.
-3. If he allows it, save the entry. If he declines, record that in project memory so no later thread asks again.
+3. If he allows it, try the save again; access may only start with the next thread. If he declines, record that in project memory so no later thread asks again.
 
 Whenever the entry still can't be saved, put it in your final message, marked as not saved, and carry on designing.
