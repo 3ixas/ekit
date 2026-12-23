@@ -1,6 +1,6 @@
 # AI-default patterns
 
-Independently written for this repository, informed by `madebymustafa/design-taste`, TasteSkill v2 and [Ayush Soni's design indicators](https://x.com/ayushsoni_io/status/2115322579187867898) (see `metadata.json`), and framed like `app-audit`'s AI-template patterns. Use these as questions in the distinctiveness check, not as a ban list. Judge their accumulation and purpose against the product, references and recorded direction; familiarity alone is not a defect.
+Independently written for this repository, informed by `madebymustafa/design-taste`, TasteSkill v2, `smmd999/product-design-rules` and [Ayush Soni's design indicators](https://x.com/ayushsoni_io/status/2115322579187867898) (see `metadata.json`), and framed like `app-audit`'s AI-template patterns. Use these as questions in the distinctiveness check, not as a ban list. Judge their accumulation and purpose against the product, references and recorded direction; familiarity alone is not a defect.
 
 ## The first test
 
@@ -23,6 +23,9 @@ Could this screen have come from typing the page type ("landing page", "settings
 | Decorative scaffolding | Tags, section numbers, rules, bordered containers or code-like breadcrumbs repeated for atmosphere rather than grouping or navigation. Does each help people orient, compare or act? Keep functional breadcrumbs and meaningful grouping. |
 | Unnecessary detail | Elaborate interface mockups or diagrams, and layers of shades and opacity, that make a simple idea harder to read. Would less detail clarify the actual message without losing information, hierarchy or accessible contrast? Keep diagrams and detail that explain or support the task. |
 | Formulaic type treatment | A fashionable display face, italic emphasis or tight letter spacing applied as a recipe instead of serving the content and identity. Is the choice legible and purposeful? An established face or intentional emphasis is valid. |
+| Sparkle for AI | A sparkle or magic-wand icon marks every AI feature. Would a plain verb, or an icon of what the action does, say more? Keep it where the product already uses it consistently. |
+| Three cards under the message box | An assistant's home screen is a greeting, a message box and three matching suggestion cards. Do the cards offer something only this product could, in a form that suits it? |
+| Grey detail on every row | Muted dates, counts, authors and tags repeated on each row, card and navigation item because the data exists. Which ones help someone choose or act here? Move the rest to the item's own page or an expandable detail, and keep what people compare. |
 | Long display sentence | A full sentence set at display size over three or more lines, read as a long headline whatever its markup. |
 | Invented proof | Placeholder logos, quotes, star rows, or customer counts. |
 
