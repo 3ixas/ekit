@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Compare EKit's skills with the raw model. See README.md."""
+from __future__ import annotations
+
+import argparse
+import shutil
+import subprocess
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+# Outside the home folder, because a run's sandbox can't read the home folder.
+STAGE = Path("/tmp/ekit-raw-comparison")
+PACKAGES = ("typescript@5", "tsx@4", "react@19", "react-dom@19", "@types/react@19", "@types/react-dom@19", "@types/node@22", "jsdom@26", "@types/jsdom@21", "@electric-sql/pglite@0.6.4")
+
+
+def stage() -> Path:
+    """Copy the plugin, cases and fixtures out, leaving the hidden checks behind."""
+    for name in ("plugin", "fixtures", "checks"):
+        shutil.rmtree(STAGE / name, ignore_errors=True)
+    shutil.copytree(ROOT / "plugins" / "ekit", STAGE / "plugin")
+    shutil.copytree(HERE / "cases", STAGE / "plugin" / "evals")
+    shutil.copytree(HERE / "fixtures", STAGE / "fixtures")
+    explainer = STAGE / "fixtures" / "sync-explainer"
+    for name in ("scripts/skills.py", "tests/test_skills.py", "docs/agent-portability.md"):
+        (explainer / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / name, explainer / name)
+    if not (STAGE / "node_modules").is_dir():
+        subprocess.run(["npm", "install", "--prefix", str(STAGE), "--no-audit", "--no-fund", *PACKAGES], check=True)
+    return STAGE / "plugin"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--case", action="append", default=[])
+    parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--stage-only", action="store_true")
+    args = parser.parse_args()
+    plugin = stage()
+    if args.stage_only:
+        return 0
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    command = [
+        "claude", "plugin", "eval", str(plugin), "--trust-plugin", "--scaffold", "--keep-temp", "--no-publish",
+        "--ablation", "with-without", "--threshold", "0", "--runs", str(args.runs), "-j", str(args.jobs),
+        "--model", args.model, "--judge-model", "claude-sonnet-5-6",
+        "--output-dir", str(args.output_dir.resolve()), "--allow-tools", "Bash", "Edit", "Write",
+    ]
+    for case in args.case:
+        command += ["--case", case]
+    return subprocess.run(command).returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

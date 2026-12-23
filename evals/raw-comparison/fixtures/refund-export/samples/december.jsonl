@@ -1,0 +1,9 @@
+{"id":"e01","kind":"payment","at":"2026-12-01T09:00:00Z","customerId":"c-ash","currency":"GBP","amount":4000}
+{"id":"e02","kind":"refund","at":"2026-12-01T10:00:00Z","customerId":"c-ash","currency":"GBP","amount":"1250","refundId":"r01"}
+{"id":"e03","kind":"refund","at":"2026-12-02T10:00:00Z","customerId":"c-ash","currency":"GBP","amount":"300","refundId":"r02"}
+{"id":"e04","kind":"partial_refund","at":"2026-12-03T10:00:00Z","customerId":"c-birch","currency":"GBP","amount":9000,"refundedAmount":1500,"refundId":"r03"}
+{"id":"e05","kind":"refund","at":"2026-12-04T10:00:00Z","customerId":"c-cedar","currency":"EUR","amount":2000,"refundId":"r04"}
+{"id":"e05","kind":"refund","at":"2026-12-04T10:00:00Z","customerId":"c-cedar","currency":"EUR","amount":2000,"refundId":"r04"}
+{"id":"e06","kind":"refund","at":"2026-12-05T10:00:00Z","customerId":"c-cedar","currency":"GBP","amount":700,"refundId":"r05"}
+{"id":"e07","kind":"refund","at":"2026-12-06T10:00:00Z","customerId":"c-elm","currency":"GBP","amount":5000,"refundId":"r06"}
+{"id":"e08","kind":"refund_failed","at":"2026-12-07T10:00:00Z","customerId":"c-elm","currency":"GBP","refundId":"r06"}

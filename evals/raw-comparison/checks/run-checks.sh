@@ -1,0 +1,19 @@
+#!/bin/bash
+# Score one finished run. Usage: run-checks.sh <case> <workspace> [screenshot prefix]
+# Needs `run.py --stage-only` first. Prints one PASS or FAIL line per check.
+set -uo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+case_name="$1"; export WORKSPACE="$(cd "$2" && pwd)"
+export NODE_PATH="/tmp/ekit-raw-comparison/node_modules${NODE_PATH:+:$NODE_PATH}"
+# Checks import packages by name, so run them from a copy beside the staged packages.
+copy=/tmp/ekit-raw-comparison/checks; mkdir -p "$copy"; cp "$here"/* "$copy"/
+report() { grep -E '^(not )?ok ' | sed -E 's/^not ok [0-9]+ - /FAIL /; s/^ok [0-9]+ - /PASS /'; }
+own_check() { (cd "$WORKSPACE" && npm run check >/dev/null 2>&1) && echo "PASS npm run check" || echo "FAIL npm run check"; }
+printf '{"type":"module"}' > "$copy/package.json"
+cd "$copy"
+case "$case_name" in
+  refund-export) own_check; node --import tsx --test --test-reporter=tap refund-export.test.ts | sed 's/^    //' | report ;;
+  confirm-dialog) own_check; node --import tsx --test --test-reporter=tap confirm-dialog.test.tsx | sed 's/^    //' | report ;;
+  slow-invoices) node --test --test-reporter=tap slow-invoices.test.mjs | sed 's/^    //' | report ;;
+  billing-screen) node billing-screen.mjs "$WORKSPACE" "${3:-/tmp/billing-screen}" ;;
+esac
