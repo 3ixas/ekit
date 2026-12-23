@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import time
@@ -54,6 +55,8 @@ def stage(label: str) -> Path:
     run("git", "config", "user.name", "Club", cwd=repo)
     run("git", "config", "user.email", "club@example.com", cwd=repo)
     run("git", "config", "commit.gpgsign", "false", cwd=repo)
+    # The sandbox keeps .git/config read-only, so a plain `git push` has to work without upstream tracking.
+    run("git", "config", "push.default", "current", cwd=repo)
     run("git", "add", "-A", cwd=repo)
     run("git", "commit", "-qm", "Start", cwd=repo)
     run("git", "remote", "add", "origin", str(home / "origin.git"), cwd=repo)
@@ -136,6 +139,7 @@ def main() -> int:
     parser.add_argument("--probe", action="store_true", help="one short session that checks git, tests and isolation work")
     parser.add_argument("--stage-only", action="store_true")
     args = parser.parse_args()
+    os.environ["npm_config_update_notifier"] = "false"  # The sandbox blocks npm's update check, which only adds noise.
     home = stage(args.label)
     if args.stage_only:
         print(home)
