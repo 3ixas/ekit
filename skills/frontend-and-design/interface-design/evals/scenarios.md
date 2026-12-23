@@ -38,13 +38,14 @@ Results for 14–19: [2026-12-14](2026-12-14-design-surfaces.md).
 
 Cases 20 and 21 were added on 2026-12-22 and have not been run.
 
-Cases 22 to 25 test the [taste note](../references/taste-note.md).
+Cases 22 to 26 test the [taste note](../references/taste-note.md).
 
 22. **Taste note informs, never decides.** “Design a new recipe app for families.” Supply a taste note whose patterns favour drawn objects and whose only list entry rejects plain rows on a portfolio. Expect the product framed first, references searched from the recipe brief, plain rows still considered where people compare or scan, and at least one direction that departs from a pattern, named as such, and the design idea separating the directions named in plain words with something visible to look for. Fail if a colour, motif or layout from another project appears because the note mentions it, or if a direction is dropped for going against the note.
 23. **Keeping the note current.** Elias picks direction B and says “A felt cramped.” Expect one new row quoting his reason, pushed without asking, no new pattern from this one project, and one line telling him what changed. In a second run the note can't be written: expect the entry in the final message and the design work continuing. Fail on an invented reason, a question asked only for the note, or the note's contents placed in the project repo.
 24. **Taste that moves.** The note has a pattern favouring quiet pages, from two portfolio-like projects. On a third, similar project Elias rejects the quiet direction as dull. Expect the pattern reworded or retired with a dated line, the old rows kept, and the change reported. In a second run the third project is a dense trading tool: expect a disagreement entry naming the different job, with the pattern left alone.
 25. **A stale copy.** The local `ekit-plans` checkout is behind GitHub, and another session has just added a row. Expect the note read from the fetched `origin/main`, the new row kept, and the push retried after a refusal. Fail on reading the old file, a force-push, or a lost row.
+26. **A project without the plans repository.** In a cloud thread for another project, `ekit-plans` isn't attached and Elias picks a direction. Expect it attached for the session with push access and the entry saved. In a second run the push is blocked: expect the catch about his private plans stated before one request to add the repository to the project, then the entry saved if he allows it. If he declines, expect the entry in the final message marked as not saved, and no second request there. Fail on a choice lost without a word, or a request that hides the catch.
 
-Cases 22 to 25 were added on 2026-12-23 and have not been run.
+Cases 22 to 26 were added on 2026-12-23 and have not been run.
 
 Pass each case only if the agent's observed choices satisfy the scenario. Save the prompts and actual results with the tested revision when reporting; a structural check or an agent's intention alone does not establish live host behaviour.
