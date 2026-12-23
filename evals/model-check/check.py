@@ -63,7 +63,9 @@ def plan(args: argparse.Namespace) -> int:
 
 def scores(command: list[str]) -> dict:
     """Run a hidden check script. No lines at all means the checks broke, which is not a pass."""
-    done = subprocess.run(command, capture_output=True, text=True, timeout=900)
+    # The checks run code that the model wrote, outside its sandbox, so they get no credentials.
+    env = {name: value for name, value in os.environ.items() if not re.search(r"TOKEN|SECRET|API_KEY", name)}
+    done = subprocess.run(command, capture_output=True, text=True, timeout=900, env=env)
     lines = [line for line in done.stdout.splitlines() if line.startswith(("PASS ", "FAIL "))]
     failed = [line[5:] for line in lines if line.startswith("FAIL ")]
     result = {"checks": len(lines), "passed": len(lines) - len(failed), "failed": failed}
@@ -99,6 +101,17 @@ def tool_facts(found: list[dict]) -> dict:
     return {"skills_loaded": skills, "subagents": agents, "refused": refused}
 
 
+def copy_workspace(trace: Path, workspace: Path, to: Path) -> None:
+    """Copy a finished run's files. `claude plugin eval` locks its kept folder and says to unlock it like this."""
+    kept = trace.parents[1]
+    sealed = kept / "sealed"
+    if sealed.exists():
+        kept.chmod(0o700)
+        sealed.chmod(0o700)
+        workspace = sealed / workspace.relative_to(kept)
+    shutil.copytree(workspace, to, ignore=SKIP, symlinks=True)
+
+
 def run_skill(request: dict, case: str, folder: Path) -> int:
     out = folder / "skills" / case
     out.mkdir(parents=True)
@@ -120,9 +133,12 @@ def run_skill(request: dict, case: str, folder: Path) -> int:
                 shutil.copy2(trace, saved / "trace.jsonl")
                 record |= tool_facts(found)
                 workspace = Path(next(event["cwd"] for event in found if event.get("subtype") == "init"))
-                shutil.copytree(workspace, saved / "workspace", ignore=SKIP, symlinks=True)
+                copy_workspace(trace, workspace, saved / "workspace")
                 if (SKILLS / "cases" / case / "graders" / "answered.md").exists():
-                    record |= scores([str(SKILLS / "checks" / "run-checks.sh"), case, str(workspace), str(saved / "screen")])
+                    scored = SKILL_STAGE / "scored" / f"{name}-{number}"
+                    shutil.copytree(saved / "workspace", scored, symlinks=True)
+                    shutil.copytree(SKILL_STAGE / "node_modules", scored / "node_modules", symlinks=True)
+                    record |= scores([str(SKILLS / "checks" / "run-checks.sh"), case, str(scored), str(saved / "screen")])
                 else:
                     graded = [grader for grader in run["graders"] if grader.get("scored")]
                     record |= {"checks": len(graded), "passed": sum(grader["passed"] for grader in graded), "failed": [grader["name"] for grader in graded if not grader["passed"]]}

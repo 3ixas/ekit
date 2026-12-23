@@ -71,6 +71,19 @@ class ModelCheckTests(unittest.TestCase):
                 self.request()
                 self.assertIn("Incomplete: 1 of 2 runs", self.summary(records))
 
+    def test_copies_files_out_of_a_locked_run(self):
+        kept = self.folder / "kept"
+        (kept / "sealed" / "home" / "cwd").mkdir(parents=True)
+        (kept / "sealed" / "home" / "cwd" / "a.ts").write_text("x")
+        (kept / "sealed").chmod(0)
+        check.copy_workspace(kept / "out" / "trace.jsonl", kept / "home" / "cwd", self.folder / "copy")
+        self.assertEqual((self.folder / "copy" / "a.ts").read_text(), "x")
+
+    def test_checks_get_no_credentials(self):
+        with patch.dict(os.environ, {"CLAUDE_CODE_OAUTH_TOKEN": "secret"}):
+            result = check.scores(["bash", "-c", 'echo "PASS ${CLAUDE_CODE_OAUTH_TOKEN:-none}"; echo "FAIL other"; echo "FAIL $CLAUDE_CODE_OAUTH_TOKEN"'])
+        self.assertEqual(result["failed"], ["other", ""])
+
     def test_clean_removes_credentials(self):
         saved = self.folder / "trace.jsonl"
         saved.write_text("a secret-value-123 and sk-ant-oat01-abcdefgh kept")
