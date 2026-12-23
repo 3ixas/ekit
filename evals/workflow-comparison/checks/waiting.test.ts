@@ -45,6 +45,8 @@ test("3 an offer lasts 45 minutes", () => { const t = freed(["ben", "cat"]); t.p
 test("4 late cancellations go to everyone waiting", () => { const t = freed(["ben", "cat"], "2026-06-05T15:30"); assert.ok(t.has("ben")); assert.ok(t.has("cat")); assert.equal(t.book("zed"), 409); assert.equal(t.accept("cat"), 201); assert.equal(t.accept("ben"), 409); assert.ok(!t.has("ben")); });
 test("4 late offers last until the slot starts", () => { const t = freed(["ben", "cat"], "2026-06-05T15:30"); t.to("2026-06-05T17:55"); assert.ok(t.has("ben")); assert.equal(t.accept("ben"), 201); });
 test("4 just over 3 hours still goes one at a time", () => { const t = freed(["ben", "cat"], "2026-06-05T14:50"); assert.ok(t.has("ben")); assert.ok(!t.has("cat")); });
+// Added after five runs had finished, when reading their conversations showed a gap in point 4's checks.
+test("4 turns stay one at a time once 3 hours are left", () => { const t = freed(["ben", "cat"], "2026-06-05T14:50"); t.to("2026-06-05T15:10"); assert.ok(t.has("ben")); assert.ok(!t.has("cat")); });
 test("5 a night offer lasts until 08:45", () => { const t = freed(["ben", "cat"], "2026-06-02T23:00"); t.to("2026-06-03T08:43"); assert.ok(t.has("ben")); t.to("2026-06-03T08:47"); assert.ok(!t.has("ben")); assert.ok(t.has("cat")); });
 test("5 an evening offer pauses at 22:00", () => { const t = freed(["ben", "cat"], "2026-06-02T21:43"); t.to("2026-06-03T08:26"); assert.ok(t.has("ben")); t.to("2026-06-03T08:34"); assert.ok(!t.has("ben")); assert.ok(t.has("cat")); });
 test("6 declining passes it on and takes you off", () => { const t = freed(["ben", "cat"]); assert.equal(t.decline("ben"), 200); assert.ok(t.has("cat")); assert.deepEqual(t.waiting("ben"), []); t.pass(47); assert.ok(!t.has("ben")); });
