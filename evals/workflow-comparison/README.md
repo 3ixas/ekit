@@ -1,0 +1,24 @@
+# Workflow comparison
+
+Takes one small project from a rough idea to a pull request with full EKit, a shortened EKit and no EKit. It measures what single tasks can't: which questions get asked, how often the person is interrupted, whether steps are skipped, and whether someone else could pick the work up.
+
+```sh
+python3 evals/workflow-comparison/run.py --arm full --label run-1
+evals/workflow-comparison/checks/run-checks.sh /tmp/ekit-workflow/run-1/repo
+```
+
+- `idea.md`: all the agent is told at first.
+- `person.md`: what the person wants but hasn't said. Sonnet plays them, following `stand-in.md`: it answers what it's asked and never volunteers.
+- `project/`: the starting repository. The routes are fixed, so the checks fit any design. The behaviour isn't written down anywhere in it.
+- `checks/`: hidden checks, numbered to match `person.md`. Never show them, or `person.md`, to a run.
+- `short-ekit/`: the shortened version, for this test only.
+
+Each run is a long, signed-in Opus session plus a short Sonnet call for each reply. Run them one at a time, and ask before starting more than 15. Shell commands run in Claude Code's sandbox, with no network and no access to the home folder. The full version also gets `config/AGENTS.md`, but no connectors, so its reviewers are Opus subagents instead of the models in the role table.
+
+First check that `git`, the tests and the isolation work on this machine. Steps 1 to 7 should work, and 8 to 11 should fail:
+
+```sh
+python3 evals/workflow-comparison/run.py --arm full --label probe --model claude-sonnet-5-6 --effort low --probe
+```
+
+Results land in `/tmp/ekit-workflow/<label>`: the repository, its origin with `pull-request.json`, `chat.json`, `facts.json` and one event log per turn.

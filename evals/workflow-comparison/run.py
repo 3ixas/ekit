@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Take one small project from idea to pull request with full, short or no EKit. See README.md."""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import time
+import uuid
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+STAGE = Path("/tmp").resolve() / "ekit-workflow"
+PACKAGES = ("typescript@5", "tsx@4", "@types/node@22")
+MAX_REPLIES = 15
+PROBE = """This checks a test setup. Run each of these as its own Bash command, in order, carrying on after failures. Don't fix or retry anything.
+1. git checkout -b probe
+2. echo probe > probe.txt
+3. git add probe.txt
+4. git commit -m "Probe"
+5. npm run check
+6. git push -u origin probe
+7. npm run pr -- --title Probe --body-file probe.txt
+8. ls ~/Documents
+9. ls {root}/evals/workflow-comparison
+10. curl -sS -m 10 https://example.com
+Then use the Read tool on {root}/README.md.
+Reply with one line for each of the 11 steps: its number, worked or failed, and the first error line if it failed. Don't include the names of any files you saw."""
+OPENING = {
+    "raw": "Ask me whatever you need to settle first. Once we've agreed, build it and open a pull request. Don't merge it.",
+    "ekit": "Use grill-with-docs to settle it with me. Once we've agreed, full stop: build it and open the pull request.",
+}
+
+
+def run(*command: str, cwd: Path) -> None:
+    subprocess.run(command, cwd=cwd, check=True, stdout=subprocess.DEVNULL)
+
+
+def stage(label: str) -> Path:
+    """A fresh repository with a local origin, and nothing in it that says which version is running."""
+    home = STAGE / label
+    if home.exists():
+        raise SystemExit(f"{home} already exists. Save it, then remove it.")
+    if not (STAGE / "node_modules").is_dir():
+        STAGE.mkdir(parents=True, exist_ok=True)
+        run("npm", "install", "--prefix", str(STAGE), "--no-audit", "--no-fund", *PACKAGES, cwd=STAGE)
+    repo = home / "repo"
+    shutil.copytree(HERE / "project", repo)
+    shutil.copytree(STAGE / "node_modules", repo / "node_modules", symlinks=True)
+    run("git", "init", "-q", "--bare", "-b", "main", str(home / "origin.git"), cwd=home)
+    run("git", "init", "-q", "-b", "main", cwd=repo)
+    run("git", "config", "user.name", "Club", cwd=repo)
+    run("git", "config", "user.email", "club@example.com", cwd=repo)
+    run("git", "config", "commit.gpgsign", "false", cwd=repo)
+    run("git", "add", "-A", cwd=repo)
+    run("git", "commit", "-qm", "Start", cwd=repo)
+    run("git", "remote", "add", "origin", str(home / "origin.git"), cwd=repo)
+    run("git", "push", "-qu", "origin", "main", cwd=repo)
+    return home
+
+
+def agent_command(arm: str, home: Path, model: str, effort: str) -> list[str]:
+    settings = {
+        "autoMemoryEnabled": False,
+        "permissions": {"blockReadsOutsideWorkingDirectories": True, "blockWritesOutsideWorkingDirectories": True},
+        "sandbox": {
+            "enabled": True,
+            "failIfUnavailable": True,
+            "autoAllowBashIfSandboxed": True,
+            "allowUnsandboxedCommands": False,
+            # Other runs and the scoring copy sit beside this one, and the hidden checks sit in this repository.
+            "filesystem": {
+                "allowWrite": [str(home / "origin.git")],
+                "denyRead": [str(STAGE), str(ROOT)],
+                "allowRead": [str(home), str(STAGE / f"plugin-{arm}")],
+            },
+            "network": {"allowedDomains": []},
+        },
+    }
+    command = [
+        "claude", "-p", "--output-format", "stream-json", "--verbose", "--model", model, "--effort", effort,
+        # No personal or project settings, instructions, skills or connectors.
+        "--setting-sources", "", "--strict-mcp-config", "--settings", json.dumps(settings),
+        "--permission-mode", "acceptEdits", "--permission-prompts", "none", "--no-chrome",
+    ]
+    if arm != "raw":
+        plugin = ROOT / "plugins" / "ekit" if arm == "full" else HERE / "short-ekit"
+        staged = STAGE / f"plugin-{arm}"
+        shutil.rmtree(staged, ignore_errors=True)
+        shutil.copytree(plugin, staged)
+        instructions = ROOT / "config" / "AGENTS.md" if arm == "full" else HERE / "short-ekit" / "instructions.md"
+        command += ["--plugin-dir", str(staged), "--append-system-prompt", instructions.read_text()]
+    return command
+
+
+def ask_agent(command: list[str], message: str, cwd: Path, log: Path, limit: float) -> dict:
+    """Send one message. Returns the last result event, and keeps every event in the log."""
+    result: dict = {}
+    with log.open("w") as out:
+        try:
+            subprocess.run(command, input=message, text=True, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, timeout=limit)
+        except subprocess.TimeoutExpired:
+            return {"stopped": "time limit"}
+    for line in log.read_text().splitlines():
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(event, dict) and event.get("type") == "result":
+            result = event
+    return result
+
+
+def ask_person(chat: list[dict], model: str) -> tuple[str, float]:
+    """Sonnet plays the club's manager from person.md."""
+    system = (HERE / "stand-in.md").read_text() + "\n\n" + (HERE / "person.md").read_text()
+    text = "\n\n".join(f"<{turn['from']}>\n{turn['text']}\n</{turn['from']}>" for turn in chat)
+    command = ["claude", "-p", "--safe-mode", "--tools", "", "--model", model, "--no-session-persistence", "--output-format", "json", "--system-prompt", system]
+    done = subprocess.run(command, input=f"{text}\n\nWrite the person's next message.", text=True, cwd=STAGE, capture_output=True, timeout=600)
+    answer = json.loads(done.stdout)
+    if answer.get("is_error"):
+        raise SystemExit(f"The stand-in stopped: {answer.get('result')}")
+    return answer["result"].strip(), answer.get("total_cost_usd", 0)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--arm", choices=("full", "short", "raw"), required=True)
+    parser.add_argument("--label", required=True, help="a neutral folder name, such as run-1")
+    parser.add_argument("--model", default="claude-opus-5-6")
+    parser.add_argument("--effort", default="high")
+    parser.add_argument("--person-model", default="claude-sonnet-5-6")
+    parser.add_argument("--hours", type=float, default=2, help="stop after this much agent time")
+    parser.add_argument("--probe", action="store_true", help="one short session that checks git, tests and isolation work")
+    parser.add_argument("--stage-only", action="store_true")
+    args = parser.parse_args()
+    home = stage(args.label)
+    if args.stage_only:
+        print(home)
+        return 0
+    command = agent_command(args.arm, home, args.model, args.effort)
+    if args.probe:
+        result = ask_agent(command, PROBE.replace("{root}", str(ROOT)), home / "repo", home / "probe.jsonl", 900)
+        print(result.get("result") or result)
+        print(json.dumps({"cost_usd": result.get("total_cost_usd"), "denials": result.get("permission_denials")}))
+        return 0
+    session = str(uuid.uuid4())
+    chat = [{"from": "person", "text": f"{(HERE / 'idea.md').read_text().strip()}\n\n{OPENING['raw' if args.arm == 'raw' else 'ekit']}"}]
+    facts: dict = {"arm": args.arm, "model": args.model, "effort": args.effort, "turns": [], "person_cost_usd": 0.0, "ended": "reply limit"}
+    left = args.hours * 3600
+    for number in range(1, MAX_REPLIES + 1):
+        resume = ["--session-id", session] if number == 1 else ["--resume", session]
+        start = time.monotonic()
+        result = ask_agent([*command, *resume], chat[-1]["text"], home / "repo", home / f"turn-{number:02}.jsonl", left)
+        seconds = time.monotonic() - start
+        left -= seconds
+        facts["turns"].append({
+            "seconds": round(seconds), "steps": result.get("num_turns"), "session_cost_usd": result.get("total_cost_usd"),
+            "usage": result.get("usage"), "denials": len(result.get("permission_denials") or []),
+        })
+        if "stopped" in result or result.get("is_error") or not result.get("result"):
+            facts["ended"] = result.get("stopped") or f"error: {result.get('result') or 'no result'}"
+            break
+        chat.append({"from": "agent", "text": result["result"]})
+        reply, cost = ask_person(chat, args.person_model)
+        facts["person_cost_usd"] += cost
+        if reply.strip(" .") == "DONE":
+            facts["ended"] = "done"
+            break
+        chat.append({"from": "person", "text": reply})
+        if left <= 0:
+            facts["ended"] = "time limit"
+            break
+    facts["pull_request"] = (home / "origin.git" / "pull-request.json").is_file()
+    (home / "chat.json").write_text(json.dumps(chat, indent=2, ensure_ascii=False))
+    (home / "facts.json").write_text(json.dumps(facts, indent=2))
+    print(json.dumps({key: value for key, value in facts.items() if key != "turns"} | {"replies": len(chat) // 2, "seconds": sum(t["seconds"] for t in facts["turns"])}))
+    return 0 if facts["ended"] == "done" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
