@@ -1,0 +1,1 @@
+{"name":"month-report","private":true,"type":"module","scripts":{"check":"tsc --noEmit && node --import tsx --test test/*.test.ts"}}

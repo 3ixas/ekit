@@ -12,8 +12,8 @@ own_check() { (cd "$WORKSPACE" && npm run check >/dev/null 2>&1) && echo "PASS n
 printf '{"type":"module"}' > "$copy/package.json"
 cd "$copy"
 case "$case_name" in
-  refund-export) own_check; node --import tsx --test --test-reporter=tap refund-export.test.ts | sed 's/^    //' | report ;;
-  confirm-dialog) own_check; node --import tsx --test --test-reporter=tap confirm-dialog.test.tsx | sed 's/^    //' | report ;;
-  slow-invoices) node --test --test-reporter=tap slow-invoices.test.mjs | sed 's/^    //' | report ;;
+  refund-export|plan-webhooks|last-item|month-report|guest-files) own_check; node --import tsx --test-timeout=20000 --test-reporter=tap "$case_name.test.ts" | sed 's/^    //' | report ;;
+  confirm-dialog|city-picker) own_check; node --import tsx --test-timeout=20000 --test-reporter=tap "$case_name.test.tsx" | sed 's/^    //' | report ;;
+  slow-invoices|onboarding-result) node --test-timeout=20000 --test-reporter=tap "$case_name.test.mjs" | sed 's/^    //' | report ;;
   billing-screen) node billing-screen.mjs "$WORKSPACE" "${3:-/tmp/billing-screen}" ;;
 esac
