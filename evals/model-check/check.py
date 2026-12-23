@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Run one part of a model check, or summarise a finished one. See README.md."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SKILLS = HERE.parent / "raw-comparison"
+WORKFLOW = HERE.parent / "workflow-comparison"
+SKILL_STAGE = Path("/tmp/ekit-raw-comparison")
+WORKFLOW_STAGE = Path("/tmp/ekit-workflow")
+ARMS = ("full", "short", "raw")
+DEFAULTS = {"skills": [], "runs": 3, "workflow_runs": 0, "judge_model": "claude-sonnet-5-6", "person_model": "claude-sonnet-5-6", "effort": "high"}
+REQUIRED = ("name", "model", "ekit", "claude_code", "approved_sessions")
+SKIP = shutil.ignore_patterns("node_modules", ".git")
+
+
+def read_request(path: Path) -> dict:
+    request = DEFAULTS | json.loads(path.read_text())
+    missing = [key for key in REQUIRED if key not in request]
+    unknown = sorted(set(request) - set(DEFAULTS) - set(REQUIRED) - {"compare_with", "why"})
+    if missing or unknown:
+        raise SystemExit(f"{path}: missing {missing}, unknown {unknown}")
+    # These reach a shell and a folder name.
+    for key in ("name", "model", "judge_model", "person_model", "effort", "claude_code"):
+        if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", str(request[key])):
+            raise SystemExit(f"{path}: {key} can only hold lower-case letters, numbers, dots and dashes")
+    if not re.fullmatch(r"[0-9a-f]{40}", request["ekit"]):
+        raise SystemExit(f"{path}: ekit must be a full commit, so the check can be repeated")
+    known = sorted(folder.name for folder in (SKILLS / "cases").iterdir() if folder.is_dir())
+    cases = known if request["skills"] == ["*"] else request["skills"]
+    if set(cases) - set(known):
+        raise SystemExit(f"{path}: no such case: {sorted(set(cases) - set(known))}")
+    request["skills"] = cases
+    request["sessions"] = len(cases) * request["runs"] * 2 + len(ARMS) * request["workflow_runs"]
+    if request["sessions"] > request["approved_sessions"]:
+        raise SystemExit(f"{path}: needs {request['sessions']} long sessions, but only {request['approved_sessions']} are approved")
+    return request
+
+
+def parts(request: dict) -> list[dict]:
+    """One job each. Both sides of a skill task share a machine; each workflow session gets its own."""
+    found = [{"label": f"skill-{case}", "case": case, "browser": case == "billing-screen"} for case in request["skills"]]
+    for run in range(1, request["workflow_runs"] + 1):
+        found += [{"label": f"workflow-{arm}-{run}", "arm": arm, "run": run, "browser": False} for arm in ARMS]
+    return found
+
+
+def plan(args: argparse.Namespace) -> int:
+    request = read_request(args.request)
+    print(f"request={json.dumps(request)}")
+    print(f"parts={json.dumps(parts(request))}")
+    return 0
+
+
+def scores(command: list[str]) -> dict:
+    """Run a hidden check script. No lines at all means the checks broke, which is not a pass."""
+    done = subprocess.run(command, capture_output=True, text=True, timeout=900)
+    lines = [line for line in done.stdout.splitlines() if line.startswith(("PASS ", "FAIL "))]
+    failed = [line[5:] for line in lines if line.startswith("FAIL ")]
+    result = {"checks": len(lines), "passed": len(lines) - len(failed), "failed": failed}
+    if len(lines) < 2:
+        result["checks_broke"] = (done.stderr or done.stdout)[-600:]
+    return result
+
+
+def events(path: Path) -> list[dict]:
+    found = []
+    for line in path.read_text().splitlines():
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(event, dict):
+            found.append(event)
+    return found
+
+
+def tool_facts(found: list[dict]) -> dict:
+    skills: list[str] = []
+    agents = 0
+    for event in found:
+        if event.get("type") != "assistant":
+            continue
+        for block in event.get("message", {}).get("content", []):
+            if block.get("type") == "tool_use":
+                if block["name"] == "Skill" and block["input"].get("skill") not in skills:
+                    skills.append(block["input"].get("skill"))
+                agents += block["name"] in ("Agent", "Task")
+    refused = [event.get("tool_name") for event in found if event.get("subtype") == "permission_denied"]
+    return {"skills_loaded": skills, "subagents": agents, "refused": refused}
+
+
+def run_skill(request: dict, case: str, folder: Path) -> int:
+    out = folder / "skills" / case
+    out.mkdir(parents=True)
+    done = subprocess.run([
+        sys.executable, str(SKILLS / "run.py"), "--model", request["model"], "--judge-model", request["judge_model"],
+        "--case", case, "--runs", str(request["runs"]), "--output-dir", str(out / "eval"),
+    ])
+    aggregate = json.loads(next((out / "eval").rglob("aggregate-result.json")).read_text())
+    # The checks run on this machine only after every session has ended.
+    records = []
+    for side, name in (("with", "ekit"), ("without", "raw")):
+        for number, run in enumerate(aggregate["cases"][0]["arms"].get(side, []), 1):
+            record = {"case": case, "arm": name, "run": number, "seconds": run["durationSeconds"], "cost_usd": run["costUsd"], "turns": run["turns"], "error": run.get("error")}
+            trace = Path(run["tracePath"]) if run.get("tracePath") else None
+            if trace and trace.is_file():
+                found = events(trace)
+                saved = out / f"{name}-{number}"
+                saved.mkdir()
+                shutil.copy2(trace, saved / "trace.jsonl")
+                record |= tool_facts(found)
+                workspace = Path(next(event["cwd"] for event in found if event.get("subtype") == "init"))
+                shutil.copytree(workspace, saved / "workspace", ignore=SKIP, symlinks=True)
+                if (SKILLS / "cases" / case / "graders" / "answered.md").exists():
+                    record |= scores([str(SKILLS / "checks" / "run-checks.sh"), case, str(workspace), str(saved / "screen")])
+                else:
+                    graded = [grader for grader in run["graders"] if grader.get("scored")]
+                    record |= {"checks": len(graded), "passed": sum(grader["passed"] for grader in graded), "failed": [grader["name"] for grader in graded if not grader["passed"]]}
+            records.append(record)
+    (out / "records.json").write_text(json.dumps(records, indent=2))
+    expected = request["runs"] * 2
+    if len(records) != expected or any("checks" not in record for record in records):
+        print(f"{case}: expected {expected} scored runs", file=sys.stderr)
+        return 1
+    return 0 if done.returncode == 0 or not any(record["error"] for record in records) else 1
+
+
+def run_workflow(request: dict, arm: str, number: int, folder: Path) -> int:
+    out = folder / "workflows" / f"{arm}-{number}"
+    out.mkdir(parents=True)
+    # The folder name reaches the session, so it doesn't say which version is running.
+    home = WORKFLOW_STAGE / "session"
+    subprocess.run([
+        sys.executable, str(WORKFLOW / "run.py"), "--arm", arm, "--label", home.name, "--model", request["model"],
+        "--effort", request["effort"], "--person-model", request["person_model"],
+    ])
+    facts = json.loads((home / "facts.json").read_text())
+    turns = facts["turns"]
+    found = [event for log in sorted(home.glob("turn-*.jsonl")) for event in events(log)]
+    record = {
+        "arm": arm, "run": number, "ended": facts["ended"], "agent_messages": len(turns),
+        "seconds": sum(turn["seconds"] for turn in turns), "cost_usd": max((turn["session_cost_usd"] or 0 for turn in turns), default=0),
+        "person_cost_usd": facts["person_cost_usd"], "pull_request": facts["pull_request"], **tool_facts(found),
+    }
+    for name in ("chat.json", "facts.json"):
+        shutil.copy2(home / name, out / name)
+    for log in home.glob("turn-*.jsonl"):
+        shutil.copy2(log, out / log.name)
+    subprocess.run(["git", "bundle", "create", "-q", str(out / "origin.bundle"), "--all"], cwd=home / "origin.git", check=True)
+    if facts["pull_request"]:
+        shutil.copy2(home / "origin.git" / "pull-request.json", out / "pull-request.json")
+        branch = json.loads((out / "pull-request.json").read_text())["branch"]
+        finished = home / "finished"
+        subprocess.run(["git", "clone", "-q", "-b", branch, str(home / "origin.git"), str(finished)], check=True)
+        shutil.copytree(WORKFLOW_STAGE / "node_modules", finished / "node_modules", symlinks=True)
+        record |= scores([str(WORKFLOW / "checks" / "run-checks.sh"), str(finished)])
+    (out / "record.json").write_text(json.dumps(record, indent=2))
+    return 0 if facts["ended"] == "done" and record.get("checks") else 1
+
+
+def run_part(args: argparse.Namespace) -> int:
+    request, part, out = json.loads(args.request), json.loads(args.part), args.out.resolve()
+    if "case" in part:
+        return run_skill(request, part["case"], out)
+    return run_workflow(request, part["arm"], part["run"], out)
+
+
+def clean(args: argparse.Namespace) -> int:
+    """Take credentials out of saved results. The variables named are read, never printed."""
+    secrets = [os.environ[name] for name in args.variable if len(os.environ.get(name, "")) > 8]
+    patterns = [re.escape(secret.encode()) for secret in secrets] + [rb"sk-ant-[A-Za-z0-9_-]{8,}", rb"gh[pousr]_[A-Za-z0-9]{20,}"]
+    dirty = 0
+    for path in args.folder.rglob("*"):
+        if path.is_symlink() or not path.is_file():
+            continue
+        body = path.read_bytes()
+        cleaned = re.sub(b"|".join(patterns), b"[removed]", body)
+        if cleaned != body:
+            path.write_bytes(cleaned)
+            dirty += 1
+    print(f"Removed credentials from {dirty} files.")
+    return 0
+
+
+def total(records: list[dict]) -> str:
+    done = [record for record in records if record.get("checks")]
+    return f"{sum(record['passed'] for record in done)} of {sum(record['checks'] for record in done)}" if done else "none"
+
+
+def mean(records: list[dict], key: str) -> float:
+    return sum(record[key] or 0 for record in records) / len(records) if records else 0
+
+
+def load(folder: Path) -> tuple[list[dict], list[dict]]:
+    skills = [record for path in sorted(folder.glob("skills/*/records.json")) for record in json.loads(path.read_text())]
+    flows = [json.loads(path.read_text()) for path in sorted(folder.glob("workflows/*/record.json"))]
+    return skills, flows
+
+
+def summarise(args: argparse.Namespace) -> int:
+    request = read_request(args.folder / "request.json")
+    skills, flows = load(args.folder)
+    before = load(args.folder.parent / request["compare_with"]) if request.get("compare_with") else ([], [])
+    lines = [f"# {request['name']}", "", f"`{request['model']}`, EKit `{request['ekit'][:7]}`, Claude Code {request['claude_code']}.", ""]
+    expected = len(request["skills"]) * request["runs"] * 2 + len(ARMS) * request["workflow_runs"]
+    finished = [record for record in skills + flows if record.get("checks") and not record.get("error") and not record.get("checks_broke") and record.get("ended", "done") == "done"]
+    if len(finished) < expected:
+        lines += [f"**Incomplete: {len(finished)} of {expected} runs finished cleanly.** Don't compare the sides until the rest are repeated.", ""]
+    if skills:
+        groups: dict = defaultdict(list)
+        for record in skills:
+            groups[record["case"], record["arm"]].append(record)
+        earlier: dict = defaultdict(list)
+        for record in before[0]:
+            earlier[record["case"], record["arm"]].append(record)
+        lines += ["## Skills", "", "| Task | With EKit | Without | Average cost, with / without |" + (" Without, last time |" if before[0] else ""), "|---|---|---|---|" + ("---|" if before[0] else "")]
+        for case in request["skills"]:
+            ekit, raw = groups[case, "ekit"], groups[case, "raw"]
+            row = f"| {case} | {total(ekit)} | {total(raw)} | ${mean(ekit, 'cost_usd'):.2f} / ${mean(raw, 'cost_usd'):.2f} |"
+            lines.append(row + (f" {total(earlier[case, 'raw'])} |" if before[0] else ""))
+        misses = [f"- **{record['case']}, {record['arm']} {record['run']}:** {'; '.join(record['failed'])}" for record in skills if record.get("failed")]
+        lines += ["", "### Missed checks", "", *(misses or ["None."]), ""]
+    if flows:
+        lines += ["## Workflow", "", "| Version | Checks passed | Agent messages | Minutes | Cost | Pull request | Ended |", "|---|---|---|---|---|---|---|"]
+        for record in sorted(flows, key=lambda item: (ARMS.index(item["arm"]), item["run"])):
+            lines.append(f"| {record['arm']} {record['run']} | {total([record])} | {record['agent_messages']} | {record['seconds'] / 60:.0f} | ${record['cost_usd']:.2f} | {'yes' if record['pull_request'] else 'no'} | {record['ended']} |")
+        misses = [f"- **{record['arm']} {record['run']}:** {'; '.join(record['failed'])}" for record in flows if record.get("failed")]
+        lines += ["", "### Missed checks", "", *(misses or ["None."]), ""]
+    lines += ["Costs are list-price estimates. A gap of one or two checks can be chance, so read the runs before changing a skill.", ""]
+    (args.folder / "SUMMARY.md").write_text("\n".join(lines))
+    print("\n".join(lines))
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(required=True)
+    part = commands.add_parser("plan", help="check a request and print the jobs it needs")
+    part.add_argument("request", type=Path)
+    part.set_defaults(do=plan)
+    part = commands.add_parser("part", help="run and score one job from the plan")
+    part.add_argument("--request", required=True, help="the request line that plan printed, as JSON")
+    part.add_argument("--part", required=True, help="one item of the parts line, as JSON")
+    part.add_argument("--out", type=Path, required=True)
+    part.set_defaults(do=run_part)
+    part = commands.add_parser("clean", help="remove credentials from saved results")
+    part.add_argument("folder", type=Path)
+    part.add_argument("--variable", action="append", default=[])
+    part.set_defaults(do=clean)
+    part = commands.add_parser("summary", help="write SUMMARY.md for a finished check")
+    part.add_argument("folder", type=Path)
+    part.set_defaults(do=summarise)
+    args = parser.parse_args()
+    return args.do(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

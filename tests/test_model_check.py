@@ -1,0 +1,83 @@
+import importlib.util
+import json
+import os
+import tempfile
+import unittest
+from argparse import Namespace
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("model_check", ROOT / "evals" / "model-check" / "check.py")
+check = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(check)
+
+
+class ModelCheckTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.folder = Path(self.temp.name) / "one"
+        self.folder.mkdir()
+
+    def request(self, **changes):
+        body = {"name": "one", "model": "claude-test-1", "ekit": "a" * 40, "claude_code": "2.1.357", "skills": ["last-item"], "runs": 1, "workflow_runs": 0, "approved_sessions": 2}
+        path = self.folder / "request.json"
+        path.write_text(json.dumps(body | changes))
+        return path
+
+    def record(self, arm, **changes):
+        return {"case": "last-item", "arm": arm, "run": 1, "cost_usd": 0.5, "checks": 4, "passed": 4, "failed": [], "error": None} | changes
+
+    def summary(self, records):
+        saved = self.folder / "skills" / "last-item"
+        saved.mkdir(parents=True)
+        (saved / "records.json").write_text(json.dumps(records))
+        with redirect_stdout(StringIO()):
+            check.summarise(Namespace(folder=self.folder))
+        return (self.folder / "SUMMARY.md").read_text()
+
+    def test_counts_both_sides_and_every_workflow_version(self):
+        self.assertEqual(check.read_request(self.request(runs=3, workflow_runs=2, approved_sessions=12))["sessions"], 12)
+
+    def test_plans_one_job_per_task_and_one_per_workflow_session(self):
+        labels = [part["label"] for part in check.parts(check.read_request(self.request(workflow_runs=1, approved_sessions=5)))]
+        self.assertEqual(labels, ["skill-last-item", "workflow-full-1", "workflow-short-1", "workflow-raw-1"])
+
+    def test_refuses_more_sessions_than_approved(self):
+        with self.assertRaisesRegex(SystemExit, "needs 6 long sessions, but only 2 are approved"):
+            check.read_request(self.request(runs=3))
+
+    def test_refuses_values_that_could_reach_a_shell_or_another_folder(self):
+        for change in ({"model": "x; id"}, {"name": "../other"}, {"ekit": "main"}, {"skills": ["../x"]}, {"run": 3}):
+            with self.subTest(change), self.assertRaises(SystemExit):
+                check.read_request(self.request(**change))
+
+    def test_summary_names_missed_checks(self):
+        self.request()
+        text = self.summary([self.record("ekit"), self.record("raw", passed=3, failed=["sells once"])])
+        self.assertIn("| last-item | 4 of 4 | 3 of 4 | $0.50 / $0.50 |", text)
+        self.assertIn("**last-item, raw 1:** sells once", text)
+        self.assertNotIn("Incomplete", text)
+
+    def test_summary_flags_missing_failed_and_unscored_runs(self):
+        self.request()
+        for number, records in enumerate(([self.record("ekit")], [self.record("ekit"), self.record("raw", error="rate limit")], [self.record("ekit"), self.record("raw", checks_broke="no output")])):
+            with self.subTest(number):
+                self.folder = Path(self.temp.name) / f"part-{number}"
+                self.folder.mkdir()
+                self.request()
+                self.assertIn("Incomplete: 1 of 2 runs", self.summary(records))
+
+    def test_clean_removes_credentials(self):
+        saved = self.folder / "trace.jsonl"
+        saved.write_text("a secret-value-123 and sk-ant-oat01-abcdefgh kept")
+        with patch.dict(os.environ, {"TOKEN": "secret-value-123"}), redirect_stdout(StringIO()):
+            check.clean(Namespace(folder=self.folder, variable=["TOKEN"]))
+        self.assertEqual(saved.read_text(), "a [removed] and [removed] kept")
+
+
+if __name__ == "__main__":
+    unittest.main()

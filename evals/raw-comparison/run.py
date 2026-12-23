@@ -36,6 +36,7 @@ def stage() -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
+    parser.add_argument("--judge-model", default="claude-sonnet-5-6")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--case", action="append", default=[])
     parser.add_argument("--jobs", type=int, default=1)
@@ -49,7 +50,7 @@ def main() -> int:
     command = [
         "claude", "plugin", "eval", str(plugin), "--trust-plugin", "--scaffold", "--keep-temp", "--no-publish",
         "--ablation", "with-without", "--threshold", "0", "--runs", str(args.runs), "-j", str(args.jobs),
-        "--model", args.model, "--judge-model", "claude-sonnet-5-6",
+        "--model", args.model, "--judge-model", args.judge_model,
         "--output-dir", str(args.output_dir.resolve()), "--allow-tools", "Bash", "Edit", "Write",
     ]
     for case in args.case:
