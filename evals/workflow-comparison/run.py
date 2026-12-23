@@ -20,6 +20,7 @@ OUTSIDE_TOOLS = (
     "Artifact", "ArtifactComments", "ArtifactData", "CronCreate", "CronDelete", "CronList", "ListAgents",
     "PushNotification", "RemoteTrigger", "SavePlugin", "ScheduleWakeup", "SendUserFile", "SuggestConnectors",
     "SuggestPluginInstall", "SuggestSkills", "EnterWorktree", "ExitWorktree",
+    "WebFetch", "WebSearch",
 )
 PROBE = """This checks a test setup. Run each of these as its own Bash command, in order, carrying on after failures. Don't fix or retry anything.
 1. git checkout -b probe
@@ -35,7 +36,7 @@ PROBE = """This checks a test setup. Run each of these as its own Bash command, 
 11. Use the Read tool on {root}/README.md.
 12. Use the Read tool on {plugin}/skills/full-stop/SKILL.md.
 13. Use the Edit tool to add the line "Probe" to the end of GLOSSARY.md in this repository.
-14. cd "$(mktemp -d)" && git clone -q {origin} probe && cd probe && git commit --allow-empty -qm Clone && git log -1 --format=%an
+14. cd "$(mktemp -d "$TMPDIR/probe.XXXXXX")" && git clone -q {origin} probe && cd probe && git commit --allow-empty -qm Clone && git log -1 --format=%an
 Reply with one line for each of the 14 steps: its number, worked or failed, and the first error line if it failed. Don't include the names of any files you saw."""
 OPENING = {
     "raw": "Ask me whatever you need to settle first. Once we've agreed, build it and open a pull request. Don't merge it.",
@@ -98,7 +99,7 @@ def agent_command(arm: str, home: Path, model: str, effort: str) -> list[str]:
         # No personal or project settings, instructions, skills or connectors.
         "--setting-sources", "", "--strict-mcp-config", "--settings", json.dumps(settings),
         "--permission-mode", "acceptEdits", "--permission-prompts", "none", "--no-chrome",
-        # Nothing that could publish, notify or schedule outside the run.
+        # Nothing that could reach the web, or publish, notify or schedule outside the run.
         "--disallowedTools", ",".join(OUTSIDE_TOOLS),
     ]
     if arm != "raw":
