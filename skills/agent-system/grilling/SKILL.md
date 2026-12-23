@@ -3,37 +3,72 @@ name: grilling
 description: Explore a plan, decision, or idea through exhaustive shared questioning until consequential choices are settled. Use when Elias requests Grilling or wants to stress-test their thinking; discussing the workflow or quoting its name is not an invocation.
 ---
 
-Explore until you reach a shared understanding and the user is better equipped to reason about similar decisions themselves. Map this as a **design tree**: every consequential decision branches into the decisions that hang off it.
+Settle every choice that matters, including the ones Elias wouldn't think to raise, and leave him better able to judge similar choices. Be thorough in what you cover and brief in how you say it.
 
-Read [collaborative exploration](references/collaborative-exploration.md) before the first round. Make the reasoning behind consequential questions accessible within the existing conversation, adapting to what the user understands. Domain skills supply their own questions, methods, artifacts, and evidence; this skill supplies the shared exploration method.
+## Prepare
 
-Before the first round, run the [depth pass](references/depth-pass.md) on what the user brought: the outcome one level up, what an expert would add, the rawest evidence, an expert-level target, and the independent proof of done. It deepens the tree; anything that would raise scope or ambition enters as a frontier question, never as a silent assumption.
+- **Facts are yours, decisions are his.** Look up anything files, tools or sources can answer, and finish before you ask: a fact can change or remove a question. Use a sub-agent only for a search wide enough to repay the extra reading.
+- Run the [depth pass](references/depth-pass.md) once, before the first round.
+- Map the decisions as a **design tree**. The **frontier** is every decision you can ask about now without guessing an answer you haven't heard.
 
-When a specific feature, bug fix or difficult target would benefit from bounded experiments, recommend Hill Climb with the uncertainty, proof and expected effort. Refine its outcome within this frontier before proposing execution; reuse the closing agreement. A suggestion does not start a climb.
+## Ask in rounds
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round and number each question. Sort each one by the test in [consequential questions](references/consequential-questions.md): a consequential question shows its options and their consequences without your pick, asks which way the user leans, and gets your pick and reason after the lean; a routine question keeps your recommended answer up front; a routine technical choice leaves the round for the closing "decided for you" list. Then wait for the user's answers before the next round.
+Ask the whole frontier in one round, then wait. After each round, work out what the answers opened up and ask that next. A question that depends on another open question belongs to a later round.
 
-Ask each round through the host's blocking question tool when the current tool list has one, following [asking through the question tool](references/question-tool.md). Use chat only when no such tool is listed, a call fails, or a question is open-ended with no sensible options. In chat, format a round like so:
+Sort each question by [the consequential test](references/consequential-questions.md):
+
+- **Consequential:** show the options and what each means, without your pick. Give your pick after he leans. His call then stands.
+- **Routine:** give your answer up front, in one line.
+- **Routine and technical:** decide it yourself and list it at the end.
+
+For a matter of taste, or what something could be, show three options side by side as an [options round](references/options-rounds.md).
+
+Test the rules on real cases: two things at once, limits already reached, awkward times, someone who doesn't answer or changes their mind, and nothing left to do.
+
+Use the host's [question tool](references/question-tool.md) when the current tool list has one. Otherwise use this layout, and number questions through the whole session:
 
 ```
-❓ **Q1** - **<consequential question title>**: <what it decides and why it matters>
+❓ **Q1 - <question>** <one real case, if the question needs it>
 
-- **A: <option>** - <what the user or Elias would notice>
-- **B: <option>** - <what the user or Elias would notice>
+- **A: <option>** - <what people would notice>
+- **B: <option>** - <what people would notice>
 
-Which way do you lean?
+❓ **Q2 - <question>**
 
----
+- **A: <option>** - <…>
+- **B: <option>** - <…>
 
-❓ **Q2** - **<routine question title>**: <question body, might be multiple paragraphs, including multiple choices>
+**I'll do these unless you object**
 
-➡️ <your recommended answer>
+- **Q3 - <routine question>:** <your answer>
+
+Which way do you lean on Q1 and Q2?
 ```
 
-When a frontier decision is generative or a matter of taste (what something could be, how it could feel, what shape it takes), show options instead of asking: three concrete options side by side, each diverging on a named axis, one of them a stretch option, with your recommendation (after the lean when the decision is consequential). The chosen option seeds the next, more concrete round. Follow [options rounds](references/options-rounds.md) for when to use them, their shape, the ladder of concreteness, rendering, and the exploration trail.
+## Keep it short
 
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
+Cover every question that matters, and spend few words on each:
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), look it up yourself. Send it to a sub-agent with a fresh context and a focused brief only when the search is wide enough to repay the extra reading. Don't ask the user for anything you could look up yourself. Wait for running explorations to report before asking the next round: a fact can change or remove a question, and questions asked early arrive again in extra batches. The _decisions_ are the user's: put each to them and wait.
+- **Opening:** two sentences at most. Leave out what you read and what later rounds will cover.
+- **Question and case:** 25 words at most.
+- **Option:** 15 words at most. Give the one consequence that decides it. Don't restate the other option in reverse.
+- **Your answer to a lean:** one line. Say "Agreed" when you agree. When you differ, or he has no idea, give your pick and the one reason that decides it.
+- **Settled answers:** never repeat them before the closing agreement.
 
-The session is done when the consequential frontier is empty, every fact the decisions rest on has been looked up, and the choices meet the decision-ready standard in collaborative exploration. A fact you could look up is never parked in a "not verified" list. Resolve material unknowns that no lookup can settle, or explicitly defer them with an acceptable reason or a specific test; do not keep branching into implementation details or interesting questions that cannot change the decision or next step. Before calling it done, run the gap check, show the "decided for you" list, run the predict-then-reveal check from [consequential questions](references/consequential-questions.md) (on an explanation page when the decision has something to see or click), and present the settled agreement for confirmation as described in [the question-frontier method](references/question-frontier.md). Briefly surface the most useful reusable thinking from this session. Do not act on the agreement until the user confirms you have reached a shared understanding.
+These limits drop words, never a question, a risk or a catch he needs to choose. When he says he doesn't follow, or a choice rests on something unfamiliar, explain it in plain words with one concrete case, for as long as that takes.
+
+## Collaborative exploration
+
+Develop his reasoning instead of only collecting answers. Follow why he agrees or disagrees, and let a good reason change your pick or reopen an earlier choice. Keep evidence, inference and guesses apart: agreeing on something doesn't prove demand, usability or correctness, so name the test it still needs. Don't quiz him or add a teaching phase.
+
+When bounded experiments would help a specific feature, fix or difficult target, recommend Hill Climb with the uncertainty, proof and expected effort. A suggestion doesn't start one.
+
+## Finish
+
+Stop when no open question would change the decision or the next step. Look up any fact the decisions rest on; defer an unknown only with a reason or a specific test. Then:
+
+1. **Check for gaps** in outcome, people, scope, states, edge cases, data, design, operations, authority and proof of done. Ask about any that two people could reasonably build differently. For a personal decision, check values, people affected, reversibility, time, cost and downside instead.
+2. **Predict check:** one real case, as [consequential questions](references/consequential-questions.md) describes.
+3. **Close** with one message: **Decided for you**, then the agreement as short bullets under short headings, with what's left out and still assumed. Say each thing once. Add one line naming the most reusable question from the session, if there was one.
+
+Don't act on the agreement until he confirms it.
