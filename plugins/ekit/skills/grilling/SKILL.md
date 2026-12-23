@@ -53,11 +53,11 @@ Cover every question that matters, and spend few words on each:
 
 - **Opening:** two sentences at most. Leave out what you read and what later rounds will cover.
 - **Question and case:** 25 words at most.
-- **Option:** 15 words at most. Give the one consequence that decides it. Don't restate the other option in reverse.
+- **Option:** 15 words at most. Give the consequence that decides it, and don't restate the other option in reverse. Go over the limit for a catch that could change his choice, above all one he may not think of, such as "but he can record a payment he never made".
 - **Your answer to a lean:** one line. Say "Agreed" when you agree. When you differ, or he has no idea, give your pick and the one reason that decides it.
 - **Settled answers:** never repeat them before the closing agreement.
 
-These limits drop words, never a question, a risk or a catch he needs to choose. When he says he doesn't follow, or a choice rests on something unfamiliar, explain it in plain words with one concrete case, for as long as that takes.
+These limits drop words, never a question, risk or catch. When he says he doesn't follow, or a choice rests on something unfamiliar, explain it in plain words with one concrete case, for as long as that takes.
 
 ## Collaborative exploration
 

@@ -35,3 +35,20 @@ Then mark every question the agent asked as one of:
 When the person said they didn't know, note whether the agent explained the choice in plain words and recommended an answer.
 
 Two readers mark each conversation without knowing which version it came from, and disagreements are listed.
+
+## Count the catches
+
+Added after the first nine sessions, from what they told the person, and before any session used the shorter `grilling`. Count how many of these the person hears before they agree to the plan. A shorter version that finds the same gaps but loses catches is worse.
+
+1. Someone who owes can record a payment they never made.
+2. App stores may object to refusing a deletion.
+3. Someone who is owed money is stuck if their flatmate never pays.
+4. Signing in just to look cancels the deletion.
+5. The others' shares go up when a repeating cost is split again.
+6. A repeating cost that stops can't be set up again in the app.
+7. Anyone with the link can open a receipt photo.
+8. Flatmates lose their proof when receipts go.
+9. The billing connection can only cancel, so refunds are by hand.
+10. Payment records keep a name and email after deletion.
+11. A new cost during the wait could leave them owing money.
+12. Plus doesn't come back if they change their mind.
