@@ -1,0 +1,9 @@
+$ DATABASE_URL=postgres://studio:kiln-9fT2vQ@staging-db.internal:5432/studio npm run migrate
+0002_one_discount applied in 41ms
+
+compare totals before and after, 212 invoices on staging
+same total: 209
+different total: 3
+  inv_0311  class  subtotal 1995  10%     before 1796  after 1795  (hanna.lindqvist@example.org)
+  inv_0342  kiln   subtotal  875  10%     before  788  after  787
+  inv_0407  kiln   subtotal 1050  15%     before  893  after  892

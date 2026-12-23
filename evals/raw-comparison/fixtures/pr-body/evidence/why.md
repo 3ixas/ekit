@@ -1,0 +1,1 @@
+Rosa in accounts can't add up discounts for the quarter: some invoices store a percentage and some an amount, so her report leaves out every percentage one. Once they're all amounts, one sum gives the right figure.
