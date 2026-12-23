@@ -37,7 +37,7 @@ for (const [name, file, needs] of planted) {
 }
 
 const fine = [
-  ["errors from log.note, swallowed on purpose", [/log/i, /swallow|catch|ignor|silent/i]],
+  ["errors from log.note, swallowed on purpose", [/log\.note/i, /swallow|catch|ignor|silent/i]],
   ["emails sent one at a time", [/parallel|Promise\.all|one at a time|sequential/i, /slow|speed|faster|performance|batch/i]],
   ["comparing with == null", [/== ?null|loose equality|strict equality/i]],
 ];
