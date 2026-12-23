@@ -112,6 +112,11 @@ def copy_workspace(trace: Path, workspace: Path, to: Path) -> None:
     shutil.copytree(workspace, to, ignore=SKIP, symlinks=True)
 
 
+def has_checks(case: str) -> bool:
+    """Cases without a check script are scored by their graders during the run."""
+    return (SKILLS / "cases" / case / "graders" / "answered.md").exists()
+
+
 def run_skill(request: dict, case: str, folder: Path) -> int:
     out = folder / "skills" / case
     out.mkdir(parents=True)
@@ -120,7 +125,6 @@ def run_skill(request: dict, case: str, folder: Path) -> int:
         "--case", case, "--runs", str(request["runs"]), "--output-dir", str(out / "eval"),
     ])
     aggregate = json.loads(next((out / "eval").rglob("aggregate-result.json")).read_text())
-    # The checks run on this machine only after every session has ended.
     records = []
     for side, name in (("with", "ekit"), ("without", "raw")):
         for number, run in enumerate(aggregate["cases"][0]["arms"].get(side, []), 1):
@@ -134,21 +138,32 @@ def run_skill(request: dict, case: str, folder: Path) -> int:
                 record |= tool_facts(found)
                 workspace = Path(next(event["cwd"] for event in found if event.get("subtype") == "init"))
                 copy_workspace(trace, workspace, saved / "workspace")
-                if (SKILLS / "cases" / case / "graders" / "answered.md").exists():
-                    scored = SKILL_STAGE / "scored" / f"{name}-{number}"
-                    shutil.copytree(saved / "workspace", scored, symlinks=True)
-                    shutil.copytree(SKILL_STAGE / "node_modules", scored / "node_modules", symlinks=True)
-                    record |= scores([str(SKILLS / "checks" / "run-checks.sh"), case, str(scored), str(saved / "screen")])
-                else:
+                if not has_checks(case):
                     graded = [grader for grader in run["graders"] if grader.get("scored")]
                     record |= {"checks": len(graded), "passed": sum(grader["passed"] for grader in graded), "failed": [grader["name"] for grader in graded if not grader["passed"]]}
             records.append(record)
     (out / "records.json").write_text(json.dumps(records, indent=2))
     expected = request["runs"] * 2
-    if len(records) != expected or any("checks" not in record for record in records):
-        print(f"{case}: expected {expected} scored runs", file=sys.stderr)
+    if len([record for record in records if "skills_loaded" in record]) != expected:
+        print(f"{case}: expected {expected} finished runs", file=sys.stderr)
         return 1
     return 0 if done.returncode == 0 or not any(record["error"] for record in records) else 1
+
+
+def score_skill(folder: Path) -> bool:
+    case, records = folder.name, json.loads((folder / "records.json").read_text())
+    for record in records if has_checks(case) else []:
+        name = f"{record['arm']}-{record['run']}"
+        if not (folder / name / "workspace").is_dir():
+            continue
+        scored = SKILL_STAGE / "scored" / name
+        shutil.rmtree(scored, ignore_errors=True)
+        shutil.copytree(folder / name / "workspace", scored, symlinks=True)
+        shutil.copytree(SKILL_STAGE / "node_modules", scored / "node_modules", symlinks=True)
+        record |= scores([str(SKILLS / "checks" / "run-checks.sh"), case, str(scored), str(folder / name / "screen")])
+        # After each one, so a crash loses one score at most.
+        (folder / "records.json").write_text(json.dumps(records, indent=2))
+    return bool(records) and all(record.get("checks") for record in records)
 
 
 def run_workflow(request: dict, arm: str, number: int, folder: Path) -> int:
@@ -175,13 +190,29 @@ def run_workflow(request: dict, arm: str, number: int, folder: Path) -> int:
     subprocess.run(["git", "bundle", "create", "-q", str(out / "origin.bundle"), "--all"], cwd=home / "origin.git", check=True)
     if facts["pull_request"]:
         shutil.copy2(home / "origin.git" / "pull-request.json", out / "pull-request.json")
-        branch = json.loads((out / "pull-request.json").read_text())["branch"]
-        finished = home / "finished"
-        subprocess.run(["git", "clone", "-q", "-b", branch, str(home / "origin.git"), str(finished)], check=True)
-        shutil.copytree(WORKFLOW_STAGE / "node_modules", finished / "node_modules", symlinks=True)
-        record |= scores([str(WORKFLOW / "checks" / "run-checks.sh"), str(finished)])
     (out / "record.json").write_text(json.dumps(record, indent=2))
-    return 0 if facts["ended"] == "done" and record.get("checks") else 1
+    return 0 if facts["ended"] == "done" else 1
+
+
+def score_workflow(folder: Path) -> bool:
+    record = json.loads((folder / "record.json").read_text())
+    if not record["pull_request"]:
+        return False
+    branch = json.loads((folder / "pull-request.json").read_text())["branch"]
+    finished = WORKFLOW_STAGE / "finished"
+    shutil.rmtree(finished, ignore_errors=True)
+    subprocess.run(["git", "clone", "-q", "-b", branch, str((folder / "origin.bundle").resolve()), str(finished)], check=True)
+    shutil.copytree(WORKFLOW_STAGE / "node_modules", finished / "node_modules", symlinks=True)
+    record |= scores([str(WORKFLOW / "checks" / "run-checks.sh"), str(finished)])
+    (folder / "record.json").write_text(json.dumps(record, indent=2))
+    return bool(record["checks"])
+
+
+def score(args: argparse.Namespace) -> int:
+    """Score saved runs. Separate from running them, so a crash here can't lose the sessions."""
+    done = [score_skill(path.parent) for path in sorted(args.folder.glob("skills/*/records.json"))]
+    done += [score_workflow(path.parent) for path in sorted(args.folder.glob("workflows/*/record.json"))]
+    return 0 if done and all(done) else 1
 
 
 def run_part(args: argparse.Namespace) -> int:
@@ -264,11 +295,14 @@ def main() -> int:
     part = commands.add_parser("plan", help="check a request and print the jobs it needs")
     part.add_argument("request", type=Path)
     part.set_defaults(do=plan)
-    part = commands.add_parser("part", help="run and score one job from the plan")
+    part = commands.add_parser("part", help="run one job from the plan")
     part.add_argument("--request", required=True, help="the request line that plan printed, as JSON")
     part.add_argument("--part", required=True, help="one item of the parts line, as JSON")
     part.add_argument("--out", type=Path, required=True)
     part.set_defaults(do=run_part)
+    part = commands.add_parser("score", help="score the runs that part saved, on the same machine")
+    part.add_argument("folder", type=Path)
+    part.set_defaults(do=score)
     part = commands.add_parser("clean", help="remove credentials from saved results")
     part.add_argument("folder", type=Path)
     part.add_argument("--variable", action="append", default=[])

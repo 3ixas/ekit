@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { after, test } from "node:test";
+import { afterEach, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const workspace = process.env.WORKSPACE!;
@@ -18,7 +18,8 @@ const SHIPPED = ["0001_start.sql", "0002_replies.sql"];
 type Fields = Record<string, unknown>;
 interface Pack { id: string; size: number | null; left: number; lastDay: string | null }
 const open: PGlite[] = [];
-after(() => Promise.all(open.map((db) => db.close())));
+// Each database takes about 200 MB, so close it before the next check starts.
+afterEach(async () => { await Promise.all(open.splice(0).map((db) => db.close())); });
 
 /** A studio. `before` fills the database as it was before this change shipped. */
 async function studio(start = "2026-03-02T12:00:00Z", before?: (db: PGlite) => Promise<void>) {
