@@ -17,8 +17,8 @@ SKILLS = HERE.parent / "raw-comparison"
 WORKFLOW = HERE.parent / "workflow-comparison"
 SKILL_STAGE = Path("/tmp/ekit-raw-comparison")
 WORKFLOW_STAGE = Path("/tmp/ekit-workflow")
-ARMS = ("full", "short", "raw")
-DEFAULTS = {"skills": [], "runs": 3, "workflow_runs": 0, "judge_model": "claude-sonnet-5-6", "person_model": "claude-sonnet-5-6", "effort": "high"}
+ARMS = ("full", "short", "tailored", "raw")
+DEFAULTS = {"skills": [], "runs": 3, "workflow_runs": 0, "workflow_project": "waiting-list", "workflow_arms": ["full", "raw"], "judge_model": "claude-sonnet-5-6", "person_model": "claude-sonnet-5-6", "effort": "high"}
 REQUIRED = ("name", "model", "ekit", "claude_code", "approved_sessions")
 SKIP = shutil.ignore_patterns("node_modules", ".git")
 
@@ -39,8 +39,10 @@ def read_request(path: Path) -> dict:
     cases = known if request["skills"] == ["*"] else request["skills"]
     if set(cases) - set(known):
         raise SystemExit(f"{path}: no such case: {sorted(set(cases) - set(known))}")
+    if set(request["workflow_arms"]) - set(ARMS) or not (WORKFLOW / "projects" / str(request["workflow_project"]) / "idea.md").is_file():
+        raise SystemExit(f"{path}: unknown workflow_arms or workflow_project")
     request["skills"] = cases
-    request["sessions"] = len(cases) * request["runs"] * 2 + len(ARMS) * request["workflow_runs"]
+    request["sessions"] = len(cases) * request["runs"] * 2 + len(request["workflow_arms"]) * request["workflow_runs"]
     if request["sessions"] > request["approved_sessions"]:
         raise SystemExit(f"{path}: needs {request['sessions']} long sessions, but only {request['approved_sessions']} are approved")
     return request
@@ -50,7 +52,7 @@ def parts(request: dict) -> list[dict]:
     """One job each. Both sides of a skill task share a machine; each workflow session gets its own."""
     found = [{"label": f"skill-{case}", "case": case, "browser": case == "billing-screen"} for case in request["skills"]]
     for run in range(1, request["workflow_runs"] + 1):
-        found += [{"label": f"workflow-{arm}-{run}", "arm": arm, "run": run, "browser": False} for arm in ARMS]
+        found += [{"label": f"workflow-{arm}-{run}", "arm": arm, "run": run, "browser": False} for arm in request["workflow_arms"]]
     return found
 
 
@@ -172,14 +174,14 @@ def run_workflow(request: dict, arm: str, number: int, folder: Path) -> int:
     # The folder name reaches the session, so it doesn't say which version is running.
     home = WORKFLOW_STAGE / "session"
     subprocess.run([
-        sys.executable, str(WORKFLOW / "run.py"), "--arm", arm, "--label", home.name, "--model", request["model"],
+        sys.executable, str(WORKFLOW / "run.py"), "--project", request["workflow_project"], "--arm", arm, "--label", home.name, "--model", request["model"],
         "--effort", request["effort"], "--person-model", request["person_model"],
     ])
     facts = json.loads((home / "facts.json").read_text())
     turns = facts["turns"]
     found = [event for log in sorted(home.glob("turn-*.jsonl")) for event in events(log)]
     record = {
-        "arm": arm, "run": number, "ended": facts["ended"], "agent_messages": len(turns),
+        "project": request["workflow_project"], "arm": arm, "run": number, "ended": facts["ended"], "agent_messages": len(turns),
         "seconds": sum(turn["seconds"] for turn in turns), "cost_usd": max((turn["session_cost_usd"] or 0 for turn in turns), default=0),
         "person_cost_usd": facts["person_cost_usd"], "pull_request": facts["pull_request"], **tool_facts(found),
     }
@@ -203,7 +205,7 @@ def score_workflow(folder: Path) -> bool:
     shutil.rmtree(finished, ignore_errors=True)
     subprocess.run(["git", "clone", "-q", "-b", branch, str((folder / "origin.bundle").resolve()), str(finished)], check=True)
     shutil.copytree(WORKFLOW_STAGE / "node_modules", finished / "node_modules", symlinks=True)
-    record |= scores([str(WORKFLOW / "checks" / "run-checks.sh"), str(finished)])
+    record |= scores([str(WORKFLOW / "run-checks.sh"), record["project"], str(finished)])
     (folder / "record.json").write_text(json.dumps(record, indent=2))
     return bool(record["checks"])
 
@@ -259,7 +261,7 @@ def summarise(args: argparse.Namespace) -> int:
     skills, flows = load(args.folder)
     before = load(args.folder.parent / request["compare_with"]) if request.get("compare_with") else ([], [])
     lines = [f"# {request['name']}", "", f"`{request['model']}`, EKit `{request['ekit'][:7]}`, Claude Code {request['claude_code']}.", ""]
-    expected = len(request["skills"]) * request["runs"] * 2 + len(ARMS) * request["workflow_runs"]
+    expected = len(request["skills"]) * request["runs"] * 2 + len(request["workflow_arms"]) * request["workflow_runs"]
     finished = [record for record in skills + flows if record.get("checks") and not record.get("error") and not record.get("checks_broke") and record.get("ended", "done") == "done"]
     if len(finished) < expected:
         lines += [f"**Incomplete: {len(finished)} of {expected} runs finished cleanly.** Don't compare the sides until the rest are repeated.", ""]

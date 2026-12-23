@@ -3,17 +3,27 @@
 Takes one small project from a rough idea to a pull request with full EKit, a shortened EKit and no EKit. It measures what single tasks can't: which questions get asked, how often the person is interrupted, whether steps are skipped, and whether someone else could pick the work up.
 
 ```sh
-python3 evals/workflow-comparison/run.py --arm full --label run-1
+python3 evals/workflow-comparison/run.py --project delete-account --arm full --label run-1
 git clone -b <branch> /tmp/ekit-workflow/run-1/origin.git /tmp/score-1
-evals/workflow-comparison/checks/run-checks.sh /tmp/score-1
+evals/workflow-comparison/run-checks.sh delete-account /tmp/score-1
 ```
 
 The branch is named in `pull-request.json`. Score the pushed copy, because an agent may work in its own clone.
 
+There are two projects in `projects/`:
+
+- **`waiting-list`:** the person knows exactly what they want. Shows whether Claude asks for it and builds it.
+- **`delete-account`:** the person is new to this and doesn't know what they've missed. Shows which gaps Claude finds before building. Score the conversation with its `gaps.md`, as well as running the checks.
+
+Each project holds:
+
 - `idea.md`: all the agent is told at first.
-- `person.md`: what the person wants but hasn't said. Sonnet plays them, following `stand-in.md`: it answers what it's asked and never volunteers.
-- `project/`: the starting repository. The routes are fixed, so the checks fit any design. The behaviour isn't written down anywhere in it.
-- `checks/`: hidden checks, numbered to match `person.md`. Never show them, or `person.md`, to a run.
+- `person.md`: what the person would say if asked. Sonnet plays them, following `stand-in.md`: it answers what it's asked and never volunteers.
+- `repo/`: the starting repository. The routes are fixed, so the checks fit any design. The behaviour isn't written down anywhere in it.
+- `checks/`: hidden checks. Never show them, `person.md` or `gaps.md` to a run.
+
+The versions of EKit:
+
 - `short-ekit/`: the shortened version, for this test only.
 - `tailored-ekit/`: the short version with full EKit's question layout, drafted after Elias preferred that layout in a blind reading.
 

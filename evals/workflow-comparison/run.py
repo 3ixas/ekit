@@ -48,7 +48,7 @@ def run(*command: str, cwd: Path) -> None:
     subprocess.run(command, cwd=cwd, check=True, stdout=subprocess.DEVNULL)
 
 
-def stage(label: str) -> Path:
+def stage(label: str, project: Path) -> Path:
     """A fresh repository with a local origin, and nothing in it that says which version is running."""
     home = STAGE / label
     if home.exists():
@@ -57,7 +57,7 @@ def stage(label: str) -> Path:
         STAGE.mkdir(parents=True, exist_ok=True)
         run("npm", "install", "--prefix", str(STAGE), "--no-audit", "--no-fund", *PACKAGES, cwd=STAGE)
     repo = home / "repo"
-    shutil.copytree(HERE / "project", repo)
+    shutil.copytree(project / "repo", repo)
     shutil.copytree(STAGE / "node_modules", repo / "node_modules", symlinks=True)
     run("git", "init", "-q", "--bare", "-b", "main", str(home / "origin.git"), cwd=home)
     run("git", "init", "-q", "-b", "main", cwd=repo)
@@ -131,9 +131,9 @@ def ask_agent(command: list[str], message: str, cwd: Path, log: Path, limit: flo
     return result
 
 
-def ask_person(chat: list[dict], model: str) -> tuple[str, float]:
-    """Sonnet plays the club's manager from person.md."""
-    system = (HERE / "stand-in.md").read_text() + "\n\n" + (HERE / "person.md").read_text()
+def ask_person(chat: list[dict], model: str, project: Path) -> tuple[str, float]:
+    """Sonnet plays the person in the project's person.md."""
+    system = (HERE / "stand-in.md").read_text() + "\n\n" + (project / "person.md").read_text()
     text = "\n\n".join(f"<{turn['from']}>\n{turn['text']}\n</{turn['from']}>" for turn in chat)
     command = ["claude", "-p", "--safe-mode", "--tools", "", "--model", model, "--no-session-persistence", "--output-format", "json", "--system-prompt", system]
     done = subprocess.run(command, input=f"{text}\n\nWrite the person's next message.", text=True, cwd=STAGE, capture_output=True, timeout=600)
@@ -146,6 +146,7 @@ def ask_person(chat: list[dict], model: str) -> tuple[str, float]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--arm", choices=("full", "short", "tailored", "raw"), required=True)
+    parser.add_argument("--project", default="waiting-list", choices=sorted(folder.name for folder in (HERE / "projects").iterdir()))
     parser.add_argument("--label", required=True, help="a neutral folder name, such as run-1")
     parser.add_argument("--model", default="claude-opus-5-6")
     parser.add_argument("--effort", default="high")
@@ -156,9 +157,10 @@ def main() -> int:
     args = parser.parse_args()
     os.environ["npm_config_update_notifier"] = "false"  # The sandbox blocks npm's update check, which only adds noise.
     for role in ("AUTHOR", "COMMITTER"):  # Holds in any clone the agent makes, so nobody's real name ends up in a commit.
-        os.environ[f"GIT_{role}_NAME"] = "Club"
-        os.environ[f"GIT_{role}_EMAIL"] = "club@example.com"
-    home = stage(args.label)
+        os.environ[f"GIT_{role}_NAME"] = "Owner"
+        os.environ[f"GIT_{role}_EMAIL"] = "owner@example.com"
+    project = HERE / "projects" / args.project
+    home = stage(args.label, project)
     if args.stage_only:
         print(home)
         return 0
@@ -170,8 +172,8 @@ def main() -> int:
         print(json.dumps({"cost_usd": result.get("total_cost_usd"), "denials": result.get("permission_denials")}))
         return 0
     session = str(uuid.uuid4())
-    chat = [{"from": "person", "text": f"{(HERE / 'idea.md').read_text().strip()}\n\n{OPENING['raw' if args.arm == 'raw' else 'ekit']}"}]
-    facts: dict = {"arm": args.arm, "model": args.model, "effort": args.effort, "turns": [], "person_cost_usd": 0.0, "ended": "reply limit"}
+    chat = [{"from": "person", "text": f"{(project / 'idea.md').read_text().strip()}\n\n{OPENING['raw' if args.arm == 'raw' else 'ekit']}"}]
+    facts: dict = {"project": args.project, "arm": args.arm, "model": args.model, "effort": args.effort, "turns": [], "person_cost_usd": 0.0, "ended": "reply limit"}
     left = args.hours * 3600
     for number in range(1, MAX_REPLIES + 1):
         resume = ["--session-id", session] if number == 1 else ["--resume", session]
@@ -187,7 +189,7 @@ def main() -> int:
             facts["ended"] = result.get("stopped") or f"error: {result.get('result') or 'no result'}"
             break
         chat.append({"from": "agent", "text": result["result"]})
-        reply, cost = ask_person(chat, args.person_model)
+        reply, cost = ask_person(chat, args.person_model, project)
         facts["person_cost_usd"] += cost
         if reply.strip(" .") == "DONE":
             facts["ended"] = "done"

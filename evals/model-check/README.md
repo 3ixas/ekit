@@ -6,7 +6,7 @@ The sessions run in parallel on GitHub, from Elias's private `ekit-plans` reposi
 
 ## Run one
 
-1. Count the long sessions: tasks × runs × 2, plus 3 × workflow runs. Ask Elias before going over 15, and put the number he approved in the request. A bigger check won't start.
+1. Count the long sessions: tasks × runs × 2, plus workflow versions × workflow runs. Ask Elias before going over 15, and put the number he approved in the request. A bigger check won't start.
 2. Add `model-checks/<date>-<model>/request.json` to `ekit-plans`:
 
 ```json
@@ -19,7 +19,9 @@ The sessions run in parallel on GitHub, from Elias's private `ekit-plans` reposi
   "skills": ["*"],
   "runs": 3,
   "workflow_runs": 2,
-  "approved_sessions": 72,
+  "workflow_project": "delete-account",
+  "workflow_arms": ["full", "raw"],
+  "approved_sessions": 100,
   "compare_with": "<name of the last check>"
 }
 ```

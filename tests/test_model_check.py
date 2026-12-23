@@ -40,18 +40,18 @@ class ModelCheckTests(unittest.TestCase):
         return (self.folder / "SUMMARY.md").read_text()
 
     def test_counts_both_sides_and_every_workflow_version(self):
-        self.assertEqual(check.read_request(self.request(runs=3, workflow_runs=2, approved_sessions=12))["sessions"], 12)
+        self.assertEqual(check.read_request(self.request(runs=3, workflow_runs=2, approved_sessions=10))["sessions"], 10)
 
     def test_plans_one_job_per_task_and_one_per_workflow_session(self):
-        labels = [part["label"] for part in check.parts(check.read_request(self.request(workflow_runs=1, approved_sessions=5)))]
-        self.assertEqual(labels, ["skill-last-item", "workflow-full-1", "workflow-short-1", "workflow-raw-1"])
+        labels = [part["label"] for part in check.parts(check.read_request(self.request(workflow_runs=1, workflow_arms=["full", "tailored", "raw"], approved_sessions=5)))]
+        self.assertEqual(labels, ["skill-last-item", "workflow-full-1", "workflow-tailored-1", "workflow-raw-1"])
 
     def test_refuses_more_sessions_than_approved(self):
         with self.assertRaisesRegex(SystemExit, "needs 6 long sessions, but only 2 are approved"):
             check.read_request(self.request(runs=3))
 
     def test_refuses_values_that_could_reach_a_shell_or_another_folder(self):
-        for change in ({"model": "x; id"}, {"name": "../other"}, {"ekit": "main"}, {"skills": ["../x"]}, {"run": 3}):
+        for change in ({"model": "x; id"}, {"name": "../other"}, {"ekit": "main"}, {"skills": ["../x"]}, {"workflow_project": "../x"}, {"workflow_arms": ["other"]}, {"run": 3}):
             with self.subTest(change), self.assertRaises(SystemExit):
                 check.read_request(self.request(**change))
 
