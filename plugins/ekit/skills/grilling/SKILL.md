@@ -54,8 +54,11 @@ Cover every question that matters, and spend few words on each:
 - **Opening:** two sentences at most. Leave out what you read and what later rounds will cover.
 - **Question and case:** 25 words at most.
 - **Option:** 15 words at most. Give the consequence that decides it, and don't restate the other option in reverse. Go over the limit for a catch that could change his choice, above all one he may not think of, such as "but he can record a payment he never made".
-- **Your answer to a lean:** one line. Say "Agreed" when you agree. When you differ, or he has no idea, give your pick and the one reason that decides it.
+- **Your answer to a lean:** put everything you agree on in one line: "Agreed on Q2, Q5 and Q7." When you differ, or he has no idea, give your pick and the one reason that decides it, in 20 words at most.
 - **Settled answers:** never repeat them before the closing agreement.
+- **Closing message:** 300 words at most, all of it together. One short bullet for each rule he'd care about. Leave details that only the builder needs for the written record.
+
+Read each message once before you send it, and cut whatever he could lose without choosing differently.
 
 These limits drop words, never a question, risk or catch. When he says he doesn't follow, or a choice rests on something unfamiliar, explain it in plain words with one concrete case, for as long as that takes.
 
