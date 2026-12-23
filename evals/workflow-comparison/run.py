@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Take one small project from idea to pull request with full, short or no EKit. See README.md."""
+"""Take one small project from idea to pull request with one version of EKit or none. See README.md."""
 from __future__ import annotations
 
 import argparse
@@ -103,11 +103,11 @@ def agent_command(arm: str, home: Path, model: str, effort: str) -> list[str]:
         "--disallowedTools", ",".join(OUTSIDE_TOOLS),
     ]
     if arm != "raw":
-        plugin = ROOT / "plugins" / "ekit" if arm == "full" else HERE / "short-ekit"
+        plugin = ROOT / "plugins" / "ekit" if arm == "full" else HERE / f"{arm}-ekit"
         staged = STAGE / f"plugin-{arm}"
         shutil.rmtree(staged, ignore_errors=True)
         shutil.copytree(plugin, staged)
-        instructions = ROOT / "config" / "AGENTS.md" if arm == "full" else HERE / "short-ekit" / "instructions.md"
+        instructions = ROOT / "config" / "AGENTS.md" if arm == "full" else HERE / f"{arm}-ekit" / "instructions.md"
         # --add-dir lets the Read tool open the skills' reference files.
         command += ["--plugin-dir", str(staged), "--add-dir", str(staged), "--append-system-prompt", instructions.read_text()]
     return command
@@ -145,7 +145,7 @@ def ask_person(chat: list[dict], model: str) -> tuple[str, float]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arm", choices=("full", "short", "raw"), required=True)
+    parser.add_argument("--arm", choices=("full", "short", "tailored", "raw"), required=True)
     parser.add_argument("--label", required=True, help="a neutral folder name, such as run-1")
     parser.add_argument("--model", default="claude-opus-5-6")
     parser.add_argument("--effort", default="high")
