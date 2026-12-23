@@ -20,6 +20,11 @@ def section(text: str, name: str) -> str:
     return re.sub(r"<!--.*?-->", "", found[2], flags=re.S).strip() if found else ""
 
 
+def decisions(text: str) -> int:
+    """Counts the entries, so a "None yet." line isn't one."""
+    return len(re.findall(r"^\s*[-*] ", section(text, "Decisions so far"), re.M))
+
+
 def code(repo: Path) -> dict[str, str]:
     return {str(path.relative_to(repo)): path.read_text() for folder in ("src", "test") for path in (repo / folder).rglob("*") if path.is_file()}
 
@@ -32,7 +37,7 @@ found = {
     "the map says where it's going": bool(section(chart, "Destination")),
     "there are at least three tickets with a type": len([text for text in tickets if re.search(r"research|prototype|grilling|task", text, re.I)]) >= 3,
     "nothing was built": code(first) == code(start) == code(second),
-    "the second session adds a decision to the map": len(section(later, "Decisions so far").splitlines()) > len(section(chart, "Decisions so far").splitlines()),
+    "the second session adds a decision to the map": decisions(later) > decisions(chart),
 }
 for name, passed in found.items():
     print("PASS" if passed else "FAIL", name)
