@@ -2,7 +2,7 @@
 
 Elias keeps one private note of the design choices he has made across projects, why he made them, and the design idea behind each: `design-taste.md` in `3ixas/ekit-plans`. He is building his own eye for design with it, so it teaches as well as records. The note is evidence about past choices, never a brief or a house style.
 
-Read it from an attached or local checkout of that repository, whose Mac path is in the shared instructions, or through the GitHub API; in a cloud thread, add the repository if it isn't attached. If it can't be reached, say so in one line and carry on without it.
+Always read the current version, because other sessions change it often and nothing updates local copies. In a checkout of that repository (its Mac path is in the shared instructions), run `git fetch origin main`, then `git show origin/main:design-taste.md`; never trust the file on disk. Without a checkout, use the GitHub API; in a cloud thread, add the repository if it isn't attached. If only an old copy can be read, say how old it is. If none can be reached, say so in one line and carry on without it.
 
 ## Use it when designing
 
@@ -33,7 +33,7 @@ Elias has given standing permission (2026-12-23) to update the note during any d
 - **Size:** merge overlapping patterns and shorten old rows before the note becomes long to read.
 - **Privacy:** leave out client names, confidential work and personal details. Never copy the note's contents into a public repository, a prototype or a shared page.
 
-**How to save it.** Pull `main`, reread the note, make the smallest edit, and push to `main` as that repository's rules allow. If someone else changed it first, pull and reapply your edit; never overwrite theirs. If you can't write there, put the entry in your final message.
+**How to save it.** Fetch again just before writing, and make the smallest edit to the version on `origin/main`, never to one read earlier. Work in a temporary worktree of `origin/main` so uncommitted work in the main checkout is left alone, commit only the note, and push to `main` without force. Through the GitHub API, send the file's current `sha`. If the push or update is refused, fetch, reapply your edit to the new version and try again; keep every entry another session added. If you can't write there, put the entry in your final message.
 
 **Tell him.** Say in one line what changed, such as “Taste note: added your pick of B, and reworded the pattern on spacing.” He can correct or undo any of it, and his correction wins.
 

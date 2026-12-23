@@ -19,7 +19,7 @@ Start at the first unresolved decision for the requested scope. Check `DESIGN.md
 
 Establish enough about the audience, job, journey, platform, constraints and success to guide the search. For an existing surface inspect the running interface and its source. For a redesign, use [redesign preservation](references/redesign-preservation.md) and carry the baseline into verification.
 
-Once the product is framed, read Elias's [taste note](references/taste-note.md) for what he has chosen before and why. Use it to ask better questions, never to pick or narrow a direction.
+Once the product is framed, read Elias's [taste note](references/taste-note.md) for what he has chosen before and why. Use it to ask better questions, never to pick or narrow a direction. From here on, in every phase, keep it current as he makes choices, without asking about each entry.
 
 For an open direction, check the request for specific examples the user wants you to consider. If they gave none and have yet to say whether they want to share any, ask and end the turn so they can answer. Begin searching only after they supply examples, say they have none to share, or ask you to proceed. When they supply references, inspect those specific examples first. Use what you learn from them to search for complementary examples, starting with Mobbin.
 
@@ -43,7 +43,7 @@ Update [the design contract](references/design-contract.md) with the exploration
 
 Use [screenshot critique](references/screenshot-critique.md) for the shared checks and the relevant app or website lens. Read [AI-default patterns](references/ai-default-patterns.md) when they help diagnose visible problems. Stress-test substantial directions on contrasting real screens, states and representative sizes. Compare against the product job, reference takeaways (open the recorded Mobbin screens beside the render), responsive targets and accessibility. Before Elias sees a direction, run the render-critique loop (at most three rounds) in [design surfaces](references/design-surfaces.md#render-critique-loop) and report what each round changed; fix material problems before asking for sign-off. Separate user feedback, sketches and artboards from observed rendering and usability evidence.
 
-Update `DESIGN.md` with the selected direction, supporting evidence and gaps. Obtain and record approval for new or materially changed consequential visual decisions before implementation. Reuse approval for an unchanged direction. At sign-off, copy the approved design to the project's [design mirror](references/design-surfaces.md#design-mirror) and prune the prototype folder. Keep the [taste note](references/taste-note.md#keep-it-current) current as he makes choices, in every phase, without asking about each entry.
+Update `DESIGN.md` with the selected direction, supporting evidence and gaps. Obtain and record approval for new or materially changed consequential visual decisions before implementation. Reuse approval for an unchanged direction. At sign-off, copy the approved design to the project's [design mirror](references/design-surfaces.md#design-mirror) and prune the prototype folder. Check that the [taste note](references/taste-note.md#keep-it-current) holds what he chose.
 
 ## 4. Hand off and verify
 
@@ -53,7 +53,7 @@ When the request includes implementation, use `implement`, relevant specialists 
 
 ## Boundaries
 
-`DESIGN.md` governs project-owned components and external design systems. Treat exploration as evidence. Preserve approved decisions and existing behaviour within the task's authority. External writes, paid actions and private-data disclosure require the corresponding authority. Elias has granted standing authority for saving approved references to a private Mobbin collection, and for creating and updating private artifacts, the design mirror and on-request Design canvases during design work. Sharing or publishing any design always needs his yes, and the NDA and client provider check still applies.
+`DESIGN.md` governs project-owned components and external design systems. Treat exploration as evidence. Preserve approved decisions and existing behaviour within the task's authority. External writes, paid actions and private-data disclosure require the corresponding authority. Elias has granted standing authority for saving approved references to a private Mobbin collection, and for creating and updating private artifacts, the design mirror and on-request Design canvases during design work. It also covers keeping his private [taste note](references/taste-note.md#keep-it-current) in `3ixas/ekit-plans` current. Sharing or publishing any design always needs his yes, and the NDA and client provider check still applies.
 
 ## Owned source methods
 
