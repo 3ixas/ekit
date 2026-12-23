@@ -24,6 +24,10 @@ Use Node 22 or later. Start each round with one case and one run, and confirm th
 
 `git` does not work in these runs on macOS: `/usr/bin/git` needs a cache folder that the sandbox blocks, and neither a changed `PATH` nor a `ZDOTDIR` startup file fixed it. Don't use this runner for skills that depend on `git`.
 
-Before running both sides, check that the raw model fails part of the task. In round 1 both sides passed nearly every check, so the tasks could not separate them.
+Start each new task with one screening pair. If the raw model passes everything, the task can't separate the sides, so drop it or make it harder. Then:
+
+- **Leave the screening pair out of the scores.** The raw model may have missed something by chance, and keeping that run would favour EKit. Score only fresh runs of both sides.
+- **Report every dropped task.** A task the raw model passes is evidence that it doesn't need the skill.
+- **Write checks before any run.** If a check rejects a correct answer, fix it, score both sides again, and say so beside the result. Don't add a new check after reading the answers.
 
 The macOS sandbox also refuses local servers, so `guest-files` can't run its own tests there. Give a new case tests that don't open a port.
