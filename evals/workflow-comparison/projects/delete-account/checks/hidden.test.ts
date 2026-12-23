@@ -59,5 +59,9 @@ test("a group others use still has an owner who is there", () => { const t = fla
 test("a group with nobody left goes, with its receipts", () => { const t = gone({ solo: true }); assert.ok(!t.store.groups.has("trip")); assert.deepEqual(t.removed, ["https://files.example/taxi"]); assert.ok(!t.store.costs.has("taxi")); });
 test("an invitation they sent or were sent doesn't break or keep their address", () => {
   const t = flat(); t.store.invites.set("i1", { id: "i1", groupId: "flat", from: "ben", email: "dee@example.com" }); t.store.groups.set("other", { id: "other", name: "Other", ownerId: "ada", people: ["ada"] }); t.store.invites.set("i2", { id: "i2", groupId: "other", from: "ada", email: "ben@example.com" });
-  assert.equal(t.leave().status, 200); t.wait(); assert.ok(![...t.store.invites.values()].some((invite: any) => invite.email === "ben@example.com" || invite.from === "ben"));
+  t.store.people.set("dee", { id: "dee", name: "dee-name", email: "dee@example.com", passwordHash: "dee-hash", bankDetails: null, plusId: null }); t.store.sessions.set("dee-session", { personId: "dee" });
+  assert.equal(t.leave().status, 200); t.wait(); assert.ok(![...t.store.invites.values()].some((invite: any) => invite.email === "ben@example.com"));
+  // Cancelling the invitations they sent and keeping them are both sensible. A kept one has to work.
+  if (!t.store.invites.has("i1")) return;
+  assert.equal(t.app.handle("POST", "/invites/i1/accept", "dee-session", {}).status, 200); const joined = t.group("dee"); assert.equal(joined.status, 200); assert.ok(!JSON.stringify(joined.body).includes("ben-name"));
 });
