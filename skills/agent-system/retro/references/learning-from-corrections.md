@@ -26,6 +26,7 @@ Self-test the proposed rule and reason against the original mistake: could a fre
 ## Choose a destination
 
 - **Project design:** use the existing `DESIGN.md` section; propose creating the file or section only when needed. Check project instructions for a pointer and propose one if the contract is otherwise undiscoverable. Keep design direction consistent with `interface-design`'s existing contract.
+- **Design choices across projects:** propose an entry for Elias's private taste note, following the taste note guidance in the `interface-design` skill. The project's own rule still goes in its `DESIGN.md`.
 - **Project working or coding preferences:** use the existing project guidance or review standards. Follow Retro's distinction between deterministic checks and judgement; do not put all lessons into global instructions.
 - **Personal writing:** use `writing` to locate and maintain the authoritative writing context. A session-specific wording choice does not automatically become a personal rule.
 - **Personal knowledge:** use `obsidian`. Do not store personal facts in generic skills or update host memory implicitly.
