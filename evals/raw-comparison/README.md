@@ -17,4 +17,8 @@ Run every check against a finished folder only after all sessions end. The folde
 
 `run.py` stages everything in `/tmp/ekit-raw-comparison`, because a run can't read the home folder. Each run gets its own copy of the packages for the same reason.
 
-Use Node 22 or later. On macOS, put `/Library/Developer/CommandLineTools/usr/bin` early on the `PATH`, because the `git` shim in `/usr/bin` fails inside the sandbox. Start each round with one case and one run, and confirm that both sessions could run `npm run check` and `git status`.
+Use Node 22 or later. Start each round with one case and one run, and confirm that both sessions could run `npm run check`.
+
+`git` does not work in these runs on macOS: `/usr/bin/git` needs a cache folder that the sandbox blocks, and neither a changed `PATH` nor a `ZDOTDIR` startup file fixed it. Don't use this runner for skills that depend on `git`.
+
+Before running both sides, check that the raw model fails part of the task. In round 1 both sides passed nearly every check, so the tasks could not separate them.
