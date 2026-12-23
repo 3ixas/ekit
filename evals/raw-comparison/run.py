@@ -25,6 +25,9 @@ def stage() -> Path:
     for name in ("scripts/skills.py", "tests/test_skills.py", "docs/agent-portability.md"):
         (explainer / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, explainer / name)
+    node = subprocess.run(["node", "--version"], check=True, capture_output=True, text=True).stdout.strip()
+    if int(node.lstrip("v").split(".")[0]) < 22:
+        raise SystemExit(f"Needs Node 22 or later, because confirm-dialog's own tests fail on older versions. Found {node}.")
     if not (STAGE / "node_modules").is_dir():
         subprocess.run(["npm", "install", "--prefix", str(STAGE), "--no-audit", "--no-fund", *PACKAGES], check=True)
     return STAGE / "plugin"

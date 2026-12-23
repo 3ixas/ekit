@@ -15,4 +15,6 @@ It needs a signed-in Claude Code and real model calls: cases × runs × 2 sessio
 
 Run every check against a finished folder only after all sessions end. The folders are kept by `--keep-temp`.
 
-`run.py` stages everything in `/tmp/ekit-raw-comparison`, because a run can't read the home folder.
+`run.py` stages everything in `/tmp/ekit-raw-comparison`, because a run can't read the home folder. Each run gets its own copy of the packages for the same reason.
+
+Use Node 22 or later. On macOS, put `/Library/Developer/CommandLineTools/usr/bin` early on the `PATH`, because the `git` shim in `/usr/bin` fails inside the sandbox. Start each round with one case and one run, and confirm that both sessions could run `npm run check` and `git status`.
