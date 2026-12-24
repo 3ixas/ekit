@@ -51,10 +51,10 @@ Cover every question that matters, and spend few words on each:
 
 - **Opening:** two sentences at most. Leave out what you read and what later rounds will cover.
 - **Question and case:** 25 words at most.
-- **Option:** 15 words at most. Give the consequence that decides it, and don't restate the other option in reverse. Go over the limit for a catch that could change his choice, above all one he may not think of, such as "but he can record a payment he never made".
-- **Your answer to a lean:** put everything you agree on in one line: "Agreed on Q2, Q5 and Q7." When you differ, or he has no idea, give your pick and the one reason that decides it, in 20 words at most.
+- **Option:** 15 words at most, except in an options round, which has its own shape. Give the consequence that decides it, and don't restate the other option in reverse. Go over the limit for a catch that could change his choice, above all one he may not think of, such as "but anyone who has the link can still open it after leaving".
+- **Your answer to a lean:** put everything you agree on in one line, "Agreed on Q2, Q5 and Q7", adding a reason only where he didn't give the one that matters most. When you differ, or he has no idea, give your pick and the one reason that decides it, in 20 words at most.
 - **Settled answers:** never repeat them before the closing agreement.
-- **Closing message:** 300 words at most, all of it together. One short bullet for each rule he'd care about. Leave details that only the builder needs for the written record.
+- **Closing message:** 300 words at most, all of it together. One short bullet for each rule he'd care about. Leave details that only the builder needs for the written record. Never drop a **Decided for you** entry to fit: if they don't fit, put the full list in the written record, link it, and show the ones he is likeliest to veto. With no record, show them all.
 
 Read each message once before you send it, and cut whatever he could lose without choosing differently.
 
@@ -62,18 +62,18 @@ These limits drop words, never a question, risk or catch. When he says he doesn'
 
 ## Collaborative exploration
 
-Develop his reasoning instead of only collecting answers. Follow why he agrees or disagrees, and let a good reason change your pick or reopen an earlier choice. Keep evidence, inference and guesses apart: agreeing on something doesn't prove demand, usability or correctness, so name the test it still needs. Don't quiz him or add a teaching phase.
+Develop his reasoning instead of only collecting answers. Follow why he agrees or disagrees, and let a good reason change your pick or reopen an earlier choice. Keep evidence, inference and guesses apart: agreeing on something doesn't prove demand, usability or correctness, so name the test it still needs. Beyond the predict check, don't quiz him or add a teaching phase.
 
 When bounded experiments would help a specific feature, fix or difficult target, recommend Hill Climb with the uncertainty, proof and expected effort. A suggestion doesn't start one.
 
 ## Finish
 
-When another skill loaded this one, its stopping point wins: don't settle more than that skill asks for.
+When another skill loaded this one, stop asking where that skill says to stop, and leave later decisions open. Still finish the steps below for whatever you settled, unless that skill replaces them.
 
 Stop when no open question would change the decision or the next step. Look up any fact the decisions rest on; defer an unknown only with a reason or a specific test. Then:
 
 1. **Check for gaps** in outcome, people, scope, states, edge cases, data, design, operations, authority and proof of done. Ask about any that two people could reasonably build differently. For a personal decision, check values, people affected, reversibility, time, cost and downside instead.
-2. **Predict check:** one real case, as [consequential questions](references/consequential-questions.md) describes.
-3. **Close** with one message: **Decided for you**, then the agreement as short bullets under short headings, with what's left out and still assumed. Say each thing once. Add one line naming the most reusable question from the session, if there was one.
+2. **Predict check,** if anything consequential was settled: one real case, as [consequential questions](references/consequential-questions.md) describes.
+3. **Close** with one message: **Decided for you**, then the agreement as short bullets under short headings, with what's left out, still assumed or deferred, and what would settle each deferral. Say each thing once. Add one line naming the most reusable question from the session, if there was one.
 
 Don't act on the agreement until he confirms it.

@@ -56,7 +56,15 @@ def stage(label: str, project: Path) -> Path:
     if not (STAGE / "node_modules").is_dir():
         STAGE.mkdir(parents=True, exist_ok=True)
         run("npm", "install", "--prefix", str(STAGE), "--no-audit", "--no-fund", *PACKAGES, cwd=STAGE)
+    fill(home, project)
+    return home
+
+
+def fill(home: Path, project: Path) -> None:
+    """The starting repository and its origin, replacing any that a session left behind."""
     repo = home / "repo"
+    for old in (repo, home / "origin.git"):
+        shutil.rmtree(old, ignore_errors=True)
     shutil.copytree(project / "repo", repo)
     shutil.copytree(STAGE / "node_modules", repo / "node_modules", symlinks=True)
     run("git", "init", "-q", "--bare", "-b", "main", str(home / "origin.git"), cwd=home)
@@ -68,7 +76,6 @@ def stage(label: str, project: Path) -> Path:
     run("git", "commit", "-qm", "Start", cwd=repo)
     run("git", "remote", "add", "origin", str(home / "origin.git"), cwd=repo)
     run("git", "push", "-qu", "origin", "main", cwd=repo)
-    return home
 
 
 def full_ekit(before: str | None) -> Path:
@@ -98,11 +105,11 @@ def agent_command(arm: str, home: Path, model: str, effort: str, before: str | N
             "failIfUnavailable": True,
             "autoAllowBashIfSandboxed": True,
             "allowUnsandboxedCommands": False,
-            # Other runs and the scoring copy sit beside this one, and the hidden checks sit in this repository.
+            # Other runs, earlier sessions' logs and the scoring copy sit beside this one, and the hidden checks sit in this repository.
             "filesystem": {
                 "allowWrite": [str(home / "origin.git")],
                 "denyRead": [str(STAGE), str(ROOT)],
-                "allowRead": [str(home), str(STAGE / "plugin")],
+                "allowRead": [str(home / "repo"), str(home / "origin.git"), str(STAGE / "plugin")],
             },
             "network": {"allowedDomains": []},
         },
@@ -232,19 +239,20 @@ def main() -> int:
     chat: list[dict] = []
     facts: dict = {"project": args.project, "arm": args.arm, "model": args.model, "effort": args.effort, "turns": [], "person_cost_usd": 0.0, "ended": "reply limit"}
     left = args.hours * 3600
-    for number, opening in enumerate(plan["openings"], 1):
-        if clean_start and number > 1:
-            run("git", "checkout", "-qf", "main", cwd=home / "repo")
-            run("git", "reset", "-q", "--hard", "origin/main", cwd=home / "repo")
-            run("git", "clean", "-qfd", cwd=home / "repo")
-        chat.append({"from": "person", "session": number, "text": f"{idea}\n\n{opening}" if number == 1 and not clean_start else opening})
-        left = talk(command, chat, facts, home, project, args.person_model, left, replies, not clean_start)
-        if clean_start and facts["ended"] == "reply limit":
-            facts["ended"] = "done"
-        elif sessions.is_file() and not clean_start:
-            shutil.copytree(home / "repo", home / f"after-{number}", ignore=shutil.ignore_patterns("node_modules", ".git"))
-        if facts["ended"] != "done":
-            break
+    try:
+        for number, opening in enumerate(plan["openings"], 1):
+            if clean_start and number > 1:
+                fill(home, project)
+            chat.append({"from": "person", "session": number, "text": f"{idea}\n\n{opening}" if number == 1 and not clean_start else opening})
+            left = talk(command, chat, facts, home, project, args.person_model, left, replies, not clean_start)
+            if clean_start and facts["ended"] == "reply limit":
+                facts["ended"] = "done"
+            if sessions.is_file():
+                shutil.copytree(home / "repo", home / f"after-{number}", ignore=shutil.ignore_patterns("node_modules", ".git"))
+            if facts["ended"] != "done":
+                break
+    except (Exception, SystemExit) as problem:  # Keep the sessions that already ran.
+        facts["ended"] = f"error: {problem}"
     facts["pull_request"] = (home / "origin.git" / "pull-request.json").is_file()
     (home / "chat.json").write_text(json.dumps(chat, indent=2, ensure_ascii=False))
     (home / "facts.json").write_text(json.dumps(facts, indent=2))

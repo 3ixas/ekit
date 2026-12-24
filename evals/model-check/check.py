@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -52,6 +53,12 @@ def read_request(path: Path) -> dict:
         raise SystemExit(f"{path}: no such case: {sorted(set(cases) - set(known))}")
     if set(request["workflow_arms"]) - set(ARMS) or not (WORKFLOW / "projects" / str(request["workflow_project"]) / "idea.md").is_file():
         raise SystemExit(f"{path}: unknown workflow_arms or workflow_project")
+    if (WORKFLOW / "projects" / request["workflow_project"] / "sessions.json").is_file() and set(request["workflow_arms"]) - {"before", "full"}:
+        raise SystemExit(f"{path}: {request['workflow_project']} names EKit skills, so it only takes the before and full arms")
+    if cases and request["effort"] != DEFAULTS["effort"]:
+        raise SystemExit(f"{path}: skill tasks can't change the effort")
+    if request.get("compare_with") and not (path.resolve().parents[1] / request["compare_with"]).is_dir():
+        raise SystemExit(f"{path}: no saved check called {request['compare_with']}")
     request["skills"] = cases
     request["sessions"] = len(cases) * request["runs"] * 2 + len(request["workflow_arms"]) * request["workflow_runs"] * sessions_each(request["workflow_project"])
     if request["sessions"] > request["approved_sessions"]:
@@ -75,14 +82,14 @@ def plan(args: argparse.Namespace) -> int:
 
 
 def scores(command: list[str]) -> dict:
-    """Run a hidden check script. No lines at all means the checks broke, which is not a pass."""
+    """Run a hidden check script. Too few lines, or a BROKE line, means the checks stopped early, which is not a pass."""
     # The checks run code that the model wrote, outside its sandbox, so they get no credentials.
     env = {name: value for name, value in os.environ.items() if not re.search(r"TOKEN|SECRET|API_KEY", name)}
     done = subprocess.run(command, capture_output=True, text=True, timeout=900, env=env)
     lines = [line for line in done.stdout.splitlines() if line.startswith(("PASS ", "FAIL "))]
     failed = [line[5:] for line in lines if line.startswith("FAIL ")]
     result = {"checks": len(lines), "passed": len(lines) - len(failed), "failed": failed}
-    if len(lines) < 2:
+    if len(lines) < 2 or "BROKE" in done.stdout.splitlines():
         result["checks_broke"] = (done.stderr or done.stdout)[-600:]
     return result
 
@@ -207,7 +214,7 @@ def run_workflow(request: dict, arm: str, number: int, folder: Path) -> int:
     if facts["pull_request"]:
         shutil.copy2(home / "origin.git" / "pull-request.json", out / "pull-request.json")
     (out / "record.json").write_text(json.dumps(record, indent=2))
-    return 0 if facts["ended"] == "done" else 1
+    return 1 if facts["ended"].startswith("error") else 0
 
 
 def score_workflow(folder: Path) -> bool:
@@ -225,7 +232,12 @@ def score_workflow(folder: Path) -> bool:
         (folder / "record.json").write_text(json.dumps(record, indent=2))
         return bool(record["checks"])
     if not record["pull_request"]:
-        return False
+        if record["ended"].startswith("error"):
+            return False
+        # The session had its chance, so this is a result, not a run to repeat.
+        record |= {"checks": 1, "passed": 0, "failed": ["opened a pull request"]}
+        (folder / "record.json").write_text(json.dumps(record, indent=2))
+        return True
     branch = json.loads((folder / "pull-request.json").read_text())["branch"]
     finished = WORKFLOW_STAGE / "finished"
     shutil.rmtree(finished, ignore_errors=True)
@@ -252,11 +264,23 @@ def run_part(args: argparse.Namespace) -> int:
 
 def clean(args: argparse.Namespace) -> int:
     """Take credentials out of saved results. The variables named are read, never printed."""
-    secrets = [os.environ[name] for name in args.variable if len(os.environ.get(name, "")) > 8]
+    missing = [name for name in args.variable if len(os.environ.get(name, "")) <= 8]
+    if missing:
+        raise SystemExit(f"Not set, so nothing was checked: {', '.join(missing)}")
+    secrets = [os.environ[name] for name in args.variable]
     patterns = [re.escape(secret.encode()) for secret in secrets] + [rb"sk-ant-[A-Za-z0-9_-]{8,}", rb"gh[pousr]_[A-Za-z0-9]{20,}"]
     dirty = 0
     for path in args.folder.rglob("*"):
         if path.is_symlink() or not path.is_file():
+            continue
+        if path.suffix == ".bundle":
+            # Git compresses what's inside, so look at the unpacked history. It can't be edited, only left out.
+            with tempfile.TemporaryDirectory() as unpacked:
+                subprocess.run(["git", "clone", "-q", "--mirror", str(path.resolve()), unpacked], check=True)
+                history = subprocess.run(["git", "cat-file", "--batch-all-objects", "--batch"], cwd=unpacked, check=True, capture_output=True).stdout
+            if re.search(b"|".join(patterns), history):
+                path.unlink()
+                dirty += 1
             continue
         body = path.read_bytes()
         cleaned = re.sub(b"|".join(patterns), b"[removed]", body)
@@ -288,7 +312,7 @@ def summarise(args: argparse.Namespace) -> int:
     before = load(args.folder.parent / request["compare_with"]) if request.get("compare_with") else ([], [])
     lines = [f"# {request['name']}", "", f"`{request['model']}`, EKit `{request['ekit'][:7]}`, Claude Code {request['claude_code']}.", ""]
     expected = len(request["skills"]) * request["runs"] * 2 + len(request["workflow_arms"]) * request["workflow_runs"]
-    finished = [record for record in skills + flows if record.get("checks") and not record.get("error") and not record.get("checks_broke") and record.get("ended", "done") == "done"]
+    finished = [record for record in skills + flows if record.get("checks") and not record.get("error") and not record.get("checks_broke") and not record.get("ended", "done").startswith("error")]
     if len(finished) < expected:
         lines += [f"**Incomplete: {len(finished)} of {expected} runs finished cleanly.** Don't compare the sides until the rest are repeated.", ""]
     if skills:

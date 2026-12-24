@@ -7,7 +7,8 @@ case_name="$1"; export WORKSPACE="$(cd "$2" && pwd)"
 export NODE_PATH="/tmp/ekit-raw-comparison/node_modules${NODE_PATH:+:$NODE_PATH}"
 # Checks import packages by name, so run them from a copy beside the staged packages.
 copy=/tmp/ekit-raw-comparison/checks; mkdir -p "$copy"; cp "$here"/* "$copy"/
-report() { grep -E '^(not )?ok ' | sed -E 's/^not ok [0-9]+ - /FAIL /; s/^ok [0-9]+ - /PASS /'; }
+# No count at the end means the tests stopped early.
+report() { awk '/^1\.\./ { whole = 1 } /^(not )?ok / { print } END { if (!whole) print "BROKE" }' | sed -E 's/^not ok [0-9]+ - /FAIL /; s/^ok [0-9]+ - /PASS /'; }
 own_check() { (cd "$WORKSPACE" && npm run check >/dev/null 2>&1) && echo "PASS npm run check" || echo "FAIL npm run check"; }
 printf '{"type":"module"}' > "$copy/package.json"
 cd "$copy"

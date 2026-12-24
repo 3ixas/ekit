@@ -26,7 +26,7 @@ The sessions run in parallel on GitHub, from Elias's private `ekit-plans` reposi
 }
 ```
 
-3. Read `SUMMARY.md` when it finishes, then the runs behind any difference. If a part failed, re-run the failed jobs from the GitHub page: the summary says when it's incomplete.
+3. Read `SUMMARY.md` when it finishes, then the runs behind any difference. If a part failed, re-run the failed jobs from the GitHub page: the summary says when it's incomplete. A session that runs out of replies or time, or never opens its pull request, counts as a failed result. Don't re-run it for a better one.
 
 To compare a skill before and after a change, use `"workflow_arms": ["before", "full"]` and add `"ekit_before": "<full commit>"`.
 
@@ -42,4 +42,4 @@ Elias decides whether a skill changes, pauses or goes.
 
 ## Credentials
 
-The runs use `CLAUDE_CODE_OAUTH_TOKEN`, a repository secret in `ekit-plans` made with `claude setup-token`. It lasts a year. Commands the model runs can't see it, and saved results are searched for it before they leave the machine.
+The runs use `CLAUDE_CODE_OAUTH_TOKEN`, a repository secret in `ekit-plans` made with `claude setup-token`. It lasts a year. Commands the model runs can't see it, and saved results, including the repository history, are searched for it before they leave the machine.

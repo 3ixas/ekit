@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from argparse import Namespace
@@ -101,6 +102,40 @@ class ModelCheckTests(unittest.TestCase):
         with patch.dict(os.environ, {"TOKEN": "secret-value-123"}), redirect_stdout(StringIO()):
             check.clean(Namespace(folder=self.folder, variable=["TOKEN"]))
         self.assertEqual(saved.read_text(), "a [removed] and [removed] kept")
+
+    def test_clean_leaves_out_a_history_that_holds_a_credential(self):
+        repo = self.folder / "repo"
+        git = ["git", "-c", "user.name=Owner", "-c", "user.email=owner@example.com", "-c", "commit.gpgsign=false"]
+        subprocess.run([*git, "init", "-q", str(repo)], check=True)
+        for number, body in enumerate(("nothing here", "sk-ant-oat01-abcdefgh")):
+            (repo / "note.txt").write_text(body)
+            subprocess.run([*git, "add", "-A"], cwd=repo, check=True)
+            subprocess.run([*git, "commit", "-qm", "Note"], cwd=repo, check=True)
+            bundle = self.folder / "origin.bundle"
+            subprocess.run(["git", "bundle", "create", "-q", str(bundle), "--all"], cwd=repo, check=True)
+            with self.subTest(body), patch.dict(os.environ, {"TOKEN": "secret-value-123"}), redirect_stdout(StringIO()):
+                check.clean(Namespace(folder=self.folder, variable=["TOKEN"]))
+                self.assertEqual(bundle.exists(), number == 0)
+
+    def test_clean_stops_when_a_named_credential_is_missing(self):
+        with patch.dict(os.environ, clear=True), self.assertRaisesRegex(SystemExit, "TOKEN"):
+            check.clean(Namespace(folder=self.folder, variable=["TOKEN"]))
+
+    def test_checks_that_stop_early_are_not_a_pass(self):
+        result = check.scores(["printf", "PASS one\nPASS two\nBROKE\n"])
+        self.assertIn("checks_broke", result)
+
+    def test_a_session_that_never_opens_its_pull_request_is_a_result(self):
+        for ended, scored in (("reply limit", True), ("error: rate limit", False)):
+            with self.subTest(ended):
+                (self.folder / "record.json").write_text(json.dumps({"project": "delete-account", "pull_request": False, "ended": ended}))
+                self.assertEqual(check.score_workflow(self.folder), scored)
+
+    def test_refuses_requests_that_would_mislead(self):
+        planning = {"skills": [], "runs": 0, "workflow_runs": 1, "workflow_project": "choir-sharing"}
+        for change in (planning | {"workflow_arms": ["raw"]}, {"effort": "low"}, {"compare_with": "missing"}):
+            with self.subTest(change), self.assertRaises(SystemExit):
+                check.read_request(self.request(**change))
 
 
 if __name__ == "__main__":

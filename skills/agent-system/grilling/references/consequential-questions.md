@@ -19,7 +19,7 @@ Every other question is **routine**. This is the test in Elias's shared instruct
 
 ## Decided for you
 
-One line per entry, shown with the closing agreement. He can veto any line.
+One line per entry, shown with the closing agreement. Say that he can veto any line; a veto turns that line into a question.
 
 - Each routine technical choice you made.
 - Each rule you worked out that nobody asked about (a default, an assumption, a boundary), marked _you never answered this_.
