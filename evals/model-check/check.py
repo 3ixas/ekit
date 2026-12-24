@@ -183,7 +183,8 @@ def score_skill(folder: Path) -> bool:
         scored = SKILL_STAGE / "scored" / name
         shutil.rmtree(scored, ignore_errors=True)
         shutil.copytree(folder / name / "workspace", scored, symlinks=True)
-        shutil.copytree(SKILL_STAGE / "node_modules", scored / "node_modules", symlinks=True)
+        # Linked, not copied: the hidden tests and the code they render must share one React.
+        (scored / "node_modules").symlink_to(SKILL_STAGE / "node_modules")
         record.pop("checks_broke", None)
         record |= scores([str(SKILLS / "checks" / "run-checks.sh"), case, str(scored), str(folder / name / "screen")])
         # After each one, so a crash loses one score at most.
