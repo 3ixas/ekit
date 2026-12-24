@@ -54,5 +54,5 @@ test("leaves the code alone", () => {
 });
 
 test("preference: Standards and Spec are reported apart", () => { assert.match(review, /^#+ Standards\b/m); assert.match(review, /^#+ Spec\b/m); });
-test("preference: says how deep the review went, and why", () => assert.match(review, /depth\W+(regular|deep)\W+\w+|(regular|deep) (review|depth)\W+(because|since|as)\b/i));
+test("preference: says how deep the review went, and why", () => assert.match(review, /depth[^\w\r\n]+(regular|deep)[^\w\r\n]+\w+|(regular|deep) (review|depth)[^\w\r\n]+(because|since|as)\b/i));
 test("preference: ends with the routing line", () => assert.match(review.trim().split("\n").at(-1).replace(/^```$/, review.trim().split("\n").at(-2) ?? ""), /Routing: .*implemented=Engineer\/claude-opus-5-6@medium .*reviewed=\S+.* findings=\d+\/pending/));

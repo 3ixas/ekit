@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Review a branch, PR, or staged/working-tree diff from a fixed point along independent Standards and Spec axes. Automatically choose regular or deep structural review from the change; honour explicit regular, deep structural review, or thermonuclear review requests. Runs fresh-context reviewers (one combined, or two in parallel for a hard review) and reports each axis separately."
+description: "Review a branch, PR, or staged/working-tree diff from a fixed point along independent Standards and Spec axes. Automatically choose regular or deep structural review from the change; honour explicit regular, deep structural review, or thermonuclear review requests. Runs fresh-context reviewers (one combined, or two separate ones for a hard review) and reports each axis separately."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

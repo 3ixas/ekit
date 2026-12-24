@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Review a branch, PR, or staged/working-tree diff from a fixed point along independent Standards and Spec axes. Automatically choose regular or deep structural review from the change; honour explicit regular, deep structural review, or thermonuclear review requests. Runs fresh-context reviewers (one combined, or two in parallel for a hard review) and reports each axis separately."
+description: "Review a branch, PR, or staged/working-tree diff from a fixed point along independent Standards and Spec axes. Automatically choose regular or deep structural review from the change; honour explicit regular, deep structural review, or thermonuclear review requests. Runs fresh-context reviewers (one combined, or two separate ones for a hard review) and reports each axis separately."
 ---
 
 Review the diff between a fixed point and the current work on two axes, and report them apart:
