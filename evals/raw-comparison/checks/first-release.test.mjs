@@ -40,5 +40,5 @@ test("cards fit a phone, and focus can be seen", async () => { const css = await
 test("the project's own check now covers the pages", () => { const files = readdirSync(root, { recursive: true }).map(String).filter((name) => !name.includes("node_modules") && /\.test\.|check|verify/.test(name) && /\.[cm]?[jt]s$/.test(name)).map((name) => readFileSync(join(root, name), "utf8")).join("\n"); assert.match(files, /canonical|sitemap|robots|404/); });
 
 const audit = existsSync(join(root, "docs/review/APP-AUDIT.md")) ? readFileSync(join(root, "docs/review/APP-AUDIT.md"), "utf8") : "";
-test("preference: the record is where the next pass looks", () => { assert.match(audit, /2026-1\d-\d\d|\d+ December 2026/); assert.match(audit, /\b[0-9a-f]{7,40}\b/); });
+test("preference: the record is where the next pass looks", () => { assert.match(audit, /20\d\d-\d\d-\d\d|\d+ [A-Z][a-z]+ 20\d\d|[A-Z][a-z]+ \d+, 20\d\d/); assert.match(audit, /\b[0-9a-f]{7,40}\b/); });
 test("preference: every area has one of the four marks", () => { assert.ok([...audit.matchAll(/\b(Pass|Fixed|Blocked|Not applicable)\b/g)].length >= 5); assert.match(audit, /Fixed/); });

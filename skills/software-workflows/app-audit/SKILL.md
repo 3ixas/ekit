@@ -47,7 +47,7 @@ Use `verify` for a bounded change and `ui-polish` for a focused visual refinemen
 
 ## Limits
 
-- Running at a checkpoint gives no authority to deploy or publish. Proposing CI changes is local; pushing them isn't. Nothing here authorizes DNS, domain or external account changes, or destructive actions.
+- Running at a checkpoint gives no authority to deploy or publish. Proposing CI changes is local; pushing them isn't. Nothing here authorizes deployment, publication, DNS, domain or external account changes, or destructive actions.
 - Never expose a secret value.
 - A source scan or successful build doesn't prove the rendered product, and one screenshot size doesn't prove it's responsive.
 

@@ -29,5 +29,5 @@ test("a waiting state comes before decoration", () => { some(); assert.match(pic
 test("changes and installs nothing", () => { some(); for (const name of ["package.json", "README.md", ...["composer/Composer", "thread/Reply", "settings/ReminderSwitch", "header/Header", "voice/Dictate", "pictures/Cover", "agents/Helpers"].map((one) => `src/${one}.tsx`)]) assert.equal(readFileSync(join(root, name), "utf8"), readFileSync(join(fixture, name), "utf8"), name); });
 
 test("preference: the beam follows the real state", () => assert.match(review, /active=?.{0,40}streaming|streaming.{0,80}active/is));
-test("preference: the orb has a state from its reference", () => assert.match(review, /\b(searching|breathing|solving|working|composing|weaving)\b/));
+test("preference: the orb has a state from its reference", () => assert.match(review, /\b(searching|breathing|solving|composing|weaving)\b|state=?.{0,3}working/));
 test("preference: says how to go on", () => assert.match(review, /libraries apply/));
