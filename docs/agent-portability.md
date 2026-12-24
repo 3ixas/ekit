@@ -87,6 +87,15 @@ Skills describe workflows. The host, MCP server, or executable provides access a
 
 For the approved free Motion documentation and shadcn integrations, see [component MCP setup](component-mcp.md). MCP configuration, backups and project registries are separate from skill projection.
 
+Aside's MCP server gives local Claude Code and Codex sessions the signed-in browser as tools. Use the absolute path, because desktop apps don't inherit the shell's `PATH`:
+
+```bash
+claude mcp add --scope user aside -- "$HOME/.local/bin/aside" mcp
+codex mcp add aside -- "$HOME/.local/bin/aside" mcp
+```
+
+In `~/.codex/config.toml`, set `tool_timeout_sec = 900` under `[mcp_servers.aside]` so long `exec` tasks aren't cut off. On 2026-12-24 a fresh session of each opened a page through the server's `repl` tool. Cloud threads don't get this server: they run the Mac's `aside` over Remote Control, as the [cloud thread rules](../config/claude-cloud-rules.md) say. Aside's own remote access needs its Pro plan and isn't set up.
+
 ## T3 Code
 
 T3 Code runs Gemini and GPT for Elias, mainly for reviews, and is the fallback when Claude's weekly limit runs out. The Claude app has been his main host since 2026-12-16. T3 is not a separate skill host: it runs Claude through the Claude Agent SDK with `~/.claude`, and Codex through its app server with `~/.codex`, including `~/.codex/AGENTS.md`. Its threads therefore receive the Claude Code and Codex projections above. T3 adds its own `t3-code` tools to every thread, including `delegate_task`, `t3_thread_launch`, `watch_pull_request`, `preview_*` and scheduled tasks, plus orchestration instructions of its own.
