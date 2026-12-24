@@ -1,0 +1,9 @@
+{
+  "name": "recipe-scaler",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scale": "node --import tsx src/cli.ts",
+    "check": "tsc --noEmit && node --import tsx --test test/*.test.ts"
+  }
+}
