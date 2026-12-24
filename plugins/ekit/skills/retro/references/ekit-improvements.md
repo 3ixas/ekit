@@ -37,7 +37,7 @@ Then fix the actual cause:
 
 Number each candidate: **evidence → target file and section → diagnosis (missing, undiscoverable, conflict, bloat, sync or capability gap) → proposed change → scope and destination**. Separate concrete tweaks from larger refactors or new skills, which belong in `skill-review`. For those, or when the canonical checkout is out of reach, you may add a sanitised, ready-to-run brief with target files, diagnosis, proposed change and verification scenarios.
 
-A Retro request authorizes recommendations and read-only briefs only: never EKit edits, issues, PRs, merges or local syncs. After approval:
+A Retro request authorizes recommendations and read-only briefs only: never EKit edits, issues, PRs, merges or local syncs, apart from the complaints an EKit delivery files. After approval:
 
 - **Small fixes to an existing skill or shared instruction:** use `skill-authoring` in a **clean git worktree** off the canonical checkout. Never edit generated runtime copies or dirty the canonical `main`. Update the metadata, regenerate the Skill catalogue, run the repository's checks, and keep to normal PR, merge and sync authority.
 - **Larger changes, new skills, or no access to the checkout:** use `skill-review` and `skill-authoring`, through a GitHub issue on the EKit repository (only when filing it is approved) or a sanitised brief for a dedicated EKit session.

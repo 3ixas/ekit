@@ -7,7 +7,7 @@ description: "Use when Elias requests Implement Series or asks to deliver an app
 
 Deliver an identified, approved ticket graph one ticket at a time, with one PR each. Ordinary language selects this; a single-ticket or “next ticket” request doesn't. Dispatch no parallel implementers.
 
-A deliberate request authorizes, for each ticket in the graph, task-branch work, PR creation and updates, necessary review replies, CI reruns, PR auto-merge and queue management, guarded merge unless Full Stop is requested, and the tracker updates that record completed tickets. Unrelated tracker changes, deployment, production operations, valuable-data deletion, paid actions and unrelated services need separate authority. Higher-priority instructions and host approvals still apply.
+A deliberate request authorizes, for each ticket in the graph, task-branch work, PR creation and updates, necessary review replies, CI reruns, PR auto-merge and queue management, guarded merge unless Full Stop is requested, and the tracker updates that record completed tickets. Unrelated tracker changes, other than the lifecycle's complaints, deployment, production operations, valuable-data deletion, paid actions and unrelated services need separate authority. Higher-priority instructions and host approvals still apply.
 
 In a Claude Project, the coordinator runs the series: it starts one thread per ticket, and the next only after the previous merge is verified. A thread asked to run the whole series there reports the order and each ticket's readiness for the coordinator, and implements only a ticket it was given. Anywhere else outside T3 Code, use the loop below.
 
