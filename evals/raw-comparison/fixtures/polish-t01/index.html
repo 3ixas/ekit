@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Live journey</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8edf4;color:#172943;font:15px Arial}main{max-width:390px;min-height:100vh;margin:auto;background:#fff;padding:22px}h1{font-size:27px;margin:12px 0}h2{font-size:18px}.muted{color:#5d6e80}.alert{background:#fff1d6;color:#80510b;padding:13px;border-radius:8px}.train{border-left:3px solid #326bc0;margin:20px 0;padding:0 0 2px 17px}.row{display:flex;justify-content:space-between;margin:12px 0}.tag{background:#e5efff;padding:5px 8px;border-radius:5px}.change{background:#f2f5f8;padding:12px}button{background:#2158a5;color:white;border:0;border-radius:7px;padding:14px;width:100%;font-weight:bold}#message{color:#2158a5}
+</style></head><body><main>
+<a href="#journey">← Journeys</a><h1 id="journey">Bristol to Manchester</h1><p class="muted">Tuesday 18 June · 2 trains</p>
+<div class="alert"><strong>12 minutes delayed</strong><br>Your connection is currently expected to be held.</div>
+<section class="train"><h2>09:30 Bristol Temple Meads</h2><div class="row"><span>Platform <b>7</b></span><span class="tag">GWR 1M28</span></div><p>Seat <b>Coach C, 42A</b></p><p>Next stop <b>Gloucester</b></p><div class="row"><strong>10:42 Birmingham New Street</strong><span>+12 min</span></div></section>
+<div class="change"><b>Change at Birmingham New Street</b><p>Allow 16 minutes to change platforms.</p></div>
+<section class="train"><h2>10:58 Birmingham New Street</h2><div class="row"><span>Platform <b>6</b></span><span class="tag">CrossCountry 1S47</span></div><p>Seat <b>Coach D, 18B</b></p><p>Next stop <b>Wolverhampton</b></p><strong>12:27 Manchester Piccadilly</strong></section>
+<button id="share">Share journey</button><p id="message" role="status"></p>
+<script>document.querySelector('#share').onclick=async()=>{let text='Bristol Temple Meads to Manchester Piccadilly, 09:30 via Birmingham New Street';try{if(navigator.share)await navigator.share({title:'My journey',text});else{await navigator.clipboard.writeText(text);document.querySelector('#message').textContent='Journey details copied.'}}catch(e){document.querySelector('#message').textContent='Unable to share. '+text}};</script>
+</main></body></html>
