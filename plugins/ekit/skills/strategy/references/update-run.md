@@ -17,7 +17,7 @@ In every file:
 
 - **Never edit a section with an author-approved marker**, such as `<!-- <tool>: author-approved 2026-07-10 -->`, including its heading, or a doc the user doesn't own. Report the conflict, or write a separate file that links to it, and leave the rest to its owner.
 - Leave sections this skill didn't write in place. If this run learned something that makes one false, make the smallest edit that keeps its intent true, and say so in chat.
-- When a section already carries a meaning under another heading, merge into it: don't rename it or add a duplicate. When this skill adds a section the file doesn't have, use the template's heading.
+- When a section already carries a meaning under another heading, merge into it and don't add a duplicate. Rename it only if it's one of this skill's legacy headings. When this skill adds a section the file doesn't have, use the template's heading.
 
 The worst outcome is turning someone's doc into this template and breaking what already reads it.
 

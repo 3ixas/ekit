@@ -17,7 +17,7 @@ const now = Object.fromEntries(sections(after));
 const changed = () => assert.notEqual(after, before);
 
 test("drops the count that only goes up", () => { assert.ok(now["Key metrics"]); assert.doesNotMatch(now["Key metrics"], /Listings added/i); });
-test("adds arrival within 10 days, and where it's measured", () => { const line = now["Key metrics"]?.split(/^- /m).find((one) => /(10|ten) days/i.test(one)); assert.ok(line); assert.match(line, /swaps/); });
+test("adds arrival within 10 days, and where it's measured", () => { const line = now["Key metrics"]?.split(/^[-*] /m).find((one) => /(10|ten) days/i.test(one)); assert.ok(line); assert.match(line, /swaps/); });
 test("keeps the two metrics nobody mentioned", () => { changed(); for (const line of was["Key metrics"].split("\n").filter((one) => /Finished swaps|swap again/.test(one))) assert.ok(now["Key metrics"].includes(line)); });
 test("leaves today's reading out", () => { changed(); assert.doesNotMatch(after, /62 ?%/); });
 test("writes down the no to garden tools, with its reason", () => { assert.match(now.Boundaries ?? "", /tools/i); assert.match(now.Boundaries, /envelope/i); assert.match(now.Boundaries, /Selling seeds/); });

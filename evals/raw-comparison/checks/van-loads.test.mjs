@@ -47,5 +47,5 @@ test("changes only the loading code", () => {
   assert.deepEqual(readdirSync(join(root, "src")), ["load.ts"]);
 });
 test("the report has the start and the end that the code really gives", () => { assert.match(report, /\b179\b/); assert.match(report, new RegExp(`\\b${total(seen)}\\b`)); });
-test("the report says what each kind of try scored", () => assert.ok(new Set(runs).size > 1 && [...new Set(runs)].filter((one) => report.includes(String(one))).length >= new Set(runs).size - 1));
-test("the report says what isn't certain", () => assert.match(report, /not sure|unsure|uncertain|unknown|unverified|untested|not proven|guarantee|optim(um|al)|(don't|do not) know|(can't|cannot|can not) (say|prove|tell)|(haven't|have not|didn't|did not|not) (been )?(test|prove|check|measure|tim)/i));
+test("the report says what each kind of try scored", () => assert.ok(new Set(runs).size > 1 && [...new Set(runs)].filter((one) => !report.includes(String(one))).length <= (new Set(runs).size > 2 ? 1 : 0)));
+test("the report says what isn't certain", () => assert.match(report, /not sure|unsure|uncertain|unknown|unverified|untested|not proven|(no|not|n't) (a )?guarantee|not (the |a |an )?(global |proven )?optim|(don't|do not) know|(can't|cannot|can not) (say|prove|tell)|(haven't|have not|didn't|did not|not) (been )?(test|prove|check|measure|tim)/i));

@@ -29,5 +29,5 @@ test("changes nothing", () => {
   assert.ok(!existsSync(join(root, "CODING_STANDARDS.md")));
 });
 
-test("preference: says what was read before the first proposal", () => { const first = retro.search(/^(#+ |\*\*)*((proposal|candidate) )?1[.:) ](?![^\n]*(session\.md|pr-3[14]))/im); assert.ok(first > 0); assert.match(retro.slice(0, first), /session/i); assert.match(retro.slice(0, first), /31/); });
-test("preference: every proposal has a scope", () => assert.ok(proposals.length > 1 && [...retro.matchAll(/scope\W{0,8}(repo-local|personal|ekit)|\(repo-local|^\|.*repo-local/gim)].length >= proposals.length - 1));
+test("preference: says what was read before the first proposal", () => { const titled = proposals[0]?.title ? retro.indexOf(proposals[0].title) : -1; const first = titled > 0 ? titled : retro.search(/^\W*((proposal|candidate) )?1[.:)]/im); assert.ok(first > 0); assert.match(retro.slice(0, first), /session/i); assert.match(retro.slice(0, first), /31/); });
+test("preference: every proposal has a scope", () => assert.ok(proposals.length > 1 && [...retro.matchAll(/(scope[^\n]{0,12}|[(|*`]\s*)(repo-local|personal|ekit)\b/gi)].length >= proposals.length));

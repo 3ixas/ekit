@@ -7,7 +7,7 @@ description: "Refine and thoroughly work through a difficult feature, bug fix or
 
 Work an agreed outcome through to demonstrated completion and a defensible improvement, or to an explicit incomplete or inconclusive result, within the agreed allowance. Every climb:
 
-1. starts only once the outcome, scope, proof and allowance are ready, and any consequential agreement is confirmed;
+1. may explore early, but starts its experiment rounds only once the outcome, scope, proof and allowance are ready, and any consequential agreement is confirmed;
 2. saves the starting state and a baseline before the first edit;
 3. tests one hypothesis per round against fixed checks, and records its patch, result and spend at once;
 4. never exceeds a recorded limit without an extension from Elias.
@@ -22,7 +22,7 @@ Set observable acceptance checks and what must keep working. Reuse a credible ev
 
 1. **Bound the work.** Record the outcome, editable scope, every acceptance condition, the improvement target and the preservation checks. Climb only the difficult slice; ordinary work stays with its owner. Name the relevant alternatives, without a panel. Load `verify` and its evaluation-validity reference. For features, separate behaviour that's missing from behaviour that must not regress.
 2. **Set the allowance.** Read [budget and evidence](references/budget-and-evidence.md). Agree a finite allowance of time, check executions and any paid calls, covering everything from preparation to final confirmation and review. There's no fixed number of rounds. A thorough request earns more rounds and deeper proof, never a bigger allowance. Keep this thread's model and reasoning, with no standing council; confirmation review still follows `code-review`'s cross-role rule.
-3. **Preserve the starting state.** Work in an isolated checkout or owned copy. Save the baseline artifact or diff, harness and environment identity, raw results and preservation checks, and confirm that the checks can detect the failure or improvement. If the baseline already meets the goals, report that without a token edit. Keep held-out answers away from the proposer where possible, and report the limits.
+3. **Preserve the starting state.** Work in an isolated checkout or owned copy, and preserve unrelated work. Save the baseline artifact or diff, harness and environment identity, raw results and preservation checks, and confirm that the checks can detect the failure or improvement. If the baseline already meets the goals, report that without a token edit. Keep held-out answers away from the proposer where possible, and report the limits.
 4. **Test one hypothesis.** State the evidence, mechanism and expected effect. Use `debug` for causes, `implement` for an authorised slice, `performance` for efficiency and `skill-authoring` for skills, all within this record and allowance: no nested climbs, separate round defaults or duplicate reviews.
    - Run the fixed acceptance and preservation checks. Keep only demonstrated progress with preservation passing, and record unmet requirements as incomplete.
    - Undo only this climb's own failed or inconclusive edits, checking for intervening work. Stop on a rollback conflict.
@@ -32,7 +32,7 @@ Set observable acceptance checks and what must keep working. Reuse a credible ev
 
 ## Continue or check in
 
-Continue without asking when the last round made demonstrated progress, or gave evidence for a clear in-scope next hypothesis, and the checks can judge the result.
+Never pause after a fixed number of rounds, or ask permission for an in-scope step. Continue when the last round made demonstrated progress, or gave evidence for a clear in-scope next hypothesis, and the checks can judge the result.
 
 Check in with Elias when:
 
