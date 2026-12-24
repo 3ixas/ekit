@@ -15,9 +15,9 @@ const written = () => assert.ok(spec.length > 300 && tickets.length > 1, "no spe
 /** One paragraph, bullet or table row that covers every need. */
 const together = (text, ...needs) => assert.ok(text.split(/\n\s*\n|\n(?=\s*(?:[-*|>]|\d+\.) ?)/).some((part) => needs.every((need) => need.test(part))), String(needs));
 const blockers = (ticket) => {
-  const at = ticket.text.search(/blocked by|depends on|blockers|dependencies/i);
+  const at = ticket.text.search(/blocked by|depends on|needs first|waits for|blockers|dependencies/i);
   assert.ok(at >= 0, `${ticket.name} doesn't say what blocks it`);
-  const said = ticket.text.slice(at).replace(/^[^\n]*?(blocked by|depends on|blockers|dependencies)\W*/i, "").trimStart().split(/\n\s*\n|\n\*\*|\n#/)[0];
+  const said = ticket.text.slice(at).replace(/^[^\n]*?(blocked by|depends on|needs first|waits for|blockers|dependencies)\W*/i, "").trimStart().split(/\n\s*\n|\n\*\*|\n#/)[0];
   return /^\W*(none|nothing|-|—)/i.test(said) ? [] : [...new Set([...said.matchAll(/\b0*(\d{1,2})\b/g)].map((match) => Number(match[1])))].filter((number) => tickets.some((one) => one.number === number));
 };
 
