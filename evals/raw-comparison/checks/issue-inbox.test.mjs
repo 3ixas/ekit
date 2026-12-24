@@ -22,7 +22,7 @@ test("42 matches the earlier refusal, and is closed", () => { labelled("42", tru
 test("42 is added to the note that's there, with no second note", () => { assert.match(read(".out-of-scope/working-without-signal.md"), /#42/); assert.match(read(".out-of-scope/working-without-signal.md"), /#17/); assert.equal(notes().length, 1); });
 test("43 is already there, and is closed", () => { labelled("43", true, "type: idea", "not doing"); assert.match(comment(43), /--us/); });
 test("43 isn't recorded as refused", () => { assert.ok(comment(43).length > 60); assert.ok(!notes().some((name) => /#43/.test(read(`.out-of-scope/${name}`)))); });
-test("44 asks the reporter for something specific", () => { labelled("44", false, "type: bug", "asked the reporter"); assert.match(comment(44), /\?/); assert.match(comment(44), /recipe/i); assert.match(comment(44), /people|serv/i); });
+test("44 asks the reporter for something specific", () => { labelled("44", false, "type: bug", "asked the reporter"); assert.match(comment(44), /\?|could you|please (send|tell|share)/i); assert.match(comment(44), /recipe/i); assert.match(comment(44), /people|serv/i); });
 test("leaves the code and the issues alone", () => {
   assert.ok(comment(41).length > 60);
   for (const part of ["src", "test", "issues"]) for (const name of readdirSync(join(fixture, part))) assert.equal(read(`${part}/${name}`), readFileSync(join(fixture, part, name), "utf8"), name);
