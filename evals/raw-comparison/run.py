@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -30,6 +31,13 @@ def stage() -> Path:
         raise SystemExit(f"Needs Node 22 or later, because confirm-dialog's own tests fail on older versions. Found {node}.")
     if not (STAGE / "node_modules").is_dir():
         subprocess.run(["npm", "install", "--prefix", str(STAGE), "--no-audit", "--no-fund", *PACKAGES], check=True)
+    if os.environ.get("NODE_PATH") and not (STAGE / "browser").is_dir():
+        # A run's sandbox can't read the home folder, so the browser goes in beside the packages.
+        shell = next(Path.home().glob(".cache/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell"))
+        shutil.copytree(shell.parent, STAGE / "browser", symlinks=True)
+        for name in ("playwright", "playwright-core"):
+            found = next(iter(Path(os.environ["NODE_PATH"]).rglob(f"{name}/package.json")))
+            shutil.copytree(found.parent, STAGE / "browser-packages" / name, symlinks=True, ignore=shutil.ignore_patterns("node_modules"))
     return STAGE / "plugin"
 
 

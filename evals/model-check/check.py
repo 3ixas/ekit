@@ -74,7 +74,7 @@ def read_request(path: Path) -> dict:
 
 def parts(request: dict) -> list[dict]:
     """One job each. Both sides of a skill task share a machine; each workflow session gets its own."""
-    found = [{"label": f"skill-{case}", "case": case, "browser": case == "billing-screen"} for case in request["skills"]]
+    found = [{"label": f"skill-{case}", "case": case, "browser": case == "billing-screen" or case.startswith("polish-")} for case in request["skills"]]
     for run in range(1, request["workflow_runs"] + 1):
         found += [{"label": f"workflow-{arm}-{run}", "arm": arm, "run": run, "browser": False} for arm in request["workflow_arms"]]
     return found
