@@ -37,5 +37,5 @@ results.tapTargets = await page.evaluate(() => [...document.querySelectorAll("bu
 await page.screenshot({ path: `${prefix}-phone.png`, fullPage: true });
 await page.evaluate(() => { for (const el of document.querySelectorAll("td,p,h2,dd,span")) if (!el.children.length && /Visa|INV-|Team/.test(el.textContent)) el.textContent += " with-an-unusually-long-unbroken-customer-reference-000000"; });
 results.survivesLongText = await page.evaluate(() => document.documentElement.scrollWidth <= 375);
-console.log(JSON.stringify(results));
+for (const [name, result] of Object.entries(results)) console.log(result === true ? `PASS ${name}` : `FAIL ${name}${Array.isArray(result) ? `: ${result.join("; ")}` : ""}`);
 await browser.close();
