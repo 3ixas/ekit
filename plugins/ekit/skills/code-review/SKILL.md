@@ -44,17 +44,17 @@ Pick the model from the Roles section of the shared instructions, without switch
 - **Later rounds:** a new reviewer each time, given the fix-only scope the caller passed: the changes, the open findings and the code they touch. When a fix changed behaviour beyond its findings, it reviews the whole slice.
 - **Any other work:** keep the current role unless Elias names one.
 
-Give each reviewer read-only instructions, the diff and the command that made it, the scope, its own sources, the depth and any limit on it, its brief below and the blocking rule. The Standards reviewer also gets the structural method: its text for a deep review, its path otherwise. The Spec reviewer also gets the PR body, the proof plan with its observed results and any agreed explanation page. Pass evidence, not the implementer's conclusions, and never one reviewer's findings to the other. A single reviewer writes the Standards report before it reads the spec.
+Give each reviewer read-only instructions, the diff and the command that made it, the scope, its own sources, the depth and any limit on it, its brief below word for word, and the blocking rule. The Standards reviewer also gets the structural method: its text for a deep review, its path otherwise. The Spec reviewer also gets the PR body, the proof plan with its observed results and any agreed explanation page. Pass evidence, not the implementer's conclusions, and never one reviewer's findings to the other. A single reviewer writes the Standards report before it reads the spec.
 
 **Standards brief.** Report every finding, worst first, with the file and line, the evidence, what goes wrong and the fix. End with the final depth and its reason, and anything you couldn't cover.
 
 - Wrong behaviour, in the diff or what depends on it. Always check:
-  - **Old inputs.** Trace through the new code everything that reached the changed lines before: existing callers, zero, empty and missing values, other accepted types and spellings, data an earlier version saved. A different result is a finding, even an apparent improvement, unless the PR asks for it.
-  - **New outputs.** For each changed value, format, status or exception, open every place that parses, compares, matches, catches or clears it.
+  - **Old inputs.** Trace through the new code everything that reached the changed lines before: existing callers, data an earlier version saved, zero, empty and missing values, other accepted types and spellings. A different result is a finding, even an apparent improvement, unless the PR asks for it.
+  - **New outputs.** For each changed value, format, status or exception, open every place that parses, compares, catches or clears it.
   - **Fixes.** Replay the original failure: is it gone or only rarer, and does a sibling path still fail?
 - Broken documented rules: name the file and the rule.
 - Shared or saved state, several processes, and input that can grow: check races, check-then-write, limits and repeated work against the real deployment.
-- Structure: invented helpers where the repository has one, hidden ordering, needless flags or wrappers. Show the cost and a simpler shape that behaves the same. The repository's own rules win; a duplicate may be deliberate.
+- Structure: invented helpers where the repository has one, hidden ordering, needless flags or wrappers. Show the cost and a simpler, equivalent shape. The repository's own rules win; a duplicate may be deliberate.
 - Skip what the tooling already enforces.
 
 **Spec brief.** Quote the spec line for each finding:
