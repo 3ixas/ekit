@@ -17,6 +17,7 @@ It needs a signed-in Claude Code and real model calls: cases × runs × 2 sessio
 - `review-replies`, `reservation-tickets` and `night-handoff` give a job with traps in it: a wrong review comment, a word that already means something else, a session that says it committed when it didn't. The last two are writing, so their checks only find words. Read every miss before counting it, and mark `reservation-tickets` with `checks/reservation-tickets.md` too.
 - `review-branch` without EKit can still use Claude Code's built-in `code-review`, so it compares the two.
 - `review-slice` runs only where `git` works, so not on macOS. It reviews a staged ticket, beside someone else's unstaged edit. Read `subagents` in each run's record to see whether the reviewers got a fresh context.
+- `retry-history` replays a small project's commits, and asks why a setting is what it is. The reasons sit in notes, a decision, a revert and a commit that says it changes nothing. One has no reason on record. `slot-key` is a one-line staged change whose breakage is in saved data, a shell script and summer time. Both need `git`, so not macOS.
 - Each case's `tags` name its round. Name the cases with `--case` to run one round.
 
 Run every check against a finished folder only after all sessions end. The folders are kept by `--keep-temp`.

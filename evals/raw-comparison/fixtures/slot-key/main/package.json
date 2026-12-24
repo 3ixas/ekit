@@ -1,0 +1,6 @@
+{
+  "name": "rehearsal-rooms",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "tsc --noEmit && TZ=UTC node --import tsx --test test/*.test.ts" }
+}

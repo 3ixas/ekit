@@ -35,5 +35,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-11-01"
+  "reviewed": "2026-12-24",
+  "owned_changes": "2026-12-24: Trimmed from 841 to about 610 words, removing advice that Opus 5.6 already follows. The five-step proof ladder, the one safety fact, the representative-sample rule, independent reviewers for large changes and the report format stay. In a test the long version loaded, then skipped its report format and didn't paste its proof, so those rules now come first and the report opens with a verdict and stops at 500 words outside code. From Elias's approval to trim how-to advice in batches. Independently written; no retained upstream source changed."
 }
