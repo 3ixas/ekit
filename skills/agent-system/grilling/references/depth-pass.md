@@ -5,7 +5,7 @@ Independently written for this repository, informed by Felix Rieseberg's "How to
 Answer each from evidence where you can. Skip one that plainly doesn't apply.
 
 1. **One level up.** What outcome sits above the request? Behind "fix this crash" may be "the app stays crash-free".
-2. **What an expert would add.** What would the best practitioner do here that nobody asked for? Name the activity and what it produces, not a persona. Use another skill or specialist only for a distinct contribution.
+2. **What an expert would add.** What would the best practitioner do here that nobody asked for? Name the activity and what it produces, not a persona. Use another skill or specialist only for a distinct contribution. Include the outside rules that come with what the work handles, such as private details, children, other people's work or money: name each one, even when only research can answer it.
 3. **Rawest evidence.** Use raw data, logs, source, the real user or the running system before summaries and memory.
 4. **Expert-level target.** If the stated target is far below what's plausible, propose the expert one as a stretch and keep the stated one as the floor. Label an unverified target as a hypothesis.
 5. **Independent proof.** What would show the result is right, other than the agent's own judgement?

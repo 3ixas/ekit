@@ -68,6 +68,8 @@ When bounded experiments would help a specific feature, fix or difficult target,
 
 ## Finish
 
+When another skill loaded this one, its stopping point wins: don't settle more than that skill asks for.
+
 Stop when no open question would change the decision or the next step. Look up any fact the decisions rest on; defer an unknown only with a reason or a specific test. Then:
 
 1. **Check for gaps** in outcome, people, scope, states, edge cases, data, design, operations, authority and proof of done. Ask about any that two people could reasonably build differently. For a personal decision, check values, people affected, reversibility, time, cost and downside instead.
