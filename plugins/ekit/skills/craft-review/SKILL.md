@@ -21,4 +21,6 @@ An evidence-backed explanation of why an interface feels unfinished, with up to 
 
 ## Boundaries
 
+Send a request to list every small fault on every page to `ui-polish`'s detail pass; this review stops at three priorities.
+
 Inspect and report; do not edit product code, fix findings, install services, upload private project material or start a redesign from this review. A separately authorised implementation task can use the brief through the existing owners. Screenshots do not prove keyboard, touch, assistive-technology or runtime performance. Missing access is a limitation, never a clean result. Follow current authoritative sources for standards; illustrative timings, offsets and CSS values are not universal rules.
