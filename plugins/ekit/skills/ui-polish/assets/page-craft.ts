@@ -32,7 +32,10 @@ export async function atRest(page: Page, url: string) {
     }
     const pictures = [...document.images].filter((image) => image.checkVisibility());
     await Promise.all(pictures.map((image) => image.decode().catch(() => {})));
-    const ending = document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity);
+    // A paused, endless or scroll-driven animation never finishes by waiting.
+    const ending = document
+      .getAnimations()
+      .filter(({ playState, timeline, effect }) => playState === "running" && timeline instanceof DocumentTimeline && effect?.getComputedTiming().endTime !== Infinity);
     await Promise.all(ending.map((animation) => animation.finished.catch(() => {})));
     scrollTo({ top: 0, behavior: "instant" });
   });
@@ -42,8 +45,8 @@ type Box = { left: number; top: number; right: number; bottom: number };
 type Helpers = {
   shown(element: Element): boolean;
   name(element: Element): string;
-  /** The part of a box that can be seen, and the ancestor that hides most of the rest. */
-  cut(element: Element, box: Box, holdsText?: boolean): { seen: Box; by?: Element; lost: number; side: string };
+  /** The part of a box that can be seen, and the ancestor that hides most of the rest, leaving out any that are allowed to. */
+  cut(element: Element, box: Box, options?: { holdsText?: boolean; allowed?: string[] }): { seen: Box; by?: Element; lost: number; side: string };
   /** Each printed line of an element's own words, or of everything inside it. */
   lines(element: Element, deep?: boolean): Box[];
 };
@@ -60,7 +63,7 @@ const withHelpers = (page: Page) =>
         const classes = [...element.classList].map((value) => `.${value}`).join("");
         return `<${element.localName}${classes}>${words && ` "${words}"`}`;
       },
-      cut: (element, box, holdsText = false) => {
+      cut: (element, box, { holdsText = false, allowed = [] } = {}) => {
         const screen = document.documentElement.clientWidth;
         const seen = { ...box };
         let by: Element | undefined;
@@ -93,10 +96,11 @@ const withHelpers = (page: Page) =>
             top: scrollsDown && outer.scrollTop > 0,
             bottom: scrollsDown && outer.scrollTop + outer.clientHeight < outer.scrollHeight - 1,
           };
+          const meant = allowed.some((selector) => outer!.matches(selector));
           for (const [key, loss] of Object.entries(losses) as [keyof Box, number][]) {
             if (loss <= 0) continue;
             seen[key] += key === "left" || key === "top" ? loss : -loss;
-            if (loss > lost && !reachable[key]) [lost, by, side] = [loss, outer, key];
+            if (loss > lost && !reachable[key] && !meant) [lost, by, side] = [loss, outer, key];
           }
         }
         return { seen, by, lost, side };
@@ -140,10 +144,10 @@ export async function sideClips(page: Page, allowed: Exception[] = []) {
         keep("the shadow of ", { left: left + Number(x) - reach, top: top + Number(y) - reach, right: right + Number(x) + reach, bottom: bottom + Number(y) + reach });
       }
       function keep(what: string, painted: typeof box) {
-        const { seen, by, lost, side } = cut(element, painted);
+        const { seen, by, lost, side } = cut(element, painted, { allowed: selectors });
         // Something wholly out of sight is waiting its turn, not sliced.
         if (!by || lost <= 1 || seen.right - seen.left < 1 || seen.bottom - seen.top < 1) return;
-        if (selectors.some((selector) => by.matches(selector)) || lost <= (worst.get(by)?.lost ?? 0)) return;
+        if (lost <= (worst.get(by)?.lost ?? 0)) return;
         worst.set(by, { lost, text: `${name(by)} cuts ${Math.round(lost)} px off the ${side} of ${what}${name(element)}; the limit is 1.` });
       }
     }
@@ -167,7 +171,7 @@ export async function spoiltText(page: Page, allowed: Exception[] = []) {
       // A one-pixel box keeps its words for a screen reader.
       if (element.getBoundingClientRect().width <= 2) continue;
       for (const line of lines(element)) {
-        const { seen, by, lost } = cut(element, line, true);
+        const { seen, by, lost } = cut(element, line, { holdsText: true });
         if (seen.right - seen.left < 3 || seen.bottom - seen.top < 3) continue;
         const shortened = by && (getComputedStyle(by).textOverflow === "ellipsis" || getComputedStyle(by).webkitLineClamp !== "none");
         if (by && lost > 4 && !shortened) problems.add(`${name(element)} loses ${Math.round(lost)} px to ${name(by)}; the limit is 4.`);

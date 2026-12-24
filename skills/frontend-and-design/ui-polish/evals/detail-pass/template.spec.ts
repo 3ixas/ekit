@@ -38,6 +38,12 @@ const cases: [string, string, number, number][] = [
     1,
     0,
   ],
+  [
+    "smaller cut inside an allowed one",
+    `<div class="ok" style="position:absolute;left:50px;width:100px;overflow:hidden"><div style="margin-left:30px;width:200px;overflow:hidden"><div style="margin-left:-20px;width:250px;height:9px;background:red"></div></div></div>`,
+    1,
+    0,
+  ],
   ["allowed itself", `<div class="ok" style="width:100px;margin:50px;overflow:hidden"><div style="width:150px;height:9px;background:red"></div></div>`, 0, 0],
   [
     "fixed in transform",
@@ -84,4 +90,15 @@ test("cases", async ({ page }) => {
   }
   await page.setContent(`<svg class=a style="height:24px;width:9px"></svg><b class=t style="display:block;height:12px;transform:rotate(40deg)">x</b>`);
   expect.soft((await c.mismatchedParts(page, [{ part: "arrow", selector: ".a,.t", height: 12 }])).length).toBe(1);
+});
+
+test("animations that never finish do not hold the page", async ({ page }) => {
+  await page.route("http://probe.test/", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: `<style>@keyframes a{from{opacity:.5}} i{display:block;height:9px;animation:a 1s}</style><body style="height:3000px">
+<i style="animation-play-state:paused"></i><i style="animation-iteration-count:infinite"></i><i style="animation:a linear;animation-timeline:scroll()"></i>`,
+    }),
+  );
+  await c.atRest(page, "http://probe.test/");
 });
