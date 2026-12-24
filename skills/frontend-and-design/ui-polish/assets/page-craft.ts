@@ -72,27 +72,31 @@ const withHelpers = (page: Page) =>
         for (let outer = holdsText ? element : holder(element); outer && outer !== document.body && outer !== document.documentElement; outer = holder(outer)) {
           const style = getComputedStyle(outer);
           const edge = plain(outer.getBoundingClientRect());
-          // Clipping at the screen's edge is ordinary.
-          if (edge.left <= 1 && edge.right >= screen - 1) continue;
           const paint = /paint|strict|content/.test(style.contain);
-          const margin = paint || style.overflowX === "clip" ? parseFloat(style.getPropertyValue("overflow-clip-margin")) || 0 : 0;
+          const border = (side: string) => parseFloat(style.getPropertyValue(`border-${side}-width`));
+          const margin = (overflow: string) => (paint || overflow === "clip" ? parseFloat(style.getPropertyValue("overflow-clip-margin")) || 0 : 0);
           const across = paint || style.overflowX !== "visible";
           const down = paint || style.overflowY !== "visible";
           const losses = {
-            left: across ? edge.left - margin - seen.left : 0,
-            right: across ? seen.right - edge.right - margin : 0,
-            top: down ? edge.top - margin - seen.top : 0,
-            bottom: down ? seen.bottom - edge.bottom - margin : 0,
+            // Clipping at the screen's own sides is ordinary.
+            left: across && edge.left > 1 ? edge.left + border("left") - margin(style.overflowX) - seen.left : 0,
+            right: across && edge.right < screen - 1 ? seen.right - edge.right + border("right") - margin(style.overflowX) : 0,
+            top: down ? edge.top + border("top") - margin(style.overflowY) - seen.top : 0,
+            bottom: down ? seen.bottom - edge.bottom + border("bottom") - margin(style.overflowY) : 0,
           };
-          // What a scrolling area hides can be reached, so it is out of sight but not lost.
+          // What scrolling can still bring into view is out of sight but not lost.
+          const scrollsAcross = /auto|scroll/.test(style.overflowX);
+          const scrollsDown = /auto|scroll/.test(style.overflowY);
           const reachable = {
-            across: /auto|scroll/.test(style.overflowX) && outer.scrollWidth > outer.clientWidth,
-            down: /auto|scroll/.test(style.overflowY) && outer.scrollHeight > outer.clientHeight,
+            left: scrollsAcross && outer.scrollLeft > 0,
+            right: scrollsAcross && outer.scrollLeft + outer.clientWidth < outer.scrollWidth - 1,
+            top: scrollsDown && outer.scrollTop > 0,
+            bottom: scrollsDown && outer.scrollTop + outer.clientHeight < outer.scrollHeight - 1,
           };
           for (const [key, loss] of Object.entries(losses) as [keyof Box, number][]) {
             if (loss <= 0) continue;
             seen[key] += key === "left" || key === "top" ? loss : -loss;
-            if (loss > lost && !(key === "left" || key === "right" ? reachable.across : reachable.down)) [lost, by, side] = [loss, outer, key];
+            if (loss > lost && !reachable[key]) [lost, by, side] = [loss, outer, key];
           }
         }
         return { seen, by, lost, side };
@@ -110,25 +114,25 @@ const withHelpers = (page: Page) =>
   });
 
 /**
- * Objects and shadows sliced by a box narrower than the screen, one sentence for each box that slices. `allowed` names boxes
+ * Objects and shadows sliced by a box, one sentence for each box that slices. `allowed` names the boxes themselves that are
  * meant to crop what they hold, such as a picture's frame.
  */
 export async function sideClips(page: Page, allowed: Exception[] = []) {
   await withHelpers(page);
   return page.evaluate((selectors) => {
     const { shown, name, cut } = (globalThis as Craft).pageCraft;
-    const clear = /^rgba\(.*, 0\)$/;
+    const clear = /^rgba\(.*, 0\)$|\/ 0\)$/;
     const worst = new Map<Element, { lost: number; text: string }>();
     for (const element of document.body.querySelectorAll("*")) {
       if (element.closest("svg") !== element && element.closest("svg")) continue;
       if (!shown(element)) continue;
       const style = getComputedStyle(element);
-      const drawn = element.matches("img, svg, canvas, video") || style.backgroundImage !== "none" || !clear.test(style.backgroundColor) || (parseFloat(style.borderTopWidth) > 0 && !clear.test(style.borderTopColor));
+      const drawn = element.matches("img, svg, canvas, video") || style.backgroundImage !== "none" || !clear.test(style.backgroundColor) || ["top", "right", "bottom", "left"].some((side) => parseFloat(style.getPropertyValue(`border-${side}-width`)) > 0 && !clear.test(style.getPropertyValue(`border-${side}-color`)));
       const { left, top, right, bottom } = element.getBoundingClientRect();
       if (right - left < 1 || bottom - top < 1) continue;
       const box = { left, top, right, bottom };
       if (drawn) keep("", box);
-      for (const shadow of `${style.boxShadow}, ${style.filter}`.matchAll(/(rgba?\([^)]*\)) (-?[\d.]+)px (-?[\d.]+)px (-?[\d.]+)px(?: (-?[\d.]+)px)?( inset)?/g)) {
+      for (const shadow of `${style.boxShadow}, ${style.filter}`.matchAll(/([a-z]+\([^()]*\)) (-?[\d.]+)px (-?[\d.]+)px (-?[\d.]+)px(?: (-?[\d.]+)px)?( inset)?/g)) {
         const [, colour, x, y, blur, spread = "0", inset] = shadow;
         if (inset || clear.test(colour)) continue;
         // The last part of a blur is too faint for its cut to be seen.
@@ -139,7 +143,7 @@ export async function sideClips(page: Page, allowed: Exception[] = []) {
         const { seen, by, lost, side } = cut(element, painted);
         // Something wholly out of sight is waiting its turn, not sliced.
         if (!by || lost <= 1 || seen.right - seen.left < 1 || seen.bottom - seen.top < 1) return;
-        if (selectors.some((selector) => by.closest(selector)) || lost <= (worst.get(by)?.lost ?? 0)) return;
+        if (selectors.some((selector) => by.matches(selector)) || lost <= (worst.get(by)?.lost ?? 0)) return;
         worst.set(by, { lost, text: `${name(by)} cuts ${Math.round(lost)} px off the ${side} of ${what}${name(element)}; the limit is 1.` });
       }
     }
@@ -214,19 +218,21 @@ export async function crowdedText(page: Page, pairs: { words: string; part: stri
 
 /**
  * Copies of a part that differ from its one agreed version. `styles` holds computed values, such as
- * `{ borderTopLeftRadius: "8px" }`; `height` is the drawn height in pixels.
+ * `{ borderTopLeftRadius: "8px" }`; `height` is in pixels.
  */
 export async function mismatchedParts(page: Page, parts: { part: string; selector: string; height?: number; styles?: Record<string, string> }[]) {
   await withHelpers(page);
   return page.evaluate((wanted) => {
     const { shown, name } = (globalThis as Craft).pageCraft;
     return wanted.flatMap(({ part, selector, height, styles = {} }) =>
-      [...document.querySelectorAll<HTMLElement>(selector)].filter(shown).flatMap((element) => {
+      [...document.querySelectorAll(selector)].filter(shown).flatMap((element) => {
         const computed = getComputedStyle(element) as unknown as Record<string, string>;
         const problems = Object.entries(styles)
           .filter(([property, value]) => computed[property] !== value)
           .map(([property, value]) => `${name(element)} has ${property} ${computed[property]}; a ${part} has ${value}.`);
-        if (height !== undefined && Math.abs(element.offsetHeight - height) > 0.5) problems.push(`${name(element)} is ${element.offsetHeight} px tall; a ${part} is ${height}.`);
+        // A tilt or a scale does not change an HTML element's own height; an SVG has only its drawn one.
+        const tall = element instanceof HTMLElement ? element.offsetHeight : element.getBoundingClientRect().height;
+        if (height !== undefined && Math.abs(tall - height) > 0.5) problems.push(`${name(element)} is ${Math.round(tall)} px tall; a ${part} is ${height}.`);
         return problems;
       }),
     );

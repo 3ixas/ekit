@@ -15,7 +15,7 @@ A design is usually looked at closely on its first screen and then spread. The f
 
 | Check | Fails when | Allow |
 |---|---|---|
-| Clipping | A box narrower than the screen hides what passes its edge, and an object, shadow, focus ring or word does pass it. | Clipping at the screen's edge, picture frames, scrolling areas, deliberate truncation. |
+| Clipping | A box hides what passes its edge, and an object, shadow, focus ring or word does pass it. | Clipping at the screen's own sides, picture frames, scrolling areas, deliberate truncation. |
 | Clearance | Text or a control comes closer to a neighbouring object, handle, line or label than the project's gap. Test movable parts at both ends of their travel. | Labels designed to sit on their object. |
 | One version | The same part (link, button, back link, next step, heading, separator, thumbnail, date) has a different size, corner, colour, icon or behaviour on another screen. | A difference `DESIGN.md` names. |
 | Shared edges | Text or boxes meant to share an edge miss it by a small amount. Compare at one pixel: a two-pixel miss is a fault, and a forty-pixel step is usually a choice. | Optical corrections to large type, recorded in the shared part. |
