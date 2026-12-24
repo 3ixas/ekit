@@ -15,7 +15,7 @@ import type { Page } from "@playwright/test";
  *
  * See each check fail on a real or planted fault before trusting it: a selector that matches nothing passes quietly.
  * Not measured here: shapes cut by clip-path or a mask, focus rings, words inside pictures or along a path, and faults that
- * exist only mid-movement.
+ * exist only mid-movement. Sideways scrolling areas are read as left to right.
  */
 
 export type Exception = { selector: string; reason: string };

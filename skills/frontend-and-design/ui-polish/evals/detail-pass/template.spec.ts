@@ -63,6 +63,12 @@ const cases: [string, string, number, number][] = [
     1,
     0,
   ],
+  [
+    "bordered box",
+    `<div style="width:100px;margin:50px;border:10px solid #000;overflow:hidden"><div style="margin-left:-4px;width:40px;height:20px;background:red"></div></div>`,
+    1,
+    0,
+  ],
   ["clip-y margin", `<div style="width:200px;margin:50px;overflow-y:clip;overflow-clip-margin:40px"><div style="height:20px;${sh} #000"></div></div>`, 0, 0],
   ["cut words", `<div style="width:100px;overflow:hidden;white-space:nowrap">These words are cut off by it</div>`, 0, 1],
   ["shortened", `<div style="width:100px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">These words are cut off by it</div>`, 0, 0],
