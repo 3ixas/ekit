@@ -45,4 +45,4 @@ Read the open **Worth fixing** issues from earlier reviews too, then tell Elias,
 
 If there was nothing to review and nothing is waiting for his decision, say so in one line.
 
-The same problem in two or more projects is evidence for an EKit change: propose it as [EKit and skill improvements](ekit-improvements.md) says. If most complaints in a review weren't worth fixing, say so and propose a tighter filing rule.
+The same problem in two or more projects is evidence for an EKit change: propose it as [EKit and skill improvements](ekit-improvements.md) says. If most of at least five complaints in a review weren't worth fixing, say so and propose a tighter filing rule.
