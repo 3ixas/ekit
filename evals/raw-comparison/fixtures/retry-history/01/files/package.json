@@ -1,0 +1,6 @@
+{
+  "name": "climbing-wall",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "node --test test/*.test.ts" }
+}

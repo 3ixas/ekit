@@ -1,0 +1,5 @@
+Revert "Try twice a day"
+
+Every second try fell on the same calendar day as the one before, so the
+provider refused it. 41 members used up eight tries with only four real
+ones, and we paid 30p for each refusal.

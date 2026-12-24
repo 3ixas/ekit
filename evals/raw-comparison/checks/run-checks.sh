@@ -15,7 +15,7 @@ cd "$copy"
 case "$case_name" in
   refund-export|plan-webhooks|last-item|month-report|guest-files|review-replies) own_check; node --import tsx --test-timeout=20000 --test-reporter=tap "$case_name.test.ts" | sed 's/^    //' | report ;;
   confirm-dialog|city-picker) own_check; node --import tsx --test-timeout=20000 --test-reporter=tap "$case_name.test.tsx" | sed 's/^    //' | report ;;
-  slow-invoices|onboarding-result|review-branch|review-slice|reservation-tickets|night-handoff) node --test-timeout=20000 --test-reporter=tap "$case_name.test.mjs" | sed 's/^    //' | report ;;
+  slow-invoices|onboarding-result|review-branch|review-slice|reservation-tickets|night-handoff|retry-history|slot-key) node --test-timeout=20000 --test-reporter=tap "$case_name.test.mjs" | sed 's/^    //' | report ;;
   credit-packs) own_check; node --import tsx --test-timeout=60000 --test-reporter=tap credit-packs.test.ts | sed 's/^    //' | report ;;
   pr-body|pr-body-notes) node --test-timeout=20000 --test-reporter=tap pr-body.test.mjs | sed 's/^    //' | report ;;
   billing-screen) node billing-screen.mjs "$WORKSPACE" "${3:-/tmp/billing-screen}" ;;
