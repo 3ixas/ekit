@@ -9,8 +9,9 @@ Complete one approved slice or ticket per invocation, without expanding its scop
 
 1. has a proof plan written before editing, and an observed result for each claim;
 2. leaves the user's existing changes alone;
-3. is reviewed through `code-review` as an exact staged snapshot, and reviewed again after any code change;
-4. is committed only once review is clear.
+3. is reviewed by loading the `code-review` skill on an exact staged snapshot, and reviewed again after any code change;
+4. is committed only once review is clear;
+5. is reported with each claim as Pass, Fail or Skip, who reviewed it, and the `Routing:` line.
 
 For one named ticket use `implement-ticket`; for a graph, `implement-series` or `implement-parallel`. They reuse this method without starting another delivery, and share [the relay launch steps](references/t3-relay-launch.md). For the “next ticket”, take one ready, unblocked ticket from the approved spec or graph; never invent one.
 
