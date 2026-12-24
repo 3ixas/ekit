@@ -26,7 +26,7 @@ Stop at a pull request that is open and ready for Elias, in `implement-ticket` a
 
 ## Review
 
-The reviewers run on Elias's Mac through the T3 Code connector. This is standing permission to use the connector for reviews and for the jobs in the shared instructions' Codex delegations table, and for nothing else.
+The reviewers run on Elias's Mac through the T3 Code connector. This is standing permission to use the connector for reviews, for second opinions as the Roles section describes, and for the jobs in the shared instructions' Codex delegations table, and for nothing else.
 
 1. Commit, push the branch and open the pull request as a draft. This replaces the review of staged changes, because the reviewer can only see what's pushed.
 2. Find the repository's project with `t3_project_list`. Start the review there with `t3_thread_launch`: `runtimeMode` `full-access`, a new worktree from the pushed branch, and the first available model in the Roles section's review order, with its reasoning option set. A routine review is one thread. A hard review is two, Standards then Spec, one after the other; neither sees the other's findings.
@@ -36,6 +36,8 @@ The reviewers run on Elias's Mac through the T3 Code connector. This is standing
 6. List every finding in the pull request, optional ones included, with what you did about each. Their number must match the raised count on the `Routing:` line. Then mark the pull request ready.
 
 If the Mac or the connector is unreachable, or the repository has no T3 project: do a routine review in a fresh-context subagent, recorded as `same-model` with the reason. A hard review waits: keep the draft, alert Elias, and schedule your own re-checks with `send_later`, each further apart (30 minutes, then 1, 2 and 4 hours). Start the review once T3 answers and the project is there, or when Elias says the Mac is awake. After the fourth failed re-check, stop and tell Elias what the review is waiting on.
+
+A second opinion runs the same way as steps 2 and 4, read-only, with the model and effort the Roles section gives. If the Mac, the connector or a T3 project is missing, carry on without it and say so.
 
 A Codex delegation runs the same way as steps 2 and 4, in a T3 thread with that table's model and effort, read-only for a browser check. For an image, brief it as the shared instructions describe, and tell it to commit the saved file to a new branch you name and push it; then fetch that branch and inspect the image here.
 
