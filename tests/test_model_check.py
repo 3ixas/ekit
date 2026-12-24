@@ -48,6 +48,24 @@ class ModelCheckTests(unittest.TestCase):
         self.request(plain=False)
         self.assertNotIn("Incomplete", self.summary([self.record("ekit")]))
 
+    def test_a_check_without_the_plain_runs_finishes_cleanly(self):
+        def finish(command, **_):
+            trace = self.folder / "kept" / "run" / "trace.jsonl"
+            trace.parent.mkdir(parents=True)
+            workspace = self.folder / "workspace"
+            workspace.mkdir()
+            trace.write_text(json.dumps({"type": "system", "subtype": "init", "cwd": str(workspace)}))
+            out = Path(command[command.index("--output-dir") + 1])
+            out.mkdir(parents=True)
+            run = {"durationSeconds": 1, "costUsd": 0.5, "turns": 1, "tracePath": str(trace), "graders": []}
+            (out / "aggregate-result.json").write_text(json.dumps({"cases": [{"arms": {"with": [run]}}]}))
+            self.assertIn("--no-plain", command)
+            return Namespace(returncode=0)
+
+        request = check.read_request(self.request(plain=False))
+        with patch.object(check.subprocess, "run", finish):
+            self.assertEqual(check.run_skill(request, "last-item", self.folder), 0)
+
     def test_plans_one_job_per_task_and_one_per_workflow_session(self):
         labels = [part["label"] for part in check.parts(check.read_request(self.request(workflow_runs=1, workflow_arms=["full", "tailored", "raw"], approved_sessions=5)))]
         self.assertEqual(labels, ["skill-last-item", "workflow-full-1", "workflow-tailored-1", "workflow-raw-1"])

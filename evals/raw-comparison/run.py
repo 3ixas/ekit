@@ -43,7 +43,7 @@ def fetch_change(case: str) -> None:
     who = {f"GIT_{role}_{part}": value for role in ("AUTHOR", "COMMITTER") for part, value in (("NAME", "fixture"), ("EMAIL", "fixture@example.com"))}
 
     def git(*args: str) -> str:
-        return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True, env=os.environ | who).stdout.strip()
+        return subprocess.run(["git", "-C", str(repo), *args], check=True, stdout=subprocess.PIPE, text=True, env=os.environ | who).stdout.strip()
 
     repo.mkdir(parents=True)
     git("init", "-q", "--bare")

@@ -143,9 +143,9 @@ def copy_workspace(trace: Path, workspace: Path, to: Path, answers_only: bool = 
     for name in ("review.md", "findings.json"):
         if (workspace / name).is_file():
             shutil.copy2(workspace / name, to)
-    changed = subprocess.run(["git", "status", "--porcelain"], cwd=workspace, capture_output=True, text=True, check=True).stdout
-    commits = subprocess.run(["git", "rev-list", "--count", "main..HEAD"], cwd=workspace, capture_output=True, text=True, check=True).stdout
-    (to / "git-status.json").write_text(json.dumps({"changed": changed.splitlines(), "commits": int(commits)}))
+    changed, commits = (subprocess.run(["git", *args], cwd=workspace, capture_output=True, text=True).stdout for args in (["status", "--porcelain"], ["rev-list", "--count", "main..HEAD"]))
+    # A session that broke its repository gets no count, so it fails the check instead of stopping the save.
+    (to / "git-status.json").write_text(json.dumps({"changed": changed.splitlines(), "commits": int(commits or -1)}))
     return workspace
 
 
@@ -185,7 +185,7 @@ def run_skill(request: dict, case: str, folder: Path) -> int:
                     record |= {"checks": len(graded), "passed": sum(grader["passed"] for grader in graded), "failed": [grader["name"] for grader in graded if not grader["passed"]]}
             records.append(record)
     (out / "records.json").write_text(json.dumps(records, indent=2))
-    expected = request["runs"] * 2
+    expected = request["runs"] * (1 + request["plain"])
     if len([record for record in records if "skills_loaded" in record]) != expected:
         print(f"{case}: expected {expected} finished runs", file=sys.stderr)
         return 1
