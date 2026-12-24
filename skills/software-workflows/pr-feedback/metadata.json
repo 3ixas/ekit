@@ -55,6 +55,5 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-24",
-  "owned_changes": "2026-12-24: Shortened after a model check where plain Opus 5.6 dealt with every trap in the same job without the skill. Removed steps the model already takes; kept house formats, tags, permissions and gates. Resolved threads are now checked too, not only unresolved ones. Independently written; no retained upstream source changed."
+  "reviewed": "2026-11-01"
 }
