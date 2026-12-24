@@ -45,7 +45,7 @@ Check in with Elias when:
 - the allowance can't cover another round plus confirmation: propose an extension with its expected value, or finish;
 - a milestone is worth seeing before more rounds build on it.
 
-Keep a check-in short: the best result against the baseline, what changed and why, the evidence, one specific question and the proposed next rounds. Show the artifact when the review is visual. Record the answer as agreed input and resume without a new invocation. Never repeat a discarded idea without new evidence.
+Keep a check-in short: the best result against the baseline, what changed and why, the evidence, one specific question and the proposed next rounds. Show the artifact when the review is about how it looks or feels to use. Record the answer as agreed input and resume without a new invocation. Never repeat a discarded idea without new evidence.
 
 ## State, report and authority
 

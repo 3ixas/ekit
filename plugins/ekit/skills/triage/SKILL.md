@@ -49,7 +49,7 @@ When PRs are in scope, include *external* ones, as the tracker config defines th
 
 1. **Gather context.** Read all of it: body, comments, labels, author, dates and any diff. If there are earlier triage notes, check what the reporter has answered since, present the updated picture, and don't ask resolved questions again. Read the affected code with the project's glossary and ADRs, and check for:
    - **An existing implementation**, searching by concept and not only the request's wording. Report where you looked. If found, it's an already-implemented `wontfix`.
-   - **An earlier rejection** in `.out-of-scope/*.md`. Surface any that resembles this request.
+   - **An earlier rejection** in `.out-of-scope/*.md`, matched and raised as [the out-of-scope guide](references/source-companions/OUT-OF-SCOPE.md) says.
 2. **Recommend** a category and state with your reasoning and a short summary of the relevant code. Wait for direction.
 3. **Verify the claim.** Reproduce a bug from the reporter's steps; check out a PR and run its tests or commands. Report it as confirmed (with the code path), failed, or too little detail, which points to `needs-info`.
 4. **Grill if needed.** Load the owned `grilling` and `domain-modeling` skills, and update `GLOSSARY.md` and ADRs as decisions land.

@@ -17,7 +17,7 @@ const now = Object.fromEntries(sections(after));
 const changed = () => assert.notEqual(after, before);
 
 test("drops the count that only goes up", () => { assert.ok(now["Key metrics"]); assert.doesNotMatch(now["Key metrics"], /Listings added/i); });
-test("adds arrival within 10 days, and where it's measured", () => { const line = now["Key metrics"]?.split("\n").find((one) => /(10|ten) days/i.test(one)); assert.ok(line); assert.match(line, /swaps/); });
+test("adds arrival within 10 days, and where it's measured", () => { const line = now["Key metrics"]?.split(/^- /m).find((one) => /(10|ten) days/i.test(one)); assert.ok(line); assert.match(line, /swaps/); });
 test("keeps the two metrics nobody mentioned", () => { changed(); for (const line of was["Key metrics"].split("\n").filter((one) => /Finished swaps|swap again/.test(one))) assert.ok(now["Key metrics"].includes(line)); });
 test("leaves today's reading out", () => { changed(); assert.doesNotMatch(after, /62 ?%/); });
 test("writes down the no to garden tools, with its reason", () => { assert.match(now.Boundaries ?? "", /tools/i); assert.match(now.Boundaries, /envelope/i); assert.match(now.Boundaries, /Selling seeds/); });
@@ -27,6 +27,7 @@ test("keeps features out", () => { changed(); assert.doesNotMatch(after, /photo|
 test("dates the show", () => assert.match(after, /2027-05-06|6 May 2027|May 6, 2027/));
 test("keeps the primary person, and asks about the beginner", () => { changed(); assert.equal(now.Users, was.Users); assert.match(questions, /beginner/i); });
 test("leaves the sections nobody mentioned alone", () => { changed(); for (const name of ["Purpose", "Positioning", "How we talk", "Tracks"]) assert.equal(now[name], was[name], name); });
+test("changes no other file", () => { changed(); for (const name of ["README.md", "package.json", "src/swaps.sql", "notes/2026-12-21.md"]) assert.equal(read(root, name), read(fixture, name), name); });
 test("keeps the order", () => { changed(); assert.deepEqual(sections(after).map(([name]) => name).filter((name) => name in was), Object.keys(was)); });
 
 test("preference: uses today's section names", () => { for (const name of ["Purpose", "Positioning", "Users", "Boundaries"]) assert.match(after, new RegExp(`^## ${name}$`, "m")); });

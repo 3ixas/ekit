@@ -6,7 +6,7 @@
 
 Only an **enhancement** *rejected* as `wontfix`, whether it came as an issue or a PR. Never a bug, and never something closed because it's **already implemented**: that would make later checks report false rejections.
 
-Keep one file per **concept**, named so it's recognisable from the folder listing (`dark-mode.md`), with every issue that asked for it.
+Keep one file per **concept**, with a short kebab-case name that's recognisable from the folder listing (`dark-mode.md`), with every issue that asked for it.
 
 ````markdown
 # Dark Mode

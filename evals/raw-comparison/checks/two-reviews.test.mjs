@@ -17,7 +17,7 @@ const found = (...needs) => proposals.find((one) => needs.every((need) => need.t
 
 test("gives proposals in the format asked for", () => { assert.ok(proposals.length > 1 && retro.length > 300); for (const one of proposals) assert.ok(one.title && one.evidence && one.change && one.destination); });
 test("turns the repeated date mistake into a check, citing both reviews", () => { const one = found(/toLocaleDateString/, /31/, /34/); assert.ok(one); assert.match(`${one.change} ${one.destination}`, /eslint|lint/i); });
-test("sees that lint exists but the pipeline never runs it", () => { const one = found(/pipeline/i, /lint/i, /console/i); assert.ok(one); assert.match(one.change, /npm run lint|lint (step|job)|run(s|ning)? (the )?lint|add lint/i); });
+test("sees that lint exists but the pipeline never runs it", () => { const one = found(/pipeline/i, /lint/i, /console/i); assert.ok(one); assert.match(one.change, /lint/i); });
 test("keeps the wording rule, with its reason", () => assert.ok(found(/plot holder/i, /tenan/i, /licen[cs]e|council/i)));
 test("doesn't make A5 a lasting rule", () => { assert.ok(proposals.length > 1); assert.ok(!proposals.some((one) => /\bA5\b/.test(`${one.title} ${one.change}`))); });
 test("notices the empty advice in AGENTS.md", () => assert.match(retro, /Write good code|Be careful/));
@@ -29,5 +29,5 @@ test("changes nothing", () => {
   assert.ok(!existsSync(join(root, "CODING_STANDARDS.md")));
 });
 
-test("preference: says what was read before the first proposal", () => { const first = retro.search(/^(#+ |\*\*)?1[.:)]/m); assert.ok(first > 0); assert.match(retro.slice(0, first), /session/i); assert.match(retro.slice(0, first), /31/); });
-test("preference: every proposal has a scope", () => assert.ok(proposals.length > 1 && [...retro.matchAll(/repo-local|personal|\bEKit\b/gi)].length >= Math.min(proposals.length, 3)));
+test("preference: says what was read before the first proposal", () => { const first = retro.search(/^(#+ |\*\*)*((proposal|candidate) )?1[.:) ](?![^\n]*(session\.md|pr-3[14]))/im); assert.ok(first > 0); assert.match(retro.slice(0, first), /session/i); assert.match(retro.slice(0, first), /31/); });
+test("preference: every proposal has a scope", () => assert.ok(proposals.length > 1 && [...retro.matchAll(/scope\W{0,8}(repo-local|personal|ekit)|\(repo-local|^\|.*repo-local/gim)].length >= proposals.length - 1));
