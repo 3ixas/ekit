@@ -180,6 +180,7 @@ def score_skill(folder: Path) -> bool:
         shutil.rmtree(scored, ignore_errors=True)
         shutil.copytree(folder / name / "workspace", scored, symlinks=True)
         shutil.copytree(SKILL_STAGE / "node_modules", scored / "node_modules", symlinks=True)
+        record.pop("checks_broke", None)
         record |= scores([str(SKILLS / "checks" / "run-checks.sh"), case, str(scored), str(folder / name / "screen")])
         # After each one, so a crash loses one score at most.
         (folder / "records.json").write_text(json.dumps(records, indent=2))

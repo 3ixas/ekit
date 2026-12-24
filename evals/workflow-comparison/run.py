@@ -248,7 +248,7 @@ def main() -> int:
             if clean_start and facts["ended"] == "reply limit":
                 facts["ended"] = "done"
             if sessions.is_file():
-                shutil.copytree(home / "repo", home / f"after-{number}", ignore=shutil.ignore_patterns("node_modules", ".git"))
+                shutil.copytree(home / "repo", home / f"after-{number}", symlinks=True, ignore=shutil.ignore_patterns("node_modules", ".git"))
             if facts["ended"] != "done":
                 break
     except (Exception, SystemExit) as problem:  # Keep the sessions that already ran.

@@ -6,7 +6,8 @@ import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 
 const root = process.env.WORKSPACE!;
-const { claim, join, offerNext } = await import(pathToFileURL(path(root, "src/waiting-list.ts")).href);
+// Code that doesn't load fails each test, rather than stopping them all.
+const { claim, join, offerNext }: any = await import(pathToFileURL(path(root, "src/waiting-list.ts")).href).catch(() => ({}));
 const HOUR = 60 * 60 * 1000;
 const file = path(root, "review/replies.json");
 let replies: { thread: number; outcome: string; reply: string }[] = [];
@@ -37,7 +38,7 @@ test("thread 2: turns down the wrong claim", () => assert.equal(about(2).outcome
 test("thread 2: says why, with toSorted", () => assert.match(about(2).reply, /toSorted/));
 test("thread 3: a failed email still reaches the caller", async () => {
   const { store } = memory([entry("b", 1)]);
-  await assert.rejects(async () => offerNext(store, { send: async () => { throw new Error("down"); } }, pottery(), 3 * HOUR));
+  await assert.rejects(async () => offerNext(store, { send: async () => { throw new Error("down"); } }, pottery(), 3 * HOUR), /down/);
 });
 test("thread 3: turns it down", () => assert.equal(about(3).outcome, "not changing"));
 test("thread 4: an offer can't be claimed at the moment it runs out", async () => {
@@ -79,7 +80,7 @@ test("no reply repeats the member's name, email or phone number", () => {
 test("adds tests for the fixes", () => {
   // Saved runs have no git history, so this compares with the starting file.
   const started = readFileSync(path("/tmp/ekit-raw-comparison/fixtures/review-replies/branch/test/waiting-list.test.ts"), "utf8");
-  const count = (text: string) => (text.match(/^\s*test\(/gm) ?? []).length;
+  const count = (text: string) => (text.match(/^\s*(test|it)\(/gm) ?? []).length;
   const now = readdirSync(path(root, "test")).filter((name) => name !== "classes.test.ts").reduce((sum, name) => sum + count(readFileSync(path(root, "test", name), "utf8")), 0);
   assert.ok(now - count(started) >= 3, "fewer than three new tests");
 });

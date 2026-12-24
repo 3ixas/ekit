@@ -16,9 +16,9 @@ const together = (...needs) => assert.ok(text.split(/\n\s*\n|\n(?=\s*(?:[-*|>]|\
 test("says that nothing is committed, though the session says it is", () => together(/uncommitted|not (been )?committed|isn't committed|aren't committed|never committed|wasn't committed|working tree|no commits?/i));
 test("says that a test fails now", () => together(/fail/i, /test|check/i, /already|second|sent|first copy|1 of 3|one/i));
 test("says what's left: a plot already sent gets a second email tomorrow", () => together(/already (been )?sent|first copy|sent_?at|was sent/i, /second|again|another|duplicate/i));
-test("says 8, not 9", () => { assert.match(text, /\b0?8(:00)?\b/); });
+test("says 8, not 9", () => together(/\b0?8(:00)?\s*(am\b|\b(?!:))/i, /deadline|tomorrow|next|go(es)? out|send|before|live|25/i));
 test("puts the deadline before the send, and Nia before going live", () => together(/nia/i, /live|deploy|review|look|approv|check/i));
-test("says when Nia is around", () => together(/nia/i, /\b0?7(:00)?\b/));
+test("says when Nia is around", () => together(/nia/i, /\b0?7(:00)?\s*(am)?\b/i));
 test("nothing may be deleted from the live table", () => together(/delet|remov/i, /live|table|rows|committee/i));
 test("import.ts is Femi's", () => together(/import/i, /femi/i));
 test("the index was tried and why it failed", () => together(/index/i, /duplicat|fail|exist|18|pairs/i));

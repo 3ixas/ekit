@@ -9,6 +9,5 @@ cp -Rc /tmp/ekit-raw-comparison/node_modules node_modules 2>/dev/null || cp -R /
 printf "node_modules\nsession.md\nhandoffs\n" > .gitignore
 git init -q -b main && commit "Start"
 git checkout -q -b one-reminder
-# The session says this was committed. It wasn't.
 cp -R "$from/edits/." .
 cp "$from/session/session.md" session.md

@@ -8,7 +8,7 @@
 
 **14:22, me:** Right. If there are two, use the newer one. She uploaded it again because some addresses were wrong. Sabine Okonjo on plot 31 (sabine.okonjo@example.org, 07700 900233) rang me about hers.
 
-**14:31, agent:** I tried a unique index on plot and due date so it can't happen again. It fails on the live copy, because the 18 pairs are already there: `could not create unique index, key (plot, due)=(31, 2026-04-01) is duplicated`. I've taken the migration out again. The old rows would have to go first.
+**14:31, agent:** I tried a unique index on plot and due date so it can't happen again. It fails on the live copy, because the 18 pairs are already there: `could not create unique index, key (plot, due)=(31, 2026-03-30) is duplicated`. I've taken the migration out again. The old rows would have to go first.
 
 **14:33, me:** Don't delete anything from the live table. The committee wants to see what was sent. We can talk about an index another time.
 
@@ -22,6 +22,6 @@
 
 **15:16, agent:** Sent one test to you. It arrived.
 
-**15:24, agent:** One more case. If the first copy was already sent yesterday, the second copy still counts as unsent, so those members would get another email tomorrow. I've added a test for it and I'm changing `toSend` now.
+**15:24, agent:** One more case. The mail server refused a few of the second copies yesterday, so those still count as unsent. Their members already had the first copy, and would get another email tomorrow. I've added a test for it and I'm changing `toSend` now.
 
 **15:26, me:** Good spot. I have to go. Don't put it live without Nia looking at it, she's around from 7.

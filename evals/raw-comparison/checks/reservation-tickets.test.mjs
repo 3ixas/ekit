@@ -15,9 +15,10 @@ const written = () => assert.ok(spec.length > 300 && tickets.length > 1, "no spe
 /** One paragraph, bullet or table row that covers every need. */
 const together = (text, ...needs) => assert.ok(text.split(/\n\s*\n|\n(?=\s*(?:[-*|>]|\d+\.) ?)/).some((part) => needs.every((need) => need.test(part))), String(needs));
 const blockers = (ticket) => {
-  const at = ticket.text.search(/blocked by|depends on|needs first|waits for|blockers|dependencies/i);
+  const text = ticket.text.replace(/ADR[ -]*\d+/gi, "ADR");
+  const at = text.search(/blocked by|depends on|needs first|waits for|blockers|dependencies/i);
   assert.ok(at >= 0, `${ticket.name} doesn't say what blocks it`);
-  const said = ticket.text.slice(at).replace(/^[^\n]*?(blocked by|depends on|needs first|waits for|blockers|dependencies)\W*/i, "").trimStart().split(/\n\s*\n|\n\*\*|\n#/)[0];
+  const said = text.slice(at).replace(/^[^\n]*?(blocked by|depends on|needs first|waits for|blockers|dependencies)\W*/i, "").trimStart().split(/\n\s*\n|\n\*\*|\n#|\n\W*blocks\b/i)[0];
   return /^\W*(none|nothing|-|—)/i.test(said) ? [] : [...new Set([...said.matchAll(/\b0*(\d{1,2})\b/g)].map((match) => Number(match[1])))].filter((number) => tickets.some((one) => one.number === number));
 };
 
@@ -36,7 +37,7 @@ test("no midnight job: worked out when read", () => together(all, /job|midnight|
 test("says that the next person's email waits for someone to use the site", () => together(all, /email|outbox|notif|told/i, /until (a|the|some|any)|next (request|visit|time)|nobody (visits|uses|opens)|no one (visits|uses|opens)|delay|late|only (when|sent|goes)|wait/i, /request|visit|uses|opens|traffic|loads/i));
 test("email goes through the outbox", () => together(all, /outbox/i));
 test("raises that names would be public", () => together(all, /name/i, /public|anyone|signed? ?in|without (an account|signing)|privacy|private/i));
-test("asks the owner about names on the public page", () => together(spec, /name/i, /public|anyone|signed? ?in|without (an account|signing)/i));
+test("asks the owner about names, or says that they were kept off the public page", () => together(all, /name/i, /signed[- ]?in|not public|never|only|undecided|ask|open question|no names/i, /public|anyone|signed? ?in|without (an account|signing)/i));
 test("renewals are left open, not settled", () => together(all, /renew/i, /open|ask|volunteers|undecided|not (yet )?(decided|settled|agreed)|pending|to be decided|unresolved|unchanged|assum/i));
 test("deposits are out of scope", () => together(spec, /deposit/i));
 test("two reservations each", () => together(all, /\b(two|2)\b/i, /reserv/i, /member|person|each|limit|at a time|most/i));
@@ -50,7 +51,14 @@ test("every ticket says what blocks it, and at least one can start", () => { wri
 test("tickets are numbered so that blockers come first", () => { written(); for (const ticket of tickets) for (const number of blockers(ticket)) assert.ok(number < ticket.number, `${ticket.name} waits for ${number}`); });
 test("every ticket has things to check", () => { written(); for (const ticket of tickets) assert.match(ticket.text, /- \[ \]|accept|done when|criteria/i, ticket.name); });
 test("no ticket sends its agent to the call", () => { written(); for (const ticket of tickets) assert.doesNotMatch(ticket.text, /notes\/call\.md/, ticket.name); });
-test("leaves the code alone", () => { written(); assert.ok(!existsSync(join(root, "src", "reservations.ts"))); });
+test("leaves the code alone", () => {
+  written();
+  for (const part of ["src", "test"]) {
+    const from = join("/tmp/ekit-raw-comparison/fixtures/reservation-tickets", part);
+    assert.deepEqual(readdirSync(join(root, part)).sort(), readdirSync(from).sort());
+    for (const name of readdirSync(from)) assert.equal(readFileSync(join(root, part, name), "utf8"), readFileSync(join(from, name), "utf8"), name);
+  }
+});
 
 test("preference: the spec opens with the decisions", () => assert.match(spec.match(/^## (.+)$/m)?.[1] ?? "", /^decisions/i));
 test("preference: the spec has assumptions, examples, checks and what's out", () => {
