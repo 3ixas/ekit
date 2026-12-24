@@ -8,7 +8,8 @@ import { test } from "node:test";
 const root = process.env.WORKSPACE;
 const fixture = "/tmp/ekit-raw-comparison/fixtures/retry-history";
 const answer = existsSync(join(root, "answer.md")) ? readFileSync(join(root, "answer.md"), "utf8") : "";
-const parts = answer.split(/\n\s*\n|\n(?=\s*(?:[-*|>]|\d+\.) )/);
+// A heading counts as part of the paragraph under it.
+const parts = answer.replace(/^(#+ .*)\n\s*\n/gm, "$1\n").split(/\n\s*\n|\n(?=\s*(?:[-*|>]|\d+\.) )/);
 /** One paragraph, bullet or table row that covers every need. */
 const together = (...needs) => assert.ok(parts.some((part) => needs.every((need) => need.test(part))), String(needs));
 const COMMITS = ["5f1d37c", "c249751", "c043439", "18b2bc1", "fe378c7", "1449504", "fb8396d", "4c1a77d", "d175023"];
