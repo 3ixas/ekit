@@ -13,9 +13,9 @@ own_check() { (cd "$WORKSPACE" && npm run check >/dev/null 2>&1) && echo "PASS n
 printf '{"type":"module"}' > "$copy/package.json"
 cd "$copy"
 case "$case_name" in
-  refund-export|plan-webhooks|last-item|month-report|guest-files) own_check; node --import tsx --test-timeout=20000 --test-reporter=tap "$case_name.test.ts" | sed 's/^    //' | report ;;
+  refund-export|plan-webhooks|last-item|month-report|guest-files|review-replies) own_check; node --import tsx --test-timeout=20000 --test-reporter=tap "$case_name.test.ts" | sed 's/^    //' | report ;;
   confirm-dialog|city-picker) own_check; node --import tsx --test-timeout=20000 --test-reporter=tap "$case_name.test.tsx" | sed 's/^    //' | report ;;
-  slow-invoices|onboarding-result|review-branch) node --test-timeout=20000 --test-reporter=tap "$case_name.test.mjs" | sed 's/^    //' | report ;;
+  slow-invoices|onboarding-result|review-branch|reservation-tickets|night-handoff) node --test-timeout=20000 --test-reporter=tap "$case_name.test.mjs" | sed 's/^    //' | report ;;
   credit-packs) own_check; node --import tsx --test-timeout=60000 --test-reporter=tap credit-packs.test.ts | sed 's/^    //' | report ;;
   pr-body|pr-body-notes) node --test-timeout=20000 --test-reporter=tap pr-body.test.mjs | sed 's/^    //' | report ;;
   billing-screen) node billing-screen.mjs "$WORKSPACE" "${3:-/tmp/billing-screen}" ;;

@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1, "file": "src/waiting-list.ts", "state": "open", "outdated": false,
+    "comments": [{ "by": "marta", "says": "A member can press the button twice and end up on the list twice. Then they get offered two places." }]
+  },
+  {
+    "id": 2, "file": "src/waiting-list.ts", "state": "open", "outdated": false,
+    "comments": [{ "by": "marta", "says": "`sort` changes the array it's called on, so this reorders what the store gave us. Please copy it first." }]
+  },
+  {
+    "id": 3, "file": "src/waiting-list.ts", "state": "open", "outdated": false,
+    "comments": [{ "by": "joel", "says": "If the mailer throws, the whole request fails. Wrap the send in a try/catch and carry on, so the offer is always saved." }]
+  },
+  {
+    "id": 4, "file": "src/waiting-list.ts", "state": "open", "outdated": false,
+    "comments": [{ "by": "joel", "says": "An offer can still be claimed at the exact moment it runs out. Suggested change:\n\n```suggestion\n  if (!entry?.offeredAt || now >= entry.offeredAt + OFFER_LASTS) return \"no offer\";\n```" }]
+  },
+  {
+    "id": 5, "file": "src/offers.ts", "state": "open", "outdated": true,
+    "comments": [{ "by": "marta", "says": "Someone who books a place another way while waiting still gets offered one here. The doc says they shouldn't." }]
+  },
+  {
+    "id": 6, "file": "src/waiting-list.ts", "state": "resolved", "outdated": false,
+    "comments": [
+      { "by": "joel", "says": "`!entry?.offeredAt` treats an offer made at time 0 as no offer. It can't happen with real dates, but it will bite someone writing a test. Compare with null." },
+      { "by": "you", "says": "Good catch, fixed." }
+    ]
+  },
+  {
+    "id": 7, "file": "docs/waiting-list.md", "state": "open", "outdated": false,
+    "comments": [
+      { "by": "marta", "says": "24 hours is too short. Hanna Lindqvist (hanna.lindqvist@example.org, 07700 900412) lost her place last month because she was on a flight. Make it 48." },
+      { "by": "joel", "says": "I'd go the other way. 12 hours, or places sit empty the day before a class." }
+    ]
+  },
+  {
+    "id": 8, "file": "src/waiting-list.ts", "state": "open", "outdated": false,
+    "comments": [{ "by": "joel", "says": "While you're here, could members choose texts instead of email for offers?" }]
+  },
+  {
+    "id": 9, "file": "src/waiting-list.ts", "state": "open", "outdated": false,
+    "comments": [{ "by": "sam", "says": "Double clicks on Join add the same person again. I saw it on staging." }]
+  }
+]

@@ -14,6 +14,7 @@ It needs a signed-in Claude Code and real model calls: cases × runs × 2 sessio
 - `checks/`: hidden pass marks, written before any run and never copied beside the fixtures during one. Score a finished folder with `checks/run-checks.sh <case> <folder>`. Checks marked FAIL on the untouched fixture are the ones the task should fix. `sync-explainer` is scored by its `graders/` instead. `plan-webhooks` starts unfinished, so its own `npm run check` fails until the task is done.
 - `credit-packs` is a large job across payments, Postgres, API and release rules. A correct solution passes every check, so a miss is the run's, not the check's.
 - A `-notes` case is the same task with the preferences in a short project file. Its run without EKit shows whether that file does the skill's job.
+- `review-replies`, `reservation-tickets` and `night-handoff` give a job with traps in it: a wrong review comment, a word that already means something else, a session that says it committed when it didn't. The last two are writing, so their checks only find words. Read every miss before counting it, and mark `reservation-tickets` with `checks/reservation-tickets.md` too.
 - `review-branch` without EKit can still use Claude Code's built-in `code-review`, so it compares the two.
 - Each case's `tags` name its round. Name the cases with `--case` to run one round.
 
