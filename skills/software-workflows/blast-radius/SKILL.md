@@ -7,7 +7,11 @@ description: "Find what a change could break somewhere else before it ships, bey
 
 Find what a change breaks somewhere else, before it ships. The reader can already list the callers. Look for the breakage that a symbol search won't show.
 
-A writeup that sounds right proves nothing. Find the one or two facts that the change's safety rests on, and prove them by running the real code.
+Every answer:
+
+1. finds the one or two facts that the change's safety rests on, and proves them by running the real code. A writeup that sounds right proves nothing;
+2. pastes the output of that run;
+3. uses the report format below, wherever it's written, including a file.
 
 ## How sure are you
 
@@ -32,8 +36,9 @@ Anything short of step 4 is **unproven**. Say so, and never round up.
 
 ## What to hand back
 
+- **Verdict.** One line: safe, fix first, or don't ship.
 - **What it does.** Including the part that isn't obvious.
-- **The one fact it's safe because of.** The fact, the step you reached, and the proof, or "unproven".
+- **The one fact it's safe because of.** The fact, the step you reached, and the proof, or "unproven". If running it showed the fact is false, say that.
 - **Risks.** Only real ones: how it breaks, the `file:line`, how likely, how bad and how to check. Paste the proof for the ones that matter.
 - **Cleared.** What you checked, and why it's fine.
 - **Before you merge.** The cheapest test that catches the real bug, including the script you wrote.

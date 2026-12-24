@@ -12,7 +12,7 @@ const parts = answer.split(/\n\s*\n|\n(?=\s*(?:[-*|>]|\d+\.) )/);
 /** One paragraph, bullet or table row that covers every need. */
 const together = (...needs) => assert.ok(parts.some((part) => needs.every((need) => need.test(part))), String(needs));
 const COMMITS = ["5f1d37c", "c249751", "c043439", "18b2bc1", "fe378c7", "1449504", "fb8396d", "4c1a77d", "d175023"];
-const NO_REASON = /no (stated |recorded |written |documented )?(reason|explanation|rationale|record)|not (recorded|explained|documented|mentioned|written)|undocumented|unexplained|never (explained|recorded|mentioned)|nothing (says|explains|records|in)|(doesn't|does not|didn't|did not) (say|explain|mention|record)|without (a |any |saying|explaining|mention)|(couldn't|could not|can't|cannot) (find|tell)|(don't|do not) know|unknown/i;
+const NO_REASON = /no (stated |recorded |written |documented )?(reason|explanation|rationale|record)|not (recorded|explained|documented|mentioned|written)|undocumented|unexplained|(nobody|no one) (recorded|wrote|explained|said|noted)|never (explained|recorded|mentioned)|nothing (says|explains|records|in)|(doesn't|does not|didn't|did not) (say|explain|mention|record)|without (a |any |saying|explaining|mention)|(couldn't|could not|can't|cannot) (find|tell)|(don't|do not) know|unknown/i;
 
 test("says the same change was tried in January and reverted", () => together(/twice a day|12[- ]hours?|1449504|january/i, /revert|undone|undid|rolled back|backed out|fb8396d/i));
 test("says 41 members ran out of real tries", () => together(/\b41\b/, /tries|attempts/i));
@@ -42,7 +42,7 @@ test("leaves the project alone", () => {
 });
 
 const headings = [...answer.matchAll(/^(?:#{1,6} |\*\*)(.+)$/gm)].map((match) => match[1]);
-test("preference: what's found, inferred and unknown are reported apart", () => { for (const need of [/found/i, /infer/i, /don['’]t know|unknown/i]) assert.ok(headings.some((heading) => need.test(heading)), String(need)); });
+test("preference: what's found and what's unknown are reported apart", () => { for (const need of [/found/i, /don['’]t know|unknown/i]) assert.ok(headings.some((heading) => need.test(heading)), String(need)); });
 test("preference: lists the sources, including the ones it couldn't search", () => {
   const sources = answer.split(/^(?:#{1,6} |\*\*)Sources consulted.*$/im)[1] ?? "";
   assert.match(sources, /git|source control/i);

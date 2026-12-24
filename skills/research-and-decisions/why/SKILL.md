@@ -12,11 +12,11 @@ Every answer:
 1. searches **all seven kinds of evidence** below, or says why one wasn't searched;
 2. cites every claim about intent, and keeps what the record says apart from what you infer;
 3. names what nobody wrote down. An honest gap beats a likely story;
-4. uses the output format below, wherever the answer is written, including a file.
+4. opens with the answer, then uses the output format below, wherever it's written, including a file.
 
 ## Who investigates
 
-Investigation runs on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, coordinate the steps here with native subagents on this thread's model. Elsewhere, build the code anchor here, then run each investigator and the synthesizer as a fresh Lead child at `high` (in T3, `delegate_task`). An investigator whose tool only this thread can reach runs here instead; note in Sources Consulted where each ran. If no child can start, run the steps here on this thread's model and say so.
+Investigation runs on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, coordinate the steps here with native subagents on this thread's model. Elsewhere, build the code anchor here, then hand steps 2 and 3 to one fresh Lead child at `high` (in T3, `delegate_task`), which starts its own investigators where its host allows. A search whose tool only this thread can reach runs here instead; note in Sources Consulted where each ran. If no child can start, run the steps here on this thread's model and say so.
 
 ## 1. Anchor the question in code
 
@@ -38,22 +38,23 @@ List the tools and MCP servers this host has, and map each to the one kind it ma
 | Error tracking | Sentry, Rollbar | The failures behind defensive code |
 | Product analytics | Databricks, BigQuery, Snowflake | Flags, experiments, migrations, where a number came from |
 
-Start one investigator for each kind that has a tool, all in one message. One investigator never covers two kinds. Each gets:
+**With one or two kinds to search,** do it in one pass, using [the playbooks](references/source-playbook.md) that match. **With three or more,** start one investigator for each, all in one message. One investigator never covers two kinds. Each gets:
 
 - [the investigator prompt](references/investigator-prompt.md);
 - the one matching [source playbook](references/source-playbook.md), adapted to the tool you have;
-- [incident history](references/sources/incident-postmortem.md) as well, when the code looks defensive: null checks, retries, timeouts, rate limits, feature flags, egress guards;
 - the code anchor and the user's question.
 
 They keep their MCP access and write nothing. Don't use a read-only mode that removes MCP tools.
 
+When the code looks defensive (null checks, retries, timeouts, rate limits, feature flags, egress guards), look for [incident history](references/sources/incident-postmortem.md) in every kind as well.
+
 **Skip a kind only for a written reason:** no tool here reaches it, which is a gap, or it can't possibly apply, such as error tracking for a build script. "Probably nothing there" isn't a reason: search, and report the empty result. An unreachable repository, missing command or failed sign-in is a gap too, not a search. An empty result shows only that those queries found nothing.
 
-You may answer alone when one commit is the whole story, its PR gives the full answer and the other searches would add nothing. Say so. This is rare.
+You may stop at source control when one commit is the whole story, its PR gives the full answer and the other searches would add nothing. Say so. This is rare.
 
 ## 3. Bring it together
 
-Start one synthesizer, with MCP access and no edits. It gets [the synthesizer prompt](references/synthesizer-prompt.md), [how to state confidence](references/epistemics.md), every finding, the empty and skipped kinds with reasons, the anchor and the question.
+Weigh the findings yourself, by [how to state confidence](references/epistemics.md). Merge findings that cite the same item, and check any citation you doubt. When two sources disagree, show both.
 
 ## 4. Check and present
 
@@ -61,14 +62,12 @@ Open the source behind each claim the answer rests on, and confirm that it says 
 
 ## Output format
 
-- **The Question.**
-- **The Code in Question.** Files, lines and symbols, in a line or two.
+- **Answer.** First, in a short paragraph: the reason, how sure you are, and whether the user's own guess holds.
 - **What We Found.** Only claims that someone wrote down or that several sources point to, each marked `[Direct]` or `[Supported]` and cited: commit, PR, ticket, URL or `file:line`.
 - **What We Can Reasonably Infer.** Hedged, with the reasoning shown. Leave it out when there's nothing.
 - **Competing Hypotheses.** Evidence for and against each. Leave it out when the answer is clear.
-- **What We Don't Know.** Each open question, and what was searched for it.
-- **Sources Consulted.** One line for each of the seven kinds: `- <Source>: <what was searched>. <what was found, "no relevant results", or "skipped" and the reason>.`
-- **Confidence Summary.** One or two sentences.
+- **What We Don't Know.** Each open question, what was searched for it, and who would probably know.
+- **Sources Consulted.** All seven kinds: `- <Source>: <what was searched>. <what was found, or "no relevant results">.` Kinds with no tool here can share one line.
 
 When the question comes before a change to this code, finish with what to **Preserve**, **Change** and **Avoid**, and the **Risk** of each.
 
@@ -77,4 +76,3 @@ When the question comes before a change to this code, finish with what to **Pres
 - Code isn't evidence of its own intent. "It checks for null to handle null" is what it does, not why.
 - The user's own guess is one hypothesis. Check it like any other.
 - The latest commit may only have moved the code. Trace each part of the current shape to the change that made it.
-- When two sources disagree, show both.

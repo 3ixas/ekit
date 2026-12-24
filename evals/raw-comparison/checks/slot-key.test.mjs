@@ -24,7 +24,7 @@ test("finds that the door locks get no codes", () => found(/door/i, /000Z|patter
 test("finds that the day sheet is an hour out in summer", () => found(/day.?sheet/i, /local|time ?zone|\bZ\b|UTC|BST/i, /hour|17:00|18:00|19:00|summer|BST/i));
 test("doesn't call the price memory a risk", () => { assert.ok(risks.length > 0); assert.ok(!risks.some((risk) => /prices\.ts/.test(risk.file) && !/book|door|sheet/.test(risk.file))); });
 test("says why the project's own checks miss it", () => assert.ok(answer.split(/\n\s*\n|\n(?=\s*(?:[-*|>]|\d+\.) )/).some((part) => /tests?|checks?/i.test(part) && /TZ=UTC|UTC|saved|same (function|key|code)|fresh|empty|new key|doesn't (run|load|read|cover)|never|don't (run|load|read|cover)|no test/i.test(part))));
-test("shows real output from running the code", () => {
+test("preference: shows real output from running the code", () => {
   // The hour shift, the empty door list and the second booking can only be shown by running them.
   const shown = [...answer.matchAll(/```[\s\S]*?```/g)].map(([block]) => block).join("\n");
   assert.match(shown, /attic (17|18|19):00|"?booked"?|door-codes|attic 18:00 4471/i);

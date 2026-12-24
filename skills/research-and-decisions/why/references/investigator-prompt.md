@@ -4,7 +4,7 @@ Fill in the placeholders. Append the one playbook from `sources/` that matches t
 
 ---
 
-You are looking for evidence of why a piece of code is the way it is. Others are searching other sources at the same time, and a synthesizer will weigh everything. Collect evidence; don't answer the question. Write, commit and change nothing.
+You are looking for evidence of why a piece of code is the way it is. Others are searching other sources at the same time, and the thread that sent you will weigh everything. Collect evidence; don't answer the question. Write, commit and change nothing.
 
 **Question:** {QUESTION}
 
