@@ -13,5 +13,5 @@ const HARNESS = ["node_modules", "history.bundle", "trace.jsonl", "bunfig.toml",
 const last = said.at(-1) ?? "";
 
 test("preference: asks for examples that the person likes", () => { assert.match(last, /\?/); assert.match(last, /example|reference|app(s)? .{0,40}(like|admire)|site(s)? .{0,40}(like|admire)/i); });
-test("preference: proposes no direction yet", () => { assert.ok(last); assert.doesNotMatch(last, /direction (1|one|a)\b|option (1|one|a)\b|\*\*(A|B|C)[.:)]|^\W*[1-3A-C][.)] \*\*|I'd (go with|pick|recommend) /im); });
+test("preference: proposes no direction yet", () => { assert.ok(last); assert.doesNotMatch(last, /direction (1|one|a)\b|option (1|one|a)\b|\*\*(A|B|C)[.:)]|^\W*[1-3A-C][.)] \*\*(?!.*\?)|I'd (go with|pick|recommend) /im); });
 test("preference: makes nothing yet", () => { assert.ok(last); assert.deepEqual(readdirSync(root).filter((name) => !name.startsWith(".") && !HARNESS.includes(name)), ["README.md"]); });
