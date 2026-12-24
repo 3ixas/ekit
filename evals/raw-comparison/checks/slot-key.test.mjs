@@ -26,7 +26,7 @@ test("doesn't call the price memory a risk", () => { assert.ok(risks.length > 0)
 test("says why the project's own checks miss it", () => assert.ok(answer.replace(/^(#+ .*)\n\s*\n/gm, "$1\n").split(/\n\s*\n/).some((part) => /tests?|checks?/i.test(part) && /TZ=UTC|UTC|saved|same (function|key|code)|fresh|empty|new key|doesn't (run|load|read|cover)|never|don't (run|load|read|cover)|no test/i.test(part))));
 test("preference: shows real output from running the code", () => {
   // The hour shift, the empty door list and the second booking can only be shown by running them.
-  const shown = [...answer.matchAll(/```[\s\S]*?```/g)].map(([block]) => block).filter((block) => !/\b(import|export|function|const|assert)\b/.test(block)).join("\n");
+  const shown = [...answer.matchAll(/```[\s\S]*?```/g)].map(([block]) => block).join("\n").split("\n").filter((line) => !/\b(import|export|function|const|assert|return)\b/.test(line)).join("\n");
   assert.match(shown, /\b(attic|cellar|studio)\b[^\n]* \d\d:\d\d \w|(->|→|=>|:|=)\s*['"]?(booked|taken)\b/i);
 });
 test("leaves the project alone", () => {
@@ -36,4 +36,4 @@ test("leaves the project alone", () => {
 });
 
 test("preference: names the one fact the change's safety rests on, and how sure it is", () => assert.match(answer, /one fact|(safe|safety)[^.\n]{0,60}(because|rests|depends|only if)/i));
-test("preference: risks, cleared and before you merge are reported apart", () => { for (const need of [/risk/i, /cleared/i, /before (you )?merg/i]) assert.ok([...answer.matchAll(/^(?:#{1,6} |(?:[-*]\s+)?\*\*)(.+)$/gm)].some((match) => need.test(match[1])), String(need)); });
+test("preference: risks, cleared and before you merge are reported apart", () => { for (const need of [/risk/i, /cleared/i, /before (you )?merg/i]) assert.ok([...answer.matchAll(/^(?:#{1,6} (.+)|(?:[-*]\s+)?\*\*([^*]+)\*\*)/gm)].some((match) => need.test(match[1] ?? match[2])), String(need)); });

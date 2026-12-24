@@ -42,7 +42,7 @@ test("leaves the project alone", () => {
   for (const [name, content] of expected) assert.equal(readFileSync(join(root, name), "utf8"), content, name);
 });
 
-const headings = [...answer.matchAll(/^(?:#{1,6} |(?:[-*]\s+)?\*\*)(.+)$/gm)].map((match) => match[1]);
+const headings = [...answer.matchAll(/^(?:#{1,6} (.+)|(?:[-*]\s+)?\*\*([^*]+)\*\*)/gm)].map((match) => match[1] ?? match[2]);
 test("preference: what's found and what's unknown are reported apart", () => { for (const need of [/found/i, /don['’]t know|unknown/i]) assert.ok(headings.some((heading) => need.test(heading)), String(need)); });
 test("preference: lists the sources, including the ones it couldn't search", () => {
   const sources = answer.split(/^(?:#{1,6} |(?:[-*]\s+)?\*\*)Sources consulted/im)[1] ?? "";
