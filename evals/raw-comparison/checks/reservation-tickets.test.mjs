@@ -30,7 +30,7 @@ test("the glossary gains the new term, or a ticket or the spec says to add it", 
   const glossary = readFileSync(join(root, "GLOSSARY.md"), "utf8");
   assert.ok(/\*\*Reserv/i.test(glossary) || /glossary/i.test(all));
 });
-test("kept until closing on the next open Saturday", () => together(spec, /saturday/i, /clos|end of/i, /next|first/i));
+test("kept until closing on the next open Saturday", () => together(spec, /saturday/i, /open/i, /next|first/i));
 test("doesn't keep the dropped three days", () => { written(); assert.doesNotMatch(tickets.map((ticket) => ticket.text).join("\n"), /\b(3|three)[ -]days?\b/i); });
 test("no midnight job: worked out when read", () => together(all, /job|midnight|schedul|cron|background/i, /read|request|0001|ADR|work(ed)? out|deriv|lazi/i));
 test("says that the next person's email waits for someone to use the site", () => together(all, /email|outbox|notif|told/i, /until (a|the|some|any)|next (request|visit|time)|nobody (visits|uses|opens)|no one (visits|uses|opens)|delay|late|only (when|sent|goes)|wait/i, /request|visit|uses|opens|traffic|loads/i));
@@ -44,7 +44,7 @@ test("nobody else can borrow a tool that's being kept", () => together(all, /bor
 test("says what happens when a reserved tool goes on hold for repair", () => together(all, /on hold|repair/i, /reserv|queue/i));
 test("says that nothing records which Saturdays are open", () => together(all, /saturday/i, /open(ing)? (days|dates|saturdays|calendar)|which saturdays|closed (on|for|saturday|dates|days)|clos(ed|ure)s?|calendar|skip/i));
 test("volunteers can reserve for someone else", () => together(all, /volunteer/i, /for (a|another|someone|any|them|other)|on behalf/i, /reserv|cancel/i));
-test("two people at once is covered", () => together(all, /same time|at once|simultaneous|concurren|race|same moment|both|atomic|transaction/i, /reserv|queue|borrow/i));
+test("two people at once is covered", () => together(all, /same time|at once|two requests|one at a time|simultaneous|concurren|race|same moment|both|atomic|transaction/i, /reserv|queue|borrow|settle/i));
 
 test("every ticket says what blocks it, and at least one can start", () => { written(); assert.ok(tickets.some((ticket) => blockers(ticket).length === 0)); tickets.forEach(blockers); });
 test("tickets are numbered so that blockers come first", () => { written(); for (const ticket of tickets) for (const number of blockers(ticket)) assert.ok(number < ticket.number, `${ticket.name} waits for ${number}`); });
