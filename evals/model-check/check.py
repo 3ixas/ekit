@@ -222,6 +222,15 @@ def run_workflow(request: dict, arm: str, number: int, folder: Path) -> int:
     return 1 if facts["ended"].startswith("error") else 0
 
 
+def ran_out(folder: Path, record: dict, missed: str) -> bool:
+    """A session that ran out of replies or time had its chance, so it's a failed result. Only a broken one is worth repeating."""
+    if record["ended"].startswith("error"):
+        return False
+    record |= {"checks": 1, "passed": 0, "failed": [missed]}
+    (folder / "record.json").write_text(json.dumps(record, indent=2))
+    return True
+
+
 def score_workflow(folder: Path) -> bool:
     record = json.loads((folder / "record.json").read_text())
     record.pop("checks_broke", None)
@@ -229,7 +238,7 @@ def score_workflow(folder: Path) -> bool:
     if (project / "checks" / "check-map.py").is_file():
         states = [folder / f"after-{number}" for number in (1, 2)]
         if not all(state.is_dir() for state in states):
-            return False
+            return ran_out(folder, record, "finished every session")
         record |= scores([sys.executable, str(project / "checks" / "check-map.py"), str(project / "repo"), *map(str, states)])
         (folder / "record.json").write_text(json.dumps(record, indent=2))
         return bool(record["checks"])
@@ -238,12 +247,7 @@ def score_workflow(folder: Path) -> bool:
         (folder / "record.json").write_text(json.dumps(record, indent=2))
         return bool(record["checks"])
     if not record["pull_request"]:
-        if record["ended"].startswith("error"):
-            return False
-        # The session had its chance, so this is a result, not a run to repeat.
-        record |= {"checks": 1, "passed": 0, "failed": ["opened a pull request"]}
-        (folder / "record.json").write_text(json.dumps(record, indent=2))
-        return True
+        return ran_out(folder, record, "opened a pull request")
     branch = json.loads((folder / "pull-request.json").read_text())["branch"]
     finished = WORKFLOW_STAGE / "finished"
     shutil.rmtree(finished, ignore_errors=True)

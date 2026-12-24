@@ -133,9 +133,9 @@ class ModelCheckTests(unittest.TestCase):
         self.assertNotIn("checks_broke", check.scores(["printf", "PASS one\n"], fewest=1))
 
     def test_a_session_that_never_opens_its_pull_request_is_a_result(self):
-        for ended, scored in (("reply limit", True), ("error: rate limit", False)):
-            with self.subTest(ended):
-                (self.folder / "record.json").write_text(json.dumps({"project": "delete-account", "pull_request": False, "ended": ended}))
+        for project, ended, scored in ((project, *case) for project in ("delete-account", "choir-sharing") for case in (("reply limit", True), ("error: rate limit", False))):
+            with self.subTest(project=project, ended=ended):
+                (self.folder / "record.json").write_text(json.dumps({"project": project, "pull_request": False, "ended": ended}))
                 self.assertEqual(check.score_workflow(self.folder), scored)
 
     def test_refuses_requests_that_would_mislead(self):
