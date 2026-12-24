@@ -19,7 +19,7 @@ WORKFLOW = HERE.parent / "workflow-comparison"
 SKILL_STAGE = Path("/tmp/ekit-raw-comparison")
 WORKFLOW_STAGE = Path("/tmp/ekit-workflow")
 ARMS = ("full", "before", "short", "tailored", "raw")
-DEFAULTS = {"skills": [], "runs": 3, "workflow_runs": 0, "workflow_project": "waiting-list", "workflow_arms": ["full", "raw"], "judge_model": "claude-sonnet-5-6", "person_model": "claude-sonnet-5-6", "effort": "high"}
+DEFAULTS = {"skills": [], "runs": 3, "plain": True, "workflow_runs": 0, "workflow_project": "waiting-list", "workflow_arms": ["full", "raw"], "judge_model": "claude-sonnet-5-6", "person_model": "claude-sonnet-5-6", "effort": "high"}
 REQUIRED = ("name", "model", "ekit", "claude_code", "approved_sessions")
 SKIP = shutil.ignore_patterns("node_modules", ".git")
 
@@ -47,6 +47,8 @@ def read_request(path: Path) -> dict:
     for key in ("runs", "workflow_runs", "approved_sessions"):
         if type(request[key]) is not int or request[key] < 0:
             raise SystemExit(f"{path}: {key} must be a whole number, zero or more")
+    if type(request["plain"]) is not bool:
+        raise SystemExit(f"{path}: plain must be true or false")
     if not re.fullmatch(r"[0-9a-f]{40}", request["ekit"]):
         raise SystemExit(f"{path}: ekit must be a full commit, so the check can be repeated")
     if ("before" in request["workflow_arms"]) != bool(re.fullmatch(r"[0-9a-f]{40}", str(request.get("ekit_before", "")))):
@@ -64,7 +66,7 @@ def read_request(path: Path) -> dict:
     if request.get("compare_with") and not (path.resolve().parents[1] / request["compare_with"]).is_dir():
         raise SystemExit(f"{path}: no saved check called {request['compare_with']}")
     request["skills"] = cases
-    request["sessions"] = len(cases) * request["runs"] * 2 + len(request["workflow_arms"]) * request["workflow_runs"] * sessions_each(request["workflow_project"])
+    request["sessions"] = len(cases) * request["runs"] * (1 + request["plain"]) + len(request["workflow_arms"]) * request["workflow_runs"] * sessions_each(request["workflow_project"])
     if request["sessions"] > request["approved_sessions"]:
         raise SystemExit(f"{path}: needs {request['sessions']} long sessions, but only {request['approved_sessions']} are approved")
     return request
@@ -148,6 +150,7 @@ def run_skill(request: dict, case: str, folder: Path) -> int:
     done = subprocess.run([
         sys.executable, str(SKILLS / "run.py"), "--model", request["model"], "--judge-model", request["judge_model"],
         "--case", case, "--runs", str(request["runs"]), "--output-dir", str(out / "eval"),
+        *([] if request["plain"] else ["--no-plain"]),
     ])
     aggregate = json.loads(next((out / "eval").rglob("aggregate-result.json")).read_text())
     records = []
@@ -329,7 +332,7 @@ def summarise(args: argparse.Namespace) -> int:
     skills, flows = load(args.folder)
     before = load(args.folder.parent / request["compare_with"]) if request.get("compare_with") else ([], [])
     lines = [f"# {request['name']}", "", f"`{request['model']}`, EKit `{request['ekit'][:7]}`, Claude Code {request['claude_code']}.", ""]
-    expected = len(request["skills"]) * request["runs"] * 2 + len(request["workflow_arms"]) * request["workflow_runs"]
+    expected = len(request["skills"]) * request["runs"] * (1 + request["plain"]) + len(request["workflow_arms"]) * request["workflow_runs"]
     finished = [record for record in skills + flows if record.get("checks") and not record.get("error") and not record.get("checks_broke") and not record.get("ended", "done").startswith("error")]
     if len(finished) < expected:
         lines += [f"**Incomplete: {len(finished)} of {expected} runs finished cleanly.** Don't compare the sides until the rest are repeated.", ""]

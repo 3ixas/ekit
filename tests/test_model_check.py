@@ -43,6 +43,11 @@ class ModelCheckTests(unittest.TestCase):
     def test_counts_both_sides_and_every_workflow_version(self):
         self.assertEqual(check.read_request(self.request(runs=3, workflow_runs=2, approved_sessions=10))["sessions"], 10)
 
+    def test_can_skip_the_runs_without_ekit(self):
+        self.assertEqual(check.read_request(self.request(runs=2, plain=False))["sessions"], 2)
+        self.request(plain=False)
+        self.assertNotIn("Incomplete", self.summary([self.record("ekit")]))
+
     def test_plans_one_job_per_task_and_one_per_workflow_session(self):
         labels = [part["label"] for part in check.parts(check.read_request(self.request(workflow_runs=1, workflow_arms=["full", "tailored", "raw"], approved_sessions=5)))]
         self.assertEqual(labels, ["skill-last-item", "workflow-full-1", "workflow-tailored-1", "workflow-raw-1"])

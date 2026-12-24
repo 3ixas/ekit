@@ -41,6 +41,7 @@ def main() -> int:
     parser.add_argument("--case", action="append", default=[])
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--no-plain", action="store_true", help="skip the runs without EKit")
     parser.add_argument("--stage-only", action="store_true")
     args = parser.parse_args()
     plugin = stage()
@@ -49,7 +50,7 @@ def main() -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     command = [
         "claude", "plugin", "eval", str(plugin), "--trust-plugin", "--scaffold", "--keep-temp", "--no-publish",
-        "--ablation", "with-without", "--threshold", "0", "--runs", str(args.runs), "-j", str(args.jobs),
+        "--ablation", "none" if args.no_plain else "with-without", "--threshold", "0", "--runs", str(args.runs), "-j", str(args.jobs),
         "--model", args.model, "--judge-model", args.judge_model,
         "--output-dir", str(args.output_dir.resolve()), "--allow-tools", "Bash", "Edit", "Write",
     ]
