@@ -70,7 +70,7 @@ When bounded experiments would help a specific feature, fix or difficult target,
 
 ## Finish
 
-When another skill loaded this one, stop asking where that skill says to stop, and leave later decisions open. Still finish the steps below for whatever you settled, unless that skill replaces them.
+When another skill loaded this one, stop asking where that skill says to stop, and leave later decisions open. Still finish the steps below for whatever you settled, unless that skill has its own ending.
 
 Stop when no open question would change the decision or the next step. Look up any fact the decisions rest on; defer an unknown only with a reason or a specific test. Then:
 
