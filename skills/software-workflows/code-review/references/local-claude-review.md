@@ -14,7 +14,7 @@ The reviewer runs on the same Mac, so it can read your worktree and staged chang
    - `modelSelection`: the instance, model and reasoning option the Roles section's review order gives, with the reasoning option always set, for example `{"instanceId": "antigravity", "model": "gemini-4-neon", "options": {"thought_level": "medium"}}`;
    - `runtimeMode`: `full-access`;
    - `workspaceStrategy`: `existing_worktree` with your worktree's path, or `root` when you work in the project's main checkout. Never `worktree`: a new checkout leaves out uncommitted changes.
-   - `message`: the reviewer brief from the skill's "Spawn the reviewers" step, plus the saved files, worktree path and fixed point noted above. Say that it is a read-only review: no edits, staging, commits, pushes, comments or new threads.
+   - `message`: the reviewer brief from the skill's "Start the reviewers" step, plus the saved files, worktree path and fixed point noted above. Say that it is a read-only review: no edits, staging, commits, pushes, comments or new threads.
 
    A routine review is one thread with both briefs. A hard review is two threads, run in the order the shared instructions allow on this Mac; neither sees the other's findings.
 4. **Wait** by calling `t3_thread_wait` again each time it times out, then read the whole report with `t3_thread_read`. If the thread is waiting for an approval or an answer, tell Elias and link it.
