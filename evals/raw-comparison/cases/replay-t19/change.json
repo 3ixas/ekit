@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/vercel/next.js",
+  "base": "6b572345d3c64187b6b92d6016a4f74cade47e06",
+  "head": "7c19c7c06a8a62125be7a9cae98bfe02fff03d0f",
+  "title": "fix(next/image): improve test coverage for unsupported image types"
+}

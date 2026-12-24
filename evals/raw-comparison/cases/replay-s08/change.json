@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/microsoft/vscode",
+  "base": "2eb200531dd056c3a080adb2d97d0ab2b7c52bcb",
+  "head": "8e68124b2d7189c4d05ce0b2a123244f4a45f944",
+  "title": "agentHost: Resolve remote path semantics by authority"
+}

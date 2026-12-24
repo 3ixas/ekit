@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/microsoft/vscode",
+  "base": "fc01a9dbc201892870449bcfbfa1440cdb1aa33f",
+  "head": "c06d1730eb5e4a41c41ac3e46af0c8329982cdfc",
+  "title": "Hide migration notice after migrations are ignored"
+}

@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/sveltejs/kit",
+  "base": "724811d044c27311d0e0b4304cbf0bd934dcbcc1",
+  "head": "1c7a8dca3216b42ff4f69a712e794a485de4d4ee",
+  "title": "feat: warn the user when they forget to make boolean inputs optional in their form schemas"
+}

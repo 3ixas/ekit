@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/microsoft/vscode",
+  "base": "45373f06ff77cc97a7754a376548d8937fb3af54",
+  "head": "729a2fe48fa9215255d2a294a71c089641d658ae",
+  "title": "chat: preserve transcript order when refreshing history"
+}

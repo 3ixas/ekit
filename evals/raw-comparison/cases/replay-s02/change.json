@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/django/django",
+  "base": "9332b163a67eabe5bdbf8066b1c5da394be9aa9c",
+  "head": "2f7f30c320b6517d31fb8852db1875ad3a6a774f",
+  "title": "Fixed -- Ensured the parent path to a sqlite file exists."
+}

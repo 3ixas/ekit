@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/vercel/next.js",
+  "base": "73c63ae564f05e2b0c64aedebc203bf5a1104b34",
+  "head": "c845bafd6cd11988ae459f11c1b97bfa4a2dc0c6",
+  "title": "Enforce route segment configs on metadata routes under Cache Components"
+}

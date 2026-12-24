@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -33,6 +35,24 @@ def stage() -> Path:
     return STAGE / "plugin"
 
 
+def fetch_change(case: str) -> None:
+    """Rebuild a public repository's merged change as two commits, `main` and `change`, with no later history."""
+    change = json.loads((HERE / "cases" / case / "change.json").read_text())
+    repo = STAGE / "changes" / case
+    shutil.rmtree(repo, ignore_errors=True)
+    who = {f"GIT_{role}_{part}": value for role in ("AUTHOR", "COMMITTER") for part, value in (("NAME", "fixture"), ("EMAIL", "fixture@example.com"))}
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True, env=os.environ | who).stdout.strip()
+
+    repo.mkdir(parents=True)
+    git("init", "-q", "--bare")
+    git("fetch", "-q", "--depth", "1", change["repository"], change["base"], change["head"])
+    start = git("commit-tree", f"{change['base']}^{{tree}}", "-m", "Start")
+    git("update-ref", "refs/heads/main", start)
+    git("update-ref", "refs/heads/change", git("commit-tree", f"{change['head']}^{{tree}}", "-p", start, "-m", change["title"]))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
@@ -46,6 +66,10 @@ def main() -> int:
     plugin = stage()
     if args.stage_only:
         return 0
+    changes = [path.parent.name for path in sorted((HERE / "cases").glob("*/change.json"))]
+    for case in changes:
+        if not args.case or case in args.case:
+            fetch_change(case)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     command = [
         "claude", "plugin", "eval", str(plugin), "--trust-plugin", "--scaffold", "--keep-temp", "--no-publish",

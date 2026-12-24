@@ -125,7 +125,7 @@ def tool_facts(found: list[dict]) -> dict:
     return {"skills_loaded": skills, "subagents": agents, "refused": refused}
 
 
-def copy_workspace(trace: Path, workspace: Path, to: Path) -> Path:
+def copy_workspace(trace: Path, workspace: Path, to: Path, answers_only: bool = False) -> Path:
     """Copy a finished run's files. `claude plugin eval` locks its kept folder and says to unlock it like this."""
     kept = trace.parents[1]
     sealed = kept / "sealed"
@@ -133,7 +133,17 @@ def copy_workspace(trace: Path, workspace: Path, to: Path) -> Path:
         kept.chmod(0o700)
         sealed.chmod(0o700)
         workspace = sealed / workspace.relative_to(kept)
-    shutil.copytree(workspace, to, ignore=SKIP, symlinks=True)
+    if not answers_only:
+        shutil.copytree(workspace, to, ignore=SKIP, symlinks=True)
+        return workspace
+    # A whole public repository is too big to save, so keep the review and what git says changed.
+    to.mkdir()
+    for name in ("review.md", "findings.json"):
+        if (workspace / name).is_file():
+            shutil.copy2(workspace / name, to)
+    changed = subprocess.run(["git", "status", "--porcelain"], cwd=workspace, capture_output=True, text=True, check=True).stdout
+    commits = subprocess.run(["git", "rev-list", "--count", "main..HEAD"], cwd=workspace, capture_output=True, text=True, check=True).stdout
+    (to / "git-status.json").write_text(json.dumps({"changed": changed.splitlines(), "commits": int(commits)}))
     return workspace
 
 
@@ -162,8 +172,9 @@ def run_skill(request: dict, case: str, folder: Path) -> int:
                 shutil.copy2(trace, saved / "trace.jsonl")
                 record |= tool_facts(found)
                 workspace = Path(next(event["cwd"] for event in found if event.get("subtype") == "init"))
-                workspace = copy_workspace(trace, workspace, saved / "workspace")
-                if (workspace / ".git").is_dir():
+                replayed = (SKILLS / "cases" / case / "change.json").is_file()
+                workspace = copy_workspace(trace, workspace, saved / "workspace", answers_only=replayed)
+                if (workspace / ".git").is_dir() and not replayed:
                     # What was committed, for the checks that need it. A folder without commits has nothing to bundle.
                     subprocess.run(["git", "bundle", "create", "-q", str((saved / "history.bundle").resolve()), "HEAD", "--all"], cwd=workspace)
                 if not has_checks(case):

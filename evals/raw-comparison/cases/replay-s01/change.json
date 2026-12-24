@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/apache/airflow",
+  "base": "7644e35f8b78761e4ab0c01f386f67d5e8cc0811",
+  "head": "b00cfeb11f0f7f45f03317a57cb4364f33c09f49",
+  "title": "Drain result_queue before dispatch in LocalExecutor to prevent runtime dispatch deadlock"
+}

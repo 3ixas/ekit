@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/django/django",
+  "base": "a6304ac10554b97ea2458d27144e02db6dd95230",
+  "head": "0804aed32017f835eb8aa7cf053a935f5bea7c7f",
+  "title": "Fixed #35899 -- Allowed multiline template tags."
+}

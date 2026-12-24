@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/django/django",
+  "base": "b5d9dbdf2bba8df4c85cd0db308b3a467d763d02",
+  "head": "4bbc27c8686f10f9556cef02dbfa9f5157fbcf56",
+  "title": "Fixed #36492 -- Restored exact boolean lookup against literals on SQLite."
+}

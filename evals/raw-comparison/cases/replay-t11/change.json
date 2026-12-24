@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/getsentry/sentry",
+  "base": "ad5b1dd91e8199e69f5229fa32a1c12850eb4dff",
+  "head": "01d03abec7ddeb04ea031ef4e3ab30090d5fd521",
+  "title": "feat(issues): Merge two issues by ID or URL"
+}

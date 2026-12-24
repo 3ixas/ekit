@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/django/django",
+  "base": "cae38ec9b9bd394f630bdcbffa013c2761e831e9",
+  "head": "537c6df3e641ebc21e9da76c86aea4d36e6a32e2",
+  "title": "Fixed #32915 -- Suppressed fewer ImportErrors in management commands."
+}

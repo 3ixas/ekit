@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/pandas-dev/pandas",
+  "base": "4c1b22d06d067cebaee61583a2b6be51f2739693",
+  "head": "95aa60223b0af678489a29a825df1519d2412947",
+  "title": "ENH: Plotting support for ExtensionArrays"
+}

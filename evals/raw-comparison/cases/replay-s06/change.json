@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/getsentry/sentry",
+  "base": "e347af443fd3521bec6cce3bb5b64506aa69a030",
+  "head": "519f0d232fc60d3ba59d2549af110f058aa5d575",
+  "title": "fix(stacktrace): canonicalize mapped SCM paths"
+}

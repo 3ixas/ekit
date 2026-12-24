@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/colinhacks/zod",
+  "base": "ccc1514404929ce5df69f3ceb105a8ddd1ebdc07",
+  "head": "b1077f05f85450cf53108714973bf7c8d9e3c35d",
+  "title": "perf(memory): install derived internals on a per-constructor prototype"
+}

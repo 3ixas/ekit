@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/vercel/next.js",
+  "base": "a683d06fbbecef2d185160b7388f3770cdf71faa",
+  "head": "bba8fe18eb21d49dac68cdddef64e8906dc9f804",
+  "title": "Strip internal dev request-id headers from userland `headers()`"
+}

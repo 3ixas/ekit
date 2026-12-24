@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/django/django",
+  "base": "63ff1142b2f0cba1981825c65b62425e9ff7734b",
+  "head": "cd385e6b8c16b51f68c1f220ff09a4cfd679af0c",
+  "title": "Fixed -- Avoided crash in CreateModel with unique_together and AlterUniqueTogether."
+}

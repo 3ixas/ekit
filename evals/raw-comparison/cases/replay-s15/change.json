@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/storybookjs/storybook",
+  "base": "a2719db71978ed41ed47c59061b7e66ad0bb43f5",
+  "head": "dc5b487e256aec666827233d70451ed47e63678b",
+  "title": "fix(core-server): list every matching export error in SB_CORE-SERVER_0004"
+}
