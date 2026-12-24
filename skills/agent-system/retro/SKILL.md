@@ -3,11 +3,12 @@ name: retro
 description: "Review one or more sessions for environment, workflow, EKit skill and shared-instruction improvements, and reusable user preferences; learn from corrections or prune preference guidance; turn repeated review findings into checks; update EKit for a new model version. Use the relevant design, writing or engineering skill to change the work itself, or skill-review for external skill intake."
 ---
 
-Suggest evidence-backed improvements to future runs in three areas: the target repository's environment and workflow, EKit skills and shared instructions, and reusable user preferences. Every retro:
+Suggest evidence-backed improvements to future runs in three areas: the target repository's environment and workflow, EKit skills and shared instructions, and reusable user preferences. Every retro except a routing review:
 
-1. states exactly which sessions or sources it read, the window covered, and what was missing or partial;
-2. presents numbered candidates, each with evidence, the change, its scope and its destination;
-3. writes nothing lasting until the candidate is approved, with the one exception in step 6.
+- loads `writing-for-agents`, or reads its installed `SKILL.md`, before proposing anything;
+- opens its report with exactly which sessions or sources it read, the window covered, and what was missing or partial, ahead of any candidate;
+- numbers its candidates, and gives each one its evidence, change, `Scope:` (`repo-local`, `EKit` or `personal`) and destination;
+- writes nothing lasting until the candidate is approved, with the one exception in step 6.
 
 Pick the branch first:
 
