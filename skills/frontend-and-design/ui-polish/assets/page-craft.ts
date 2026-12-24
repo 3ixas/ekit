@@ -32,10 +32,10 @@ export async function atRest(page: Page, url: string) {
     }
     const pictures = [...document.images].filter((image) => image.checkVisibility());
     await Promise.all(pictures.map((image) => image.decode().catch(() => {})));
-    // A paused, endless or scroll-driven animation never finishes by waiting.
+    // A paused, held, endless or scroll-driven animation never finishes by waiting.
     const ending = document
       .getAnimations()
-      .filter(({ playState, timeline, effect }) => playState === "running" && timeline instanceof DocumentTimeline && effect?.getComputedTiming().endTime !== Infinity);
+      .filter(({ playState, playbackRate, timeline, effect }) => playState === "running" && playbackRate !== 0 && timeline instanceof DocumentTimeline && effect?.getComputedTiming().endTime !== Infinity);
     await Promise.all(ending.map((animation) => animation.finished.catch(() => {})));
     scrollTo({ top: 0, behavior: "instant" });
   });
@@ -106,7 +106,9 @@ const withHelpers = (page: Page) =>
         return { seen, by, lost, side };
       },
       lines: (element, deep = false) => {
-        const nodes = deep ? [element] : [...element.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE && node.nodeValue!.trim());
+        const nodes: Node[] = [];
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) if (walker.currentNode.nodeValue!.trim() && (deep || walker.currentNode.parentNode === element)) nodes.push(walker.currentNode);
         return nodes.flatMap((node) => {
           const range = document.createRange();
           range.selectNodeContents(node);

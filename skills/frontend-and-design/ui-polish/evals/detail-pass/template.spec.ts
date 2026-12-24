@@ -40,7 +40,7 @@ const cases: [string, string, number, number][] = [
   ],
   [
     "smaller cut inside an allowed one",
-    `<div class="ok" style="position:absolute;left:50px;width:100px;overflow:hidden"><div style="margin-left:30px;width:200px;overflow:hidden"><div style="margin-left:-20px;width:250px;height:9px;background:red"></div></div></div>`,
+    `<div class="ok" style="position:absolute;left:50px;width:100px;overflow:hidden"><div style="margin-left:30px;width:200px;overflow:hidden"><div style="margin-left:-20px;width:200px;height:9px;background:red"></div></div></div>`,
     1,
     0,
   ],
@@ -100,5 +100,12 @@ test("animations that never finish do not hold the page", async ({ page }) => {
 <i style="animation-play-state:paused"></i><i style="animation-iteration-count:infinite"></i><i style="animation:a linear;animation-timeline:scroll()"></i>`,
     }),
   );
+  await page.addInitScript(() => addEventListener("DOMContentLoaded", () => (document.body.animate({ opacity: [0, 1] }, 1000).playbackRate = 0)));
   await c.atRest(page, "http://probe.test/");
+});
+
+test("clearance is measured from the letters, not their block", async ({ page }) => {
+  await page.setContent(`<body style="position:relative;width:400px;margin:0"><div class="words"><p>Label</p></div><b class="far" style="position:absolute;right:0;top:0">x</b>`);
+  expect(await c.crowdedText(page, [{ words: ".words", part: ".far", gap: 16 }])).toEqual([]);
+  expect(await c.crowdedText(page, [{ words: ".words", part: ".far", gap: 390 }])).toHaveLength(1);
 });
