@@ -8,7 +8,7 @@ Run it in a fresh context that filed none of the complaints. If this thread file
 
 ## Collect
 
-Search all of Elias's repositories, not only the attached ones, for open issues labelled `friction`: `gh api -X GET search/issues -f q='user:3ixas is:issue is:open label:friction'`, paging to the end. Review each one that has no `friction-checked` label, or has a comment newer than its last verdict. Attach the repositories you need where the host allows it. List any you couldn't reach, and never judge those from the issue text alone.
+Search all of Elias's repositories, not only the attached ones, for open issues labelled `friction`: `gh api -X GET search/issues -f q='user:3ixas is:issue is:open label:friction'`, paging to the end. Review each one that has no `friction-checked` label, or has a comment newer than its last verdict, or was given **Can't tell** at least four weeks ago. Attach the repositories you need where the host allows it. List any you couldn't reach, and never judge those from the issue text alone.
 
 ## Check each one
 
@@ -31,7 +31,9 @@ Comment on the issue with the verdict, the evidence you checked and the reason, 
 | **Not real, or not worth fixing** | Say what would change the answer. Close as not planned. |
 | **Can't tell** | Say what evidence is missing. Label it `friction-checked` and leave it open. If it's already had this verdict and nothing new has arrived in four weeks, close it as not planned. |
 
-Close a duplicate with a link to the issue that stays open, and copy its evidence there. Never close a complaint because it's hard, or because nobody has fixed it yet.
+Close a duplicate with a link to the issue that stays open, and copy its evidence there. Many of these repositories are public. In a public issue, never put secrets, personal details, or names, links or excerpts from a private repository. When one copy of a duplicate is private, keep the private issue as the one with the detail.
+
+Never close a complaint because it's hard, or because nobody has fixed it yet.
 
 ## Report
 

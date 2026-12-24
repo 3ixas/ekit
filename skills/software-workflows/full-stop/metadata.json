@@ -6,7 +6,7 @@
     "explicit"
   ],
   "role": "either",
-  "authority_stop": "Authorizes task-branch commits, pushes, PR creation/updates, necessary review replies, up to two `friction` issues per delivery, CI reruns, and disabling auto-merge or merge-queue entry to leave the PR ready for human merge; never merges, deploys, runs production operations, deletes valuable data, or takes paid or unrelated actions.",
+  "authority_stop": "Authorizes task-branch commits, pushes, PR creation/updates, necessary review replies, up to two `friction` issues per delivery in Elias's own repositories, CI reruns, and disabling auto-merge or merge-queue entry to leave the PR ready for human merge; never merges, deploys, runs production operations, deletes valuable data, or takes paid or unrelated actions.",
   "sources": [
     {
       "repository": "https://github.com/t3dotgg/tstack",
@@ -63,5 +63,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-26"
+  "reviewed": "2026-12-24",
+  "owned_changes": "2026-12-24: The shared delivery lifecycle now files up to two complaints per delivery, under Elias's standing permission. Independently written."
 }
