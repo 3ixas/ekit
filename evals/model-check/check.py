@@ -43,6 +43,10 @@ def read_request(path: Path) -> dict:
     for key in ("name", "model", "judge_model", "person_model", "effort", "claude_code"):
         if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", str(request[key])):
             raise SystemExit(f"{path}: {key} can only hold lower-case letters, numbers, dots and dashes")
+    # A negative count would hide paid sessions from the approved total.
+    for key in ("runs", "workflow_runs", "approved_sessions"):
+        if type(request[key]) is not int or request[key] < 0:
+            raise SystemExit(f"{path}: {key} must be a whole number, zero or more")
     if not re.fullmatch(r"[0-9a-f]{40}", request["ekit"]):
         raise SystemExit(f"{path}: ekit must be a full commit, so the check can be repeated")
     if ("before" in request["workflow_arms"]) != bool(re.fullmatch(r"[0-9a-f]{40}", str(request.get("ekit_before", "")))):

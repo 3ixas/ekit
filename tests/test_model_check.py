@@ -58,6 +58,11 @@ class ModelCheckTests(unittest.TestCase):
             with self.subTest(change), self.assertRaisesRegex(SystemExit, "ekit_before"):
                 check.read_request(self.request(**change))
 
+    def test_a_negative_count_cannot_hide_sessions(self):
+        for change in ({"runs": -1, "workflow_runs": 2}, {"workflow_runs": -1}, {"runs": 1.5}, {"approved_sessions": "9"}):
+            with self.subTest(change), self.assertRaisesRegex(SystemExit, "whole number"):
+                check.read_request(self.request(**change))
+
     def test_refuses_more_sessions_than_approved(self):
         with self.assertRaisesRegex(SystemExit, "needs 6 long sessions, but only 2 are approved"):
             check.read_request(self.request(runs=3))
