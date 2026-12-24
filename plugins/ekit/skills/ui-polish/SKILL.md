@@ -17,7 +17,7 @@ Inspect rendered baseline and references; choose relevant audit, polish, redesig
 
 Default to less interface text: avoid eyebrows and remove redundant subheadings and helper text while retaining copy people need to understand, decide, act or avoid errors.
 
-Read [polish modes](references/polish-modes.md) to choose the useful lenses and stopping criteria. Apply only modes supported by observed problems. When craft problems span several modes, use [focused craftsmanship passes](references/craft-passes.md) to diagnose and prioritise them without imposing a full audit.
+Read [polish modes](references/polish-modes.md). Start with its hierarchy rounds, then apply only modes supported by observed problems. When craft problems span several modes, use [focused craftsmanship passes](references/craft-passes.md) to diagnose and prioritise them without imposing a full audit.
 
 For an affected component, use the component verification checkpoint in polish modes before finishing, even when a full resilience pass is unnecessary. Select combinations relevant to the change and report what was exercised and what was unavailable.
 

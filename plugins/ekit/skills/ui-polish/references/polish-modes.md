@@ -1,32 +1,38 @@
 # UI Polish Modes
 
-Start from screenshots or the running interface and its references. Preserve the established visual direction. Choose the smallest set of modes that addresses visible problems, then make changes in coherent batches.
+Start from screenshots or the running interface and its references. Preserve the established visual direction.
 
-When refinement restructures markup or controls, load `interface-design` through the current host and read that skill's `references/redesign-preservation.md` for the affected surface: record relevant links, forms, actions/effects and hooks before editing, then compare and exercise them afterward. A small settled style edit needs only the affected checks. Preserve the approved concept's material choices; explain substitutions using the visual implementation plan in that skill's `references/design-contract.md`, with `verify` proving behaviour beyond screenshots.
+When refinement restructures markup or controls, load `interface-design` through the current host and read that skill's `references/redesign-preservation.md` for the affected surface: record relevant links, forms, actions/effects and hooks before editing, then compare and exercise them afterward. A small style edit needs only the affected checks. Preserve the approved concept's material choices; explain substitutions using the visual implementation plan in that skill's `references/design-contract.md`, with `verify` proving behaviour beyond screenshots.
 
 ## Audit and prioritize
 
-For a multi-dimensional craft pass, use [focused craftsmanship passes](craft-passes.md). It connects the modes below, promotes shared-component fixes and covers optical grouping, related radii and loading continuity without prescribing universal values.
+For a multi-dimensional craft pass, use [focused craftsmanship passes](craft-passes.md).
 
-Walk the primary journey and representative states. Judge screenshots rather than the source you or another agent wrote: capture the first screen and full page at about 1440, 768, and 390 px, then ask whether one thing leads at a glance, whether the page reduces to two or three masses when squinted at, whether a competitor could use it unchanged, whether each section's layout differs from its neighbours, whether the phone layout is composed rather than squeezed, and whether anything covers a headline or control. Record findings by user impact and visual reach. Fix foundation problems before local decoration: hierarchy before colour nuance, layout before shadows, component anatomy before one-off overrides.
+Walk the primary journey and representative states. Judge screenshots, not source: capture the first screen and full page at about 1440, 768, and 390 px, then ask whether one thing leads at a glance, whether the phone layout is composed rather than squeezed, and whether anything covers a headline or control.
 
-Ask whether the screen could have come from typing its page type into an agent with no brief. Look for the familiar AI defaults: the centred badge-headline-two-buttons hero, purple or blue gradient backgrounds and gradient text, Inter on slate as the whole palette, three equal cards as every section, emoji as icons, glass and shadow on every surface, an accent used so often it points at nothing, and the newer "editorial" default (cream with terracotta, tiny uppercase labels above every heading, a pill badge above the hero, one italic serif word, hairlines everywhere). Each is a question, not a ban: keep it when the product's direction calls for it, otherwise correct it from the missing decision rather than swapping in another default. Removing defaults without adding substance leaves a thin page, which reads worse than a rich one.
+Ask whether the screen could have come from typing its page type into an agent with no brief. If so, correct it from the missing decision rather than swapping in another default. Removing defaults without adding substance leaves a thin page, which reads worse than a rich one.
 
 ## Hierarchy and layout
 
-Make the main action and reading order apparent. Align related elements, use a deliberate spacing scale, control line length, and remove containers that add no grouping. Balance density with the task. Test narrow, wide, short, and tall viewports rather than treating responsiveness as one mobile screenshot. When spacing looks uneven, measure it in the browser (computed margins, gaps, and padding on the rendered DOM) against the project's spacing scale instead of judging by eye, and report off-scale values with their elements.
+Designers who refine working products settle what matters first, then mostly take things away. Work in rounds and look at a fresh render after each.
 
-## Typography
+1. **Decide what leads.** Name the one fact or decision that brings someone to this screen now: the overdue book, the abnormal result, the walk running late. When nothing is urgent, it is the outcome of what they are doing. Make it the strongest thing on the screen, where the eye lands, beside whatever changes it. The page title only names the place, so it is usually smaller.
+2. **Give each state its own weight.** The item that needs action now looks different from those that can wait, and its reason, cost and action sit with it. Put information before the choice it affects. Repeated row buttons stay quiet, and one filled button marks the step most people take next.
+3. **Quieten before strengthening.** When something does not stand out, first lighten, shrink or remove what competes with it.
+4. **Separate once.** Use space first, a line or tint where space is not enough, and a box only around several things that belong together. No box around one line or a heading, no box in a box, no line beside a tint. Boxes that repeat become one list.
+5. **Line things up.** Most phone screens need one left edge, or two when rows start with a picture. Figures people compare share a right edge. Controls of one kind share a height, corner and outline, and gaps keep an even rhythm with no hole in the middle.
+6. **Make words fit.** A title, label, price or button that wraps or squeezes its neighbour gets its own row or fewer words, not smaller type.
+7. **Look again as a critic.** Compare the new render with the old one. Fix the three things a senior designer would still circle, and undo any change that is not better side by side.
 
-Give each text style a job. Reduce unnecessary sizes and weights, set readable measures and line heights, align numerals where comparison matters, and verify real font loading. Use hierarchy and spacing before relying on faint colour. Preserve semantic heading order independently from visual size.
+Test narrow, wide, short and tall viewports. When spacing looks uneven, measure it in the browser against the project's scale and report off-scale values with their elements.
 
-## Colour and surfaces
+## Typography, colour and surfaces
 
-Assign colours by role: canvas, surface, text, border, action, selection, status, and focus. Check contrast in actual component states. Use borders, shadows, tint, blur, and radius consistently and only to communicate elevation, grouping, focus, or material. Avoid stacking every surface treatment on the same component.
+Give each text style and colour a job. Remove sizes, weights, borders, shadows and tints without one. Use tabular figures where numbers are compared, verify real font loading, check contrast in actual component states, and keep semantic heading order independent of visual size.
 
 ## Components and states
 
-Normalize control height, icon scale, labels, affordances, focus, hover, pressed, disabled, loading, success, error, and empty states. Make click targets match their visual grouping. Remove one-off variants that should use an existing project component. Use one icon family across the product, preferring the one already installed; mixed stroke weights and styles read as assembled by accident.
+Normalize labels, affordances, focus, hover, pressed, disabled, loading, success, error, and empty states. Make click targets match their visual grouping. Remove one-off variants that should use an existing project component. Use one icon family across the product, preferring the one already installed.
 
 For an AI chat screen or an assistant's message box, apply the AI chat screen lens in the `interface-design` skill's `references/screenshot-critique.md`.
 
@@ -34,7 +40,7 @@ For an AI chat screen or an assistant's message box, apply the AI chat screen le
 
 For the affected component, select the variants and states exposed to the change and the combinations most likely to fail; don't require a full Cartesian matrix. Render in its actual container, including relevant narrow and wide layouts; compare supported light and dark themes when affected. Exercise interactive controls with keyboard only, including focus and applicable error handling. Try plausible long content using known input limits and the relevant empty state. Preserve meaningful content rather than hiding it to pass. Record the variants, states, sizes, themes and interactions actually checked, plus unavailable evidence. Screenshots do not prove keyboard operation or accessibility. Use the resilience mode below when deeper content stress is warranted.
 
-Small interaction details compound (Emil Kowalski). Buttons respond on press, for example a slight scale on `:active`. Popovers and dropdowns grow from their trigger. Nothing appears from `scale(0)`. After the first tooltip, later ones show without delay. Prefer semi-transparent shadows and borders over solid ones where they separate surfaces. [The design-engineering snapshot](source-methods/emil-design-eng.md) has the full before-and-after catalogue and review format.
+Buttons respond on press, for example a slight scale on `:active`. Popovers and dropdowns grow from their trigger. Nothing appears from `scale(0)`. After the first tooltip, later ones show without delay. Prefer semi-transparent shadows and borders over solid ones where they separate surfaces. [The design-engineering snapshot](source-methods/emil-design-eng.md) has the full before-and-after catalogue and review format.
 
 ## Copy
 
@@ -79,7 +85,7 @@ Content that jumps on load or after a click is a craft defect even when every st
 
 ## Native and human feel
 
-Respect the target platform’s navigation, controls, pointer or touch behavior, feedback, safe areas, and system settings. Human feel comes from clear product choices, real content, meaningful details, and consistent craft. Do not add ornamental noise, fake handwritten cues, arbitrary asymmetry, or excessive animation to simulate personality.
+Respect the target platform’s navigation, controls, pointer or touch behavior, feedback, safe areas, and system settings. Personality comes from real content and clear product choices, not added ornament or motion.
 
 ## Mobile web
 
@@ -105,4 +111,4 @@ Escalate to `interface-design` when polishing requires changing the user journey
 
 ## Finish
 
-Re-render the same states and sizes. Compare before and after against the references, check that behavior did not regress, and stop when remaining differences are preference-level or outside the requested scope.
+Re-render the same states and sizes. Check that behavior did not regress and stop when remaining differences are preference-level or outside the requested scope.

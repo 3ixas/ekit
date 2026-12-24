@@ -2260,6 +2260,54 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/frontend-and-design/ui-polish",
+      "repository": "https://machinelearning.apple.com",
+      "ref": "arxiv-2509.16779",
+      "path": "datasets/rldf",
+      "digest": "version:arxiv-2509.16779",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-24. No text or images copied. Apple's designer feedback set (Wu and others, 2025; images CC BY-NC-ND 4.0, none stored here). Notes that professional designers wrote on 333 AI-made phone screens informed the hierarchy rounds: oversized titles and pictures, needless cards, buttons crammed beside titles, uneven alignment and unclear states.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/frontend-and-design/ui-polish",
+      "repository": "https://www.interfacecraft.dev",
+      "ref": "reviewed-2026-12-24",
+      "path": "refining-today",
+      "digest": "version:reviewed-2026-12-24",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-24. No text or images copied. Josh Puckett's critique and refinement of a task app informed counting left edges, choosing one way to separate, and reviewing again after each change.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/frontend-and-design/ui-polish",
+      "repository": "https://medium.com/refactoring-ui",
+      "ref": "published-2017-10-04",
+      "path": "redesigning-laravel-io-c47ac495dff0",
+      "digest": "version:published-2017-10-04",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-24. No text or images copied. Adam Wathan and Steve Schoger's before-and-after of a forum informed sizing the page title below the content and quietening neighbours before strengthening the lead.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/frontend-and-design/ui-polish",
+      "repository": "https://linear.app",
+      "ref": "published-2026-03-12",
+      "path": "now/behind-the-latest-design-refresh",
+      "digest": "version:published-2026-03-12",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-24. No text or images copied. Linear's account of its interface refresh informed letting supporting elements recede and using fewer separators.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/frontend-and-design/user-research",
       "repository": "https://github.com/hueyexe/frontend-agent-skills",
       "ref": "2841c079dd8a9c634882227194dc42e25227710d",
