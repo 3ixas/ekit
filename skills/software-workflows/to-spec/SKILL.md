@@ -14,13 +14,13 @@ If one implementer could build and prove the agreed scope in a single session, w
 ## Process
 
 1. Read the code, glossary and decision records in the area. Use the glossary's words, and follow its records.
-2. Choose where to test: as few seams as possible, existing ones first, each at the highest point that works. Check them with the user, unless you were told to go ahead.
+2. Choose where to test: as few seams as possible, existing ones first, each at the highest point that works. Check them with the user, unless Elias said to go ahead.
 3. Move lasting knowledge to its home before writing (see below), so the spec links to it instead of carrying it.
 4. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage. Before publishing, run the readiness check in [the implementation contract](references/implementation-contract.md).
 
 ## Keep it short
 
-**At most 700 words.** Count them before you publish. When it's over, move detail that only one ticket needs into that ticket. Lead with decisions, not background, and leave out empty sections.
+**At most 700 words.** Count them before you publish. When it's over, move detail that only one ticket needs to a comment on the spec headed "For the tickets", or to a section of that name at the end of a local file, which doesn't count. Never drop a decision to fit. Lead with decisions, not background, and leave out empty sections.
 
 ## The spec is a snapshot
 

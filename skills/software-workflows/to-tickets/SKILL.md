@@ -13,7 +13,7 @@ Read the repository's current tracker configuration and project instructions. If
 
 ### 1. Read
 
-Read the plan or spec in full, with its comments, and the code, glossary and decision records in the area.
+Read the plan or spec in full, with its comments, and the code, glossary and decision records in the area. Write tickets in the glossary's words.
 
 ### 2. Draft vertical slices
 
@@ -41,7 +41,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **Role / Review / Check-in** (only when non-default): `Role: Lead`, `Review: hard`, or `Check-in: blocking` / `Check-in: reminder`
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 
-Ask whether the sizes and blocking edges look right. Iterate until Elias approves the breakdown, unless you were told to go ahead without that.
+Ask whether the sizes and blocking edges look right. Iterate until Elias approves the breakdown, unless Elias said to go ahead without it.
 
 ### 4. Publish the tickets to the configured tracker
 

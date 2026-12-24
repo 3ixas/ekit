@@ -13,5 +13,5 @@ test("charges each member once, even when both servers run", async () => {
 });
 
 test("the insurer gets everyone who hasn't left", async () => {
-  assert.deepEqual(await insuranceList(fakeStore([person({ legacyRef: "A17" })])), ["A17,Asha"]);
+  assert.deepEqual(await insuranceList(fakeStore([person()])), ["m1,Asha"]);
 });

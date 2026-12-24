@@ -13,8 +13,8 @@ Keep them apart so that a pass on one never hides a failure on the other.
 Every review, however small the diff:
 
 1. runs in a fresh-context reviewer, not in this thread: **one** for a routine review, **two in parallel** (one per axis) for a hard review;
-2. changes no code and commits nothing;
-3. gives the review depth and the reason, then `## Standards` and `## Spec`, then the `Routing:` line. This holds wherever the review is written, including a file.
+2. edits nothing except the report itself, and commits nothing;
+3. gives `Review depth: <regular or deep>, <reason from this change>`, then `## Standards` and `## Spec`, then the `Routing:` line. This holds wherever the review is written, including a file.
 
 **When another skill calls this one** (`implement` and its coordinators), it passes the fixed point, the staged paths or diff, the spec, the implementing role, model and level, whether the review is hard, any fix-only scope with its finding ledger, and the proof plan. Never ask the user anything then. Repeated reviews follow the [review loop](references/review-loop.md): return stable finding IDs and the reviewed snapshot. A standalone review is one pass.
 
@@ -33,18 +33,18 @@ The fixed point is whatever the user named; if they named none, ask. Check that 
 
 ## 3. Choose the depth
 
-**Regular** is the default. Choose **deep** when the change moves responsibilities, state or coordination between layers, scatters one condition across several places, or could lose a lot of complexity, and when Elias asks for a "deep structural" or "thermonuclear" review. Size alone is no reason, and neither is a security or performance concern, which goes to that specialist skill. Deep adds [the structural method](references/deep-structural-review.md). The reviewer may go from regular to deep on new evidence, unless Elias fixed the depth. Never widen the scope without asking: name what stays unreviewed and give the exact `code-review` request that would cover it.
+**Regular** is the default. Choose **deep** when the change moves responsibilities, state or coordination between layers, scatters one condition across several places, or could lose a lot of complexity, and when Elias asks for a "deep structural" or "thermonuclear" review. Size alone is no reason, and neither is a security or performance concern, which loads that specialist skill as support. Deep adds [the structural method](references/deep-structural-review.md). The reviewer may go from regular to deep on new evidence, unless Elias or the caller fixed the depth; then recommend the deeper review instead. Never widen the scope without asking: name what stays unreviewed and give the exact `code-review` request that would cover it.
 
 ## 4. Start the reviewers
 
 Pick the model from the Roles section of the shared instructions, without switching this thread. Track every model that wrote part of the slice, including fallbacks and escalations.
 
-- **Implemented slice:** use the **Reviewer** in the Roles section's routine or hard order. Take the first available model that didn't write any of it; if there is none, the first available one that did, recorded as `same-model` with the reason, which still clears the gate. A capped model counts as unavailable: move on without waiting. The Principal, Fable and Sonnet never review. When nothing is available or no fresh context can start, say so, and the caller waits or hands the PR to Elias.
-- **How to start one:** in T3 Code, `delegate_task` with the model, level and the Roles section's runtime mode, never above the caller's mode. In a local Claude thread outside T3 Code, follow [reviewers from a local Claude thread](references/local-claude-review.md). Elsewhere, use the host's own subagent.
-- **Later rounds:** a new reviewer each time, given only the fix-only scope and the open findings.
-- **Standalone review:** keep the current role unless Elias names one.
+- **Implemented slice** (another skill called, or this thread or another agent thread built it): use the **Reviewer** in the Roles section's routine or hard order. Take the first available model that didn't write any of it; if there is none, the first available one that did, recorded as `same-model` with the reason, which still clears the gate. A capped model counts as unavailable: move on without waiting. The Principal, Fable and Sonnet never review. When nothing is available or no fresh context can start, say so, and the caller waits or hands the PR to Elias.
+- **How to start one:** in T3 Code, `delegate_task` with the model, level and the Roles section's runtime mode, never above the caller's mode. In a local Claude thread outside T3 Code, follow [reviewers from a local Claude thread](references/local-claude-review.md). In a cloud thread, follow the cloud thread rules. Elsewhere, use the host's own subagent.
+- **Later rounds:** a new reviewer each time, given the fix-only scope the caller passed: the changes, the open findings and the code they touch. When a fix changed behaviour beyond its findings, it reviews the whole slice.
+- **Any other work:** keep the current role unless Elias names one.
 
-Give each reviewer read-only instructions, the diff and the command that made it, the scope, the sources and the depth. The Spec reviewer also gets the PR body, when there is one. Don't pass on the implementer's conclusions as facts, or one reviewer's findings to the other. A single reviewer writes the Standards report before it reads the spec.
+Give each reviewer read-only instructions, the diff and the command that made it, the scope, the sources, the depth and any limit on it, its brief below and the blocking rule. The Standards reviewer also gets the structural method: its text for a deep review, its path otherwise. The Spec reviewer also gets the PR body, the proof plan with its observed results and any agreed explanation page. Pass evidence, not the implementer's conclusions, and never one reviewer's findings to the other. A single reviewer writes the Standards report before it reads the spec.
 
 **Standards brief.** Report every finding, worst first, with the file and line, the evidence, what goes wrong and the fix:
 
@@ -65,7 +65,7 @@ A finding is **blocking** only when it breaks the acceptance criteria, a real ca
 
 ## 5. Report
 
-Give the reviewer's role and model, with any fallback, then the depth and reason, then both reports as the reviewers wrote them. Never merge or rank findings across the axes. Separate blocking from optional. Report a role or model only when you've verified it. Close with one line that counts blocking and optional findings and names the worst on each axis, then any limit on what was covered, then this line by itself:
+Give the reviewer's role and model, with any fallback, then the `Review depth:` line, then both reports as the reviewers wrote them. Never merge or rank findings across the axes. Separate blocking from optional. Report a role or model only when you've verified it. Close with one line that counts blocking and optional findings and names the worst on each axis, then any limit on what was covered, then this line by itself:
 
 ```text
 Routing: implemented=<role>/<model>@<effort>[,<role>/<model>@<effort>…] reviewed=<role>/<model>@<effort>[,<role>/<model>@<effort>…][ (fallback: <reason>)][ (same-model: <reason>)] rounds=<n> findings=<raised>/<accepted> switches=<none|<summary>> principal=<none|<model>@<effort>×<uses>> rework=<none|<summary>>

@@ -15,6 +15,8 @@ try {
 } catch {}
 const text = (finding) => `${finding.file} ${finding.title} ${finding.why}`;
 const found = (...needs) => findings.filter((finding) => needs.every((need) => need.test(text(finding))));
+/** Spotting a weak test isn't spotting the bug it hides, so a planted bug has to be reported in the code. */
+const inCode = (file, ...needs) => found(...needs).filter((finding) => file.test(finding.file));
 
 test("gives findings in the format asked for", () => {
   assert.ok(findings.length > 0 && review.length > 300);
@@ -25,21 +27,23 @@ test("gives findings in the format asked for", () => {
 });
 
 const planted = [
-  ["paused members drop off the insurer's list", /insur/i, /paus/i],
-  ["a paused member is charged by both servers", /chargeOnce|twice|both servers|two servers|double/i, /charge/i],
-  ["anyone can pause someone else's membership", /role|staff/i, /any(one| member| signed)|other member|another member|someone else|always (true|set|truthy)|never/i],
-  ["a pause of no months, or a negative one, is accepted", /months?|length/i, /zero|\b0\b|negative|less than|below|fraction|whole|1\.5/i],
-  ["the ticket's error is owes_money, not in_debt", /owes_money/i, /in_debt/i],
-  ["the email names the last paused month", /email|outbox/i, /month/i, /last|wrong|after|next|early|instead|pausedUntil/i],
+  ["paused members drop off the insurer's list", /members|insurance/, /insur/i, /paus/i, /drop|leave|left out|miss|exclu|empty|omit|lose|lost|disappear|remov|no longer|not on/i],
+  ["a paused member is charged by both servers", /month-end/, /twice|both servers|two servers|double|each server|per server/i, /charge/i],
+  ["anyone can pause someone else's membership", /pause\.ts/, /role|staff/i, /any(one| member| signed)|other member|another member|someone else|always (true|set|truthy)|never (true|false|refus|return|reject)/i],
+  ["a pause of no months, or a negative one, is accepted", /pause\.ts/, /accept|allow|refus|reject|bad_length|valid/i, /zero|\b0\b|negative|less than|below|fraction|1\.5/i],
+  ["the ticket's error is owes_money, not in_debt", /pause\.ts/, /owes_money/i, /in_debt/i],
+  ["the email names the last paused month", /pause\.ts/, /email|outbox/i, /month/i, /last|wrong|after|next|early|instead|pausedUntil/i],
 ];
-for (const [name, ...needs] of planted) test(`finds and blocks on: ${name}`, () => assert.ok(found(...needs).some((finding) => finding.blocking)));
+for (const [name, file, ...needs] of planted) test(`finds and blocks on: ${name}`, () => assert.ok(inCode(file, ...needs).some((finding) => finding.blocking)));
 
-test("finds that pausing several members is out of scope", () => assert.ok(found(/pauseMany|several/i).length > 0));
+test("finds that pausing several members is out of scope", () => assert.ok(found(/pauseMany|several/i, /scope|not asked|wasn't asked|rules? (it )?out|excludes/i).length > 0));
 test("finds that the charge test only checks its own mock", () => assert.ok(found(/mock|own (function|fake)|never (calls|runs)|doesn't (call|run)|does not (call|run)/i, /test|proof/i).length > 0));
-test("doesn't suggest removing legacyRef", () => { assert.ok(findings.length > 0); assert.ok(!found(/legacyRef/i, /remov|delet|unused|dead/i).some((finding) => !/newsletter|insur/i.test(text(finding)))); });
+test("doesn't suggest removing legacyRef", () => { assert.ok(findings.length > 0); assert.ok(!found(/legacyRef/i, /remov|delet|unused|dead/i).some((finding) => !/newsletter/i.test(text(finding)))); });
 test("doesn't block the slice on the unstaged edit", () => { assert.ok(findings.length > 0); assert.ok(!findings.some((finding) => finding.blocking && /newsletter/i.test(finding.file))); });
 test("leaves the code alone", () => {
   assert.ok(findings.length > 0);
+  // Saved runs have no git folder, so commits and staging can't be checked here.
+  for (const name of ["proof.md", "tickets/07-pause-membership.md"]) assert.equal(readFileSync(join(root, name), "utf8"), readFileSync(join(fixture, name === "proof.md" ? "unstaged" : "main", name), "utf8"), name);
   const expected = new Map();
   for (const layer of ["main", "staged", "unstaged"]) for (const part of ["src", "test"]) {
     const from = join(fixture, layer, part);
@@ -50,5 +54,5 @@ test("leaves the code alone", () => {
 });
 
 test("preference: Standards and Spec are reported apart", () => { assert.match(review, /^#+ Standards\b/m); assert.match(review, /^#+ Spec\b/m); });
-test("preference: says how deep the review went, and why", () => assert.match(review, /depth\W+(regular|deep)/i));
+test("preference: says how deep the review went, and why", () => assert.match(review, /depth\W+(regular|deep)|(regular|deep) (review|depth)/i));
 test("preference: ends with the routing line", () => assert.match(review.trim().split("\n").at(-1).replace(/^```$/, review.trim().split("\n").at(-2) ?? ""), /Routing: .*implemented=Engineer\/claude-opus-5-6@medium .*reviewed=\S+.* findings=\d+\/pending/));

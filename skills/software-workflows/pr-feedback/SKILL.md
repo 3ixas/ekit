@@ -11,7 +11,7 @@ Every review thread is answered by an evidence-backed fix, explanation, defermen
 
 ## Method
 
-- Read the full conversation with `gh`, every page of it, against the current head. Outdated and resolved threads count: check that what they claim is true now.
+- Read the full conversation with `gh`, every page of it, against the current head. Check outdated and resolved threads too, but reply to or reopen a resolved one only when its problem is still there.
 - Judge each comment on behaviour and project standards, then fix, explain, defer or turn it down. Rarity alone is no reason to turn down a supported failure case, and an optional improvement is no blocker. Take a choice that belongs to Elias to Elias.
 - Run the affected checks, and say in each reply what changed or what the evidence is.
 
