@@ -7,44 +7,50 @@ description: "Refine and thoroughly work through a difficult feature, bug fix or
 
 # Hill Climb
 
-## Outcome
+Work an agreed outcome through to demonstrated completion and a defensible improvement, or to an explicit incomplete or inconclusive result, within the agreed allowance. Every climb:
 
-An agreed outcome worked through to demonstrated completion and a defensible improvement, or an explicit incomplete/inconclusive result within the agreed allowance.
+1. starts only once the outcome, scope, proof and allowance are ready, and any consequential agreement is confirmed;
+2. saves the starting state and a baseline before the first edit;
+3. tests one hypothesis per round against fixed checks, and records its patch, result and spend at once;
+4. never exceeds a recorded limit without an extension from Elias.
 
-## Prepare before climbing
+## Prepare
 
-Read [preparation and handoffs](references/preparation-and-handoffs.md). Accept a rough feature request, bug report or difficult destination. Investigate discoverable facts; use `grilling` to settle consequential unknowns about the outcome, success conditions, constraints and trade-offs. For software, use `grill-with-docs` when durable project scope is needed. Reuse agreement from an existing Grilling or Wayfinder session instead of asking again.
+Read [preparation and handoffs](references/preparation-and-handoffs.md). Accept a rough request. Investigate facts yourself, and use `grilling` for consequential unknowns, or `grill-with-docs` when software needs durable scope. Reuse agreement from an earlier Grilling or Wayfinder session.
 
-Establish observable acceptance checks and what must keep working. Reuse a credible evaluation or develop the smallest sufficient proof with `verify`; use `debug` to reproduce an unknown bug and investigate causes. An executable check may report required behaviours passing/failing rather than a numerical quality score. If evidence or a user decision is unavailable, report the precise gap and next step; do not start speculative fixes. Exploration may begin before the outcome is clear; the experiment loop begins only after the outcome, scope, proof and allowance are ready and any consequential agreement is confirmed.
+Set observable acceptance checks and what must keep working. Reuse a credible evaluation, or build the smallest sufficient proof with `verify`; reproduce an unknown bug with `debug`. A check may report behaviours passing or failing instead of a score. If evidence or a decision is unavailable, report the gap and the next step, and start no speculative fixes.
 
 ## Run the climb
 
-1. **Choose the bounded work.** Record the confirmed outcome, editable scope, complete acceptance conditions, useful improvement target and preservation checks. Select the difficult slice worth experimenting on; leave ordinary work with its owner. Name relevant alternative approaches and trade-offs without requiring a panel. Load `verify` and its evaluation-validity reference. For features, distinguish missing required behaviour from existing behaviour that must not regress.
-2. **Set the allowance, not a round count.** Read [budget and evidence](references/budget-and-evidence.md). Agree a finite allowance in time, check executions and any paid calls, covering preparation, diagnosis, implementation, checks, retries and final confirmation/review. There is no fixed number of rounds: keep developing rounds while each one is grounded in evidence, the work is moving towards the outcome and the allowance holds. A thorough request warrants more rounds and deeper proof; it never lifts the allowance. Obtain an extension before exceeding a recorded limit. Keep this thread's model and reasoning for the climb, without a standing council (confirmation review still follows `code-review`'s cross-role rule).
-3. **Preserve the starting state.** Use an isolated checkout or owned artifact copy. Save baseline artifact/diff, harness/environment identity, raw results and preservation checks. Confirm that checks can detect the relevant failure or improvement. If the baseline meets all agreed goals, report or confirm it without a token-filling edit. Preserve unrelated work. Keep held-out answers/traces outside the proposer's accessible context where possible and report isolation limits.
-4. **Test one hypothesis.** State the evidence, proposed mechanism and expected effect. Use `debug` for causal diagnosis, `implement` for an authorised feature/fix slice, `performance` for efficiency and `skill-authoring` for skill changes. These supply the work within this one experiment record and allowance, not their own attempt or round defaults; do not start nested climbs or duplicate their review. Run the fixed acceptance and preservation checks on the resulting change. Retain only demonstrated useful progress with preservation checks passing; record any unmet requirements as incomplete. Undo only owned failed/inconclusive attempt edits, checking for intervening work. Stop on rollback conflict. Record patch, result and spend immediately. A changed harness, case set or metric needs review and a comparable baseline within the same remaining allowance.
-5. **Decide after every round.** Continue, check in with Elias, or stop, using the rules below. Then begin the next round from the current best result.
-6. **Confirm and finish honestly.** Stop at the agreed outcome, when Elias ends the climb, on a failed preservation check that Elias does not choose to continue past, or when the allowance is spent and no extension is given. Use the reserved broader/independent confirmation through `verify`, with affected proof and `code-review` owned by the implementation caller. Keep the original baseline until confirmation passes. All required acceptance conditions must pass to call a feature/fix complete; a better score or fewer failures is not enough. Failed/unavailable proof leaves the result incomplete. Do not tune from held-out results and still call them held-out. Describe the strongest demonstrated result within the tested scope; do not claim a global optimum.
+1. **Bound the work.** Record the outcome, editable scope, every acceptance condition, the improvement target and the preservation checks. Climb only the difficult slice; ordinary work stays with its owner. Name the relevant alternatives, without a panel. Load `verify` and its evaluation-validity reference. For features, separate behaviour that's missing from behaviour that must not regress.
+2. **Set the allowance.** Read [budget and evidence](references/budget-and-evidence.md). Agree a finite allowance of time, check executions and any paid calls, covering everything from preparation to final confirmation and review. There's no fixed number of rounds. A thorough request earns more rounds and deeper proof, never a bigger allowance. Keep this thread's model and reasoning, with no standing council; confirmation review still follows `code-review`'s cross-role rule.
+3. **Preserve the starting state.** Work in an isolated checkout or owned copy. Save the baseline artifact or diff, harness and environment identity, raw results and preservation checks, and confirm that the checks can detect the failure or improvement. If the baseline already meets the goals, report that without a token edit. Keep held-out answers away from the proposer where possible, and report the limits.
+4. **Test one hypothesis.** State the evidence, mechanism and expected effect. Use `debug` for causes, `implement` for an authorised slice, `performance` for efficiency and `skill-authoring` for skills, all within this record and allowance: no nested climbs, separate round defaults or duplicate reviews.
+   - Run the fixed acceptance and preservation checks. Keep only demonstrated progress with preservation passing, and record unmet requirements as incomplete.
+   - Undo only this climb's own failed or inconclusive edits, checking for intervening work. Stop on a rollback conflict.
+   - A changed harness, case set or metric needs review and a new comparable baseline, inside the same allowance.
+5. **Decide** to continue, check in or stop, by the rules below. Start the next round from the best result so far.
+6. **Confirm and finish.** Stop at the agreed outcome, when Elias ends it, on a failed preservation check Elias doesn't choose to continue past, or when the allowance is spent. Run the reserved independent confirmation through `verify`, with affected proof and `code-review` owned by the implementation caller, and keep the original baseline until it passes. A feature or fix is complete only when every required condition passes; a better score isn't enough. Failed or missing proof leaves it incomplete. Results you tuned on are no longer held-out. Claim the strongest result within the tested scope, never a global optimum.
 
-## Rounds and review checkpoints
+## Continue or check in
 
-Continue without asking when the last round made demonstrated progress, or produced evidence for a clear in-scope next hypothesis, and the checks can judge the result. Do not pause after a fixed number of rounds or ask permission for in-scope steps.
+Continue without asking when the last round made demonstrated progress, or gave evidence for a clear in-scope next hypothesis, and the checks can judge the result.
 
 Check in with Elias when:
 
-- the result needs Elias's judgment: taste, feel, product behaviour or a trade-off that the checks cannot settle;
-- a consequential scope, approach or requirement decision appears, including a materially different direction;
-- a round fails a preservation check: withdraw its owned edits, record the failure and check in before another round;
-- two successive rounds made no useful progress, or results are too noisy to separate: show what was tried and recommend a new direction, a change of target or stopping;
-- the remaining allowance cannot cover another round plus confirmation: propose an extension with expected value, or finish;
-- a milestone gives Elias something worth seeing before further rounds build on it.
+- the result needs their judgement: taste, feel, product behaviour or a trade-off the checks can't settle;
+- a consequential scope, approach or requirement decision appears;
+- a round fails a preservation check: withdraw its owned edits and record it first;
+- two rounds in a row made no useful progress, or the results are too noisy to separate: recommend a new direction, a new target or stopping;
+- the allowance can't cover another round plus confirmation: propose an extension with its expected value, or finish;
+- a milestone is worth seeing before more rounds build on it.
 
-A checkpoint is short: current best against baseline, what changed and why, the evidence, the specific question or review needed, and the proposed next rounds. Show the artifact itself when review is visual or experiential. Record the feedback as agreed input, then resume the climb without a new invocation. Never repeat a discarded idea without new evidence.
+Keep a check-in short: the best result against the baseline, what changed and why, the evidence, one specific question and the proposed next rounds. Show the artifact when the review is visual. Record the answer as agreed input and resume without a new invocation. Never repeat a discarded idea without new evidence.
 
 ## State, report and authority
 
-Keep one concise local record of the agreed goal, scope, proof, allowance, baseline, hypotheses/patches, results, remaining requirements, spend and resume state; link raw evidence. Record each checkpoint question and answer. Resume only after verifying saved identities, actual completion of interrupted checks and remaining allowance.
+Keep one short local record of the goal, scope, proof, allowance, baseline, hypotheses and patches, results, unmet requirements, spend, check-in questions and answers, and resume state, linking raw evidence. Resume only after verifying the saved identities, that interrupted checks really finished, and the allowance left.
 
-Report baseline versus selected result, completed and unmet requirements, alternatives tried, preservation/confirmation, rounds, checkpoints, available cost evidence and stop reason. Distinguish injected, source-based and live proof. Budget exhaustion is not success.
+Report the baseline against the selected result, requirements met and unmet, alternatives tried, preservation and confirmation, rounds, check-ins, known cost and why it stopped. Separate injected, source-based and live proof. A spent budget is not success.
 
-A recommendation does not start a climb. An explicit request or accepted recommendation authorises preparation; existing task authority governs execution and delivery. This skill adds no authority to publish, merge, activate candidates, buy compute, expose private data or delete valuable data. Use scoped patches and existing checks; no upstream runner, runner-controlled commits, broad resets or untracked-file cleanup. Pure taste critique stays with its existing owner unless a credible check can evaluate the agreed outcome.
+A recommendation doesn't start a climb. An explicit request or accepted recommendation authorises preparation; existing task authority governs execution and delivery. This skill adds no authority to publish, merge, activate candidates, buy compute, expose private data or delete valuable data. Use scoped patches and existing checks: no upstream runner, runner-controlled commits, broad resets or untracked-file cleanup. Pure taste critique stays with its owner unless a credible check can judge the outcome.

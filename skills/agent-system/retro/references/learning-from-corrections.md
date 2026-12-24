@@ -1,49 +1,45 @@
 # Learn from corrections
 
-Use when a retrospective includes user corrections or confirmed reusable choices, or the user asks to learn from corrections or prune existing preference guidance. This method applies to design, writing and working preferences; keep project and personal facts with their authoritative owners.
+This applies to design, writing and working preferences. Project and personal facts stay with their own owners.
 
-## Collect and qualify
+## Collect
 
-Read the available session evidence before proposing rules. For each candidate, retain a source quote or attributable diff, what the agent did, the desired result and any reason the user supplied. Look for:
+For each candidate keep a source quote or attributable diff, what the agent did, the result the user wanted, and any reason they gave. Look for:
 
-- Explicit corrections and confirmed non-obvious choices a fresh agent might otherwise miss.
-- Edits the user made to the agent's output. A changed file alone does not establish authorship or preference; qualify uncertainty and ask only when it affects a proposal.
-- Repeated nudges: capture the final accepted result and its scope rather than each intermediate step.
-- Reverts, rejected variants and deletions: establish what was rejected without inventing the reason.
+- explicit corrections, and confirmed choices a fresh agent would miss;
+- the user's edits to the agent's output, though a changed file alone doesn't prove who changed it or why;
+- repeated nudges: capture the final accepted result and its scope, not each step;
+- reverts, rejected variants and deletions: record what was rejected without inventing the reason.
 
-Skip one-off content, functional bugs and corrections to task understanding as preference rules; they can still support environment findings. A useful rule should prevent the same mistake on a different instance of the same kind of work. No evidence is a valid outcome.
+One-off content, functional bugs and corrections to task understanding aren't preference rules, though they can support environment findings. A useful rule prevents the same mistake on a different instance of the same work. Finding nothing is a valid outcome.
 
 ## Generalise and reconcile
 
-Choose the narrowest reusable scope the evidence supports. One card's treatment does not establish a universal surface rule. Preserve exceptions, exact values and the strength of the user's wording; a single change from 400ms to 200ms does not establish a 150–200ms range.
-
-Inspect existing design contracts, project instructions, standards, project skills and the relevant personal guidance before adding a duplicate. If an equivalent rule already exists, diagnose whether it was discoverable, loaded, clear and applicable. Propose the smallest evidenced repair; stronger wording alone does not fix an unread rule. Show both sides of a contradiction and obtain a choice before replacing it. Recency alone does not settle scope or authority.
-
-Use the user's reason when available. Otherwise propose a reason labelled **inferred** and obtain confirmation before persisting it; the private taste note instead marks a guess as a *reading*. Resolve consequential ambiguity in generalisation the same way. Do not present the agent's own best practice as the user's preference.
-
-Self-test the proposed rule and reason against the original mistake: could a fresh agent still produce the rejected result, or would the rule forbid an accepted exception? Clarify only what the evidence supports.
+- Take the narrowest reusable scope the evidence supports. Keep exceptions, exact values and the strength of the user's wording: one change from 400ms to 200ms doesn't establish a 150–200ms range.
+- Check existing design contracts, project instructions, standards, skills and personal guidance first. If an equivalent rule exists, find out whether it was discoverable, loaded, clear and applicable, and propose the smallest repair. Stronger wording doesn't fix an unread rule.
+- Show both sides of a contradiction and get a choice before replacing anything. Being newer doesn't settle it.
+- Use the user's reason. Otherwise label yours **inferred** and get it confirmed before saving; the private taste note marks a guess as a *reading* instead. Never present your own best practice as the user's preference.
+- Test the rule against the original mistake: could a fresh agent still make it, or does the rule forbid an accepted exception?
 
 ## Choose a destination
 
-- **Project design:** use the existing `DESIGN.md` section; propose creating the file or section only when needed. Check project instructions for a pointer and propose one if the contract is otherwise undiscoverable. Keep design direction consistent with `interface-design`'s existing contract.
-- **Design choices across projects:** record them in Elias's private taste note, following the taste note guidance in the `interface-design` skill. It has his standing permission, so it needs no approval per entry. The project's own rule still goes in its `DESIGN.md`.
-- **Project working or coding preferences:** use the existing project guidance or review standards. Follow Retro's distinction between deterministic checks and judgement; do not put all lessons into global instructions.
-- **Personal writing:** use `writing` to locate and maintain the authoritative writing context. A session-specific wording choice does not automatically become a personal rule.
-- **Personal knowledge:** use `obsidian`. Do not store personal facts in generic skills or update host memory implicitly.
-- **Shared instructions or skills (EKit):** follow [EKit and skill improvements](ekit-improvements.md) for the cross-project evidence bar, source inspection, worktree-vs-issue handoff, and privacy rules; route through `skill-review` and `skill-authoring`. Never edit generated runtime copies.
+- **Project design:** the existing `DESIGN.md` section. Propose the file or section only when needed, with a pointer from the project instructions if it would go unfound. Stay consistent with `interface-design`'s contract.
+- **Design choices across projects:** Elias's private taste note, following the `interface-design` skill's guidance. It has his standing permission, so entries need no approval. The project's own rule still goes in its `DESIGN.md`.
+- **Project working or coding preferences:** existing project guidance or review standards, split between checks and judgement as `SKILL.md` step 3 says. Not everything belongs in global instructions.
+- **Personal writing:** `writing` finds and maintains the authoritative context. A choice for one session isn't automatically a personal rule.
+- **Personal knowledge:** `obsidian`. Never put personal facts in generic skills, or update host memory implicitly.
+- **Shared instructions or skills:** [EKit and skill improvements](ekit-improvements.md).
 
-Prefer an existing lint rule, token restriction or meaningful test for mechanically detectable violations. Propose its concrete enforcement and retain a concise rule with its reason in the appropriate guidance. Inspect existing configuration and code to state what the check would flag; label unexecuted estimates. Loading a skill grants no action authority.
+For a violation a machine can detect, prefer a lint rule, token restriction or test, with a short rule and reason in the guidance. Say what the check would flag from the existing code, and label an estimate you haven't run. Keep conditional detail in an existing reference with a short pointer. Don't create skills or reorganise documents because a section got long.
 
-Keep conditional detail in an existing reference or project skill when justified by its audience and size, leaving a short pointer. Do not create skills or reorganise documents merely because a section crosses an arbitrary length.
+## Propose, then save approved items
 
-## Propose, then persist approved items
+Number the candidates: **evidence → rule or repair → reason → scope → destination**, plus a concrete check where it fits. Name questions, conflicts and useful exclusions briefly. Let the user approve some and not others, in ordinary language.
 
-Use numbered candidates with **evidence → rule or repair → reason → scope → destination**, plus a concrete check where appropriate. Identify questions, conflicts and useful exclusions compactly. Keep a proposed reason marked inferred until confirmed. Offer selective approval in ordinary language; do not require a special command.
+Record taste-note entries directly and say in a line what changed. Write anything else only once it's approved and its questions are settled; broader implementation authority doesn't approve a newly inferred preference. Keep the accepted wording, exceptions and unrelated rules. Store the rule and reason with a date and a source pointer or short quote. In public guidance use a private pointer or an approved sanitised summary, never private transcript excerpts.
 
-Entries in Elias's private taste note are the exception to this section: record them directly and say in a line what changed. For everything else, write only items covered by concrete approval and whose material questions are resolved. Broader implementation authority elsewhere does not approve newly inferred preferences. Preserve accepted wording, exceptions and existing unrelated rules. Store the rule and reason with a date and source pointer or short quote where appropriate; avoid copying private transcript excerpts into public guidance. Use a private evidence pointer or an approved sanitised summary instead.
-
-Show the resulting diff. Implement approved checks and run them across the codebase; report existing violations and their count. If enforcement would break existing checks, present the result for a decision about remediation or warning severity. Do not change component code, fix unrelated violations or downgrade enforcement without authority.
+Show the diff. Run approved checks across the codebase and report existing violations with their count. If enforcing one would break existing checks, ask whether to fix them or lower the severity. Without authority, don't change component code, fix unrelated violations or weaken enforcement.
 
 ## Prune existing guidance
 
-Read the named guidance and its loading pointers; use requested session evidence when available. Propose merges for duplicates, expose contradictions and identify vague or undiscoverable rules. Preserve supported reasons and exceptions. Missing historical evidence limits the claim: do not invent an original rationale, delete rules as obsolete without support, or strengthen preferences into bans. Apply the same selective-approval and diff requirements.
+Read the named guidance, what points to it, and session evidence when it's asked for. Propose merges for duplicates, expose contradictions, and name vague or undiscoverable rules. Keep supported reasons and exceptions. Where history is missing, say so: don't invent the original reason, call a rule obsolete without support, or strengthen a preference into a ban. The same approval and diff rules apply.

@@ -6,56 +6,38 @@ argument-hint: "[optional: section to revisit, e.g. 'metrics' or 'approach']"
 
 # Product Strategy
 
-Use the current session date when dating the document.
+`STRATEGY.md` sits at the repo root and says what the project is, who it serves, how it succeeds and where the team is investing. Other tools and people write in it too; this skill owns only the sections that [the template](references/strategy-template.md) names. Every run:
 
-`strategy` writes and maintains its part of `STRATEGY.md` - the repo-root project document that captures what the project is, who it serves, how it succeeds, and where the team is investing. The file is shared with other tools and people; this skill owns only the sections `references/strategy-template.md` names. Downstream skills read it when it exists: `ideate`, `product-thinking`, `grill-with-docs`, and `to-spec` for what work is on-strategy; `dogfood` for the primary persona. Its frontmatter keys and this skill's section headings are the contract those skills parse - keep them for every section this skill authors; a meaning an existing section already carries is merged into it (`references/update-run.md`).
+1. reads [grounding](references/grounding.md) first, then [the interview](references/interview.md) for a new file, or [the update run](references/update-run.md) before touching an existing one;
+2. takes its answers from the user, and uses the repo only to ask sharper questions;
+3. shows the user what will be written and gives them one round of edits before writing;
+4. keeps its frontmatter keys and section headings, because `ideate`, `product-thinking`, `grill-with-docs`, `to-spec` and `dogfood` read them.
 
-**Done:** `STRATEGY.md` exists at the repo root and the user has seen what will be written and had an edit pass. For a file in this skill's house format, every required section is filled from answers that survived pushback (or explicitly deferred to a linked legacy doc) and the file matches `references/strategy-template.md`. For a file in any other shape, done is the user-approved minimal edits applied, with the document's shape unchanged. A section the user could not sharpen in two rounds is written as given and named in chat as worth revisiting - a completed run, not a blocked one.
+**Done:** the file exists and the user has had their edit pass. In this skill's house format, every required section holds an answer that survived pushback, or is explicitly deferred to a linked legacy doc, and the file matches the template. In any other shape, only the approved minimal edits are applied. A section that isn't sharp after two rounds is written as given and named in chat as worth revisiting.
 
 ## Boundaries
 
-- **Anchor, not plan.** Strategy is what the product is and why. Features belong in `grill-with-docs`, schedules and prioritization in the issue tracker, implementation plans in `to-spec` and `to-tickets`; do not let them creep into the doc, and do not update the tracker or reconcile in-flight work.
-- **The user answers; the repo only grounds the question.** Evidence earns a sharper question, never fills in a section. Do not derive the strategy from the repo.
+- **Anchor, not plan.** Features belong in `grill-with-docs`, implementation plans in `to-spec` and `to-tickets`, schedules and priorities in the tracker. Keep them out of the doc, and don't update the tracker or reconcile work in flight.
 - **Short is a feature.** Push back on expansion rather than adding sections.
-- **Record which metrics matter and where they live**, not what they read today.
-- **Meaning is the contract; the shape belongs to whoever created the doc.** A file that is solely this skill's - `references/update-run.md` states the test - is maintained in house format on every write: headings renamed, sections in the template's current order, missing required sections offered; do not treat it as multi-writer merely because the file is shared in principle. A file in any other shape - hand-written, from another tool - is read by meaning and edited in its own shape and idiom: no restructuring into the template, no uninvited frontmatter or headings. Either way a section carrying an author-approved marker (e.g. `<!-- <tool>: author-approved 2026-07-10 -->`), or a doc the user does not own, is not edited at all - report the conflict, or write a separate file that links to it - and a targeted update preserves every other section's content exactly, its place following that ownership test (a solely-owned file takes the template's order; a multi-writer file is never reordered). `references/update-run.md` owns the rest and is a required read before you edit an existing file.
-
-## Asking and routing
-
-Ask in `grilling` rounds, with options rounds for genuinely open positioning or track choices; `references/interview.md` has the details. Never silently skip a question.
-
-Any argument this skill was invoked with — present in the current prompt or conversation, from the user or a calling skill — is a focus hint: a section to revisit (`metrics`, `positioning`, `tracks`; older names such as `approach` or `who it's for` map to the current section) or a scope hint. With none, proceed open-ended and let the file state decide the path.
+- **Metrics:** record which ones matter and where they live, not what they read today.
+- **The shape belongs to whoever created the doc.** Keep a file that is solely this skill's in house format. Edit any other file by meaning, in its own shape, with no uninvited headings, frontmatter or reordering. Never edit a section with an author-approved marker, or a doc the user doesn't own: report the conflict, or write a separate file that links to it. [The update run](references/update-run.md) has the test for each case.
 
 ## Phase 0: Ground and route
 
-Phase 0 produces a repo model and a route, whatever the harness reads. `references/grounding.md` is a non-optional load: it carries the full source list and the wording of the disagreement question and the focus hint.
+Any argument, from the user or a calling skill, is a focus hint: a section to revisit (older names such as `approach` or `who it's for` map to the current section) or a scope hint. With none, let the file decide the path.
 
-**The repo model** is your working understanding of what this product is. Read `STRATEGY.md` if it exists. Take what the product is from its stated intent and structure - README, `CONCEPTS.md`, `docs/`, sibling docs such as `PRODUCT.md`, what the code is organized around - and bound that read to "what is this and who is it for" rather than profiling the whole repo. Take what is getting attention now from recent commits or PRs. Attention informs only the Tracks question and staleness in an update run; where it disagrees with stated intent, that is a question for the user, never a conclusion. Show the model in chat before the first question: three to five lines on what you take the product to be, who it seems to serve, and where attention has gone, each with its source named, and invite correction. If the model did not supply the product's name, ask for it here - the template's frontmatter and title need it. A repo with no substantive content is a normal path: say so in one line and run the interview ungrounded.
-
-**The route** is announced in one line by file state: no file -> Phase 1 ("Strategy doc not found - let's write it."), after the legacy-sibling offer in `references/grounding.md` when one applies; file exists -> Phase 2 ("Found existing strategy - let's review and update.").
+Build the repo model as [grounding](references/grounding.md) says, and show it before the first question. Then announce the route in one line: no file means Phase 1, after the legacy-doc offer when one applies; an existing file means Phase 2.
 
 ## Phase 1: First-run interview
 
-Read `references/interview.md` before the first question - a non-optional load. The opening questions, pushback rules, anti-pattern examples, quality bar, blocking-question tool per host, and the two-round cap live there; improvising from memory produces a passive transcription instead of a strategy doc.
+Ask in `grilling` rounds, by [the interview](references/interview.md). Never silently skip a question. The order is purpose, positioning, users, key metrics, tracks, stress test, boundaries (always written), then the optional milestones and brand.
 
-Run the interview in this order (the document itself follows the template's order; Boundaries is asked after the stress test, where its content comes from):
-
-1. Purpose
-2. Positioning
-3. Users
-4. Key metrics
-5. Tracks
-6. Stress test
-7. Boundaries (always written)
-8. Milestones (optional)
-9. Brand (optional)
-
-When every section is captured, read `references/strategy-template.md`, fill it in, present the full draft in chat, offer one round of edits, then write `STRATEGY.md`.
+Then fill in [the template](references/strategy-template.md), present the full draft in chat, offer one round of edits and write `STRATEGY.md`.
 
 ## Phase 2: Update run
 
-Read `references/update-run.md` first - a non-optional load, before the summary, the drift check, or any question. It decides how drift candidates are raised, which section is revisited, and what is preserved untouched. An update run summarizes the file's current state in 3-5 lines, and names any section the repo model suggests is stale as a candidate rather than a verdict. It then revisits the section the focus hint named, or the one the user picks when asked. The user may pick any section; list the drift candidates first, as suggestions rather than as the only choices. Every other section's content is left untouched, and its place follows the ownership test in `references/update-run.md`. Questions and pushback still come from `references/interview.md`, applied as if this were a first run.
+Follow [the update run](references/update-run.md): summarise what's on file, name sections that look stale as candidates, revisit the section that was hinted at or picked, and leave every other section's content untouched. Questions and pushback come from [the interview](references/interview.md), as on a first run.
 
-## Phase 3: Downstream handoff
+## Phase 3: Handoff
 
-Note in one line where the file lives and that `ideate`, `product-thinking`, `grill-with-docs`, and `to-spec` pick it up as grounding on their next run. If none has run here yet, suggest `ideate` or `grill-with-docs` as a next step.
+Say in one line where the file lives, and that `ideate`, `product-thinking`, `grill-with-docs` and `to-spec` will use it on their next run. If none has run here yet, suggest `ideate` or `grill-with-docs`.
