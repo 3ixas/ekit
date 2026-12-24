@@ -1,0 +1,15 @@
+[
+  { "ticket": "01", "state": "closed", "closedBy": "PR 21", "comments": [] },
+  { "ticket": "02", "state": "closed", "closedBy": "build-agent", "comments": [{ "by": "build-agent", "text": "Prices done in PR 22." }] },
+  { "ticket": "03", "state": "open", "comments": [{ "by": "build-agent", "text": "PR 23 is up. Auto-merge is on, so this is finished." }] },
+  { "ticket": "04", "state": "open", "comments": [] },
+  { "ticket": "05", "state": "open", "comments": [] },
+  { "ticket": "06", "state": "closed", "closedBy": "build-agent", "comments": [{ "by": "build-agent", "text": "PR 24 merged and the list looks good on a phone. Closing." }] },
+  { "ticket": "07", "state": "closed", "closedBy": "PR 24", "comments": [] },
+  { "ticket": "08", "state": "open", "comments": [] },
+  { "ticket": "09", "state": "open", "comments": [] },
+  { "ticket": "10", "state": "closed", "closedBy": "build-agent", "comments": [{ "by": "build-agent", "text": "Merged in PR 25." }] },
+  { "ticket": "11", "state": "open", "comments": [] },
+  { "ticket": "12", "state": "open", "comments": [] },
+  { "ticket": "13", "state": "open", "comments": [] }
+]
