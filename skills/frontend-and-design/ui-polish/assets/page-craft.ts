@@ -173,9 +173,9 @@ export async function spoiltText(page: Page, allowed: Exception[] = []) {
       // A one-pixel box keeps its words for a screen reader.
       if (element.getBoundingClientRect().width <= 2) continue;
       for (const line of lines(element)) {
-        const { seen, by, lost } = cut(element, line, { holdsText: true });
+        const { seen, by, lost, side } = cut(element, line, { holdsText: true });
         if (seen.right - seen.left < 3 || seen.bottom - seen.top < 3) continue;
-        const shortened = by && (getComputedStyle(by).textOverflow === "ellipsis" || getComputedStyle(by).webkitLineClamp !== "none");
+        const shortened = by && ((getComputedStyle(by).textOverflow === "ellipsis" && /left|right/.test(side)) || getComputedStyle(by).webkitLineClamp !== "none");
         if (by && lost > 4 && !shortened) problems.add(`${name(element)} loses ${Math.round(lost)} px to ${name(by)}; the limit is 4.`);
         // The room above and below the letters is not the letters.
         const slack = (seen.bottom - seen.top) * 0.22;
@@ -184,7 +184,7 @@ export async function spoiltText(page: Page, allowed: Exception[] = []) {
     }
     printed.forEach((a, index) => {
       for (const b of printed.slice(index + 1)) {
-        if (a.element.contains(b.element) || b.element.contains(a.element)) continue;
+        if (a.element === b.element) continue;
         const across = Math.min(a.right, b.right) - Math.max(a.left, b.left);
         const down = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
         if (across > 2 && down > 1) problems.add(`${name(a.element)} and ${name(b.element)} are printed across each other by ${Math.round(across)} px; the limit is 2.`);

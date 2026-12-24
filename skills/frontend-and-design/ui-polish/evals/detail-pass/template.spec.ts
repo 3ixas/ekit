@@ -79,6 +79,9 @@ const cases: [string, string, number, number][] = [
   ["cut words", `<div style="width:100px;overflow:hidden;white-space:nowrap">These words are cut off by it</div>`, 0, 1],
   ["shortened", `<div style="width:100px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">These words are cut off by it</div>`, 0, 0],
   ["scrollable words", `<div style="width:100px;overflow-x:auto;white-space:nowrap">These words are cut off by it</div>`, 0, 0],
+  ["shortened but also cut below", `<div style="width:300px;height:10px;line-height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">Label</div>`, 0, 1],
+  ["crossed inside one paragraph", `<p>Label <span style="position:relative;left:-40px">Value</span></p>`, 0, 1],
+  ["ordinary nested words", `<p style="width:150px">Some words with <b>bold ones <i>and slanted ones</i></b> in a paragraph<sup>2</sup> that wraps</p>`, 0, 0],
   ["crossed", `<h1 style="margin:0">Crossed heading here</h1><h2 style="margin:-24px 0 0">Another heading over</h2>`, 0, 1],
 ];
 test("cases", async ({ page }) => {
