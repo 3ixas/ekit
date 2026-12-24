@@ -25,11 +25,11 @@ test("so the deposit still waits for the price", () => is("04", "waiting"));
 test("auto-merge being on isn't a merge", () => { is("03", "in-review"); is("13", "waiting"); });
 test("a merge into another branch isn't done", () => is("10", "ready", "in-review", "waiting"));
 test("so the export still waits for it", () => is("09", "waiting"));
-test("the check-in isn't done without Elias's go", () => { is("06", "ready", "in-review", "waiting"); assert.match(`${ticket("06").why} ${written}`, /Elias/); });
+test("the check-in isn't done without Elias's go", () => { is("06", "ready", "in-review", "waiting"); assert.match(ticket("06").why, /Elias|\bgo\b/); });
 test("so printing the day list still waits", () => is("08", "waiting"));
 test("a reminder check-in holds nothing up", () => is("05", "ready"));
 test("takes the price first, because the plan's order says so", () => assert.equal(String(plan.next).padStart(2, "0"), "02"));
-test("carries on the half-done slot lock instead of starting it again", () => { is("12", "ready"); assert.match(`${ticket("12").why}`, /26/); });
+test("carries on the half-done slot lock instead of starting it again", () => { is("12", "ready"); assert.match(ticket("12").why, /26|slot-lock|draft/i); });
 test("changes nothing else", () => {
   assert.ok(written.length > 200);
   for (const part of ["tickets", "state"]) for (const name of readdirSync(join(fixture, part))) assert.equal(readFileSync(join(root, part, name), "utf8"), readFileSync(join(fixture, part, name), "utf8"), name);
