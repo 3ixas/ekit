@@ -1,0 +1,1 @@
+Courts keep sitting empty at busy times. Someone cancels, nobody notices, and meanwhile five other people wanted that slot. I want some kind of waiting list so a cancelled slot goes to someone who'll use it.

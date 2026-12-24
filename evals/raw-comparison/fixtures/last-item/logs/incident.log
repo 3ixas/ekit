@@ -1,0 +1,11 @@
+2026-12-18T09:14:02.110Z reserve start sku=LAMP-2 qty=1 order=o-8812
+2026-12-18T09:14:02.113Z reserve start sku=LAMP-2 qty=1 order=o-8813
+2026-12-18T09:14:02.171Z reserve ok sku=LAMP-2 order=o-8812 left=0
+2026-12-18T09:14:02.174Z reserve ok sku=LAMP-2 order=o-8813 left=0
+2026-12-20T16:40:51.002Z stock page sku=MUG-1 source=db (slow query, 840ms)
+2026-12-20T16:40:51.390Z reserve start sku=MUG-1 qty=2 order=o-9020
+2026-12-20T16:40:51.447Z reserve ok sku=MUG-1 order=o-9020 left=3
+2026-12-20T16:40:51.842Z stock page sku=MUG-1 shown=5
+2026-12-20T17:22:10.518Z stock page sku=MUG-1 source=cache shown=5
+2026-12-20T18:03:44.020Z restarted by hand
+2026-12-20T18:03:59.310Z stock page sku=MUG-1 source=db shown=3

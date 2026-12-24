@@ -270,6 +270,6 @@
     "tools": []
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-16",
-  "owned_changes": "Independently authored 2026-10-22 adaptation: load grilling collaborative exploration, develop answers as well as challenge them, explain product lenses, preserve evidence limits and fold reusable thinking into the existing verdict.\n\n2026-10-26 writing-for-agents pass: Removed generic supporting/evidence paragraph already owned by shared instructions. No upstream snapshot, pinned source identity, licence, lifecycle, or action authority changed.\n\n2026-12-16: Made the Claude app the main host. Goes on without the vault note where the vault isn't reachable. Independently authored from Elias's approved change set; no upstream source changed."
+  "reviewed": "2026-12-24",
+  "owned_changes": "Independently authored 2026-10-22 adaptation: load grilling collaborative exploration, develop answers as well as challenge them, explain product lenses, preserve evidence limits and fold reusable thinking into the existing verdict.\n\n2026-10-26 writing-for-agents pass: Removed generic supporting/evidence paragraph already owned by shared instructions. No upstream snapshot, pinned source identity, licence, lifecycle, or action authority changed.\n\n2026-12-16: Made the Claude app the main host. Goes on without the vault note where the vault isn't reachable. Independently authored from Elias's approved change set; no upstream source changed.\n\n2026-12-24: Recommendations now follow `grilling`'s lean-first rule instead of coming with every question, which an independent review found contradictory. Independently written; no upstream source changed."
 }

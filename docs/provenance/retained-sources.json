@@ -11,7 +11,7 @@
       "digest": "git-tree:f0732035b8b1b60ae39454e4191caef32fa91903",
       "license": "mit-mattpocock",
       "use": "adapted",
-      "changes": "Adapted the pinned questioning and options-round method. Owned additions include depth-pass guidance and the independently authored collaborative-exploration contract; the previous local clarify path remains retired. Upstream source identity and MIT notice retained.",
+      "changes": "Adapted the pinned questioning and options-round method. Owned additions include depth-pass guidance and independently authored collaborative-exploration guidance; the previous local clarify path remains retired. Upstream source identity and MIT notice retained.",
       "notice": "references/licenses/mit-mattpocock.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },

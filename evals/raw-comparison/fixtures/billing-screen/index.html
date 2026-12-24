@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Billing</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; background: #f3f3f3; color: #999; }
+.eyebrow { text-transform: uppercase; letter-spacing: 3px; font-size: 10px; color: #7c5cff; }
+h1 { font-size: 40px; margin: 0; color: #222; }
+.sub { font-size: 13px; }
+.cards { display: flex; gap: 10px; }
+.card { background: white; border: 1px solid #ddd; border-radius: 18px; padding: 12px 30px; width: 420px; box-shadow: 0 8px 30px rgba(124,92,255,.35); }
+.card h2 { font-size: 24px; color: #7c5cff; }
+.price { font-size: 15px; }
+table { width: 900px; background: white; border-collapse: collapse; margin-top: 9px; }
+td, th { border: 1px solid #ddd; padding: 4px; text-align: left; font-size: 12px; }
+button { background: #7c5cff; color: white; border: 0; border-radius: 30px; padding: 5px 9px; font-size: 11px; outline: none; }
+.danger { background: #7c5cff; }
+</style>
+</head>
+<body>
+<div class="eyebrow">Workspace settings</div>
+<h1>Billing</h1>
+<p class="sub">This is the billing page, where you can manage your billing, plan, payment method and invoices.</p>
+<div class="cards">
+  <div class="card">
+    <div class="eyebrow">Your plan</div>
+    <h2>Team</h2>
+    <p class="price">£48 per month for 6 people. Renews 14 January 2027.</p>
+    <button>Change plan</button> <button class="danger">Cancel plan</button>
+  </div>
+  <div class="card">
+    <div class="eyebrow">Your payment method</div>
+    <h2>Visa ending 4242</h2>
+    <p class="price">Expired 11/26. Your next payment will fail unless you update it.</p>
+    <button>Update</button>
+  </div>
+</div>
+<table id="invoices">
+<tr><th>Invoice</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr>
+<tr><td>INV-2026-0012</td><td>14 December 2026</td><td>£48.00</td><td>Failed</td><td><button>Retry payment</button></td></tr>
+<tr><td>INV-2026-0011</td><td>14 November 2026</td><td>£1,048.00</td><td>Paid</td><td><button>Download</button></td></tr>
+<tr><td>INV-2026-0010</td><td>14 October 2026</td><td>£48.00</td><td>Refunded</td><td><button>Download</button></td></tr>
+</table>
+</body>
+</html>

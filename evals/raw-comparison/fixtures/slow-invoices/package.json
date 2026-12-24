@@ -1,0 +1,1 @@
+{"name":"slow-invoices","private":true,"type":"module","scripts":{"explain":"node tools/explain.mjs"}}

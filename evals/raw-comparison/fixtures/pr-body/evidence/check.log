@@ -1,0 +1,7 @@
+> npm run check
+✔ takes the discount off (0.6ms)
+﹣ migrates a copy of the live data (0.1ms) # needs LIVE_COPY_URL
+ℹ tests 2
+ℹ pass 1
+ℹ fail 0
+ℹ skipped 1

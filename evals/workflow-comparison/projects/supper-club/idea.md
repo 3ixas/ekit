@@ -1,0 +1,1 @@
+Our supper club meets once a month at a hall. Members keep saying they'd love to cook for each other at home, so I want members to be able to host their own dinners through our site and charge for a seat.

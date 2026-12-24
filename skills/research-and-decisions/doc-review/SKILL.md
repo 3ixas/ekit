@@ -18,7 +18,7 @@ A planning document improved by independent, evidenced findings: safe fixes appl
    - **Apply**: unambiguous, mechanical fixes that change no decision (broken references, contradictions with one obvious resolution, missing cross-links, terminology that conflicts with `GLOSSARY.md`).
    - **Decide**: anything that changes scope, behaviour, priority, or a trade-off. These are Elias's calls.
    - **FYI**: valid but low-value observations.
-5. **Apply and walk through.** Apply the **Apply** tier and list each change. Put the **Decide** tier to Elias as a `grilling` round: one numbered question per decision, each with your recommendation. Use an options round when a decision has several genuinely different resolutions. Apply the answers, then list the **FYI** tier briefly.
+5. **Apply and walk through.** Apply the **Apply** tier and list each change. Put the **Decide** tier to Elias as a `grilling` round: one numbered question per decision, with your recommendation given when `grilling` says to. Use an options round when a decision has several genuinely different resolutions. Apply the answers, then list the **FYI** tier briefly.
 
 When run with no one to answer, as part of a pipeline, apply only the **Apply** tier and return **Decide** and **FYI** as structured text for the caller.
 
