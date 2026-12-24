@@ -124,6 +124,8 @@ class ModelCheckTests(unittest.TestCase):
     def test_checks_that_stop_early_are_not_a_pass(self):
         result = check.scores(["printf", "PASS one\nPASS two\nBROKE\n"])
         self.assertIn("checks_broke", result)
+        self.assertIn("checks_broke", check.scores(["printf", "PASS one\n"]))
+        self.assertNotIn("checks_broke", check.scores(["printf", "PASS one\n"], fewest=1))
 
     def test_a_session_that_never_opens_its_pull_request_is_a_result(self):
         for ended, scored in (("reply limit", True), ("error: rate limit", False)):

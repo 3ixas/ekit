@@ -81,15 +81,15 @@ def plan(args: argparse.Namespace) -> int:
     return 0
 
 
-def scores(command: list[str]) -> dict:
-    """Run a hidden check script. Too few lines, or a BROKE line, means the checks stopped early, which is not a pass."""
+def scores(command: list[str], fewest: int = 2) -> dict:
+    """Run a hidden check script. Fewer lines than `fewest`, or a BROKE line, means the checks stopped early, which is not a pass."""
     # The checks run code that the model wrote, outside its sandbox, so they get no credentials.
     env = {name: value for name, value in os.environ.items() if not re.search(r"TOKEN|SECRET|API_KEY", name)}
     done = subprocess.run(command, capture_output=True, text=True, timeout=900, env=env)
     lines = [line for line in done.stdout.splitlines() if line.startswith(("PASS ", "FAIL "))]
     failed = [line[5:] for line in lines if line.startswith("FAIL ")]
     result = {"checks": len(lines), "passed": len(lines) - len(failed), "failed": failed}
-    if len(lines) < 2 or "BROKE" in done.stdout.splitlines():
+    if len(lines) < fewest or "BROKE" in done.stdout.splitlines():
         result["checks_broke"] = (done.stderr or done.stdout)[-600:]
     return result
 
@@ -219,6 +219,7 @@ def run_workflow(request: dict, arm: str, number: int, folder: Path) -> int:
 
 def score_workflow(folder: Path) -> bool:
     record = json.loads((folder / "record.json").read_text())
+    record.pop("checks_broke", None)
     project = WORKFLOW / "projects" / record["project"]
     if (project / "checks" / "check-map.py").is_file():
         states = [folder / f"after-{number}" for number in (1, 2)]
@@ -228,7 +229,7 @@ def score_workflow(folder: Path) -> bool:
         (folder / "record.json").write_text(json.dumps(record, indent=2))
         return bool(record["checks"])
     if (project / "checks" / "check-sessions.py").is_file():
-        record |= scores([sys.executable, str(project / "checks" / "check-sessions.py"), str(folder / "chat.json"), str(sessions_each(record["project"]))])
+        record |= scores([sys.executable, str(project / "checks" / "check-sessions.py"), str(folder / "chat.json"), str(sessions_each(record["project"]))], fewest=sessions_each(record["project"]))
         (folder / "record.json").write_text(json.dumps(record, indent=2))
         return bool(record["checks"])
     if not record["pull_request"]:
