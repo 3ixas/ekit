@@ -1,14 +1,14 @@
 ---
 name: retro
-description: "Review one or more sessions for environment, workflow, EKit skill and shared-instruction improvements, and reusable user preferences; learn from corrections or prune preference guidance; turn repeated review findings into checks; update EKit for a new model version. Use the relevant design, writing or engineering skill to change the work itself, or skill-review for external skill intake."
+description: "Review one or more sessions for environment, workflow, EKit skill and shared-instruction improvements, and reusable user preferences; learn from corrections or prune preference guidance; turn repeated review findings into checks; check the complaints agents filed; update EKit for a new model version. Use the relevant design, writing or engineering skill to change the work itself, or skill-review for external skill intake."
 ---
 
-Suggest evidence-backed improvements to future runs in three areas: the target repository's environment and workflow, EKit skills and shared instructions, and reusable user preferences. Every retro except a routing review:
+Suggest evidence-backed improvements to future runs in three areas: the target repository's environment and workflow, EKit skills and shared instructions, and reusable user preferences. Every retro except a routing or complaint review:
 
 - loads `writing-for-agents`, or reads its installed `SKILL.md`, before proposing anything;
 - opens its report with exactly which sessions or sources it read, the window covered, and what was missing or partial, ahead of any candidate;
 - numbers its candidates, and gives each one its evidence, change, `Scope:` (`repo-local`, `EKit` or `personal`) and destination;
-- writes nothing lasting until the candidate is approved, with the one exception in step 6.
+- writes nothing lasting until the candidate is approved, with the exceptions in step 6.
 
 Pick the branch first:
 
@@ -16,6 +16,7 @@ Pick the branch first:
 - **Learn from corrections, or prune preference guidance:** steps 1 and 2, then 5 to 7.
 - **A model in the role table has a new version, or EKit is checked against a new model:** [new-model update](references/new-model-update.md) replaces steps 2 to 5.
 - **Which model fills which role:** [routing review](references/routing-review.md) replaces all the steps.
+- **Check the complaints agents filed,** weekly or when asked: [complaint review](references/complaint-review.md) replaces all the steps.
 - **Anything else:** every step.
 
 ## Steps
@@ -39,7 +40,7 @@ Pick the branch first:
 
 5. When corrections or confirmed reusable choices appear, read [learning from corrections](references/learning-from-corrections.md) and include the preference candidates it supports, or use its pruning method when that was the request. If there's no reusable evidence, say so; never manufacture a rule.
 
-6. Present the candidates in order of consequence: evidence, proposed change with files and sections, reason, scope (`repo-local`, `EKit` or `personal`) and destination, plus unresolved questions, conflicts and useful skipped items. In an EKit retro, number only EKit items; name any other observation in one line with why it's excluded, and draft no fix for it. Settle inferred reasons and scope conflicts, and confirm which proposals are approved, before anything is saved. Reuse approval already given. Asking for a retro authorizes recommendations only, not durable writes, EKit edits, issues, PRs or syncs. Elias's private taste note is the one exception, as [learning from corrections](references/learning-from-corrections.md) says.
+6. Present the candidates in order of consequence: evidence, proposed change with files and sections, reason, scope (`repo-local`, `EKit` or `personal`) and destination, plus unresolved questions, conflicts and useful skipped items. In an EKit retro, number only EKit items; name any other observation in one line with why it's excluded, and draft no fix for it. Settle inferred reasons and scope conflicts, and confirm which proposals are approved, before anything is saved. Reuse approval already given. Asking for a retro authorizes recommendations only, not durable writes, EKit edits, issues, PRs or syncs. The exceptions are Elias's private taste note, as [learning from corrections](references/learning-from-corrections.md) says, and the complaints an EKit delivery files, as the `implement` skill's complaints reference says.
 
 7. Apply only approved items, through their owners. EKit changes follow the worktree, issue and privacy rules in [EKit and skill improvements](references/ekit-improvements.md), through `skill-review` and `skill-authoring`; never edit generated runtime copies. Use `writing` for personal writing context and `obsidian` for personal knowledge. Show the diff and run any new check against the codebase. Report existing violations; don't fix application code or weaken enforcement as part of a retro. External actions need their own authority.
 
