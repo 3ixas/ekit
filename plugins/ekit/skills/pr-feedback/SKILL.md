@@ -13,13 +13,15 @@ Every review thread is answered by an evidence-backed fix, explanation, defermen
 
 ## Method
 
-Load all comments and current diff with `gh pr view`, `gh pr diff`, and `gh api` as needed, using the exact repository; group duplicates; judge each request against behaviour and project standards; implement accepted changes in coherent batches; run affected checks; draft or post replies only within authority; re-read thread state.
+- Read the full conversation with `gh`, every page of it, against the current head. Check outdated and resolved threads too, but reply to or reopen a resolved one only when its problem is still there.
+- Judge each comment on behaviour and project standards, then fix, explain, defer or turn it down. Rarity alone is no reason to turn down a supported failure case, and an optional improvement is no blocker. Take a choice that belongs to Elias to Elias.
+- Run the affected checks, and say in each reply what changed or what the evidence is.
 
-## Resolve against current state
+## Posting
 
-Paginate the full unresolved conversation and check each finding against the current head; older unresolved feedback may still apply after a push. Record stable findings and evidence-backed dispositions. Keep replies focused on the conclusion and relevant source/proof; do not treat optional improvements as blockers or rarity alone as a reason to reject a supported failure case.
+Post or resolve only within existing authority. Otherwise keep drafts and say so.
 
-Before posting within the run's existing authority, inspect the exact Markdown, quotations, logs and attachments for secrets or unrelated private details. Use safe body-file/structured arguments. Verify the returned reply URL and re-read it before resolving its thread; do not resolve a thread whose response failed. Preserve genuine human credit and omit generated-tool boilerplate. If replies are not authorized, keep drafts and report that boundary.
+Before posting, check the exact text, quotations, logs and attachments for secrets and private details, and pass it as a file or structured argument. Afterwards, re-read the reply at its returned URL before resolving the thread. Keep real people's credit, and leave out generated-tool lines.
 
 ## Boundaries
 
