@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/nodejs/undici",
-  "base": "10898087d0d041bdee236502be8473d9c2328c4a",
-  "head": "bd43ddfaf26912ddfcaae149a01dbb96433aea4f",
-  "title": "fix(h2): ensure every request settles"
-}

@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/python/mypy",
-  "base": "2563dfc07b7c125e4c6002d8feaec2bed803f7e0",
-  "head": "4fa665256c52b09ff20fb91af45dfa005f8a27e8",
-  "title": "[mypyc] Keep generator local state in C locals when possible"
-}

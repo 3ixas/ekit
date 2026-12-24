@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/microsoft/vscode",
-  "base": "44065855e430e776bafc28fe7bd69f696a8baf58",
-  "head": "d679b159e16d15d24e364b627ab85e144899ead0",
-  "title": "Enforce custom agent subagent allowlists"
-}

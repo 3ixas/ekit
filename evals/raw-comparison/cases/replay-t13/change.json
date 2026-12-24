@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/getsentry/sentry",
-  "base": "dce5c56fbe0470aa8b4514249db1e464f10d785a",
-  "head": "af517af85d7049b23f194d683b52b1ac866ab9f4",
-  "title": "ref(tables): CellAction is now a RevealOnHover Button"
-}

@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/sveltejs/svelte",
-  "base": "1be496f0a61bf7c1da912caab62804e5e173ca5b",
-  "head": "f2648b353778493494c6dd3a7d020b1f08eb5def",
-  "title": "fix: end a restored reaction context at the end of its synchronous segment"
-}

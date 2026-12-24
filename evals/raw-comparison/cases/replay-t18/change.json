@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/sveltejs/kit",
-  "base": "e757808953e1f2eff9bcc5b20b940870a951027e",
-  "head": "e90adc0f1dc73ab66ae2836440531b7ab327d314",
-  "title": "fix: don't destroy partial-line app output with the prerender progress line"
-}

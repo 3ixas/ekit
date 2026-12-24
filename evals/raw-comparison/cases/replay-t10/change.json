@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/fastify/fastify",
-  "base": "9d2914857906a98b6366266417d6527ab8e5e06f",
-  "head": "8b9c07b645a8156c23a1d2619267fc84ea879250",
-  "title": "fix: clear socket._meta after response to prevent keep-alive leaks"
-}

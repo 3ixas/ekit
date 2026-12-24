@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/storybookjs/storybook",
-  "base": "0b6a3a17d4d21aa5a1c6a2a090706e88b74a192c",
-  "head": "3ab7feccdc6a815e9ca29b28f42908fd7b18f142",
-  "title": "Angular: Render generic type parameters on function/constructor types"
-}

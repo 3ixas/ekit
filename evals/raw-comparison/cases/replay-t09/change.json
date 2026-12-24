@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/facebook/react",
-  "base": "e358bedd839c99034ffef454030523bd73d225fd",
-  "head": "976e87ce22e417ae87395d4d0a5488eba3b07b02",
-  "title": "Fix uDV: Re-render while in \"initial\" state"
-}

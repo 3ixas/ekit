@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/psf/black",
-  "base": "e6928088181fb55872fa9013383a4834002c20bf",
-  "head": "b10cbe43b8169e688ab86989ddcc8ad2a53ff2cd",
-  "title": "wrap_long_dict_values_in_parens: Respect user choice if no delimiters"
-}

@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/microsoft/vscode",
-  "base": "81fd9fea97cad66d2e6b61951e68b07c4a02043d",
-  "head": "038b9225c82c6b75172beda6081c64887692538c",
-  "title": "agentHost: wait for provider catalog migration before restoring a session"
-}

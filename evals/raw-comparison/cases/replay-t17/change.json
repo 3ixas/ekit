@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/prettier/prettier",
-  "base": "43432349d41a61937ff1e719a025c17439b62d1f",
-  "head": "5927216227411bc2cdaf30d50559e0a475ab4832",
-  "title": "fix(markdown): preserve newline around Chinese/Japanese characters not around Korean letters in all proseWrap settings"
-}

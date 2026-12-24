@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/django/django",
-  "base": "a2348c85fc6c20087935c74cd99340dd4ef2dcdc",
-  "head": "57c8c8b107248a3358dd26276ac497c577454011",
-  "title": "Fixed -- Made inline formset error messages respect delete_confirmation_max_display."
-}

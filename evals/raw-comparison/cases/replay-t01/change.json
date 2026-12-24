@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/celery/celery",
-  "base": "2a887c115f45f2472547959bc71b89c39bc0234a",
-  "head": "ff6e7b972f32f826f2d685000a3f0a07b3dced48",
-  "title": "Fix empty group/chain handling in chains and group headers"
-}
