@@ -36,14 +36,14 @@ Use `verify` for a bounded change and `ui-polish` for a focused visual refinemen
 
 7. **Consistency and runtime.**
    - Load key routes cold on a throttled connection and look for content that jumps, on load and after interaction, using `ui-polish`'s layout stability reference.
-   - Compare screens with the design file and references, and shared components across contrasting pages and states. Look for drift in spacing, type, colour, buttons, radii and icons, and tell intended differences from unexplained ones. Don't impose a new direction.
+   - Compare screens with the design file and references, and shared components across screens using `ui-polish`'s detail pass, or one already done on the same commit. Look for drift in spacing, type, colour, buttons, radii and icons, and tell intended differences from unexplained ones. Don't impose a new direction.
    - Look for competing emphasis, redundant containers or steps, and effects that add friction, keeping useful content and the product's character. Use [the AI-slop patterns](references/ai-slop-patterns.md) as prompts, not rules.
    - Inspect console and network failures, debug output, development routes or files, unsafe build artifacts and exposed secrets, without printing a secret.
    - Measure route JavaScript or native performance against the project's own budget or a before and after baseline. Don't invent a universal threshold.
 
 8. **Fix and recheck.** Make the smallest coherent fix that keeps the product's identity and behaviour, at the shared cause rather than page by page. Bring in `accessibility`, `dogfood`, `ui-polish`, `performance`, `security`, `ios`, `react-native` or `vercel` when a finding needs depth; this skill still owns the matrix and the result. Re-run affected checks and look at the finished interface. When a larger design decision, missing environment or external setting blocks a safe fix, give the evidence and the smallest next action.
 
-9. **Keep what you proved.** If the repository has no `ci` baseline, hand that to `ci` first. Then give `ci` the passing checks that are cheap, deterministic and need no live service, to add to the single check command. For a web app: route and metadata checks, accessibility and copy checks, and the guard that fails when CI doesn't run a verify script. Slow, subjective or live checks stay with the pass; a recurring live one can be a scheduled workflow. Write the audit record.
+9. **Keep what you proved.** If the repository has no `ci` baseline, hand that to `ci` first. Then give `ci` the passing checks that are cheap, deterministic and need no live service, to add to the single check command. For a web app: route and metadata checks, accessibility and copy checks, the detail pass's checks, and the guard that fails when CI doesn't run a verify script. Slow, subjective or live checks stay with the pass; a recurring live one can be a scheduled workflow. Write the audit record.
 
 ## Limits
 

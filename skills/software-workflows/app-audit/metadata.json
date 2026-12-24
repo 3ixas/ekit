@@ -101,5 +101,5 @@
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-24",
-  "owned_changes": "2026-12-11: The consistency step checks key routes for content that jumps, using ui-polish's layout stability reference.\n\n2026-12-24: Cut how-to advice that current models already follow, and put coverage, fixing, kept checks and the audit record first. Coverage areas, authority limits and the four result marks are unchanged. Independently written."
+  "owned_changes": "2026-12-11: The consistency step checks key routes for content that jumps, using ui-polish's layout stability reference.\n\n2026-12-24: Cut how-to advice that current models already follow, and put coverage, fixing, kept checks and the audit record first. Coverage areas, authority limits and the four result marks are unchanged. Independently written.\n\n2026-12-24 (detail pass): The consistency step uses ui-polish's detail pass and step 9 keeps its checks. Independently written from Elias's request."
 }

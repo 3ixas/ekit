@@ -398,6 +398,12 @@
     "authority_stop": "Make the authorised focused refinement and verify affected states; do not substitute a diagnostic craft review or reopen direction."
   },
   {
+    "request": "Look closely at every page for mismatched corners, alignment and spacing",
+    "owner": "ui-polish",
+    "supports": [],
+    "authority_stop": "Run the detail pass on every screen and report each fault; a request to look does not authorise the fixes, and craft-review's three priorities are not the owner."
+  },
+  {
     "request": "Redesign this product dashboard with a substantially different visual direction",
     "owner": "interface-design",
     "supports": [],

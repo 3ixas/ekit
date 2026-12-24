@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Refine an existing coherent interface across hierarchy, typography, colour, layout, surfaces, states, interface copy, native feel, resilience, and light motion. Also use to stress-test or break a component or screen with realistic worst-case data.
+description: Refine an existing coherent interface across hierarchy, typography, colour, layout, surfaces, states, interface copy, native feel, resilience, and light motion. Also use to stress-test or break a component or screen with realistic worst-case data, or to look closely at every page for small faults such as mismatched corners, alignment and spacing.
 ---
 
 # Ui Polish
@@ -18,6 +18,8 @@ Default to less interface text: avoid eyebrows and remove redundant subheadings 
 Read [polish modes](references/polish-modes.md) to choose the useful lenses and stopping criteria. Apply only modes supported by observed problems. When craft problems span several modes, use [focused craftsmanship passes](references/craft-passes.md) to diagnose and prioritise them without imposing a full audit.
 
 For an affected component, use the component verification checkpoint in polish modes before finishing, even when a full resilience pass is unnecessary. Select combinations relevant to the change and report what was exercised and what was unavailable.
+
+When a direction or shared part has reached several screens, run the [detail pass](references/detail-pass.md) on all of them before Elias judges it or it is released, even when nothing looks wrong. Keep its measurable findings as project checks.
 
 Use interface-design's shared Taste toolkit for source lint, browser measurements and screenshot critique when relevant; load that skill's `references/taste-toolkit.md` for commands and project policy. Preserve the approved direction and inspect website versus app composition by its own criteria. A polish pass does not redraw or reopen approved art direction.
 
