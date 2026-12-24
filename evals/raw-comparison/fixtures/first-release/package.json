@@ -1,0 +1,9 @@
+{
+  "name": "plot-visits",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --import tsx src/server.ts",
+    "check": "tsc --noEmit && node --import tsx --test test/*.test.ts"
+  }
+}

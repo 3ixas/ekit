@@ -6352,7 +6352,7 @@
       "local": "skills/frontend-and-design/libraries-dev/SKILL.md",
       "upstream_sha256": "7ba03e3884bd75a45a08b734f9629e172c1917744d9fb81506d434b8d7fe1372",
       "status": "adapted/different",
-      "local_sha256": "e1d0673eee346e571c17b5ac599af11954287b2004d11caf26113dbf99ec086f"
+      "local_sha256": "a286ad195b6843c0a410ccf1ec4d663175ca7f1f2029e7aece6120b0be9284ef"
     },
     {
       "family": "libraries",

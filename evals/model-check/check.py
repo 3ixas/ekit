@@ -187,8 +187,9 @@ def score_skill(folder: Path) -> bool:
         scored = SKILL_STAGE / "scored" / name
         shutil.rmtree(scored, ignore_errors=True)
         shutil.copytree(folder / name / "workspace", scored, symlinks=True)
-        if (folder / name / "history.bundle").is_file():
-            shutil.copy2(folder / name / "history.bundle", scored)
+        for extra in ("history.bundle", "trace.jsonl"):
+            if (folder / name / extra).is_file():
+                shutil.copy2(folder / name / extra, scored)
         # Linked, not copied: the hidden tests and the code they render must share one React.
         (scored / "node_modules").symlink_to(SKILL_STAGE / "node_modules")
         record.pop("checks_broke", None)

@@ -31,5 +31,6 @@
     "tools": []
   },
   "added": "2026-10-27",
-  "reviewed": "2026-11-01"
+  "reviewed": "2026-12-24",
+  "owned_changes": "2026-12-24: Cut rules stated two or three times across the sections, turned the placement rules into tables, and put the reference, install, stacking and short-wait rules first. Placement rules, commands, install approval and free-scope limits are unchanged. Independently written."
 }
