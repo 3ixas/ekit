@@ -10,9 +10,10 @@
   "dependencies": {
     "skills": [],
     "tools": [
-      "exa-search"
+      "web"
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-26"
+  "reviewed": "2026-12-24",
+  "owned_changes": "2026-12-24: Recipes are researched through the shared \"Web research\" section, and the skill stops only when no web research tool works. The description no longer names Exa. Independently authored from Elias's web research routing spec; no upstream source changed."
 }

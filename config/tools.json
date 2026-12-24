@@ -26,10 +26,6 @@
     "kind": "workspace-runtime",
     "capability": "read, edit, render, and validate office documents"
   },
-  "exa-search": {
-    "kind": "connector",
-    "capability": "search and fetch current web sources"
-  },
   "flowsavvy": {
     "kind": "connector",
     "capability": "read and modify FlowSavvy tasks and schedules"

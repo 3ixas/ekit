@@ -4,7 +4,7 @@ Handle a small number of recurring personal routines that earn dedicated instruc
 
 | Skill | Invocation | Purpose |
 |---|---|---|
-| `dinner-decider` | automatic | Choose dinner for Elias and a dinner companion through a focused intake, Exa-backed options, and an exact recipe after selection. |
+| `dinner-decider` | automatic | Choose dinner for Elias and a dinner companion through a focused intake, sourced options, and an exact recipe after selection. |
 
 ## Common path
 
