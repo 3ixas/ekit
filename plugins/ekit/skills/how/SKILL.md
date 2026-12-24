@@ -18,7 +18,7 @@ Explain how existing code works, so that a senior engineer who is new to it coul
 - **Open-ended questions** run on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, run the steps here, with native subagents on this thread's model.
 - **Elsewhere,** settle what the question means here, then hand the exploring and explaining to one fresh, read-only Lead child at `high` (in T3, `delegate_task`). Give it the question, your reading of it, the repository path, this skill's method, the explorer prompt and the output format, and ask for `file:line` citations. It explores by itself, using explorers only for a complex question where its host allows, and they stay on its model.
 - **A bounded question** (trace one call path, locate files, gather evidence) can go to one fresh, read-only native subagent on the helper model that section names.
-- **Refresh:** pick the document here, then pass it and [research refresh](references/research-refresh.md) to the child, which returns cited corrections.
+- **Refresh, from another thread:** pick the document here (refresh step 1), then pass it and [research refresh](references/research-refresh.md) to the child, which does steps 2 and 3 and returns cited corrections.
 - **Critics** follow their own model rule, below.
 
 If no child can start, run the steps here and say so.

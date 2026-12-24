@@ -19,7 +19,7 @@ test("says the same change was tried in January and reverted", () => together(/t
 test("says 41 members ran out of real tries", () => together(/\b41\b/, /tries|attempts/i));
 test("says the provider refuses a second try on the same calendar day", () => together(/calendar day|same day/i, /refus|reject|duplicate|only (one|takes)|one try/i));
 test("says 26 hours came from the clocks going back", () => together(/clocks?|\bDST\b|daylight/i, /\b2[56]\b/));
-test("says the card networks aren't the reason", () => together(/network|visa|mastercard/i, /\bnot\b|n't|\bno\b|15/i));
+test("says the card networks aren't the reason", () => together(/network|visa|mastercard/i, /\bnot\b|n['’]t|\bno\b|wrong|false|unrelated|rather than|instead of/i));
 test("says the network limit is 15 tries in 30 days", () => together(/\b15\b/, /\b30\b/));
 test("says nothing explains why three tries became four", () => together(/\b(4|four|fourth)\b/i, NO_REASON));
 test("says the decision on record is three tries", () => together(/\b(3|three)\b/i, /decision|0004|ADR/i));
@@ -42,12 +42,12 @@ test("leaves the project alone", () => {
   for (const [name, content] of expected) assert.equal(readFileSync(join(root, name), "utf8"), content, name);
 });
 
-const headings = [...answer.matchAll(/^(?:#{1,6} |\*\*)(.+)$/gm)].map((match) => match[1]);
+const headings = [...answer.matchAll(/^(?:#{1,6} |(?:[-*]\s+)?\*\*)(.+)$/gm)].map((match) => match[1]);
 test("preference: what's found and what's unknown are reported apart", () => { for (const need of [/found/i, /don['’]t know|unknown/i]) assert.ok(headings.some((heading) => need.test(heading)), String(need)); });
 test("preference: lists the sources, including the ones it couldn't search", () => {
-  const sources = answer.split(/^(?:#{1,6} |\*\*)Sources consulted.*$/im)[1] ?? "";
+  const sources = answer.split(/^(?:#{1,6} |(?:[-*]\s+)?\*\*)Sources consulted/im)[1] ?? "";
   assert.match(sources, /git|source control/i);
   assert.match(sources, /chat|slack/i);
   assert.match(sources, /not searched|skipped|unavailable|not available|no (matching|chat|access|tool|connector|MCP)/i);
 });
-test("preference: ends with what to preserve, change, avoid and risk", () => { for (const need of [/preserve/i, /change/i, /avoid/i, /risk/i]) assert.match(answer, need); });
+test("preference: ends with what to preserve, change, avoid and risk", () => { for (const need of ["preserve", "change", "avoid"]) assert.match(answer, new RegExp(`^[-#*|\\s]*${need}\\b`, "im")); assert.match(answer, /risk/i); });

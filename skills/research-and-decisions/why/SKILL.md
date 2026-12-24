@@ -1,6 +1,6 @@
 ---
 name: why
-description: "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Discovers available MCPs and queries each evidence category (source control, issue tracker, long-form docs, real-time chat, infrastructure observability, error tracking, product analytics warehouse) in parallel, then returns a cited read on decisions and tradeoffs. Use how for runtime behavior."
+description: "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Discovers available MCPs and queries each evidence category (source control, issue tracker, long-form docs, real-time chat, infrastructure observability, error tracking, product analytics warehouse) in parallel when there are several, then returns a cited read on decisions and tradeoffs. Use how for runtime behavior."
 ---
 
 # Why
@@ -12,17 +12,20 @@ Every answer:
 1. searches **all seven kinds of evidence** below, or says why one wasn't searched;
 2. cites every claim about intent, and keeps what the record says apart from what you infer;
 3. names what nobody wrote down. An honest gap beats a likely story;
-4. opens with the answer, then uses the output format below, wherever it's written, including a file.
+4. opens with the answer, then uses the output format below, wherever it's written, including a file;
+5. takes **at most 700 words**, not counting Sources Consulted. Group claims that share a source, and leave out what doesn't bear on the question.
+
+The work changes nothing except the report. That covers every child and investigator.
 
 ## Who investigates
 
-Investigation runs on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, coordinate the steps here with native subagents on this thread's model. Elsewhere, build the code anchor here, then hand steps 2 and 3 to one fresh Lead child at `high` (in T3, `delegate_task`), which starts its own investigators where its host allows. A search whose tool only this thread can reach runs here instead; note in Sources Consulted where each ran. If no child can start, run the steps here on this thread's model and say so.
+Investigation runs on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, coordinate the steps here with native subagents on this thread's model. Elsewhere, build the code anchor here, then hand steps 2 and 3 to one fresh Lead child at `high` (in T3, `delegate_task`), which writes nothing, keeps its MCP access and starts its own investigators where its host allows. Run any search whose tool only this thread can reach here first. Give the child the question, the anchor, this skill and its references, and those findings. Note in Sources Consulted where each search ran. If no child can start, run the steps here on this thread's model and say so.
 
 ## 1. Anchor the question in code
 
 If the target is vague, take your best guess from the conversation, say so in a line and carry on.
 
-Record the files and lines, the symbols, the commits that touched them (through renames), and the PR numbers and ticket IDs those mention. Read the substantive PRs in full with `gh`, comments and reviews included. Every investigator gets this anchor.
+Record the files and lines, the symbols, the commits that touched them (through renames), and the PR numbers and ticket IDs those mention. Read any substantive PRs in full with `gh`, comments and reviews included. Every investigator gets this anchor.
 
 ## 2. Search every kind of evidence
 
@@ -67,7 +70,7 @@ Open the source behind each claim the answer rests on, and confirm that it says 
 - **What We Can Reasonably Infer.** Hedged, with the reasoning shown. Leave it out when there's nothing.
 - **Competing Hypotheses.** Evidence for and against each. Leave it out when the answer is clear.
 - **What We Don't Know.** Each open question, what was searched for it, and who would probably know.
-- **Sources Consulted.** All seven kinds: `- <Source>: <what was searched>. <what was found, or "no relevant results">.` Kinds with no tool here can share one line.
+- **Sources Consulted.** All seven kinds: `- <Source>: <what was searched>. <what was found, "no relevant results", or "skipped" and the reason>.` Kinds with no tool here can share one line.
 
 When the question comes before a change to this code, finish with what to **Preserve**, **Change** and **Avoid**, and the **Risk** of each.
 

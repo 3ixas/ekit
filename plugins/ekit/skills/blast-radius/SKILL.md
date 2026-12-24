@@ -13,7 +13,8 @@ Every answer:
 
 1. finds the one or two facts that the change's safety rests on, and proves them by running the real code. A writeup that sounds right proves nothing;
 2. pastes the output of that run;
-3. uses the report format below, wherever it's written, including a file.
+3. uses the report format below, wherever it's written, including a file;
+4. takes **at most 500 words**, not counting code and output.
 
 ## How sure are you
 
@@ -29,12 +30,12 @@ Anything short of step 4 is **unproven**. Say so, and never round up.
 
 ## Steps
 
-1. Read the change: the diff, every symbol it adds, changes or deletes, and what now behaves differently without the diff saying so. Pull its PR and commits, as `why` does for its code anchor.
+1. Read the change: the diff, every symbol it adds, changes or deletes, and what now behaves differently without the diff saying so. Pull any PR and commits, as `why` does for its code anchor.
 2. Find the one fact it's safe because of, and spend your time there. If it holds, most of the scary cases go with it.
 3. Look where a search stops: the source of the library you call, at its pinned version and with local patches; when things run; saved data, database columns, API responses and wire formats; other languages that read the same bytes; feature flags; code several steps downstream.
 4. Prove the fact. Run the real code and paste what happened. If safety depends on how real data is spread, compare before and after on an authorised, representative sample, and report the sample, the total, who is affected and the limits. Made-up data doesn't stand in for production; without suitable data, the impact is unproven.
 5. Give each risk an honest likelihood and cost. Cite a real `file:line`. A search that finds nothing is still an answer. Never invent a caller or an API.
-6. For a large change, use independent reviewers when the host has them and the task allows delegation. Give each the same pinned change and question, then reconcile their evidence. Keep the run's model unless the user authorises another. If you couldn't, say so.
+6. For a large change, use independent reviewers when the host has them and the task allows delegation. Give each the same pinned change and question, then reconcile their evidence. Keep the run's model unless the user authorises another. If no independent review ran, say so.
 
 ## What to hand back
 
