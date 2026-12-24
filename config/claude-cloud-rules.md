@@ -37,7 +37,7 @@ The reviewers run on Elias's Mac through the T3 Code connector. This is standing
 
 If the Mac or the connector is unreachable, or the repository has no T3 project: do a routine review in a fresh-context subagent, recorded as `same-model` with the reason. A hard review waits: keep the draft, alert Elias, and schedule your own re-checks with `send_later`, each further apart (30 minutes, then 1, 2 and 4 hours). Start the review once T3 answers and the project is there, or when Elias says the Mac is awake. After the fourth failed re-check, stop and tell Elias what the review is waiting on.
 
-A second opinion runs the same way as steps 2 and 4, read-only, with the model and effort the Roles section gives. When the question doesn't need a repository, or the repository has no T3 project, launch with `scratch` and put the evidence in the brief. If the Mac or the connector is unreachable, carry on without it and say so.
+A second opinion uses steps 2 and 4 with the Roles section's model and effort, and needs no push or pull request. Start the worktree from the pushed branch, or from the default branch when nothing is pushed, and put any unpushed changes in the brief. When the question doesn't need a repository, or the repository has no T3 project, launch with `scratch` and put all the evidence in the brief.
 
 A Codex delegation runs the same way as steps 2 and 4, in a T3 thread with that table's model and effort, read-only for a browser check. For an image, brief it as the shared instructions describe, and tell it to commit the saved file to a new branch you name and push it; then fetch that branch and inspect the image here.
 
