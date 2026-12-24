@@ -94,7 +94,7 @@ claude mcp add --scope user aside -- "$HOME/.local/bin/aside" mcp
 codex mcp add aside -- "$HOME/.local/bin/aside" mcp
 ```
 
-In `~/.codex/config.toml`, set `tool_timeout_sec = 900` under `[mcp_servers.aside]` so long `exec` tasks aren't cut off. On 2026-12-24 a fresh session of each opened a page through the server's `repl` tool. Cloud threads don't get this server: they run the Mac's `aside` over Remote Control, as the [cloud thread rules](../config/claude-cloud-rules.md) say (not yet tested in a linked cloud thread). Aside's own remote access needs its Pro plan and isn't set up.
+In `~/.codex/config.toml`, set `tool_timeout_sec = 900` under `[mcp_servers.aside]` so long `exec` tasks aren't cut off. On 2026-12-24 a fresh session of each opened a page through the server's `repl` tool. Cloud threads don't get this server: they run the Mac's `aside` over Remote Control, as the [cloud thread rules](../config/claude-cloud-rules.md) say. A linked cloud thread opened a page this way on 2026-12-24; linking permanently limits that cloud session to Elias's trusted devices. Aside's own remote access needs its Pro plan and isn't set up.
 
 ## T3 Code
 
