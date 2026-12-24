@@ -5,50 +5,52 @@ description: "Review one or more sessions for environment, workflow, EKit skill 
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
 
-Suggest evidence-backed improvements to future runs across three areas: the target repository's environment and workflow, EKit skills and shared instructions, and reusable user preferences. A focused request to review sessions for EKit improvements runs the EKit branch directly without repo-local boilerplate; a focused request to learn from corrections or prune preference guidance runs that branch without a full environment review. When a model in the role table gets a new version, or the user asks to check EKit against a new model, follow [new-model update](references/new-model-update.md) instead of Steps 2 to 5, then present and apply through Steps 6 and 7. For a review of which model fills which role, follow [routing review](references/routing-review.md) instead of all the steps below.
+Suggest evidence-backed improvements to future runs in three areas: the target repository's environment and workflow, EKit skills and shared instructions, and reusable user preferences. Every retro except a routing review:
+
+- loads `writing-for-agents`, or reads its installed `SKILL.md`, before proposing anything;
+- opens its report with exactly which sessions or sources it read, the window covered, and what was missing or partial, ahead of any candidate;
+- numbers its candidates, and gives each one its evidence, change, `Scope:` (`repo-local`, `EKit` or `personal`) and destination;
+- writes nothing lasting until the candidate is approved, with the one exception in step 6.
+
+Pick the branch first:
+
+- **EKit retro:** skip step 3 and any repo-local boilerplate.
+- **Learn from corrections, or prune preference guidance:** steps 1 and 2, then 5 to 7.
+- **A model in the role table has a new version, or EKit is checked against a new model:** [new-model update](references/new-model-update.md) replaces steps 2 to 5.
+- **Which model fills which role:** [routing review](references/routing-review.md) replaces all the steps.
+- **Anything else:** every step.
 
 ## Steps
 
-1. Load `writing-for-agents` through the host's available skill mechanism, or read its installed `SKILL.md`, for the instruction-writing method.
+1. Load `writing-for-agents`, or read its installed `SKILL.md`.
 
-2. Read the primary sources for the specified session(s), defaulting to the current one. Use the host's available conversation history, thread list/reads, local transcripts, or PR `Routing:` outcomes when multiple sessions or a periodic EKit retro are requested and accessible, and the named PRs' review findings when the request points at PRs. Before proposing, state exact coverage: which sessions or sources were read (and the window covered when multi-session) and anything missing, partial, or inaccessible rather than claiming every turn or session was reviewed.
+2. Read the primary sources, defaulting to the current session. For several sessions or a periodic EKit retro, use the conversation history, thread reads, local transcripts or PR `Routing:` outcomes the host gives you. Read the named PRs' review findings when the request points at PRs.
 
-3. Look for repo-environment candidates in these categories (skip for a focused EKit-only retro or a focused correction/pruning request):
+3. Look for candidates in the repository's environment:
 
-- **Navigation**: how easy was it for the agent to find the right files? Are there hidden dependencies between files? Would a **navigation pointer** make it easier? _Use when_ the session took a long time to find a piece of information.
-- **Automated checks**: are there automated checks that could catch errors the agent made? Linting, typing, tests, filesystem linters? Read the repo's own check command first (its `package.json`/build-tool `lint`/`check` scripts, its CI workflow), so a check that already exists but sits unwired or silently broken is the finding, not a reinvention. A repo with no **guardrail** (no pre-commit hook and no CI job running its lint/typecheck/test command) is itself a finding: an un-linted repo is a standing missed opportunity, not a neutral default. _Use when_ the agent made a mistake an automated check could have caught, or the repo has no guardrail at all.
-- **Repeated review findings**: when the same review finding recurs in two or more PRs, propose a lint rule, test or CI check that catches it instead of adding another written reminder to `AGENTS.md`, `CODING_STANDARDS.md` or a skill. Cite each PR. If no deterministic check can catch it, say why and propose the narrowest reviewer rule instead. Building the check needs the user's yes, like any other candidate. _Use when_ the PRs or review reports read show the same finding more than once.
-- **Coding standards**: should the **reviewer agent** be given a new rule to enforce? Should an existing rule be removed or clarified? Classify the violation first: a **mechanical** one (a fixed syntactic pattern, a banned API, an import shape, a file-location rule) gets a deterministic check, full stop: a custom rule in the repo's own linter, a new pre-commit hook, or a new CI job, whichever the repo's language and existing guardrail make cheapest. Default to building the check over writing the rule. Reserve `CODING_STANDARDS.md` for genuine **judgement calls** (cross-file consistency, "matches the surrounding style," anything no guardrail could ever substitute for). _Use when_ the reviewer agent failed to catch a mistake.
-- **Global AGENTS.md**: are there repo-specific steering instructions that should move out of `AGENTS.md` into coding standards or automated checks instead? _Use when_ the repo or global `AGENTS.md` is particularly large. (Gaps or conflicts in EKit's shared instructions belong in Step 4.)
-- **Tool economy**: did the agent make expensive tool calls that could be streamlined? Is there any custom tooling (CLI's, MCP's) that is particularly token-inefficient? _Use when_ the agent made an expensive tool call.
-- **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
-- **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
-- **Altitude**: when this task is an instance of recurring work, name the recurring outcome an agent could own, the missing evidence or tools, the bounded authority needed, and the specific setup change that would reduce repeated human intervention. For example, keeping an app crash-free needs accessible crash reports, versions mapped to commits, and a reproducible environment; distinguish authorised local diagnosis and fixes from release authority. Recommend a concrete setup change using the session's evidence. A recommendation does not create monitoring, change permissions, or authorise external actions. _Use when_ the user handed the agent one instance of a recurring kind of work.
+   - **Navigation:** the agent took long to find something, or files depend on each other invisibly. Would a pointer help?
+   - **Automated checks:** a check could have caught the mistake. Read the repo's own check command and CI first, because an existing check that's unwired or broken is the finding. A repo where neither a pre-commit hook nor CI runs its lint, typecheck or tests is itself a finding.
+   - **Repeated review findings:** the same finding in two or more PRs. Propose a lint rule, test or CI check instead of another written reminder, and cite each PR. If no deterministic check can catch it, say why and propose the narrowest reviewer rule.
+   - **Coding standards:** the reviewer missed something. A **mechanical** violation (a syntax pattern, banned API, import shape or file location) always gets a deterministic check, in whichever form the repo makes cheapest. Keep `CODING_STANDARDS.md` for **judgement calls** no check could make. Remove or clarify rules too.
+   - **Steering files:** repo-specific instructions in a large `AGENTS.md` that belong in coding standards or checks, and instructions that change nothing the agent does. Gaps in EKit's shared instructions belong in step 4.
+   - **Tool economy:** an expensive call, or a token-hungry CLI or MCP.
+   - **Information access:** something crucial wasn't available, such as dev server logs or read-only access to a service.
+   - **Altitude:** the task was one instance of recurring work. Name the outcome an agent could own, the missing evidence or tools, the bounded authority it needs, and one concrete setup change. Keep authorised local diagnosis and fixes apart from release authority. A recommendation creates no monitoring, permissions or external action.
 
-4. Inspect how **EKit and its skills** performed during the session(s) (routing and triggers, skill behaviour and workflow handoffs, shared instructions, role/delegation friction, and recurring capability gaps). Read [EKit and skill improvements](references/ekit-improvements.md) whenever any EKit friction appears or the user asks for an EKit retro, and follow its source-inspection rules before proposing changes so findings distinguish missing rules from undiscoverable, conflicting, bloated, or unsynced ones; if there is no EKit finding in a normal retro, say so briefly.
+4. Inspect how **EKit** performed: routing and triggers, skill behaviour, handoffs, shared instructions, delegation friction and recurring gaps. When any friction appears, or an EKit retro was asked for, read [EKit and skill improvements](references/ekit-improvements.md) and inspect the source by its rules before proposing anything, so a missing rule isn't confused with one that's hard to find, conflicting, bloated or unsynced. If there's no finding, say so briefly.
 
-5. When corrections or confirmed reusable choices appear, read [learning from corrections](references/learning-from-corrections.md). Include evidence-backed preference candidates alongside environment and EKit findings (subject to Step 6's scope filter in a focused EKit retro). For a focused pruning request, use that reference's pruning method instead. If there is no reusable preference evidence, say so briefly; do not manufacture rules.
+5. When corrections or confirmed reusable choices appear, read [learning from corrections](references/learning-from-corrections.md) and include the preference candidates it supports, or use its pruning method when that was the request. If there's no reusable evidence, say so; never manufacture a rule.
 
-6. Present numbered candidates in order of consequence, with the evidence, proposed change (naming concrete files/sections), reason, scope (`repo-local`, `EKit`, or `personal`) and destination. In a focused EKit retro, limit numbered candidates to EKit items and keep skipped repo-local or personal items to a brief exclusion naming only the observation and why it falls outside EKit's scope — do not draft repo-local fixes or request repo-local edits. Include unresolved questions, conflicts and useful skipped items without empty sections. Before persistence, resolve inferred reasons and scope conflicts and confirm which concrete proposals are approved; reuse existing approval without asking again. Elias's private taste note is the one exception, as [learning from corrections](references/learning-from-corrections.md) says. Otherwise a Retro request alone authorizes recommendations, not durable writes, EKit edits, issue filing, PRs, or syncs.
+6. Present the candidates in order of consequence: evidence, proposed change with files and sections, reason, scope (`repo-local`, `EKit` or `personal`) and destination, plus unresolved questions, conflicts and useful skipped items. In an EKit retro, number only EKit items; name any other observation in one line with why it's excluded, and draft no fix for it. Settle inferred reasons and scope conflicts, and confirm which proposals are approved, before anything is saved. Reuse approval already given. Asking for a retro authorizes recommendations only, not durable writes, EKit edits, issues, PRs or syncs. Elias's private taste note is the one exception, as [learning from corrections](references/learning-from-corrections.md) says.
 
-7. Apply only approved items through their existing owners. For approved EKit changes, follow the worktree, issue, and privacy handoff rules in [EKit and skill improvements](references/ekit-improvements.md) through `skill-review` and `skill-authoring` — never edit generated runtime copies. Use `writing` for personal writing context and `obsidian` for personal knowledge. Show the resulting diff and check added guardrails against the codebase. Report existing violations; do not fix application code or silently weaken enforcement as part of preference capture. External actions still need their own authority.
+7. Apply only approved items, through their owners. EKit changes follow the worktree, issue and privacy rules in [EKit and skill improvements](references/ekit-improvements.md), through `skill-review` and `skill-authoring`; never edit generated runtime copies. Use `writing` for personal writing context and `obsidian` for personal knowledge. Show the diff and run any new check against the codebase. Report existing violations; don't fix application code or weaken enforcement as part of a retro. External actions need their own authority.
 
-## Reference
+## Where a rule belongs
 
-### Implementation vs Review
+The implementing agent carries the most context: exploring, writing and debugging. The reviewer gets a focused diff, so coding standards are the reviewer's job.
 
-Remember that all work goes through two stages: implementation and review. The implementation agent has the most **context pressure**. They are responsible for exploration, writing code, and debugging failures.
-
-The review agent receives a focused diff and usually has less implementation context to hold. It must still inspect the source and evidence needed to verify its findings; it often does not need to write code or debug.
-
-This means that the review agent should be responsible for imposing coding standards, not the implementation agent.
-
-### Files
-
-You have access to several files in the repo and EKit:
-
-- `CLAUDE.md`/`AGENTS.md`: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files.
-- `CODING_STANDARDS.md`: this file is read during review, not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
-- Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
-- Repo skills: use repo-local skills for project-specific workflows or references (since their description goes into the agent's context window). Follow `writing-for-agents`.
-- EKit (`skills/` and `config/AGENTS.md` in the canonical EKit repository): use for defects in existing EKit skills/instructions and for cross-project workflows or preferences backed by cross-project evidence. Never edit generated runtime copies.
+- `CLAUDE.md` / `AGENTS.md` load into every agent's context. Use them sparingly, mostly for pointers.
+- `CODING_STANDARDS.md` is read during review. Past 1,000 lines, point from it to docs.
+- Docs are references other files point to. Look for an existing one first.
+- Repo skills hold project workflows. Follow `writing-for-agents`; their descriptions load into every context.
+- EKit (`skills/` and `config/AGENTS.md` in its canonical repository) is for defects in EKit, and for workflows or preferences backed by evidence from several projects.

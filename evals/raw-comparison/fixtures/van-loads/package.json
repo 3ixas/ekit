@@ -1,0 +1,9 @@
+{
+  "name": "van-loads",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit && node --import tsx --test test/*.test.ts",
+    "score": "node --import tsx score.ts"
+  }
+}

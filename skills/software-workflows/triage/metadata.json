@@ -46,5 +46,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-26"
+  "reviewed": "2026-12-24",
+  "owned_changes": "2026-12-24: Cut repeated rules and three of the four long example briefs, and put the disclaimer, wait, verify and role rules first. Roles, transitions, outcomes, templates and the out-of-scope format are unchanged. Independently written."
 }

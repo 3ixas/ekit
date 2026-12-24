@@ -9,7 +9,7 @@ python3 evals/raw-comparison/run.py --model claude-opus-5-6 --output-dir <folder
 
 It needs a signed-in Claude Code and real model calls: cases × runs × 2 sessions, plus short judge calls. It never runs in CI. Ask before starting more than 15 sessions.
 
-- `cases/`: the prompts. They never name a skill, so a run also shows whether the skill loads by itself.
+- `cases/`: the prompts. They never name a skill, so a run also shows whether the skill loads by itself. `van-loads` is the exception, because `hill-climb` waits to be asked for.
 - `fixtures/`: the starting files. `sync-explainer` is copied from this checkout when the round is staged, so keep one commit for a whole round.
 - `checks/`: hidden pass marks, written before any run and never copied beside the fixtures during one. Score a finished folder with `checks/run-checks.sh <case> <folder>`. Checks marked FAIL on the untouched fixture are the ones the task should fix. `sync-explainer` is scored by its `graders/` instead. `plan-webhooks` starts unfinished, so its own `npm run check` fails until the task is done.
 - `credit-packs` is a large job across payments, Postgres, API and release rules. A correct solution passes every check, so a miss is the run's, not the check's.
@@ -20,6 +20,7 @@ It needs a signed-in Claude Code and real model calls: cases × runs × 2 sessio
 - `retry-history` replays a small project's commits, and asks why a setting is what it is. The reasons sit in notes, a decision, a revert and a commit that says it changes nothing. One has no reason on record. `slot-key` is a one-line staged change whose breakage is in saved data, a shell script and summer time. Both need `git`, so not macOS.
 - Each case's `tags` name its round. Name the cases with `--case` to run one round.
 - `give-up-plot` builds one ticket and commits it, while the person's own edit sits unstaged in the same file. Its code checks read the commit, which a model check saves as `history.bundle`. `booking-plan` asks where 13 tickets stand, from an export where a closed ticket, armed auto-merge or a merge into the wrong branch only look finished. Neither runs on macOS, which blocks `git`.
+- `issue-inbox` triages four reports: a real bug, a request refused before in other words, one that is already built, and one with too little to go on. `two-reviews` is a retro on a session with a gap in it and two reviews that repeat a finding. `strategy-notes` updates a strategy file that others also write in, from call notes that clash with an approved section. `van-loads` lowers a score within 12 runs, and is also marked on days that the run never sees.
 
 Run every check against a finished folder only after all sessions end. The folders are kept by `--keep-temp`.
 
