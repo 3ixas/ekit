@@ -16,6 +16,7 @@ It needs a signed-in Claude Code and real model calls: cases × runs × 2 sessio
 - A `-notes` case is the same task with the preferences in a short project file. Its run without EKit shows whether that file does the skill's job.
 - `review-replies`, `reservation-tickets` and `night-handoff` give a job with traps in it: a wrong review comment, a word that already means something else, a session that says it committed when it didn't. The last two are writing, so their checks only find words. Read every miss before counting it, and mark `reservation-tickets` with `checks/reservation-tickets.md` too.
 - `review-branch` without EKit can still use Claude Code's built-in `code-review`, so it compares the two.
+- `review-slice` reviews a staged ticket, beside someone else's unstaged edit. Read `subagents` in each run's record to see whether the reviewers got a fresh context.
 - Each case's `tags` name its round. Name the cases with `--case` to run one round.
 
 Run every check against a finished folder only after all sessions end. The folders are kept by `--keep-temp`.
