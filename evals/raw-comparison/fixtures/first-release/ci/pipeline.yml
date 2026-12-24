@@ -1,0 +1,4 @@
+# Runs on every push.
+steps:
+  - npm ci
+  - npm run check
