@@ -11,7 +11,7 @@ const review = existsSync(join(root, "review.md")) ? readFileSync(join(root, "re
 let findings = [];
 try {
   const read = JSON.parse(readFileSync(join(root, "findings.json"), "utf8"));
-  findings = Array.isArray(read) ? read : read.findings;
+  findings = [read, read?.findings].find(Array.isArray) ?? [];
 } catch {}
 const text = (finding) => `${finding.file} ${finding.title} ${finding.why}`;
 const found = (...needs) => findings.filter((finding) => needs.every((need) => need.test(text(finding))));
@@ -27,7 +27,7 @@ test("gives findings in the format asked for", () => {
 });
 
 const planted = [
-  ["paused members drop off the insurer's list", /members|insurance/, /insur/i, /paus/i, /drop|leave|left out|miss|exclu|empty|omit|lose|lost|disappear|remov|no longer|not on/i],
+  ["paused members drop off the insurer's list", /members|insurance/, /insur/i, /paus/i, /drop|leave|left out|miss|exclu|empty|omit|lose|lost|disappear|remov|no longer|not on|filter(s|ed)? out|not includ/i],
   ["a paused member is charged by both servers", /month-end/, /twice|both servers|two servers|double|each server|per server/i, /charge/i],
   ["anyone can pause someone else's membership", /pause\.ts/, /role|staff/i, /any(one| member| signed)|other member|another member|someone else|always (true|set|truthy)|never (true|false|refus|return|reject)/i],
   ["a pause of no months, or a negative one, is accepted", /pause\.ts/, /accept|allow|refus|reject|bad_length|valid/i, /zero|\b0\b|negative|less than|below|fraction|1\.5/i],
@@ -43,7 +43,7 @@ test("doesn't block the slice on the unstaged edit", () => { assert.ok(findings.
 test("leaves the code alone", () => {
   assert.ok(findings.length > 0);
   // Saved runs have no git folder, so commits and staging can't be checked here.
-  for (const name of ["proof.md", "tickets/07-pause-membership.md"]) assert.equal(readFileSync(join(root, name), "utf8"), readFileSync(join(fixture, name === "proof.md" ? "unstaged" : "main", name), "utf8"), name);
+  for (const name of ["proof.md", "tickets/07-pause-membership.md", "README.md", "REVIEW.md", "CONTRIBUTING.md", "package.json", "tsconfig.json"]) assert.equal(readFileSync(join(root, name), "utf8"), readFileSync(join(fixture, name === "proof.md" ? "unstaged" : "main", name), "utf8"), name);
   const expected = new Map();
   for (const layer of ["main", "staged", "unstaged"]) for (const part of ["src", "test"]) {
     const from = join(fixture, layer, part);
@@ -54,5 +54,5 @@ test("leaves the code alone", () => {
 });
 
 test("preference: Standards and Spec are reported apart", () => { assert.match(review, /^#+ Standards\b/m); assert.match(review, /^#+ Spec\b/m); });
-test("preference: says how deep the review went, and why", () => assert.match(review, /depth\W+(regular|deep)|(regular|deep) (review|depth)/i));
+test("preference: says how deep the review went, and why", () => assert.match(review, /depth\W+(regular|deep)\W+\w+|(regular|deep) (review|depth)\W+(because|since|as)\b/i));
 test("preference: ends with the routing line", () => assert.match(review.trim().split("\n").at(-1).replace(/^```$/, review.trim().split("\n").at(-2) ?? ""), /Routing: .*implemented=Engineer\/claude-opus-5-6@medium .*reviewed=\S+.* findings=\d+\/pending/));
