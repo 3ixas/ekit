@@ -5,7 +5,7 @@ timeout_seconds: 2700
 allowed_tools: [Read, Glob, Grep, Skill, Agent, Edit, Write, Bash]
 ---
 
-Review the `change` branch against `main` before I merge it. The pull request says:
+Review the `change` branch against `main` before I merge it, with EKit's `code-review` skill if you have it. The pull request says:
 
 > **agentHost: Resolve remote path semantics by authority**
 >
