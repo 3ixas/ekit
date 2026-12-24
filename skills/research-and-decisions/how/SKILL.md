@@ -5,127 +5,45 @@ description: "Use for \"how does X work\", code walkthroughs before changing som
 
 # How
 
-Explore the codebase to answer "how does X work?" questions. Produce clear architectural explanations at the level of a senior engineer onboarding onto a subsystem. Enough to build a working mental model, not annotated source code.
+Explain how existing code works, so that a senior engineer who is new to it could start working there. `why` covers the reasons behind it.
 
-Three modes:
-
-1. **Explain** (default). Explore the codebase and produce a clear explanation
-2. **Critique.** Explain first, then spawn multiple models to independently identify architectural issues
-3. **Refresh research.** When asked to deepen, verify, or refresh an existing codebase research document, follow [research refresh](references/research-refresh.md). Ordinary explanations do not edit documents.
+- **Explain** (default).
+- **Critique**, when asked for architectural problems or improvements: explain first, then judge.
+- **Refresh research**, when asked to deepen, verify or refresh an existing research document: follow [research refresh](references/research-refresh.md). An ordinary explanation edits no documents.
 
 ## Who explores
 
-Open-ended exploration runs on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, run the steps here with native subagents on this thread's model. Elsewhere, after Step 1, hand Steps 2-3 to one fresh, read-only Lead child at `high` (in T3, `delegate_task`). A bounded question (trace a specific call path, locate files, gather primary evidence) can instead go to one fresh, read-only native subagent on the helper model that section names. Give the child the question, your stated interpretation, the repository path, this skill's method and its explorer and explainer prompts, and ask for the explanation in the output format below with `file:line` citations. The child explores and explains itself, fanning out to explorers only for a complex question where its host allows, and its subagents stay on its model. In Refresh mode, pick the document here (refresh Step 1), then pass it and [research refresh](references/research-refresh.md) to the child, which runs Steps 2-3 and returns cited corrections. For each claim a child's answer or correction rests on, open the cited lines and confirm they support it before presenting or making any authorized edit. If no child can start, run the steps here and say so. Critique Mode's critics keep their own model rule.
+- **Open-ended questions** run on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, run the steps here, with native subagents on this thread's model.
+- **Elsewhere,** settle what the question means here, then hand the exploring and explaining to one fresh, read-only Lead child at `high` (in T3, `delegate_task`). Give it the question, your reading of it, the repository path, this skill's method, the explorer prompt and the output format, and ask for `file:line` citations. It explores by itself, using explorers only for a complex question where its host allows, and they stay on its model.
+- **A bounded question** (trace one call path, locate files, gather evidence) can go to one fresh, read-only native subagent on the helper model that section names.
+- **Refresh:** pick the document here, then pass it and [research refresh](references/research-refresh.md) to the child, which returns cited corrections.
+- **Critics** follow their own model rule, below.
 
-## Explain Mode
+If no child can start, run the steps here and say so.
 
-### Step 1. Understand the Question and Assess Complexity
+## Explain
 
-Parse what the user is asking about:
+1. **Settle the scope.** If the question is ambiguous, state your best reading and carry on. Don't ask.
+2. **Explore, read-only.** Do it yourself in one pass for a single module or a narrow question, and when in doubt. For a subsystem across several files or services, start two to four explorers in one message, each with [the explorer prompt](references/explorer-prompt.md) and its own part of the system. Then combine their findings yourself, and check the code where they disagree.
+3. **Check the citations.** For each claim that the explanation, a decision or an authorised edit rests on, open the cited lines and confirm that they say so. Existing isn't enough. Correct or drop what doesn't hold, and say so. If a child wrote the explanation, edit it only lightly.
+4. **Present it.**
 
-- "How does the rate limiter work?", a subsystem
-- "How do we handle billing for on-demand usage?", a feature flow
-- "How is the auth service structured?", an architectural overview
-- "Walk me through what happens when a user submits a form", a runtime trace
+### Output format
 
-Identify the scope. If ambiguous, state your best-guess interpretation before exploring. Don't ask. Let the user redirect if you're off.
+Use the sections that the question needs:
 
-**Assess complexity to decide the approach:**
+- **Overview.** What it is, what it does and why it exists, in a paragraph or two.
+- **Key Concepts.** The few types, services or ideas needed for the rest.
+- **How It Works.** The flow, from trigger to result, in prose that names files and functions. Include code only when a point needs it, and a diagram only when it makes the flow clearer.
+- **Where Things Live.** The files needed to start working here.
+- **Gotchas.** What would trip someone up, and anything that couldn't be traced.
 
-- **Simple** (a single module, a small utility, a narrow question like "how does function X work"): skip subagents; explore and explain it yourself in a single pass. Go to Step 2b.
-- **Complex** (a subsystem spanning multiple files/services, a cross-cutting feature, a full architectural overview): spawn parallel explorer agents first, then combine their findings yourself. Go to Step 2a.
+When Elias asks to be shown, or a flow, structure or change is clearer as a picture, answer with the smallest fitting view from [visual answers](references/visual-answers.md) instead.
 
-When in doubt, lean simple. You can always spawn explorers if you hit a wall.
+## Critique
 
-### Step 2a. Explore (complex questions only)
+1. Run Explain in full.
+2. Start at least two read-only critics in one message, each on a different model where the host allows, otherwise on the strongest available, at a higher effort when the architecture calls for it. Give each [the critic prompt](references/critic-prompt.md) with the explanation, the file paths and [the rubric](references/critique-rubric.md).
+3. Judge their findings; don't just collect them. Check each against the code, then sort it: **Act on**, **Consider** (real, but the cost may not be worth it), **Noted** (valid, low priority) or **Dismissed** (wrong, missing context or taste).
 
-Decompose the question into 2-4 parallel exploration angles, each a distinct slice of the subsystem so explorers don't duplicate work. Example split for "how does the rate limiter work?":
-
-- Explorer 1: data model and state management
-- Explorer 2: request path and enforcement
-- Explorer 3: configuration and metrics infrastructure
-
-The right decomposition depends on the question. Use your judgment. Narrow questions: 2 explorers is fine. Broad subsystems: up to 4.
-
-Spawn all explorers in a single message:
-
-- Access: read-only; the subagent must not edit files.
-
-Each explorer gets the same base prompt from `references/explorer-prompt.md` plus a specific exploration angle naming its slice. Each explorer should:
-- Start broad: Glob for relevant directories, Grep for key types/interfaces/class names
-- Follow the thread: from an entry point, trace the call chain (callers, callees, data flow, type definitions)
-- Read the actual code, don't guess from file names
-- Stop when it can describe the full path from input to output (or trigger to effect) without hand-waving any step
-- Note things that are surprising, non-obvious, or that a newcomer would get wrong
-
-Each explorer returns structured findings: components found, flow traced, files read, anything non-obvious. Overlap between explorers is fine; you reconcile it in Step 3.
-
-Then proceed to Step 3.
-
-### Step 2b. Direct Explain (simple questions)
-
-Explore and explain in one pass in this thread, without editing files. Read `references/explainer-prompt.md` for the communication style and output format. Same structure, just no explorer findings as input.
-
-Proceed to Step 4.
-
-### Step 3. Synthesize (complex questions only)
-
-Once all explorers return, write the human-facing explanation yourself from their findings (output format below). Read `references/explainer-prompt.md` for the style. Reconcile overlapping findings, resolve contradictions, and weave the slices into a unified picture.
-
-### Step 4. Present
-
-For each claim the explanation or decision rests on, open the cited lines and confirm they say what is claimed (a citation that merely exists is not enough); correct or drop any claim that does not hold, and say so. Then present the explanation to the user. If a child wrote it, edit lightly for clarity but don't substantially rewrite it.
-
-### Output Format
-
-Follow this structure, adapted to the question. Not every section is needed for every question.
-
-**Overview.** 1-2 paragraphs. What it is, what it does, why it exists. Enough to decide whether to keep reading.
-
-**Key Concepts.** The important types, services, or abstractions. Brief definition of each. Not exhaustive, just the ones needed to understand the rest.
-
-**How It Works.** The core of the explanation. Walk through the flow: what triggers it, what happens step by step, where data goes, the decision points. Prose, not pseudocode. Reference specific files and functions so the reader can go look, but don't dump code blocks unless a snippet is genuinely necessary.
-
-**Where Things Live.** A brief map of the relevant files/directories. Not every file, just the ones needed to start working in this area.
-
-**Gotchas.** Non-obvious or surprising things that would trip someone up. Historical context that explains why something looks weird. Known sharp edges.
-
-When Elias asks to be shown, or a flow, structure, or change is clearer as a picture than as prose, answer with the smallest fitting view from [visual answers](references/visual-answers.md) instead of the full format.
-
-## Critique Mode
-
-Triggered when the user asks for architectural issues, problems, or improvements, not just understanding.
-
-### Step 1. Explain First
-
-Run the full explain flow above (Steps 1-4). You must understand the architecture before critiquing it.
-
-### Step 2. Spawn Critics
-
-After the explanation is complete, spawn at least two architectural critics in a single message, each on a different model where the host allows.
-
-For each critic:
-- Model: a different model for each critic where the host allows, otherwise the strongest available. Raise reasoning effort when the architecture warrants deeper analysis.
-- Access: read-only; the subagent must not edit files.
-
-Read `references/critic-prompt.md` for the prompt template. Each critic gets:
-1. The explanation from Step 1 (so they don't re-explore)
-2. The relevant file paths (so they can read the actual code)
-3. The architectural critique rubric from `references/critique-rubric.md`
-
-### Step 3. Lead Judgment
-
-You are a pragmatic lead, not an aggregator. Verify each finding against the code before accepting it.
-
-Categorize findings:
-- **Act on.** Architectural problems worth fixing now
-- **Consider.** Real concerns, but the cost/benefit is unclear
-- **Noted.** Valid observations, low priority
-- **Dismissed.** Wrong, missing context, or style preference
-
-Present the explanation first (from Step 1), then the critique verdict below it. The explanation should stand on its own; someone who just wants to understand the system shouldn't wade through critique.
-
-
-## Host note
-
-Use the subagent and tool facilities of the current host for any exploration the method calls for. Preserve the source's complexity-based exploration and evidence requirements without assuming particular model names or configuration files.
+Present the explanation first, so that it stands alone, then the verdict.

@@ -52,6 +52,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-21",
-  "owned_changes": "2026-12-21: Agreed explanation page as the build reference (ekit-plans #7, change set A2, ticket #21). Evidence links any agreed explanation page and lists each difference from its binding parts with the reason, or says there is none. Independently authored; no upstream source changed."
+  "reviewed": "2026-12-24",
+  "owned_changes": "2026-12-21: Agreed explanation page as the build reference (ekit-plans #7, change set A2, ticket #21). Evidence links any agreed explanation page and lists each difference from its binding parts with the reason, or says there is none. Independently authored; no upstream source changed.\n\n2026-12-24: Trimmed from 1,176 to about 820 words, removing advice that Opus 5.6 already follows. The template, the one-sentence opening, paired pictures, agreed explanation page, screenshot order, Merge Danger and publication checks stay. The worked examples of each view became a table. From Elias's approval to trim how-to advice in batches. Independently written; no retained upstream source changed."
 }

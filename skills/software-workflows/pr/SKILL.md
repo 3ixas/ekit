@@ -45,165 +45,48 @@ Skip all preambles and keep prose brief. Use the user's domain language from `GL
 
 Open with exactly one sentence on why the change exists: the problem it solves and what becomes possible once it ships.
 
-Then pick the smallest view that makes the key point clear.
+Then show the key point in the smallest view that makes it clear, next to the sentence it supports. One is usually enough. Keep only the calls, files, props, states and boundaries the reader needs.
 
-- Show logic or an algorithm as pseudocode:
+| Point | View |
+|---|---|
+| Logic or an algorithm | Pseudocode in a `text` block |
+| Control flow | A call tree, indented by depth |
+| UI structure | A component tree with the state and package boundaries that matter |
+| File responsibility or a broad refactor | A shallow file tree, with a short comment for each entry |
+| A data contract | The table, type, or request and response, cut to the fields that matter |
+| Several components talking | A Mermaid diagram |
 
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
-
-- Show runtime control flow as a call tree:
-
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
-
-- Show UI structure as a component tree, including state and module boundaries that matter:
-
-```text
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
-
-- Show file responsibility or a broad refactor as a shallow file tree:
-
-```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
-```
-
-- Show a changed data contract (SQL tables and key columns, endpoint request and response shapes, or a core data structure) trimmed to the fields that matter, as a `diff` when it changes an existing shape:
-
-```diff
- POST /sessions
-   request:  { prompt: string }
-+  request:  { prompt: string, skill?: string }
-   response: { id: string, status: "queued" }
-```
-
-- Show component interaction, control flow, or data flow with Mermaid:
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
-```
-
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
-
-For a component change:
-
-```diff
- <SessionPage>
-   useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
-```
-
-For a file-layout change:
-
-```diff
- src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
-```
-
-For a call-tree or call-stack change:
-
-```diff
- submitForm
-   createSession
-     persistPrompt
-+    expandSkillMention
-     launchAgent
--  navigateToSession
-+  navigateToSession
-+    subscribeToEvents
-```
-
-For a state or control-flow change:
-
-```diff
- on(save)
--  write content
-+  if content is unchanged
-+    return cached result
-+  write new content
-+  invalidate cache
-```
-
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
-
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1);
-  return `use the ${skillName} skill`;
-}
-```
-
-#### Guidance
-
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
+Use a `diff` block of the same view when the shape already exists and the change is the point. Show the whole block when most of it is new, when leaving parts out would hide ownership or order, or when someone needs to copy it.
 
 ### Before and After
 
-Show two labelled visual states of the PR's main change, depicting the same scenario or aspect before and after. For UI changes, capture and embed comparable screenshots when practical. For non-UI changes, use paired diagrams (for example, Mermaid flow or structure diagrams). Make an absent state explicit for added or removed behaviour. Prose tables, diffs, and text-only input/output examples do not replace the visual comparison; use them in Summary or Evidence when helpful.
+Show the PR's main change as two labelled pictures of the same scenario. For UI changes, embed comparable screenshots when practical. For anything else, use paired diagrams, such as Mermaid flows. Say so when a state didn't exist before or is gone after. Prose tables, diffs and text-only examples don't replace the pictures; put them in Summary or Evidence.
 
-If screenshots or the actual before state are unavailable, state the gap and use an accurately labelled illustration where possible. An illustration explains the change but is not proof that it works; never present it as an observed result. Use the image attachment guidance below to embed screenshots in the comparison.
+If there are no screenshots, or the real before state is out of reach, say so and use a labelled illustration where you can. An illustration explains the change. It never proves that it works.
 
 ### Evidence
 
-Give concrete observed evidence that the change works and name material gaps. Include before-and-after results when available; do not present a sketch or expected output as an observed result.
+Give what you observed, and name the gaps that matter. Test results and console output are the best evidence, with the command or test named. Show a failing before and a passing after only when you saw both. Never present a sketch or an expected result as an observed one.
 
 When the spec or ticket links an agreed explanation page, link it and list each difference from its binding parts (direction, layout, flow, behaviour) with the reason. Say so when there is none. Differences from rough parts, and extra polish, need no entry.
 
-For screenshots in Before and After or Evidence, `gh pr create` and `gh pr comment` cannot upload images, and the GitHub API has no endpoint for them. Attach screenshots in this order:
+`gh` and the GitHub API can't upload images. Attach screenshots in this order:
 
-1. **Browser upload (preferred).** When a browser tool signed in to GitHub is available, open the PR, drag or file-attach the images into a comment box and submit it. GitHub hosts them as durable `user-attachments` URLs. Posting the comment is a publication step, so the delivery caller's authority applies.
-2. **Assets branch (fallback).** With no browser, commit the images to a throwaway branch such as `pr-assets/<pr-number>` (never the PR's own branch, the target or the default branch), push it, and link the `raw.githubusercontent.com` URLs from the body. This works for public repositories; in a private one the images do not render for other viewers. Say in the PR that the branch can be deleted after merge.
-3. **Preview link.** If neither is possible, link the deployment preview and name the routes and viewports to check, and say the images are not attached.
+1. **Browser upload (preferred).** With a browser tool signed in to GitHub, open the PR, attach the images to a comment and submit it. GitHub hosts them as lasting `user-attachments` URLs. Posting the comment is publishing, so the delivery caller's authority applies.
+2. **Assets branch.** Commit the images to a throwaway branch such as `pr-assets/<pr-number>` (never the PR's own branch, the target or the default branch), push it, and link the `raw.githubusercontent.com` URLs. In a private repository they don't show for other viewers. Say in the PR that the branch can be deleted after the merge.
+3. **Preview link.** Link the deployment preview, name the routes and viewports to check, and say that the images aren't attached.
 
-Check each image for secrets and private information before it is published, and keep the files small.
-
-Execution-based evidence is A-tier: use actual test results or console output. Show a failing-before and passing-after result only when observed, and identify the test or command.
+Check each image for secrets and private information before publishing it, and keep the files small.
 
 ### Merge Danger
 
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
+**Door:** two-way when the change can be walked back, one-way when it can't, such as deleted data or another step that's hard to reverse. **Blast Radius:** what the change could affect, such as other consumers, layout or phones.
 
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+For a consequential change, say how to roll it back or turn it off, and what a code revert can't undo, such as migrated or deleted data. If that route is unknown or untested, say so. Leave this out for a routine change.
 
-For a consequential change, briefly state the practical rollback or disable path and identify effects a code revert cannot undo, such as migrated or deleted data. If the route is unknown or untested, say so; do not imply it was exercised. Omit a rollback runbook for routine changes.
+## Before it's published
 
-## Authorized publication handoff
-
-This skill writes the body; it does not authorize publishing it. Before a delivery caller submits it, check for an existing PR for the exact branch/base, follow the repository template/title conventions, and inspect all text and attachments for secrets and unrelated private details. Include observed proof and honest gaps, preserve human contributor credit, and omit generated-tool attribution. The delivery caller owns submission, returned-URL verification, chat attachment where available, and subsequent CI/review monitoring.
+This skill writes the body; it doesn't authorise publishing it. Before submitting, the delivery caller checks for an existing PR for the same branch and base, follows the repository's template and title conventions, and checks all text and attachments for secrets and unrelated private details. Keep credit for human contributors, and leave out generated-tool attribution. The caller also owns submitting, checking the returned URL, attaching it to the chat where possible, and following CI and review.
 
 ## Credits
 
