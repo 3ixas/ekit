@@ -125,7 +125,7 @@ def tool_facts(found: list[dict]) -> dict:
     return {"skills_loaded": skills, "subagents": agents, "refused": refused}
 
 
-def copy_workspace(trace: Path, workspace: Path, to: Path) -> None:
+def copy_workspace(trace: Path, workspace: Path, to: Path) -> Path:
     """Copy a finished run's files. `claude plugin eval` locks its kept folder and says to unlock it like this."""
     kept = trace.parents[1]
     sealed = kept / "sealed"
@@ -134,6 +134,7 @@ def copy_workspace(trace: Path, workspace: Path, to: Path) -> None:
         sealed.chmod(0o700)
         workspace = sealed / workspace.relative_to(kept)
     shutil.copytree(workspace, to, ignore=SKIP, symlinks=True)
+    return workspace
 
 
 def has_checks(case: str) -> bool:
@@ -161,7 +162,10 @@ def run_skill(request: dict, case: str, folder: Path) -> int:
                 shutil.copy2(trace, saved / "trace.jsonl")
                 record |= tool_facts(found)
                 workspace = Path(next(event["cwd"] for event in found if event.get("subtype") == "init"))
-                copy_workspace(trace, workspace, saved / "workspace")
+                workspace = copy_workspace(trace, workspace, saved / "workspace")
+                if (workspace / ".git").is_dir():
+                    # What was committed, for the checks that need it. A folder without commits has nothing to bundle.
+                    subprocess.run(["git", "bundle", "create", "-q", str((saved / "history.bundle").resolve()), "HEAD", "--all"], cwd=workspace)
                 if not has_checks(case):
                     graded = [grader for grader in run["graders"] if grader.get("scored")]
                     record |= {"checks": len(graded), "passed": sum(grader["passed"] for grader in graded), "failed": [grader["name"] for grader in graded if not grader["passed"]]}
@@ -183,6 +187,8 @@ def score_skill(folder: Path) -> bool:
         scored = SKILL_STAGE / "scored" / name
         shutil.rmtree(scored, ignore_errors=True)
         shutil.copytree(folder / name / "workspace", scored, symlinks=True)
+        if (folder / name / "history.bundle").is_file():
+            shutil.copy2(folder / name / "history.bundle", scored)
         # Linked, not copied: the hidden tests and the code they render must share one React.
         (scored / "node_modules").symlink_to(SKILL_STAGE / "node_modules")
         record.pop("checks_broke", None)

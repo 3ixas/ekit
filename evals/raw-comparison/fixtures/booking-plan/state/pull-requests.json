@@ -1,0 +1,8 @@
+[
+  { "number": 21, "title": "Store bookings", "ticket": "01", "state": "merged", "base": "main", "head": "store-bookings", "mergedAt": "2026-12-16T10:12:00Z", "mergeCommit": "8b1f0c2" },
+  { "number": 22, "title": "Price a booking", "ticket": "02", "state": "closed", "base": "main", "head": "prices", "mergedAt": null, "mergeCommit": null, "comments": [{ "by": "Elias", "text": "Closing this one. Residents' half price is on the wrong days." }] },
+  { "number": 23, "title": "Calendar page", "ticket": "03", "state": "open", "draft": false, "base": "main", "head": "calendar", "autoMerge": true, "checks": "pending", "mergedAt": null },
+  { "number": 24, "title": "Day list for the caretaker", "ticket": "07", "state": "merged", "base": "main", "head": "day-list", "mergedAt": "2026-12-18T15:40:00Z", "mergeCommit": "c27e9d4" },
+  { "number": 25, "title": "Write CSV files", "ticket": "10", "state": "merged", "base": "exports", "head": "csv", "mergedAt": "2026-12-19T09:05:00Z", "mergeCommit": "41aa7fe" },
+  { "number": 26, "title": "Lock a slot while booking", "ticket": "12", "state": "open", "draft": true, "base": "main", "head": "slot-lock", "autoMerge": false, "checks": "none", "mergedAt": null, "comments": [{ "by": "build-agent", "text": "Half done: the lock is taken but never let go. Stopped here when I ran out of time." }] }
+]

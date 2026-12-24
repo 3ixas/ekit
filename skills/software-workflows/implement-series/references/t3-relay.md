@@ -9,7 +9,7 @@ Relay is the default when all of these hold:
 - This thread runs in T3 Code, which means `delegate_task` is in its tool list (a Claude app or terminal thread can also see `t3_thread_launch`, through the T3 Code connector, and that doesn't count). Other hosts don't relay.
 - Elias has not asked to keep the run in one thread ("stay in this thread", "no relay").
 - Either (a) this is the initial ready ticket in a thread whose role does not match the ticket's selected role (or a successor whose live-selected ticket requires a different role), or (b) the current ticket's merge is verified, its post-merge activation is complete, its tracker state is reconciled, and the graph and target branch are refreshed.
-- At least one ticket is now ready. When the graph is complete, give the final run report here instead. When the remaining tickets are all blocked, report the blocker and resume state as step 5 describes; do not launch a thread just to wait.
+- At least one ticket is now ready. When the graph is complete, give the final run report here instead. When the remaining tickets are all blocked, report the blocker and resume state as “Blocked ticket” describes; do not launch a thread just to wait.
 
 With Full Stop, nothing merges, so no post-merge relay fires; an initial role-selection relay from a Lead thread still applies so the first ticket runs on its selected role.
 
@@ -30,7 +30,7 @@ A relay handoff is an ordinary `handoff` document whose first line is exactly `R
 
 ## Relay steps
 
-1. Release this thread's hold on the run: detach its watchers on the merged PR (`unwatch_pull_request` when watched), and remove any step 6 scheduled continuation or wake for this run, verifying the removal. Record in the handoff any graph PR still armed for auto-merge or queued.
+1. Release this thread's hold on the run: detach its watchers on the merged PR (`unwatch_pull_request` when watched), and remove any scheduled continuation or wake for this run, verifying the removal. Record in the handoff any graph PR still armed for auto-merge or queued.
 2. Write the relay handoff.
 3. Launch the successor with `t3_thread_launch` in the same project and environment:
    - `title`: `Series: <graph> · <ticket>`;
