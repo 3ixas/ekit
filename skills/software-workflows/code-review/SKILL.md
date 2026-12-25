@@ -68,10 +68,18 @@ A finding is **blocking** only when it breaks the acceptance criteria, a real ca
 Give the reviewer's role and model, with any fallback or `same-model` reason, then the `Review depth:` line, then both reports as the reviewers wrote them. Never merge or rank findings across the axes. Separate blocking from optional. Report a role or model only when you've verified it. Close with one line that counts blocking and optional findings and names the worst on each axis, then any limit on what was covered, then this line by itself:
 
 ```text
-Routing: implemented=<role>/<model>@<effort>[,<role>/<model>@<effort>…] reviewed=<role>/<model>@<effort>[,<role>/<model>@<effort>…][ (fallback: <reason>)][ (same-model: <reason>)] rounds=<n> findings=<raised>/<accepted> switches=<none|<summary>> principal=<none|<model>@<effort>×<uses>> rework=<none|<summary>>
+Routing: implemented=<role>/<model>@<effort>[,<role>/<model>@<effort>…] reviewed=<role>/<model>@<effort>[,<role>/<model>@<effort>…][ (fallback: <reason>)][ (same-model: <reason>)][ (unknown effort: <reason>)] rounds=<n> findings=<raised>/<accepted> switches=<none|<summary>> principal=<none|<model>@<effort>×<uses>> rework=<none|<summary>>
 ```
 
 Use exact model IDs, and list every implementing model and each reviewer in order. `switches` names any quota-driven change of model, such as `<model> weekly cap→<fallback>@<effort>`, `principal` counts uses, and `rework` says what accepted findings changed. A single pass writes `rounds=1`, `findings=<raised>/pending`, `rework=none`, and `implemented=unknown` if unknown. When a caller finishes its loop, it writes the one final line for the PR.
+
+Give every model its reasoning level. In T3 Code, it's the level the thread was launched with. In any other Claude Code thread, read your own with `echo "$CLAUDE_EFFORT"`. If a level can't be found, write `@unknown` and add ` (unknown effort: <reason>)` after the reviewers; never guess one.
+
+Before marking the PR ready, check the final line with this skill's script, and fix what it reports:
+
+```bash
+python3 <this skill's folder>/scripts/check_routing.py <PR body file, or - for standard input>
+```
 
 ## Owned source methods
 
