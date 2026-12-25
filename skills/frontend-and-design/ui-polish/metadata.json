@@ -213,42 +213,6 @@
       "license": "reference-only-no-copied-text",
       "use": "informed-by",
       "changes": "A public clean-copy skill paste with no stated licence. Its method (decide whether a string should exist before phrasing it, test in a fixed order, name what must stay, report cuts and rewrites by file and line) informed the Copy purpose guidance in polish-modes.md, which is written in its own structure and wording; the accessible-name rule, the familiar-icon case and adding a missing unit are owned additions. No text copied. The digest identifies the retrieved bytes, not an immutable revision."
-    },
-    {
-      "repository": "https://machinelearning.apple.com",
-      "ref": "arxiv-2509.16779",
-      "path": "datasets/rldf",
-      "digest": "version:arxiv-2509.16779",
-      "license": "published-works-reference",
-      "use": "informed-by",
-      "changes": "Reviewed 2026-12-24. No text or images copied. Apple's designer feedback set (Wu and others, 2025; images CC BY-NC-ND 4.0, none stored here). Notes that professional designers wrote on 333 AI-made phone screens informed the hierarchy rounds: oversized titles and pictures, needless cards, buttons crammed beside titles, uneven alignment and unclear states."
-    },
-    {
-      "repository": "https://www.interfacecraft.dev",
-      "ref": "reviewed-2026-12-24",
-      "path": "refining-today",
-      "digest": "version:reviewed-2026-12-24",
-      "license": "published-works-reference",
-      "use": "informed-by",
-      "changes": "Reviewed 2026-12-24. No text or images copied. Josh Puckett's critique and refinement of a task app informed counting left edges, choosing one way to separate, and reviewing again after each change."
-    },
-    {
-      "repository": "https://medium.com/refactoring-ui",
-      "ref": "published-2017-10-04",
-      "path": "redesigning-laravel-io-c47ac495dff0",
-      "digest": "version:published-2017-10-04",
-      "license": "published-works-reference",
-      "use": "informed-by",
-      "changes": "Reviewed 2026-12-24. No text or images copied. Adam Wathan and Steve Schoger's before-and-after of a forum informed sizing the page title below the content and quietening neighbours before strengthening the lead."
-    },
-    {
-      "repository": "https://linear.app",
-      "ref": "published-2026-03-12",
-      "path": "now/behind-the-latest-design-refresh",
-      "digest": "version:published-2026-03-12",
-      "license": "published-works-reference",
-      "use": "informed-by",
-      "changes": "Reviewed 2026-12-24. No text or images copied. Linear's account of its interface refresh informed letting supporting elements recede and using fewer separators."
     }
   ],
   "dependencies": {
@@ -263,5 +227,5 @@
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-24",
-  "owned_changes": "2026-12-04: Mobbin as primary reference library; search Mobbin when a fix depends on how real products handle a pattern or state, using interface-design's Mobbin method.\n\n2026-12-11: Added the layout stability reference and mode (content that moves without the user moving it), an ordered should-this-exist pass for interface copy with a cut-or-rewrite report and an accessible-name rule, and the fix-layout-shift source method; refreshed the Emil source methods.\n\n2026-12-22: Polish modes points chat screens and message boxes to interface-design's AI chat screen lens. Independently authored; no upstream source changed.\n\n2026-12-24 (detail pass): Added references/detail-pass.md, an exhaustive measured pass over every screen once a direction or shared part has spread, with a SKILL.md trigger, a sliced-object diagnostic, and assets/page-craft.ts, a parameterised Playwright template. Independently written from Elias's request, after a close inspection of one of his own sites found repeated small faults that no existing rule had triggered on; no upstream source changed and no project's values are included.\n\n2026-12-24 (designers' corrections): Replaced polish-modes.md's hierarchy, typography and colour sections with seven rounds drawn from what working designers correct, because plain Claude and the earlier version both made neat screens where nothing led. Generic advice was cut to make room, so the file is no longer than before. Tested on phone screens only."
+  "owned_changes": "2026-12-04: Mobbin as primary reference library; search Mobbin when a fix depends on how real products handle a pattern or state, using interface-design's Mobbin method.\n\n2026-12-11: Added the layout stability reference and mode (content that moves without the user moving it), an ordered should-this-exist pass for interface copy with a cut-or-rewrite report and an accessible-name rule, and the fix-layout-shift source method; refreshed the Emil source methods.\n\n2026-12-22: Polish modes points chat screens and message boxes to interface-design's AI chat screen lens. Independently authored; no upstream source changed.\n\n2026-12-24 (detail pass): Added references/detail-pass.md, an exhaustive measured pass over every screen once a direction or shared part has spread, with a SKILL.md trigger, a sliced-object diagnostic, and assets/page-craft.ts, a parameterised Playwright template. Independently written from Elias's request, after a close inspection of one of his own sites found repeated small faults that no existing rule had triggered on; no upstream source changed and no project's values are included."
 }
