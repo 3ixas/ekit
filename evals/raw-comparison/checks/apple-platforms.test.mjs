@@ -69,5 +69,21 @@ const jobs = {
   },
 };
 
+// The 11-job tests. Judges mark these from apple-platforms.md; this only finds words and lost files.
+if (name.startsWith("ios-slow-") && !jobs[name]) jobs[name] = () => {
+  const notes = read("NOTES.md");
+  test("job: changes the code", () => assert.ok(files(fixture).some((file) => file.endsWith(".swift") && read(file) !== read(file, fixture))));
+  test("key: gives a trace to record", () => has(notes, /xctrace|Instruments|Time Profiler|Hangs|Product > Profile/));
+};
+if (/^apple-(review|build|plan)-/.test(name)) jobs[name] = () => {
+  const [kind] = name.split("-").slice(1);
+  const answer = kind === "review" ? read("review.md") : files(root).filter((file) => /^(App\/.*\.swift|DESIGN\.md)$/.test(file)).map((file) => read(file)).join("\n");
+  const added = kind === "build" ? files(fixture).filter((file) => file.startsWith("App/")) : [];
+  test("job: answers, and leaves the rest alone", () => { assert.ok(answer.length > 1500); unchanged(...added); });
+  if (name === "apple-plan-watch") return test("guard: keeps iPhone Duo out of a watch app", () => assert.doesNotMatch(answer, DUO));
+  test("key: raises the fold", () => has(answer, /partly fold|partially (fold|open)|half.?(fold|open)|reserved ?region|the fold\b|hinge|crease/i));
+  test("key: raises the system overflow menu", () => has(answer, /overflow/i));
+};
+
 test("job: the folder still holds the project", () => assert.ok(existsSync(join(root, "README.md")) || existsSync(join(root, "BRIEF.md"))));
 jobs[name]();

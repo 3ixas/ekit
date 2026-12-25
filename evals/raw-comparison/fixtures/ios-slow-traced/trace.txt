@@ -1,0 +1,8 @@
+Hang 1 of 1   1.84 s   main thread   iPhone 16, iOS 27.2, Release
+Main thread: running 98%, blocked 2%
+
+Weight    Self   Symbol
+1.81 s    0 ms   HiveView.body.getter
+1.79 s    0 ms     Inspection.summary.getter
+1.77 s    6 ms       NSRegularExpression.init(pattern:options:)
+  21 ms   21 ms    DateFormatter.string(from:)
