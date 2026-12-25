@@ -9,12 +9,15 @@ FORMAT = (
     " rounds=<n> findings=<raised>/<accepted> switches=<none|summary>"
     " principal=<none|<model>@<effort>×<uses>> rework=<none|summary>"
 )
-ROLES = ("Lead", "Engineer", "Reviewer", "Principal")
+ROLES = {
+    "implemented": ("Lead", "Engineer", "Helper"),
+    "reviewed": ("Lead", "Engineer", "Reviewer", "Principal"),
+}
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 LINE = re.compile(
     r"Routing: implemented=(?P<implemented>\S+) reviewed=(?P<reviewed>\S+)"
-    r"(?P<notes>(?: \((?:fallback|same-model|unknown effort): .+?\))*)"
+    r"(?P<notes>(?: \((?:fallback|same-model|unknown effort): \S.*?\))*)"
     r" rounds=(?P<rounds>\S+) findings=(?P<findings>\S+)"
     r" switches=(?P<switches>\S.*?) principal=(?P<principal>\S+) rework=(?P<rework>\S.*)"
 )
@@ -30,8 +33,8 @@ def check_entries(field, value):
             problems.append(f"{field}: '{entry}' isn't <role>/<model>@<effort>")
             continue
         role, _, effort = match.groups()
-        if role not in ROLES:
-            problems.append(f"{field}: role '{role}' isn't one of {', '.join(ROLES)}")
+        if role not in ROLES[field]:
+            problems.append(f"{field}: role '{role}' isn't one of {', '.join(ROLES[field])}")
         if effort is None:
             problems.append(f"{field}: '{entry}' has no effort level")
         elif effort not in (*EFFORTS, "unknown"):
@@ -81,8 +84,12 @@ def main(arguments):
     if arguments[0] == "-":
         body = sys.stdin.read()
     else:
-        with open(arguments[0], encoding="utf-8") as file:
-            body = file.read()
+        try:
+            with open(arguments[0], encoding="utf-8") as file:
+                body = file.read()
+        except OSError as error:
+            print(f"can't read {arguments[0]}: {error.strerror}", file=sys.stderr)
+            return 2
 
     problems = check(body)
     if not problems:

@@ -50,7 +50,17 @@ class CheckRoutingTests(unittest.TestCase):
     def test_unknown_effort_needs_a_reason(self):
         unknown = GOOD.replace("@high", "@unknown")
         self.assert_rejected(unknown, "$CLAUDE_EFFORT")
+        self.assert_rejected(unknown.replace(" rounds=", " (unknown effort:  ) rounds="), "doesn't follow the format")
         self.assert_accepted(unknown.replace(" rounds=", " (unknown effort: first thread is gone) rounds="))
+
+    def test_accepts_a_helper_that_edited_but_not_one_that_reviewed(self):
+        self.assert_accepted(GOOD.replace("@high ", "@high,Helper/claude-sonnet-5-6@medium "))
+        self.assert_rejected(GOOD.replace("Reviewer/", "Helper/"), "reviewed: role 'Helper'")
+
+    def test_an_unreadable_file_is_reported_without_a_traceback(self):
+        result = run("", "/nonexistent/body.md")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stderr, "can't read /nonexistent/body.md: No such file or directory\n")
 
     def test_rejects_wrong_values(self):
         for old, new, reason in (
