@@ -30,7 +30,7 @@ The sessions run in parallel on GitHub, from Elias's private `ekit-plans` reposi
 
 To compare a skill before and after a change, use `"workflow_arms": ["before", "full"]` and add `"ekit_before": "<full commit>"`.
 
-`skills` takes task names, or `"*"` for all of them. Keep `claude_code` and the judge the same in both checks when you compare models, or say that they changed.
+`skills` takes task names, or `"*"` for all of them except `polish-*`, which need a person or a judge to compare the pictures. Keep `claude_code` and the judge the same in both checks when you compare models, or say that they changed.
 
 ## Read the result
 

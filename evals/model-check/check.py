@@ -52,7 +52,8 @@ def read_request(path: Path) -> dict:
     if ("before" in request["workflow_arms"]) != bool(re.fullmatch(r"[0-9a-f]{40}", str(request.get("ekit_before", "")))):
         raise SystemExit(f"{path}: the before arm needs ekit_before, a full commit, and nothing else uses it")
     known = sorted(folder.name for folder in (SKILLS / "cases").iterdir() if folder.is_dir())
-    cases = known if request["skills"] == ["*"] else request["skills"]
+    # Nothing here can score how a polished screen looks, so those cases must be named.
+    cases = [case for case in known if not case.startswith("polish-")] if request["skills"] == ["*"] else request["skills"]
     if set(cases) - set(known):
         raise SystemExit(f"{path}: no such case: {sorted(set(cases) - set(known))}")
     if set(request["workflow_arms"]) - set(ARMS) or not (WORKFLOW / "projects" / str(request["workflow_project"]) / "idea.md").is_file():
@@ -72,7 +73,7 @@ def read_request(path: Path) -> dict:
 
 def parts(request: dict) -> list[dict]:
     """One job each. Both sides of a skill task share a machine; each workflow session gets its own."""
-    found = [{"label": f"skill-{case}", "case": case, "browser": case == "billing-screen"} for case in request["skills"]]
+    found = [{"label": f"skill-{case}", "case": case, "browser": case == "billing-screen" or case.startswith("polish-")} for case in request["skills"]]
     for run in range(1, request["workflow_runs"] + 1):
         found += [{"label": f"workflow-{arm}-{run}", "arm": arm, "run": run, "browser": False} for arm in request["workflow_arms"]]
     return found

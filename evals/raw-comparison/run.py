@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -14,12 +15,12 @@ STAGE = Path("/tmp/ekit-raw-comparison")
 PACKAGES = ("typescript@5", "tsx@4", "react@19", "react-dom@19", "@types/react@19", "@types/react-dom@19", "@types/node@22", "jsdom@26", "@types/jsdom@21", "@electric-sql/pglite@0.6.4")
 
 
-def stage() -> Path:
+def stage(screens: bool = False) -> Path:
     """Copy the plugin, cases and fixtures out, leaving the hidden checks behind."""
     for name in ("plugin", "fixtures", "checks"):
         shutil.rmtree(STAGE / name, ignore_errors=True)
     shutil.copytree(ROOT / "plugins" / "ekit", STAGE / "plugin")
-    shutil.copytree(HERE / "cases", STAGE / "plugin" / "evals")
+    shutil.copytree(HERE / "cases", STAGE / "plugin" / "evals", ignore=None if screens else shutil.ignore_patterns("polish-*"))
     shutil.copytree(HERE / "fixtures", STAGE / "fixtures")
     explainer = STAGE / "fixtures" / "sync-explainer"
     for name in ("scripts/skills.py", "tests/test_skills.py", "docs/agent-portability.md"):
@@ -30,7 +31,23 @@ def stage() -> Path:
         raise SystemExit(f"Needs Node 22 or later, because confirm-dialog's own tests fail on older versions. Found {node}.")
     if not (STAGE / "node_modules").is_dir():
         subprocess.run(["npm", "install", "--prefix", str(STAGE), "--no-audit", "--no-fund", *PACKAGES], check=True)
+    if screens:
+        stage_browser()
     return STAGE / "plugin"
+
+
+def stage_browser() -> None:
+    """Put the browser beside the packages, because a run's sandbox can't read the home folder."""
+    shell = next(Path.home().glob(".cache/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell"), None)
+    folders = [Path(folder) for folder in os.environ.get("NODE_PATH", "").split(os.pathsep) if folder]
+    packages = [next((found.parent for folder in folders for found in folder.rglob(f"{name}/package.json")), None) for name in ("playwright", "playwright-core")]
+    if not shell or not all(packages):
+        raise SystemExit("polish-* cases need Playwright's Chromium on Linux and NODE_PATH set to its packages, so run them in a model check.")
+    for name in ("browser", "browser-packages"):
+        shutil.rmtree(STAGE / name, ignore_errors=True)
+    shutil.copytree(shell.parent, STAGE / "browser", symlinks=True)
+    for package in packages:
+        shutil.copytree(package, STAGE / "browser-packages" / package.name, symlinks=True, ignore=shutil.ignore_patterns("node_modules"))
 
 
 def main() -> int:
@@ -43,7 +60,7 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--stage-only", action="store_true")
     args = parser.parse_args()
-    plugin = stage()
+    plugin = stage(screens=any(case.startswith("polish-") for case in args.case))
     if args.stage_only:
         return 0
     args.output_dir.mkdir(parents=True, exist_ok=True)
