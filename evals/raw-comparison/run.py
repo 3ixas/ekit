@@ -91,7 +91,7 @@ def main() -> int:
         "claude", "plugin", "eval", str(plugin), "--trust-plugin", "--scaffold", "--keep-temp", "--no-publish",
         "--ablation", "none" if args.no_plain else "with-without", "--threshold", "0", "--runs", str(args.runs), "-j", str(args.jobs),
         "--model", args.model, "--judge-model", args.judge_model,
-        "--output-dir", str(args.output_dir.resolve()), "--allow-tools", "Bash", "Edit", "Write",
+        "--output-dir", str(args.output_dir.resolve()), "--allow-tools", "Bash", "Edit", "Write", "WebSearch", "WebFetch",
     ]
     for case in args.case:
         command += ["--case", case]

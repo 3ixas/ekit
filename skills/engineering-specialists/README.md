@@ -5,6 +5,7 @@ Supply language, platform, data, security, performance, and operational judgment
 | Skill | Invocation | Purpose |
 |---|---|---|
 | `api-design` | automatic, supporting | Design HTTP, RPC, event, webhook, or public module contracts around consumers, compatibility, errors, idempotency, and boundary evidence. |
+| `app-store` | automatic, supporting | Prepare or check an iPhone app's App Store submission: store page, paywall disclosure, required answers, TestFlight, review notes, and rejection replies. |
 | `ci` | automatic, supporting | Build, debug, or review continuous-integration workflows for fast deterministic feedback, least privilege, safe artifacts, and local parity. |
 | `ios` | supporting | Build, run, debug, profile, and verify iOS or SwiftUI applications with Xcode and simulator evidence. |
 | `nextjs` | supporting | Build and maintain Next.js applications using current App Router, server/client, caching, routing, and upgrade guidance appropriate to the installed version. |

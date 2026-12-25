@@ -1,0 +1,161 @@
+{
+  "id": "app-store",
+  "group": "engineering-specialists",
+  "origin": "synthesized",
+  "invocation": [
+    "automatic",
+    "supporting"
+  ],
+  "role": "either",
+  "authority_stop": "Prepares submissions and replies; submitting, replying to Apple, appealing or releasing needs authority in the current task.",
+  "sources": [
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "app-store/review/guidelines/",
+      "digest": "sha256:8cc6ef0dd2b18e4da7aa6e90e8866e1b74e58d9b1a9085fc6bb132766aaf6b61",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, with a link to it. Digest covers the page as a tool read it on that day. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "help/app-review/guideline-reference/2-3-3-screenshots",
+      "digest": "sha256:573d3eb214c94c348ac16355e5c4bfb69f50e118db7e2892e2b2d29bbac53806",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, with a link to it. Digest covers the page as a tool read it on that day. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "app-store/product-page/",
+      "digest": "sha256:51931b18681255a190c117e9512ac31e051be95868edd23a2d979c6eb885e952",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, with a link to it. Digest covers the page as a tool read it on that day. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "app-store/subscriptions/",
+      "digest": "sha256:4521a16bf083c991dfffb22710844e98236ffd796d17121caf66fb742101730f",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, with a link to it. Digest covers the page as a tool read it on that day. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "support/offering-account-deletion-in-your-app/",
+      "digest": "sha256:ddff31c583f4fb76ba7d86519cb539ddc578b2d7e5d907d5834d244ea863223c",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, with a link to it. Digest covers the page as a tool read it on that day. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "news/upcoming-requirements/",
+      "digest": "sha256:97bcbcb8c825d2d5b83743dbad72f45945a9b4953d2832a7fd3ccdb6ae55554e",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, with a link to it. Digest covers the page as a tool read it on that day. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "news/?id=tlur8uvi",
+      "digest": "sha256:31c534c2d78dff97f223e02dc5272e9e25d9422fb2711e39f09a88c9ad451cfb",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, with a link to it. Digest covers the page as a tool read it on that day. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "news/?id=yxkh08us",
+      "digest": "sha256:4089dfef3bc2f8d76943d284b02f3e689d938fb644100c692a354160a1cd2147",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, with a link to it. Digest covers the page as a tool read it on that day. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "testflight/",
+      "digest": "sha256:92f4d962ce44f38c27d0ae0f1c4978e0caaf6020569b79d858d47d371a85b6fa",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, with a link to it. Digest covers the page as a tool read it on that day. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "app-store/getting-featured/",
+      "digest": "sha256:07c36ad16adfc97071abb5c0a48603103ec22ee929378d15f7cc42e4bb803181",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, with a link to it. Digest covers the page as a tool read it on that day. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "help/app-review/before-submitting-for-review/complete-review",
+      "digest": "version:reviewed-2026-12-25",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, read in excerpts, with a link to it. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "help/app-review/after-submitting-for-review/bug-fix-submissions",
+      "digest": "version:reviewed-2026-12-25",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, read in excerpts, with a link to it. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "help/app-review/after-submitting-for-review/review-status",
+      "digest": "version:reviewed-2026-12-25",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, read in excerpts, with a link to it. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "help/app-review/after-submitting-for-review/appeal-to-the-app-review-board",
+      "digest": "version:reviewed-2026-12-25",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, read in excerpts, with a link to it. No text copied."
+    },
+    {
+      "repository": "https://developer.apple.com",
+      "ref": "reviewed-2026-12-25",
+      "path": "app-store/asset-best-practices/",
+      "digest": "version:reviewed-2026-12-25",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Checks independently written from Apple's page, read in excerpts, with a link to it. No text copied."
+    }
+  ],
+  "dependencies": {
+    "skills": [
+      "ios",
+      "payments",
+      "apple-design"
+    ],
+    "tools": [
+      "official-docs"
+    ]
+  },
+  "added": "2026-12-25",
+  "reviewed": "2026-12-25",
+  "owned_changes": "Independently written from Apple's public pages for ekit-plans issue 40."
+}

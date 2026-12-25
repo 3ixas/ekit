@@ -4,7 +4,7 @@
 
 This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity and harness migration. Only the **active** collection is projected into `~/.agents/skills`. Candidate and paused bundles remain source-owned but unavailable to normal routing.
 
-- Active: **91** skills
+- Active: **92** skills
 - Candidates: **1** skill
 - Paused: **5** skills
 
@@ -47,6 +47,7 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | Skill | Invocation | Origin |
 |---|---|---|
 | `api-design` | automatic, supporting | adapted |
+| `app-store` | automatic, supporting | synthesized |
 | `ci` | automatic, supporting | synthesized |
 | `ios` | supporting | adapted |
 | `nextjs` | supporting | adapted |

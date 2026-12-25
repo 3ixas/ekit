@@ -1,7 +1,7 @@
 # EKit Skill Catalogue
 
-Generated: 2026-12-24 (the latest added or reviewed date among active skills; as fresh as the last EKit sync).
-Active skills: 89
+Generated: 2026-12-25 (the latest added or reviewed date among active skills; as fresh as the last EKit sync).
+Active skills: 90
 
 ## Active skills
 
@@ -44,6 +44,7 @@ Active skills: 89
 | Skill | Invocation | Role | Added | Reviewed | Purpose | Brings in | Authority stop |
 |---|---|---|---|---|---|---|---|
 | `api-design` | automatic, supporting | either | 2026-10-27 | 2026-10-26 | Design HTTP, RPC, event, webhook, or public module contracts around consumers, compatibility, errors, idempotency, and boundary evidence. | `blast-radius` | No external side effects |
+| `app-store` | automatic, supporting | either | 2026-12-25 | 2026-12-25 | Prepare or check an iPhone app's App Store submission — store page, screenshots, paywall disclosure, Apple's required answers, TestFlight, review notes, and replies to rejections. Use before submitting an app or update, or when App Review rejects one. Not for app code (ios, payments), screen design (apple-design), or launch and pricing advice. | `apple-design`, `ios`, `payments` | Prepares submissions and replies; submitting, replying to Apple, appealing or releasing needs authority in the current task. |
 | `ci` | automatic, supporting | either | 2026-10-27 | 2026-11-01 | Build, debug, or review continuous-integration workflows for fast deterministic feedback, least privilege, safe artifacts, and local parity. | `security` | No external side effects |
 | `ios` | supporting | either | 2026-10-27 | 2026-10-26 | Build, run, debug, profile, and verify iOS or SwiftUI applications with Xcode and simulator evidence. | `accessibility`, `apple-design`, `swift` | No external side effects |
 | `nextjs` | supporting | either | 2026-10-27 | 2026-10-26 | Build and maintain Next.js applications using current App Router, server/client, caching, routing, and upgrade guidance appropriate to the installed version. | `react` | No external side effects |

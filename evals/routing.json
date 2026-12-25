@@ -656,5 +656,20 @@
       "code-review"
     ],
     "authority_stop": "Deliver the one identified ticket through proof, review, PR and guarded merge."
+  },
+  {
+    "request": "Check my iPhone app's App Store submission before I send it to Apple",
+    "owner": "app-store",
+    "supports": [
+      "ios",
+      "apple-design"
+    ],
+    "authority_stop": "Prepare and report; submitting to Apple needs current authority."
+  },
+  {
+    "request": "App Review rejected my update. Work out what to fix and draft the reply",
+    "owner": "app-store",
+    "supports": [],
+    "authority_stop": "Draft the reply; sending it, appealing or resubmitting needs current authority."
   }
 ]

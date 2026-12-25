@@ -20,6 +20,7 @@ case "$case_name" in
   credit-packs) own_check; node --import tsx --test-timeout=60000 --test-reporter=tap credit-packs.test.ts | sed 's/^    //' | report ;;
   pr-body|pr-body-notes) node --test-timeout=20000 --test-reporter=tap pr-body.test.mjs | sed 's/^    //' | report ;;
   replay-*) node --test-timeout=20000 --test-reporter=tap replay.test.mjs | sed 's/^    //' | report ;;
+  app-store-*) CASE_NAME="$case_name" node --test-timeout=20000 --test-reporter=tap app-store.test.mjs | sed 's/^    //' | report ;;
   billing-screen) node billing-screen.mjs "$WORKSPACE" "${3:-/tmp/billing-screen}" ;;
   polish-*) node polish.mjs "$WORKSPACE" "/tmp/ekit-raw-comparison/fixtures/$case_name/index.html" "${3:-/tmp/$case_name}" ;;
 esac
