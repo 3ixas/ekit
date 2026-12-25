@@ -1,0 +1,5 @@
+- The trial has always asked for a card, so every figure here is with one.
+- 120 trials started up to 20 December. 84 had finished their 14 days by then, and 22 of those are paying or have paid.
+- We asked everyone who ended a trial why. 23 answered: "I only needed it once" 13, "too expensive" 4, "couldn't add my own furniture" 6.
+- The newsletter's writer charges £120 for an advert, and mentioned us for nothing in November.
+- We have permission to email people about their trial. The sign-up form doesn't mention offers or news.
