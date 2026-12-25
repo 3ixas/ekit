@@ -18,9 +18,9 @@
     },
     {
       "repository": "https://github.com/swiftlang/swift-evolution",
-      "ref": "reviewed-2026-12-25",
+      "ref": "d0aae69cad105358714847c79c2d4be5f16019fb",
       "path": "proposals/0461-async-function-isolation.md",
-      "digest": "version:reviewed-2026-12-25",
+      "digest": "git-blob:1817266f66d378a59a0d43346360bddbbfdb68ef",
       "license": "primary-documentation-reference",
       "use": "informed-by",
       "changes": "Checked that nonisolated async functions stay on the caller's actor only when NonisolatedNonsendingByDefault, part of Approachable Concurrency, is enabled. No text copied."
