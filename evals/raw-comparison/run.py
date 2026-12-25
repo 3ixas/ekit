@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import shutil
 import subprocess
@@ -15,12 +16,12 @@ STAGE = Path("/tmp/ekit-raw-comparison")
 PACKAGES = ("typescript@5", "tsx@4", "react@19", "react-dom@19", "@types/react@19", "@types/react-dom@19", "@types/node@22", "jsdom@26", "@types/jsdom@21", "@electric-sql/pglite@0.6.4")
 
 
-def stage(screens: bool = False) -> Path:
+def stage(screens: bool = False, replays: bool = False) -> Path:
     """Copy the plugin, cases and fixtures out, leaving the hidden checks behind."""
     for name in ("plugin", "fixtures", "checks"):
         shutil.rmtree(STAGE / name, ignore_errors=True)
     shutil.copytree(ROOT / "plugins" / "ekit", STAGE / "plugin")
-    shutil.copytree(HERE / "cases", STAGE / "plugin" / "evals", ignore=None if screens else shutil.ignore_patterns("polish-*"))
+    shutil.copytree(HERE / "cases", STAGE / "plugin" / "evals", ignore=shutil.ignore_patterns(*([] if screens else ["polish-*"]), *([] if replays else ["replay-*"])))
     shutil.copytree(HERE / "fixtures", STAGE / "fixtures")
     explainer = STAGE / "fixtures" / "sync-explainer"
     for name in ("scripts/skills.py", "tests/test_skills.py", "docs/agent-portability.md"):
@@ -34,6 +35,24 @@ def stage(screens: bool = False) -> Path:
     if screens:
         stage_browser()
     return STAGE / "plugin"
+
+
+def fetch_change(case: str) -> None:
+    """Rebuild a public repository's merged change as two commits, `main` and `change`, with no later history."""
+    change = json.loads((HERE / "cases" / case / "change.json").read_text())
+    repo = STAGE / "changes" / case
+    shutil.rmtree(repo, ignore_errors=True)
+    who = {f"GIT_{role}_{part}": value for role in ("AUTHOR", "COMMITTER") for part, value in (("NAME", "fixture"), ("EMAIL", "fixture@example.com"))}
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", "-C", str(repo), *args], check=True, stdout=subprocess.PIPE, text=True, env=os.environ | who).stdout.strip()
+
+    repo.mkdir(parents=True)
+    git("init", "-q", "--bare")
+    git("fetch", "-q", "--depth", "1", change["repository"], change["base"], change["head"])
+    start = git("commit-tree", f"{change['base']}^{{tree}}", "-m", "Start")
+    git("update-ref", "refs/heads/main", start)
+    git("update-ref", "refs/heads/change", git("commit-tree", f"{change['head']}^{{tree}}", "-p", start, "-m", change["title"]))
 
 
 def stage_browser() -> None:
@@ -58,15 +77,19 @@ def main() -> int:
     parser.add_argument("--case", action="append", default=[])
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--no-plain", action="store_true", help="skip the runs without EKit")
     parser.add_argument("--stage-only", action="store_true")
     args = parser.parse_args()
-    plugin = stage(screens=any(case.startswith("polish-") for case in args.case))
+    plugin = stage(*(any(case.startswith(prefix) for case in args.case) for prefix in ("polish-", "replay-")))
     if args.stage_only:
         return 0
+    for case in args.case:
+        if (HERE / "cases" / case / "change.json").is_file():
+            fetch_change(case)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     command = [
         "claude", "plugin", "eval", str(plugin), "--trust-plugin", "--scaffold", "--keep-temp", "--no-publish",
-        "--ablation", "with-without", "--threshold", "0", "--runs", str(args.runs), "-j", str(args.jobs),
+        "--ablation", "none" if args.no_plain else "with-without", "--threshold", "0", "--runs", str(args.runs), "-j", str(args.jobs),
         "--model", args.model, "--judge-model", args.judge_model,
         "--output-dir", str(args.output_dir.resolve()), "--allow-tools", "Bash", "Edit", "Write",
     ]

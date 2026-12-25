@@ -43,6 +43,29 @@ class ModelCheckTests(unittest.TestCase):
     def test_counts_both_sides_and_every_workflow_version(self):
         self.assertEqual(check.read_request(self.request(runs=3, workflow_runs=2, approved_sessions=10))["sessions"], 10)
 
+    def test_can_skip_the_runs_without_ekit(self):
+        self.assertEqual(check.read_request(self.request(runs=2, plain=False))["sessions"], 2)
+        self.request(plain=False)
+        self.assertNotIn("Incomplete", self.summary([self.record("ekit")]))
+
+    def test_a_check_without_the_plain_runs_finishes_cleanly(self):
+        def finish(command, **_):
+            trace = self.folder / "kept" / "run" / "trace.jsonl"
+            trace.parent.mkdir(parents=True)
+            workspace = self.folder / "workspace"
+            workspace.mkdir()
+            trace.write_text(json.dumps({"type": "system", "subtype": "init", "cwd": str(workspace)}))
+            out = Path(command[command.index("--output-dir") + 1])
+            out.mkdir(parents=True)
+            run = {"durationSeconds": 1, "costUsd": 0.5, "turns": 1, "tracePath": str(trace), "graders": []}
+            (out / "aggregate-result.json").write_text(json.dumps({"cases": [{"arms": {"with": [run]}}]}))
+            self.assertIn("--no-plain", command)
+            return Namespace(returncode=0)
+
+        request = check.read_request(self.request(plain=False))
+        with patch.object(check.subprocess, "run", finish):
+            self.assertEqual(check.run_skill(request, "last-item", self.folder), 0)
+
     def test_plans_one_job_per_task_and_one_per_workflow_session(self):
         labels = [part["label"] for part in check.parts(check.read_request(self.request(workflow_runs=1, workflow_arms=["full", "tailored", "raw"], approved_sessions=5)))]
         self.assertEqual(labels, ["skill-last-item", "workflow-full-1", "workflow-tailored-1", "workflow-raw-1"])
@@ -54,7 +77,7 @@ class ModelCheckTests(unittest.TestCase):
     def test_every_task_leaves_out_the_screens_nothing_can_score(self):
         cases = check.read_request(self.request(skills=["*"], approved_sessions=1000))["skills"]
         self.assertIn("billing-screen", cases)
-        self.assertFalse([case for case in cases if case.startswith("polish-")])
+        self.assertFalse([case for case in cases if case.startswith(("polish-", "replay-"))])
 
     def test_counts_every_fresh_session_of_a_planning_project(self):
         request = check.read_request(self.request(skills=[], runs=0, workflow_runs=3, workflow_project="choir-sharing", workflow_arms=["before", "full"], ekit_before="b" * 40, approved_sessions=12))

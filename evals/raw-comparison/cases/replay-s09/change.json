@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/microsoft/vscode",
+  "base": "1e5affb7fc700ef4c38c6b4c846c624f7833e8b4",
+  "head": "9b43a71f039f715c06b2e8ed4a454be3591f5b40",
+  "title": "fix: Restrict continue comment to whitespace separated slashes"
+}

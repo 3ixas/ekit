@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/getsentry/sentry",
+  "base": "92a70b986e939981e6f451f7dc8e7f864d108123",
+  "head": "32fa9208a2114947c79ef31e0f4c7350921436c9",
+  "title": "fix(taskworker): Reset database connections when a task fails"
+}

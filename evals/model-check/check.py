@@ -19,7 +19,7 @@ WORKFLOW = HERE.parent / "workflow-comparison"
 SKILL_STAGE = Path("/tmp/ekit-raw-comparison")
 WORKFLOW_STAGE = Path("/tmp/ekit-workflow")
 ARMS = ("full", "before", "short", "tailored", "raw")
-DEFAULTS = {"skills": [], "runs": 3, "workflow_runs": 0, "workflow_project": "waiting-list", "workflow_arms": ["full", "raw"], "judge_model": "claude-sonnet-5-6", "person_model": "claude-sonnet-5-6", "effort": "high"}
+DEFAULTS = {"skills": [], "runs": 3, "plain": True, "workflow_runs": 0, "workflow_project": "waiting-list", "workflow_arms": ["full", "raw"], "judge_model": "claude-sonnet-5-6", "person_model": "claude-sonnet-5-6", "effort": "high"}
 REQUIRED = ("name", "model", "ekit", "claude_code", "approved_sessions")
 SKIP = shutil.ignore_patterns("node_modules", ".git")
 
@@ -47,13 +47,15 @@ def read_request(path: Path) -> dict:
     for key in ("runs", "workflow_runs", "approved_sessions"):
         if type(request[key]) is not int or request[key] < 0:
             raise SystemExit(f"{path}: {key} must be a whole number, zero or more")
+    if type(request["plain"]) is not bool:
+        raise SystemExit(f"{path}: plain must be true or false")
     if not re.fullmatch(r"[0-9a-f]{40}", request["ekit"]):
         raise SystemExit(f"{path}: ekit must be a full commit, so the check can be repeated")
     if ("before" in request["workflow_arms"]) != bool(re.fullmatch(r"[0-9a-f]{40}", str(request.get("ekit_before", "")))):
         raise SystemExit(f"{path}: the before arm needs ekit_before, a full commit, and nothing else uses it")
     known = sorted(folder.name for folder in (SKILLS / "cases").iterdir() if folder.is_dir())
-    # Nothing here can score how a polished screen looks, so those cases must be named.
-    cases = [case for case in known if not case.startswith("polish-")] if request["skills"] == ["*"] else request["skills"]
+    # Nothing here can score how a polished screen looks or whether a review found the bug, so those cases must be named.
+    cases = [case for case in known if not case.startswith(("polish-", "replay-"))] if request["skills"] == ["*"] else request["skills"]
     if set(cases) - set(known):
         raise SystemExit(f"{path}: no such case: {sorted(set(cases) - set(known))}")
     if set(request["workflow_arms"]) - set(ARMS) or not (WORKFLOW / "projects" / str(request["workflow_project"]) / "idea.md").is_file():
@@ -65,7 +67,7 @@ def read_request(path: Path) -> dict:
     if request.get("compare_with") and not (path.resolve().parents[1] / request["compare_with"]).is_dir():
         raise SystemExit(f"{path}: no saved check called {request['compare_with']}")
     request["skills"] = cases
-    request["sessions"] = len(cases) * request["runs"] * 2 + len(request["workflow_arms"]) * request["workflow_runs"] * sessions_each(request["workflow_project"])
+    request["sessions"] = len(cases) * request["runs"] * (1 + request["plain"]) + len(request["workflow_arms"]) * request["workflow_runs"] * sessions_each(request["workflow_project"])
     if request["sessions"] > request["approved_sessions"]:
         raise SystemExit(f"{path}: needs {request['sessions']} long sessions, but only {request['approved_sessions']} are approved")
     return request
@@ -126,7 +128,7 @@ def tool_facts(found: list[dict]) -> dict:
     return {"skills_loaded": skills, "subagents": agents, "refused": refused}
 
 
-def copy_workspace(trace: Path, workspace: Path, to: Path) -> Path:
+def copy_workspace(trace: Path, workspace: Path, to: Path, answers_only: bool = False) -> Path:
     """Copy a finished run's files. `claude plugin eval` locks its kept folder and says to unlock it like this."""
     kept = trace.parents[1]
     sealed = kept / "sealed"
@@ -134,7 +136,17 @@ def copy_workspace(trace: Path, workspace: Path, to: Path) -> Path:
         kept.chmod(0o700)
         sealed.chmod(0o700)
         workspace = sealed / workspace.relative_to(kept)
-    shutil.copytree(workspace, to, ignore=SKIP, symlinks=True)
+    if not answers_only:
+        shutil.copytree(workspace, to, ignore=SKIP, symlinks=True)
+        return workspace
+    # A whole public repository is too big to save, so keep the review and what git says changed.
+    to.mkdir()
+    for name in ("review.md", "findings.json"):
+        if (workspace / name).is_file():
+            shutil.copy2(workspace / name, to)
+    changed, commits = (subprocess.run(["git", *args], cwd=workspace, capture_output=True, text=True).stdout for args in (["status", "--porcelain"], ["rev-list", "--count", "main..HEAD"]))
+    # A session that broke its repository gets no count, so it fails the check instead of stopping the save.
+    (to / "git-status.json").write_text(json.dumps({"changed": changed.splitlines(), "commits": int(commits or -1)}))
     return workspace
 
 
@@ -149,6 +161,7 @@ def run_skill(request: dict, case: str, folder: Path) -> int:
     done = subprocess.run([
         sys.executable, str(SKILLS / "run.py"), "--model", request["model"], "--judge-model", request["judge_model"],
         "--case", case, "--runs", str(request["runs"]), "--output-dir", str(out / "eval"),
+        *([] if request["plain"] else ["--no-plain"]),
     ])
     aggregate = json.loads(next((out / "eval").rglob("aggregate-result.json")).read_text())
     records = []
@@ -163,8 +176,9 @@ def run_skill(request: dict, case: str, folder: Path) -> int:
                 shutil.copy2(trace, saved / "trace.jsonl")
                 record |= tool_facts(found)
                 workspace = Path(next(event["cwd"] for event in found if event.get("subtype") == "init"))
-                workspace = copy_workspace(trace, workspace, saved / "workspace")
-                if (workspace / ".git").is_dir():
+                replayed = (SKILLS / "cases" / case / "change.json").is_file()
+                workspace = copy_workspace(trace, workspace, saved / "workspace", answers_only=replayed)
+                if (workspace / ".git").is_dir() and not replayed:
                     # What was committed, for the checks that need it. A folder without commits has nothing to bundle.
                     subprocess.run(["git", "bundle", "create", "-q", str((saved / "history.bundle").resolve()), "HEAD", "--all"], cwd=workspace)
                 if not has_checks(case):
@@ -172,7 +186,7 @@ def run_skill(request: dict, case: str, folder: Path) -> int:
                     record |= {"checks": len(graded), "passed": sum(grader["passed"] for grader in graded), "failed": [grader["name"] for grader in graded if not grader["passed"]]}
             records.append(record)
     (out / "records.json").write_text(json.dumps(records, indent=2))
-    expected = request["runs"] * 2
+    expected = request["runs"] * (1 + request["plain"])
     if len([record for record in records if "skills_loaded" in record]) != expected:
         print(f"{case}: expected {expected} finished runs", file=sys.stderr)
         return 1
@@ -330,7 +344,7 @@ def summarise(args: argparse.Namespace) -> int:
     skills, flows = load(args.folder)
     before = load(args.folder.parent / request["compare_with"]) if request.get("compare_with") else ([], [])
     lines = [f"# {request['name']}", "", f"`{request['model']}`, EKit `{request['ekit'][:7]}`, Claude Code {request['claude_code']}.", ""]
-    expected = len(request["skills"]) * request["runs"] * 2 + len(request["workflow_arms"]) * request["workflow_runs"]
+    expected = len(request["skills"]) * request["runs"] * (1 + request["plain"]) + len(request["workflow_arms"]) * request["workflow_runs"]
     finished = [record for record in skills + flows if record.get("checks") and not record.get("error") and not record.get("checks_broke") and not record.get("ended", "done").startswith("error")]
     if len(finished) < expected:
         lines += [f"**Incomplete: {len(finished)} of {expected} runs finished cleanly.** Don't compare the sides until the rest are repeated.", ""]

@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/django/django",
+  "base": "af4319f7217e33ad5db747226765f09b49ec07ba",
+  "head": "ecb2b77b49890d6b2120f73fb3d7eb7ac7650143",
+  "title": "Fixed CVE-2026-111362 -- Blocked external CRS values in GeoJSON geometries."
+}

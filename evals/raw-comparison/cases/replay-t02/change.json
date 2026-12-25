@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/colinhacks/zod",
+  "base": "78b523f0e81c0f19939cd8ffeb945ebca76d1d2f",
+  "head": "942bf8cb9a4085e66f785c04b5a9a3ed6877709c",
+  "title": "feat(v4): parse input containing reference cycles"
+}
