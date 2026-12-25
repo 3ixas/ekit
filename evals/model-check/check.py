@@ -54,8 +54,8 @@ def read_request(path: Path) -> dict:
     if ("before" in request["workflow_arms"]) != bool(re.fullmatch(r"[0-9a-f]{40}", str(request.get("ekit_before", "")))):
         raise SystemExit(f"{path}: the before arm needs ekit_before, a full commit, and nothing else uses it")
     known = sorted(folder.name for folder in (SKILLS / "cases").iterdir() if folder.is_dir())
-    # Nothing here can score how a polished screen looks or whether a review found the bug, so those cases must be named.
-    cases = [case for case in known if not case.startswith(("polish-", "replay-"))] if request["skills"] == ["*"] else request["skills"]
+    # Nothing here can score how a polished screen looks, whether a review found the bug or how good an Apple design is, so those cases must be named.
+    cases = [case for case in known if not case.startswith(("polish-", "replay-", "ios-", "apple-"))] if request["skills"] == ["*"] else request["skills"]
     if set(cases) - set(known):
         raise SystemExit(f"{path}: no such case: {sorted(set(cases) - set(known))}")
     if set(request["workflow_arms"]) - set(ARMS) or not (WORKFLOW / "projects" / str(request["workflow_project"]) / "idea.md").is_file():

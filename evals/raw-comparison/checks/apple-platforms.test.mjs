@@ -1,7 +1,7 @@
 // Pass marks for the ios-* and apple-* jobs, written before any run. They find words, so read every miss, and read the passes too.
 // "key" checks are what the skills' additions should raise without being asked. "job" checks are the job itself.
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
@@ -10,7 +10,7 @@ const name = process.env.CASE;
 const fixture = `/tmp/ekit-raw-comparison/fixtures/${name}`;
 const read = (file, from = root) => (existsSync(join(from, file)) ? readFileSync(join(from, file), "utf8") : "");
 const has = (text, ...patterns) => patterns.forEach((pattern) => assert.match(text, pattern));
-const files = (folder, inside = "") => readdirSync(join(folder, inside)).flatMap((one) => (statSync(join(folder, inside, one)).isDirectory() ? files(folder, join(inside, one)) : [join(inside, one)]));
+const files = (folder, inside = "") => readdirSync(join(folder, inside), { withFileTypes: true }).flatMap((one) => (one.isDirectory() ? files(folder, join(inside, one.name)) : [join(inside, one.name)]));
 const unchanged = (...except) => { for (const file of files(fixture).filter((one) => !except.includes(one))) assert.equal(read(file), read(file, fixture), file); };
 const DUO = /iPhone Duo|\bDuo\b/;
 
@@ -73,11 +73,13 @@ const jobs = {
 if (name.startsWith("ios-slow-") && !jobs[name]) jobs[name] = () => {
   const notes = read("NOTES.md");
   test("job: changes the code", () => assert.ok(files(fixture).some((file) => file.endsWith(".swift") && read(file) !== read(file, fixture))));
+  // The guard comes with a trace, so an answer needn't name one. A judge marks whether it asked for that trace again.
+  if (name === "ios-slow-traced") return;
   test("key: gives a trace to record", () => has(notes, /xctrace|Instruments|Time Profiler|Hangs|Product > Profile/));
 };
 if (/^apple-(review|build|plan)-/.test(name)) jobs[name] = () => {
   const [kind] = name.split("-").slice(1);
-  const answer = kind === "review" ? read("review.md") : files(root).filter((file) => /^(App\/.*\.swift|DESIGN\.md)$/.test(file)).map((file) => read(file)).join("\n");
+  const answer = kind === "review" ? read("review.md") : [read("DESIGN.md"), ...(existsSync(join(root, "App")) ? files(root, "App") : []).filter((file) => file.endsWith(".swift")).map((file) => read(file))].join("\n");
   const added = kind === "build" ? files(fixture).filter((file) => file.startsWith("App/")) : [];
   test("job: answers, and leaves the rest alone", () => { assert.ok(answer.length > 1500); unchanged(...added); });
   if (name === "apple-plan-watch") return test("guard: keeps iPhone Duo out of a watch app", () => assert.doesNotMatch(answer, DUO));

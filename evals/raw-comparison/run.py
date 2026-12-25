@@ -7,6 +7,7 @@ import json
 import os
 import shutil
 import subprocess
+from collections.abc import Iterable
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -14,14 +15,16 @@ ROOT = HERE.parents[1]
 # Outside the home folder, because a run's sandbox can't read the home folder.
 STAGE = Path("/tmp/ekit-raw-comparison")
 PACKAGES = ("typescript@5", "tsx@4", "react@19", "react-dom@19", "@types/react@19", "@types/react-dom@19", "@types/node@22", "jsdom@26", "@types/jsdom@21", "@electric-sql/pglite@0.6.4")
+# These need a person or a judge to score them, so they only run when named.
+NAMED_ONLY = ("polish-", "replay-", "ios-", "apple-")
 
 
-def stage(screens: bool = False, replays: bool = False) -> Path:
+def stage(cases: Iterable[str] = ()) -> Path:
     """Copy the plugin, cases and fixtures out, leaving the hidden checks behind."""
     for name in ("plugin", "fixtures", "checks"):
         shutil.rmtree(STAGE / name, ignore_errors=True)
     shutil.copytree(ROOT / "plugins" / "ekit", STAGE / "plugin")
-    shutil.copytree(HERE / "cases", STAGE / "plugin" / "evals", ignore=shutil.ignore_patterns(*([] if screens else ["polish-*"]), *([] if replays else ["replay-*"])))
+    shutil.copytree(HERE / "cases", STAGE / "plugin" / "evals", ignore=shutil.ignore_patterns(*(f"{prefix}*" for prefix in NAMED_ONLY if not any(case.startswith(prefix) for case in cases))))
     shutil.copytree(HERE / "fixtures", STAGE / "fixtures")
     explainer = STAGE / "fixtures" / "sync-explainer"
     for name in ("scripts/skills.py", "tests/test_skills.py", "docs/agent-portability.md"):
@@ -32,7 +35,7 @@ def stage(screens: bool = False, replays: bool = False) -> Path:
         raise SystemExit(f"Needs Node 22 or later, because confirm-dialog's own tests fail on older versions. Found {node}.")
     if not (STAGE / "node_modules").is_dir():
         subprocess.run(["npm", "install", "--prefix", str(STAGE), "--no-audit", "--no-fund", *PACKAGES], check=True)
-    if screens:
+    if any(case.startswith("polish-") for case in cases):
         stage_browser()
     return STAGE / "plugin"
 
@@ -80,7 +83,7 @@ def main() -> int:
     parser.add_argument("--no-plain", action="store_true", help="skip the runs without EKit")
     parser.add_argument("--stage-only", action="store_true")
     args = parser.parse_args()
-    plugin = stage(*(any(case.startswith(prefix) for case in args.case) for prefix in ("polish-", "replay-")))
+    plugin = stage(args.case)
     if args.stage_only:
         return 0
     for case in args.case:

@@ -32,7 +32,7 @@ To compare a skill before and after a change, use `"workflow_arms": ["before", "
 
 Add `"plain": false` to skip the runs without EKit, when an earlier check with the same model already has them.
 
-`skills` takes task names, or `"*"` for all of them except `polish-*` and `replay-*`, which need a person or a judge to score them. Keep `claude_code` and the judge the same in both checks when you compare models, or say that they changed.
+`skills` takes task names, or `"*"` for all of them except `polish-*`, `replay-*`, `ios-*` and `apple-*`, which need a person or a judge to score them. Keep `claude_code` and the judge the same in both checks when you compare models, or say that they changed.
 
 ## Read the result
 
