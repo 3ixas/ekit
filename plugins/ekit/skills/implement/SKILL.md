@@ -17,7 +17,7 @@ For one named ticket use `implement-ticket`; for a graph, `implement-series` or 
 
 ## Endpoint and authority
 
-- **Standalone (default):** follow the [shared delivery lifecycle](references/delivery-lifecycle.md)’s scope and task-branch setup before editing, then resume it after the commit, through verified merge. A deliberate request authorizes the task branch, PR, necessary review replies, CI reruns and guarded merge.
+- **Standalone (default):** follow the [shared delivery lifecycle](references/delivery-lifecycle.md)’s scope and task-branch setup before editing, then resume it after the commit, through verified merge. A deliberate request authorizes the task branch, PR, necessary review replies, CI reruns, guarded merge and closing the delivered ticket.
 - **Full Stop,** when explicitly requested: the same, ending at an unmerged PR.
 - **Local-only,** when clearly requested: stop at the requested local state, on the caller’s branch unless project rules require isolation.
 - **From a coordinator or worker handoff:** the caller has set up the isolated task branch. Return the reviewed local commit and evidence, and start no delivery.
