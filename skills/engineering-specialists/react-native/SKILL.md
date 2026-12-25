@@ -18,8 +18,6 @@ Inspect Expo/RN versions and native dependencies; use platform primitives and es
 Do not pretend web rendering proves native behaviour or add native dependencies without checking project constraints.
 
 
-## Owned source methods
+## Rules by impact
 
-These snapshots preserve the reviewed upstream methods. The steps above are enough for ordinary use; open a snapshot only when the task needs the specific method it names.
-
-- [vercel-react-native](references/source-methods/vercel-react-native.md)
+The steps above are enough for ordinary use. When building or tuning screens, [Vercel's one-line rules](references/source-methods/vercel-react-native.md) list what to check for lists, animation, navigation, state and monorepos.

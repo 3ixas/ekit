@@ -1,127 +1,60 @@
-# Owned source snapshot
+# React Native and Expo rules
 
-Source: pinned repository path recorded in the bundle metadata.
+One-line rules from Vercel's `react-native-skills` skill, grouped by its impact ratings. Each line stands alone; the upstream examples aren't bundled. Check a rule against the installed versions, and measure before applying a performance rule.
 
-```markdown
----
-name: vercel-react-native-skills
-description:
-  React Native and Expo best practices for building performant mobile apps. Use
-  when building React Native components, optimizing list performance,
-  implementing animations, or working with native modules. Triggers on tasks
-  involving React Native, Expo, mobile performance, or native platform APIs.
-license: MIT
-metadata:
-  author: vercel
-  version: '1.0.0'
----
+## List Performance (CRITICAL)
 
-# React Native Skills
+- Use FlashList for large lists
+- Memoize list item components
+- Stabilize callback references
+- Avoid inline style objects
+- Extract functions outside render
+- Optimize images in lists
+- Move expensive work outside items
+- Use item types for heterogeneous lists
 
-Comprehensive best practices for React Native and Expo applications. Contains
-rules across multiple categories covering performance, animations, UI patterns,
-and platform-specific optimizations.
+## Animation (HIGH)
 
-## When to Apply
+- Animate only transform and opacity
+- Use useDerivedValue for computed animations
+- For animated press states, use GestureDetector with Gesture.Tap and shared values, not Pressable's onPressIn/onPressOut
 
-Reference these guidelines when:
+## Navigation (HIGH)
 
-- Building React Native or Expo apps
-- Optimizing list and scroll performance
-- Implementing animations with Reanimated
-- Working with images and media
-- Configuring native modules or fonts
-- Structuring monorepo projects with native dependencies
+- Use native stack and native tabs over JS navigators
 
-## Rule Categories by Priority
+## UI Patterns (HIGH)
 
-| Priority | Category         | Impact   | Prefix               |
-| -------- | ---------------- | -------- | -------------------- |
-| 1        | List Performance | CRITICAL | `list-performance-`  |
-| 2        | Animation        | HIGH     | `animation-`         |
-| 3        | Navigation       | HIGH     | `navigation-`        |
-| 4        | UI Patterns      | HIGH     | `ui-`                |
-| 5        | State Management | MEDIUM   | `react-state-`       |
-| 6        | Rendering        | MEDIUM   | `rendering-`         |
-| 7        | Monorepo         | MEDIUM   | `monorepo-`          |
-| 8        | Configuration    | LOW      | `fonts-`, `imports-` |
+- Use expo-image for all images
+- Use Galeria for image lightboxes
+- Use Pressable over TouchableOpacity
+- Set contentInsetAdjustmentBehavior="automatic" on the root ScrollView for iOS safe areas, not a SafeAreaView wrapper
+- Use contentInset, not padding, for ScrollView spacing that changes, such as for a keyboard or toolbar
+- Use native context menus
+- Use native modals when possible
+- Measure a view with useLayoutEffect for its first size and onLayout for later changes
+- Use StyleSheet.create or Nativewind
 
-## Quick Reference
+## State Management (MEDIUM)
 
-### 1. List Performance (CRITICAL)
+- Keep the fewest state variables; derive the rest during render
+- Use setState(prev => ...) when the next state depends on the current one
+- Start state as undefined and fall back with ?? to the parent or server value, so the fallback stays reactive
+- With React Compiler, destructure functions from hooks at the top of render
+- With React Compiler, use .get() and .set() on Reanimated shared values, not .value
 
-- `list-performance-virtualize` - Use FlashList for large lists
-- `list-performance-item-memo` - Memoize list item components
-- `list-performance-callbacks` - Stabilize callback references
-- `list-performance-inline-objects` - Avoid inline style objects
-- `list-performance-function-references` - Extract functions outside render
-- `list-performance-images` - Optimize images in lists
-- `list-performance-item-expensive` - Move expensive work outside items
-- `list-performance-item-types` - Use item types for heterogeneous lists
+## Rendering (MEDIUM)
 
-### 2. Animation (HIGH)
+- Wrap text in Text components
+- Don't use && when the value can be 0 or an empty string; React Native crashes rendering it outside Text
 
-- `animation-gpu-properties` - Animate only transform and opacity
-- `animation-derived-value` - Use useDerivedValue for computed animations
-- `animation-gesture-detector-press` - Use Gesture.Tap instead of Pressable
+## Monorepo (MEDIUM)
 
-### 3. Navigation (HIGH)
+- Keep native dependencies in app package
+- Use single versions across packages
 
-- `navigation-native-navigators` - Use native stack and native tabs over JS navigators
+## Configuration (LOW)
 
-### 4. UI Patterns (HIGH)
-
-- `ui-expo-image` - Use expo-image for all images
-- `ui-image-gallery` - Use Galeria for image lightboxes
-- `ui-pressable` - Use Pressable over TouchableOpacity
-- `ui-safe-area-scroll` - Handle safe areas in ScrollViews
-- `ui-scrollview-content-inset` - Use contentInset for headers
-- `ui-menus` - Use native context menus
-- `ui-native-modals` - Use native modals when possible
-- `ui-measure-views` - Use onLayout, not measure()
-- `ui-styling` - Use StyleSheet.create or Nativewind
-
-### 5. State Management (MEDIUM)
-
-- `react-state-minimize` - Minimize state subscriptions
-- `react-state-dispatcher` - Use dispatcher pattern for callbacks
-- `react-state-fallback` - Show fallback on first render
-- `react-compiler-destructure-functions` - Destructure for React Compiler
-- `react-compiler-reanimated-shared-values` - Handle shared values with compiler
-
-### 6. Rendering (MEDIUM)
-
-- `rendering-text-in-text-component` - Wrap text in Text components
-- `rendering-no-falsy-and` - Avoid falsy && for conditional rendering
-
-### 7. Monorepo (MEDIUM)
-
-- `monorepo-native-deps-in-app` - Keep native dependencies in app package
-- `monorepo-single-dependency-versions` - Use single versions across packages
-
-### 8. Configuration (LOW)
-
-- `fonts-config-plugin` - Use config plugins for custom fonts
-- `imports-design-system-folder` - Organize design system imports
-- `js-hoist-intl` - Hoist Intl object creation
-
-## How to Use
-
-Read individual rule files for detailed explanations and code examples:
-
-```
-rules/list-performance-virtualize.md
-rules/animation-gpu-properties.md
-```
-
-Each rule file contains:
-
-- Brief explanation of why it matters
-- Incorrect code example with explanation
-- Correct code example with explanation
-- Additional context and references
-
-## Full Compiled Document
-
-For the complete guide with all rules expanded: `AGENTS.md`
-```
+- Use config plugins for custom fonts
+- Re-export dependencies from a design system folder and import them from there
+- Hoist Intl object creation

@@ -20,9 +20,6 @@ Inspect framework and versions; prefer composition over boolean-prop matrices; l
 Do not apply framework advice without checking the repository or duplicate design decisions owned by interface-design.
 
 
-## Owned source methods
+## Performance rules
 
-These snapshots preserve the reviewed upstream methods. The steps above are enough for ordinary use; open a snapshot only when the task needs the specific method it names.
-
-- [vercel-react](references/source-methods/vercel-react.md)
-- [source-2-skill](references/source-methods/source-2-skill.md)
+The steps above are enough for ordinary use. For performance work, [Vercel's one-line rules](references/source-methods/vercel-react.md) list what to check by impact.

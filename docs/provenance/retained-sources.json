@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed": "2026-12-11",
+  "reviewed": "2026-12-25",
   "scope": "Retained owners except documents/pdf/slides/spreadsheets/data-analysis/data-visualization delegated to tickets4/5. This is a factual inventory, not blanket legal clearance.",
   "sources": [
     {
@@ -779,7 +779,7 @@
       "digest": "git-tree:27bde25111c4cd5e6f803fc9db5fbffe27bb26cf",
       "license": "mit-supabase",
       "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned postgres capability; vendor routing and unrelated framework assumptions removed.",
+      "changes": "Method topics selectively consolidated into the owned postgres capability. The upstream index was bundled until 2026-12-25 and then removed, because it held no rules without its rule files.",
       "notice": "references/licenses/mit-supabase.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
@@ -826,22 +826,10 @@
       "path": "skills/react-best-practices",
       "digest": "git-tree:343db72180d05814949fef7d46be96b5c6ee86b3",
       "license": "declared-mit-vercel-labs",
-      "use": "copied",
-      "changes": "Pinned source bodies retained in source-method snapshots with an owned heading/fence and boundary-newline normalization only: vercel-react.md. Exact paths, upstream blob IDs, byte hashes and declaration/notice blockers are recorded in docs/provenance/retained-sources.json. The pinned README declares MIT; no upstream copyright notice is invented.",
+      "use": "adapted",
+      "changes": "vercel-react.md keeps the one-line rules from the pinned SKILL.md. Removed: frontmatter, the category table, rule identifiers and pointers to upstream rule files that are not bundled. Three lines that misled without their rule file were reworded from it. The comparison patch is in docs/provenance/adaptations. The pinned README declares MIT; no upstream copyright notice is invented.",
       "notice": "references/licenses/declared-mit-vercel-labs.txt",
       "disposition": "retained under pinned README MIT declaration, supplied attribution and accompanying standard terms"
-    },
-    {
-      "bundle": "skills/engineering-specialists/react",
-      "repository": "https://github.com/addyosmani/agent-skills",
-      "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",
-      "path": "skills/observability-and-instrumentation/SKILL.md",
-      "digest": "git-blob:84d9cb373467fe0e15236e190833ecc90f840c38",
-      "license": "mit-addyosmani",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned react capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/mit-addyosmani.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
       "bundle": "skills/engineering-specialists/react",
@@ -874,8 +862,8 @@
       "path": "skills/react-native-skills",
       "digest": "git-tree:8b4c6a51914e2111ab6f4f00cb81778652aa241d",
       "license": "declared-mit-vercel-labs",
-      "use": "copied",
-      "changes": "Pinned source bodies retained in source-method snapshots with an owned heading/fence and boundary-newline normalization only: vercel-react-native.md. Exact paths, upstream blob IDs, byte hashes and declaration/notice blockers are recorded in docs/provenance/retained-sources.json. The pinned README declares MIT; no upstream copyright notice is invented.",
+      "use": "adapted",
+      "changes": "vercel-react-native.md keeps the one-line rules from the pinned SKILL.md. Removed: frontmatter, the category table, rule identifiers and pointers to upstream rule files that are not bundled. Eleven lines that were vague or misleading without their rule file were reworded from it. The comparison patch is in docs/provenance/adaptations. The pinned README declares MIT; no upstream copyright notice is invented.",
       "notice": "references/licenses/declared-mit-vercel-labs.txt",
       "disposition": "retained under pinned README MIT declaration, supplied attribution and accompanying standard terms"
     },
@@ -983,9 +971,21 @@
       "digest": "git-tree:631930d487cf9871128f582d309531481d26cabe",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; value types, single-threaded-until-profiled concurrency, the Swift 6.2 async isolation rule, and Swift Testing default added to the method. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored.",
+      "changes": "Value types, single-threaded-until-profiled concurrency, the Swift 6.2 async isolation rule and the Swift Testing default were adapted into the method. The full guide was bundled until 2026-12-25 and then removed.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
+      "bundle": "skills/engineering-specialists/swift",
+      "repository": "https://github.com/swiftlang/swift-evolution",
+      "ref": "reviewed-2026-12-25",
+      "path": "proposals/0461-async-function-isolation.md",
+      "digest": "version:reviewed-2026-12-25",
+      "license": "primary-documentation-reference",
+      "use": "informed-by",
+      "changes": "Checked that nonisolated async functions stay on the caller's actor only when NonisolatedNonsendingByDefault, part of Approachable Concurrency, is enabled. No text copied.",
+      "notice": "references/licenses/primary-documentation-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
     },
     {
       "bundle": "skills/engineering-specialists/typescript",
@@ -1045,18 +1045,6 @@
       "use": "adapted",
       "changes": "Methods selectively consolidated into Elias's owned accessibility capability; vendor routing and unrelated framework assumptions removed.",
       "notice": "references/licenses/mit-huey.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/frontend-and-design/accessibility",
-      "repository": "https://github.com/addyosmani/agent-skills",
-      "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",
-      "path": "skills/security-and-hardening/SKILL.md",
-      "digest": "git-blob:c168e65e0d8e2ce1ec48bdaf0c1a76c0a4aa9d30",
-      "license": "mit-addyosmani",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned accessibility capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/mit-addyosmani.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
@@ -2585,6 +2573,18 @@
     },
     {
       "bundle": "skills/research-and-decisions/product-thinking",
+      "repository": "https://www.startup-marketing.com",
+      "ref": "published-2009-07",
+      "path": "the-startup-pyramid/ (Sean Ellis)",
+      "digest": "version:published-2009-07",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "The author's own caveat on the 40% threshold; three words quoted.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/research-and-decisions/product-thinking",
       "repository": "https://review.firstround.com",
       "ref": "published-first-round-review",
       "path": "how-superhuman-built-an-engine-to-find-product-market-fit/",
@@ -2805,6 +2805,18 @@
       "ref": "published-2020-10-21",
       "path": "2020/10/21/quibi-to-shut-down-after-just-6-months.html",
       "digest": "version:published-2020-10-21",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Principles paraphrased and attributed in independently written lens, roster, or case references; no text copied.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/research-and-decisions/product-thinking",
+      "repository": "https://sms.onlinelibrary.wiley.com",
+      "ref": "published-2024",
+      "path": "doi/full/10.1002/smj.3580 (Camuffo and colleagues)",
+      "digest": "version:published-2024",
       "license": "published-works-reference",
       "use": "informed-by",
       "changes": "Principles paraphrased and attributed in independently written lens, roster, or case references; no text copied.",
@@ -4796,24 +4808,6 @@
       "treatment": "copied with wrapper/relocation"
     },
     {
-      "path": "skills/engineering-specialists/postgres/references/source-methods/supabase-postgres.md",
-      "upstream_path": "skills/supabase-postgres-best-practices/SKILL.md",
-      "upstream_git_blob": "6400792389dfcc82c81953054e546bd72ebcd259",
-      "upstream_sha256": "ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855",
-      "status": "exact body match",
-      "local_file_sha256": "9a3caccf7479a71c34d559d99b60a380c38bf3e24e5011d78d94ce992ffb7ba6",
-      "source": {
-        "repository": "https://github.com/supabase/agent-skills",
-        "ref": "8331f910845103c08d51f6ca1d86ebb7d1f745e3",
-        "path": "skills/supabase-postgres-best-practices",
-        "digest": "git-tree:27bde25111c4cd5e6f803fc9db5fbffe27bb26cf",
-        "license": "mit-supabase"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
-      "treatment": "copied with wrapper/relocation"
-    },
-    {
       "path": "skills/engineering-specialists/python/references/source-methods/trailofbits-modern-python.md",
       "upstream_path": "plugins/modern-python/skills/modern-python/SKILL.md",
       "upstream_git_blob": "cf5e416095b166547d383e96515377695827defd",
@@ -4846,30 +4840,12 @@
       "treatment": "adapted; not an exact upstream version"
     },
     {
-      "path": "skills/engineering-specialists/react/references/source-methods/source-2-skill.md",
-      "upstream_path": "skills/observability-and-instrumentation/SKILL.md",
-      "upstream_git_blob": "84d9cb373467fe0e15236e190833ecc90f840c38",
-      "upstream_sha256": "e7fcb0820306d46268de9594d676ad98e35040858926c412b7000faa52a61f87",
-      "status": "exact body match",
-      "local_file_sha256": "1ba119f944e41a5a1d9c415cc17400661240893414112de339d85d919341da6f",
-      "source": {
-        "repository": "https://github.com/addyosmani/agent-skills",
-        "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",
-        "path": "skills/observability-and-instrumentation/SKILL.md",
-        "digest": "git-blob:84d9cb373467fe0e15236e190833ecc90f840c38",
-        "license": "mit-addyosmani"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
-      "treatment": "copied with wrapper/relocation"
-    },
-    {
       "path": "skills/engineering-specialists/react/references/source-methods/vercel-react.md",
       "upstream_path": "skills/react-best-practices/SKILL.md",
       "upstream_git_blob": "237988de4a66dd8a71d30a2c24ebe1a86b58d04e",
       "upstream_sha256": "71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355",
-      "status": "exact body match",
-      "local_file_sha256": "1e91af1b8710de3ecb6e4fc1eb5dde70fb2029fa94c131738b4486d3da7ee936",
+      "status": "differs from declared source",
+      "local_file_sha256": "072a395bea5023ad3b5e496af6341e437f3259f529443db4cc5046bc059f751c",
       "source": {
         "repository": "https://github.com/vercel-labs/agent-skills",
         "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
@@ -4878,16 +4854,18 @@
         "license": "declared-mit-vercel-labs"
       },
       "primary_receipt_blob_verified": true,
-      "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
-      "treatment": "copied with wrapper/relocation"
+      "comparison": "locally-adapted-body-differs",
+      "treatment": "adapted; not an exact upstream version",
+      "adaptation_diff": "docs/provenance/adaptations/skills--engineering-specialists--react--references--source-methods--vercel-react.md.patch",
+      "modification_provenance": "Recorded local derivative compared against the listed immutable source, not an exact upstream version; the complete comparison diff is supplied. Historical authorship of each delta is not asserted."
     },
     {
       "path": "skills/engineering-specialists/react-native/references/source-methods/vercel-react-native.md",
       "upstream_path": "skills/react-native-skills/SKILL.md",
       "upstream_git_blob": "73401865dd7440a43c5243b107a3763e0d2f4aae",
       "upstream_sha256": "4012750a5ccbe064ca04af3835d5d1b011979d2d09d9b6df1c8128fac58e0a66",
-      "status": "exact body match",
-      "local_file_sha256": "2455f5f464f9bc5269a5450fad800b5d54fa1f64fb685d2a2fb37b5445f8fdb9",
+      "status": "differs from declared source",
+      "local_file_sha256": "30448834c405be76d19b9a9141957e0b9aa599030cc9b07e08a2b384bcbb3763",
       "source": {
         "repository": "https://github.com/vercel-labs/agent-skills",
         "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
@@ -4896,8 +4874,10 @@
         "license": "declared-mit-vercel-labs"
       },
       "primary_receipt_blob_verified": true,
-      "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
-      "treatment": "copied with wrapper/relocation"
+      "comparison": "locally-adapted-body-differs",
+      "treatment": "adapted; not an exact upstream version",
+      "adaptation_diff": "docs/provenance/adaptations/skills--engineering-specialists--react-native--references--source-methods--vercel-react-native.md.patch",
+      "modification_provenance": "Recorded local derivative compared against the listed immutable source, not an exact upstream version; the complete comparison diff is supplied. Historical authorship of each delta is not asserted."
     },
     {
       "path": "skills/engineering-specialists/security/references/source-methods/addy-security.md",
@@ -4954,20 +4934,6 @@
       "treatment": "copied with wrapper/relocation"
     },
     {
-      "path": "skills/engineering-specialists/swift/references/source-methods/emil-write-swift.md",
-      "status": "see embedded source comparisons",
-      "local_file_sha256": "7749fb99af7cfe982a2f1720baff1eb9b69a29933956f5dfca6e2d63cb75711c",
-      "source": {
-        "repository": "https://github.com/emilkowalski/skills",
-        "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-        "path": "skills/write-swift",
-        "digest": "git-tree:631930d487cf9871128f582d309531481d26cabe",
-        "license": "mit-emilkowalski"
-      },
-      "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
-      "treatment": "adapted; not an exact upstream version"
-    },
-    {
       "path": "skills/engineering-specialists/vercel/references/source-methods/source-1-deploy-to-vercel.md",
       "upstream_path": "skills/deploy-to-vercel/SKILL.md",
       "upstream_git_blob": "a0251ce89a7636230be9c5b989a81e1a54a52a96",
@@ -4998,24 +4964,6 @@
         "path": "accessibility-inclusive-design/SKILL.md",
         "digest": "git-blob:469fef262c4141b6ea62a0735ff25b661758a9e6",
         "license": "mit-huey"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
-      "treatment": "copied with wrapper/relocation"
-    },
-    {
-      "path": "skills/frontend-and-design/accessibility/references/source-methods/source-2-skill.md",
-      "upstream_path": "skills/security-and-hardening/SKILL.md",
-      "upstream_git_blob": "c168e65e0d8e2ce1ec48bdaf0c1a76c0a4aa9d30",
-      "upstream_sha256": "4aa7a433a0a8042f47197f05893343bd9d1cc02a9179537ef3437c05c49b385d",
-      "status": "exact body match",
-      "local_file_sha256": "c53a171ba7ea3db6723e21483248f2f999854c2cd5700bc54f565d9b57f4b90f",
-      "source": {
-        "repository": "https://github.com/addyosmani/agent-skills",
-        "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",
-        "path": "skills/security-and-hardening/SKILL.md",
-        "digest": "git-blob:c168e65e0d8e2ce1ec48bdaf0c1a76c0a4aa9d30",
-        "license": "mit-addyosmani"
       },
       "primary_receipt_blob_verified": true,
       "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
@@ -6543,13 +6491,6 @@
       "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/pick-ui-library/SKILL.md",
       "upstream_blob": "0daa705dd8e988bebedbb9f5383667c421273c7e",
-      "status": "matches documented greeting removal"
-    },
-    {
-      "local": "skills/engineering-specialists/swift/references/source-methods/emil-write-swift.md",
-      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-      "upstream_path": "skills/write-swift/SKILL.md",
-      "upstream_blob": "9fdf55eaf5f490da0c5712a3fdcdfb30195c9fc0",
       "status": "matches documented greeting removal"
     },
     {

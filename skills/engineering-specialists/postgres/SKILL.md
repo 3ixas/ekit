@@ -18,10 +18,3 @@ Done when the affected invariants and actor permissions are checked, and query o
 ## Boundaries
 
 Do not cargo-cult indexes or apply Supabase-specific behaviour to every PostgreSQL system.
-
-
-## Owned source methods
-
-These snapshots preserve the reviewed upstream methods. The steps above are enough for ordinary use; open a snapshot only when the task needs the specific method it names.
-
-- [supabase-postgres](references/source-methods/supabase-postgres.md)

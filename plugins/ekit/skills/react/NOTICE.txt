@@ -4,6 +4,5 @@ This bundle contains owned guidance and source-derived material; the root MIT li
 
 Applicable records:
 - references/licenses/declared-mit-vercel-labs.txt
-- references/licenses/mit-addyosmani.txt
 - references/licenses/mit-emilkowalski.txt
 - references/licenses/mit-humanlayer-skills.txt
