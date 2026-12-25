@@ -21,4 +21,5 @@ case "$case_name" in
   pr-body|pr-body-notes) node --test-timeout=20000 --test-reporter=tap pr-body.test.mjs | sed 's/^    //' | report ;;
   replay-*) node --test-timeout=20000 --test-reporter=tap replay.test.mjs | sed 's/^    //' | report ;;
   billing-screen) node billing-screen.mjs "$WORKSPACE" "${3:-/tmp/billing-screen}" ;;
+  polish-*) node polish.mjs "$WORKSPACE" "/tmp/ekit-raw-comparison/fixtures/$case_name/index.html" "${3:-/tmp/$case_name}" ;;
 esac

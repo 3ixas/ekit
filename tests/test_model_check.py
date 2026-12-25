@@ -70,6 +70,15 @@ class ModelCheckTests(unittest.TestCase):
         labels = [part["label"] for part in check.parts(check.read_request(self.request(workflow_runs=1, workflow_arms=["full", "tailored", "raw"], approved_sessions=5)))]
         self.assertEqual(labels, ["skill-last-item", "workflow-full-1", "workflow-tailored-1", "workflow-raw-1"])
 
+    def test_only_screen_tasks_get_a_browser(self):
+        parts = check.parts(check.read_request(self.request(skills=["last-item", "billing-screen", "polish-t01"], approved_sessions=6)))
+        self.assertEqual([part["browser"] for part in parts], [False, True, True])
+
+    def test_every_task_leaves_out_the_screens_nothing_can_score(self):
+        cases = check.read_request(self.request(skills=["*"], approved_sessions=1000))["skills"]
+        self.assertIn("billing-screen", cases)
+        self.assertFalse([case for case in cases if case.startswith(("polish-", "replay-"))])
+
     def test_counts_every_fresh_session_of_a_planning_project(self):
         request = check.read_request(self.request(skills=[], runs=0, workflow_runs=3, workflow_project="choir-sharing", workflow_arms=["before", "full"], ekit_before="b" * 40, approved_sessions=12))
         self.assertEqual((request["sessions"], len(check.parts(request))), (12, 6))
