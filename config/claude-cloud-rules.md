@@ -7,7 +7,7 @@ This session runs on one of Anthropic's cloud machines, not on Elias's Mac. It h
 - **Elias's Mac and its files.** Paths under `/Users/elias/` don't exist on this machine: the Obsidian vault, the voice profile, iOS and Simulator work, VoiceOver, real Safari and sites that need Elias's sign-in. When this thread is linked to the Mac (`list_devices` shows it reachable), do that step there: an approved folder to read or edit files, Remote Control for local commands, and Aside for signed-in sites. Heavy local work, such as the iOS Simulator and full builds, still waits for the Mac Mini. When it isn't linked, do the rest, then say which part needs a local thread. Don't improvise a substitute, such as writing as Elias without the voice profile.
 - **Aside** runs only on the Mac, and its `aside-browser` skill isn't here: don't look for either, report them missing, or install or sign in to Aside on this machine. When this thread is linked, run `/Users/elias/.local/bin/aside` on the Mac through Remote Control, always by that full path: `guide` first, then `exec` or `repl` as the shared instructions say. If that fails, say so and use the Claude app's built-in browser on the Mac. When it isn't linked, use the repository's Playwright for pages that need no sign-in.
 - **Files you leave behind.** Only pushed commits and files delivered to the project last. Put evidence in the pull request, and nothing that matters under `~/` or in an untracked folder.
-- **This copy of EKit is generated** and can be about two days old. Change a skill only in a checkout of `3ixas/ekit`, through a pull request.
+- **This copy of EKit is generated.** Skills update within about a minute of a merge, for new threads. The shared instructions below can be about two days old. Change a skill only in a checkout of `3ixas/ekit`, through a pull request.
 
 ## Working here
 
@@ -24,6 +24,8 @@ This session runs on one of Anthropic's cloud machines, not on Elias's Mac. It h
 
 Stop at a pull request that is open and ready for Elias, in `implement-ticket` and `implement-series` too. Merge, arm auto-merge or join a merge queue only when Elias says so in this thread, or in his own message that the coordinator attaches. "Full send" from him, in either place, says so for the PRs of the work it names: load `full-send` and merge each one once every check, review and gate passes, without asking again.
 
+When a pull request merges, whoever merged it, close its ticket as `implement`'s delivery lifecycle says under "Close the ticket".
+
 ## Review
 
 The reviewers run on Elias's Mac through the T3 Code connector. This is standing permission to use the connector for reviews, for second opinions as the Roles section describes, and for the jobs in the shared instructions' Codex delegations table, and for nothing else.
@@ -33,7 +35,7 @@ The reviewers run on Elias's Mac through the T3 Code connector. This is standing
 3. Brief it as a fresh, read-only reviewer: the pull request link, exact commit, ticket, acceptance criteria and your proof. It must not edit, commit, push, comment or start threads.
 4. Wait with `t3_thread_wait`, read the report with `t3_thread_read`, then settle that thread with `t3_thread_organize`. Check each finding against the code before acting on it.
 5. After a fix, push and start a new review of the fix and the open findings only.
-6. List every finding in the pull request, optional ones included, with what you did about each. Their number must match the raised count on the `Routing:` line. Then mark the pull request ready.
+6. List every finding in the pull request, optional ones included, with what you did about each. Their number must match the raised count on the `Routing:` line. Check that line with `code-review`'s `scripts/check_routing.py`, then mark the pull request ready.
 
 If the Mac or the connector is unreachable, or the repository has no T3 project: do a routine review in a fresh-context subagent, recorded as `same-model` with the reason. A hard review waits: keep the draft, alert Elias, and schedule your own re-checks with `send_later`, each further apart (30 minutes, then 1, 2 and 4 hours). Start the review once T3 answers and the project is there, or when Elias says the Mac is awake. After the fourth failed re-check, stop and tell Elias what the review is waiting on.
 

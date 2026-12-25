@@ -31,7 +31,7 @@ Load `grilling` and use its collaborative exploration throughout the product len
 6. **Verdict.** Report:
    - the verdict and a one-line reason;
    - the riskiest assumption;
-   - the cheapest test that would settle it, with the signal that counts as a pass;
+   - the cheapest test that would settle it, with the pass signal, the fail result and the stop date, all set before it starts;
    - the lenses that failed or stayed weak;
    - open questions.
 

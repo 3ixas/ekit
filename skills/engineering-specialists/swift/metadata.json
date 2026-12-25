@@ -14,7 +14,16 @@
       "digest": "git-tree:631930d487cf9871128f582d309531481d26cabe",
       "license": "mit-emilkowalski",
       "use": "adapted",
-      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; value types, single-threaded-until-profiled concurrency, the Swift 6.2 async isolation rule, and Swift Testing default added to the method. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
+      "changes": "Value types, single-threaded-until-profiled concurrency, the Swift 6.2 async isolation rule and the Swift Testing default were adapted into the method. The full guide was bundled until 2026-12-25 and then removed."
+    },
+    {
+      "repository": "https://github.com/swiftlang/swift-evolution",
+      "ref": "d0aae69cad105358714847c79c2d4be5f16019fb",
+      "path": "proposals/0461-async-function-isolation.md",
+      "digest": "git-blob:1817266f66d378a59a0d43346360bddbbfdb68ef",
+      "license": "primary-documentation-reference",
+      "use": "informed-by",
+      "changes": "Checked that nonisolated async functions stay on the caller's actor only when NonisolatedNonsendingByDefault, part of Approachable Concurrency, is enabled. No text copied."
     }
   ],
   "dependencies": {
@@ -24,5 +33,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-11"
+  "reviewed": "2026-12-25",
+  "owned_changes": "2026-12-25: Removed the bundled guide, which said Swift 6.4 was unreleased after its 2026-09-15 release. Its condition on the async isolation rule moved into the method."
 }

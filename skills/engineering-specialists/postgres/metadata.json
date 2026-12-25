@@ -14,7 +14,7 @@
       "digest": "git-tree:27bde25111c4cd5e6f803fc9db5fbffe27bb26cf",
       "license": "mit-supabase",
       "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned postgres capability; vendor routing and unrelated framework assumptions removed."
+      "changes": "Method topics selectively consolidated into the owned postgres capability. The upstream index was bundled until 2026-12-25 and then removed, because it held no rules without its rule files."
     },
     {
       "repository": "openai://curated-skills",
@@ -35,5 +35,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-26"
+  "reviewed": "2026-12-25",
+  "owned_changes": "2026-12-25: Removed the Supabase index: it was only categories and pointers to rule files that are not bundled."
 }

@@ -1,0 +1,89 @@
+"""Behaviour checks for the pull request `Routing:` line check."""
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+SCRIPT = Path(__file__).parents[1] / "skills/software-workflows/code-review/scripts/check_routing.py"
+GOOD = (
+    "Routing: implemented=Lead/claude-opus-5-6@high reviewed=Reviewer/gemini-4-neon@medium "
+    "rounds=2 findings=8/7 switches=none principal=none rework=helper scope, PR report"
+)
+
+
+def run(body, argument="-"):
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), argument], input=body, capture_output=True, text=True, encoding="utf-8"
+    )
+
+
+class CheckRoutingTests(unittest.TestCase):
+    def assert_accepted(self, body):
+        result = run(body)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def assert_rejected(self, body, reason):
+        result = run(body)
+        self.assertEqual(result.returncode, 1, body)
+        self.assertIn(reason, result.stderr)
+
+    def test_accepts_the_line_inside_a_pr_body(self):
+        self.assert_accepted(f"## Review\n\nThe `Routing:` line is below.\n\n{GOOD}\n\nFooter\n")
+        self.assert_accepted(f"## Review\r\n\r\n{GOOD}\r\n")
+
+    def test_accepts_several_models_notes_and_a_principal(self):
+        self.assert_accepted(
+            "Routing: implemented=Engineer/gpt-6.3-astra@medium,Lead/claude-opus-5-6@high "
+            "reviewed=Reviewer/claude-opus-5-6@high,Reviewer/gemini-4-neon@medium "
+            "(fallback: Neon at its limit (weekly)) (same-model: round 1 used a subagent) "
+            "rounds=3 findings=4/4 switches=claude-opus-5-6 weekly cap→gpt-6.3-astra@medium "
+            "principal=claude-fable-5-2@high×1 rework=none"
+        )
+
+    def test_rejects_a_missing_or_repeated_line(self):
+        self.assert_rejected("No routing here", "found 0")
+        self.assert_rejected(f"{GOOD}\n{GOOD}", "found 2")
+
+    def test_rejects_a_missing_effort(self):
+        self.assert_rejected(GOOD.replace("@high", ""), "has no effort level")
+
+    def test_unknown_effort_needs_a_reason(self):
+        unknown = GOOD.replace("@high", "@unknown")
+        self.assert_rejected(unknown, "$CLAUDE_EFFORT")
+        self.assert_rejected(unknown.replace(" rounds=", " (unknown effort:  ) rounds="), "doesn't follow the format")
+        self.assert_accepted(unknown.replace(" rounds=", " (unknown effort: first thread is gone) rounds="))
+
+    def test_accepts_a_helper_that_edited_but_not_one_that_reviewed(self):
+        self.assert_accepted(GOOD.replace("@high ", "@high,Helper/claude-sonnet-5-6@medium "))
+        self.assert_rejected(GOOD.replace("Reviewer/", "Helper/"), "reviewed: role 'Helper'")
+
+    def test_an_unreadable_file_is_reported_without_a_traceback(self):
+        result = run("", "/nonexistent/body.md")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stderr, "can't read /nonexistent/body.md: No such file or directory\n")
+
+    def test_rejects_wrong_values(self):
+        for old, new, reason in (
+            ("Lead/", "lead/", "role 'lead'"),
+            ("@high", "@unreported", "effort 'unreported'"),
+            ("Lead/claude-opus-5-6@high", "unknown", "implemented: 'unknown'"),
+            ("8/7", "8/pending", "isn't <raised>/<accepted>"),
+            ("8/7", "7/8", "more accepted than raised"),
+            ("rounds=2", "rounds=0", "rounds: '0'"),
+            ("principal=none", "principal=claude-fable-5-2", "principal: 'claude-fable-5-2'"),
+            (" rework=helper scope, PR report", "", "doesn't follow the format"),
+        ):
+            with self.subTest(new=new):
+                self.assert_rejected(GOOD.replace(old, new), reason)
+
+    def test_rejects_older_layouts_seen_in_real_prs(self):
+        for line in (
+            "Routing: Lead work on Opus 5.6, with two separate review agents.",
+            "Routing: implemented=claude-opus-5-5/high; review=gemini-4-neon/medium×2 rounds; findings raised=3 accepted=2",
+        ):
+            with self.subTest(line=line):
+                self.assert_rejected(line, "doesn't follow the format")
+
+
+if __name__ == "__main__":
+    unittest.main()

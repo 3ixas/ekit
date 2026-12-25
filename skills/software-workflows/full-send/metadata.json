@@ -6,7 +6,7 @@
     "explicit"
   ],
   "role": "either",
-  "authority_stop": "Authorizes task-branch work, PR creation/updates, necessary review replies, up to two `friction` issues per delivery in Elias's own repositories, CI reruns, auto-merge/queue management, and guarded merge after all gates pass; deployment, production operations, valuable-data deletion, paid actions, and unrelated services require separate authority.",
+  "authority_stop": "Authorizes task-branch work, PR creation/updates, necessary review replies, up to two `friction` issues per delivery in Elias's own repositories, CI reruns, auto-merge/queue management, guarded merge after all gates pass, and closing the delivered ticket; deployment, production operations, valuable-data deletion, paid actions, and unrelated services require separate authority.",
   "sources": [
     {
       "repository": "https://github.com/t3dotgg/tstack",
@@ -38,6 +38,6 @@
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-24",
-  "owned_changes": "2026-12-16: Made the Claude app the main host. In a Claude Project the endpoint is a pull request that is ready for Elias. Independently authored from Elias's approved change set; no upstream source changed. 2026-12-21: The description names the phrase \"full send\" as the trigger, in a thread or the project chat. In a Claude Project, Elias's \"full send\", said in the thread or in his own message the coordinator attaches, authorizes merging that work's PRs once every gate passes, without a second confirmation; the cloud thread rules and shared instructions say the same. Independently authored at Elias's request; no upstream source changed.\n\n2026-12-24: The shared delivery lifecycle now files up to two complaints per delivery, under Elias's standing permission. Independently written."
+  "reviewed": "2026-12-25",
+  "owned_changes": "2026-12-16: Made the Claude app the main host. In a Claude Project the endpoint is a pull request that is ready for Elias. Independently authored from Elias's approved change set; no upstream source changed. 2026-12-21: The description names the phrase \"full send\" as the trigger, in a thread or the project chat. In a Claude Project, Elias's \"full send\", said in the thread or in his own message the coordinator attaches, authorizes merging that work's PRs once every gate passes, without a second confirmation; the cloud thread rules and shared instructions say the same. Independently authored at Elias's request; no upstream source changed.\n\n2026-12-24: The shared delivery lifecycle now files up to two complaints per delivery, under Elias's standing permission. Independently written.\n\n2026-12-25: Stated that a delivery closes its ticket after the merge, as implement's delivery lifecycle now says. From a retro approved by Elias. Independently written; no retained upstream source changed."
 }

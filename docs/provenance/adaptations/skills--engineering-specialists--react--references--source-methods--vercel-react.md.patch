@@ -1,0 +1,232 @@
+--- skills/react-best-practices/SKILL.md
++++ skills/engineering-specialists/react/references/source-methods/vercel-react.md
+@@ -1,149 +1,97 @@
+----
+-name: vercel-react-best-practices
+-description: React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.
+-license: MIT
+-metadata:
+-  author: vercel
+-  version: "1.0.0"
+----
++# React and Next.js performance rules
+ 
+-# Vercel React Best Practices
++One-line rules from Vercel's `react-best-practices` skill, grouped by its impact ratings. Each line stands alone; the upstream examples aren't bundled. Check a rule against the installed versions, and measure before applying a performance rule.
+ 
+-Comprehensive performance optimization guide for React and Next.js applications, maintained by Vercel. Contains 70 rules across 8 categories, prioritized by impact to guide automated refactoring and code generation.
++## Eliminating Waterfalls (CRITICAL)
+ 
+-## When to Apply
++- Check cheap sync conditions before awaiting flags or remote values
++- Move await into branches where actually used
++- Use Promise.all() for independent operations
++- Use better-all for partial dependencies
++- Start promises early, await late in API routes
++- Use Suspense to stream content
+ 
+-Reference these guidelines when:
+-- Writing new React components or Next.js pages
+-- Implementing data fetching (client or server-side)
+-- Reviewing code for performance issues
+-- Refactoring existing React/Next.js code
+-- Optimizing bundle size or load times
++## Bundle Size Optimization (CRITICAL)
+ 
+-## Rule Categories by Priority
++- Import directly, avoid barrel files
++- Prefer statically analyzable import and file-system paths to avoid broad bundles and traces
++- Use next/dynamic for heavy components
++- Load analytics/logging after hydration
++- Load modules only when feature is activated
++- Preload on hover/focus for perceived speed
+ 
+-| Priority | Category | Impact | Prefix |
+-|----------|----------|--------|--------|
+-| 1 | Eliminating Waterfalls | CRITICAL | `async-` |
+-| 2 | Bundle Size Optimization | CRITICAL | `bundle-` |
+-| 3 | Server-Side Performance | HIGH | `server-` |
+-| 4 | Client-Side Data Fetching | MEDIUM-HIGH | `client-` |
+-| 5 | Re-render Optimization | MEDIUM | `rerender-` |
+-| 6 | Rendering Performance | MEDIUM | `rendering-` |
+-| 7 | JavaScript Performance | LOW-MEDIUM | `js-` |
+-| 8 | Advanced Patterns | LOW | `advanced-` |
++## Server-Side Performance (HIGH)
+ 
+-## Quick Reference
++- Authenticate server actions like API routes
++- Use React.cache() for per-request deduplication
++- Use LRU cache for cross-request caching
++- Avoid duplicate serialization in RSC props
++- Hoist static I/O (fonts, logos) to module level
++- Avoid module-level mutable request state in RSC/SSR
++- Minimize data passed to client components
++- Restructure components to parallelize fetches
++- Chain nested fetches per item in Promise.all
++- Use after() for non-blocking operations
+ 
+-### 1. Eliminating Waterfalls (CRITICAL)
++## Client-Side Data Fetching (MEDIUM-HIGH)
+ 
+-- `async-cheap-condition-before-await` - Check cheap sync conditions before awaiting flags or remote values
+-- `async-defer-await` - Move await into branches where actually used
+-- `async-parallel` - Use Promise.all() for independent operations
+-- `async-dependencies` - Use better-all for partial dependencies
+-- `async-api-routes` - Start promises early, await late in API routes
+-- `async-suspense-boundaries` - Use Suspense to stream content
++- Use SWR for automatic request deduplication
++- Deduplicate global event listeners
++- Use passive listeners for scroll
++- Version and minimize localStorage data
+ 
+-### 2. Bundle Size Optimization (CRITICAL)
++## Re-render Optimization (MEDIUM)
+ 
+-- `bundle-barrel-imports` - Import directly, avoid barrel files
+-- `bundle-analyzable-paths` - Prefer statically analyzable import and file-system paths to avoid broad bundles and traces
+-- `bundle-dynamic-imports` - Use next/dynamic for heavy components
+-- `bundle-defer-third-party` - Load analytics/logging after hydration
+-- `bundle-conditional` - Load modules only when feature is activated
+-- `bundle-preload` - Preload on hover/focus for perceived speed
++- Don't subscribe to state only used in callbacks
++- Extract expensive work into memoized components
++- Hoist default non-primitive props
++- Use primitive dependencies in effects
++- Subscribe to derived booleans, not raw values
++- Derive state during render, not effects
++- Use functional setState for stable callbacks
++- Pass function to useState for expensive values
++- Avoid memo for simple primitives
++- Split hooks with independent dependencies
++- Put interaction logic in event handlers
++- Use startTransition for non-urgent updates
++- Defer expensive renders to keep input responsive
++- Use refs for transient frequent values
++- Don't define components inside components
+ 
+-### 3. Server-Side Performance (HIGH)
++## Rendering Performance (MEDIUM)
+ 
+-- `server-auth-actions` - Authenticate server actions like API routes
+-- `server-cache-react` - Use React.cache() for per-request deduplication
+-- `server-cache-lru` - Use LRU cache for cross-request caching
+-- `server-dedup-props` - Avoid duplicate serialization in RSC props
+-- `server-hoist-static-io` - Hoist static I/O (fonts, logos) to module level
+-- `server-no-shared-module-state` - Avoid module-level mutable request state in RSC/SSR
+-- `server-serialization` - Minimize data passed to client components
+-- `server-parallel-fetching` - Restructure components to parallelize fetches
+-- `server-parallel-nested-fetching` - Chain nested fetches per item in Promise.all
+-- `server-after-nonblocking` - Use after() for non-blocking operations
++- Animate div wrapper, not SVG element
++- Use content-visibility for long lists
++- Extract static JSX outside components
++- Reduce SVG coordinate precision
++- Use inline script for client-only data
++- Suppress expected mismatches
++- Use Activity component for show/hide
++- Use a ternary, not &&, when the condition can be 0, NaN or another falsy value that renders
++- Prefer useTransition for loading state
++- Use React DOM resource hints for preloading
++- Use defer or async on script tags
+ 
+-### 4. Client-Side Data Fetching (MEDIUM-HIGH)
++## JavaScript Performance (LOW-MEDIUM)
+ 
+-- `client-swr-dedup` - Use SWR for automatic request deduplication
+-- `client-event-listeners` - Deduplicate global event listeners
+-- `client-passive-event-listeners` - Use passive listeners for scroll
+-- `client-localstorage-schema` - Version and minimize localStorage data
++- Don't interleave style writes with layout reads; batch the writes, for example with a class
++- Build Map for repeated lookups
++- Cache object properties in loops
++- Cache function results in module-level Map
++- Cache localStorage/sessionStorage reads
++- Combine multiple filter/map into one loop
++- Check array length before expensive comparison
++- Return early from functions
++- Hoist RegExp creation outside loops
++- Use loop for min/max instead of sort
++- Use Set/Map for O(1) lookups
++- Use toSorted() for immutability
++- Use flatMap to map and filter in one pass
++- Defer non-critical work to browser idle time
+ 
+-### 5. Re-render Optimization (MEDIUM)
++## Advanced Patterns (LOW)
+ 
+-- `rerender-defer-reads` - Don't subscribe to state only used in callbacks
+-- `rerender-memo` - Extract expensive work into memoized components
+-- `rerender-memo-with-default-value` - Hoist default non-primitive props
+-- `rerender-dependencies` - Use primitive dependencies in effects
+-- `rerender-derived-state` - Subscribe to derived booleans, not raw values
+-- `rerender-derived-state-no-effect` - Derive state during render, not effects
+-- `rerender-functional-setstate` - Use functional setState for stable callbacks
+-- `rerender-lazy-state-init` - Pass function to useState for expensive values
+-- `rerender-simple-expression-in-memo` - Avoid memo for simple primitives
+-- `rerender-split-combined-hooks` - Split hooks with independent dependencies
+-- `rerender-move-effect-to-event` - Put interaction logic in event handlers
+-- `rerender-transitions` - Use startTransition for non-urgent updates
+-- `rerender-use-deferred-value` - Defer expensive renders to keep input responsive
+-- `rerender-use-ref-transient-values` - Use refs for transient frequent values
+-- `rerender-no-inline-components` - Don't define components inside components
+-
+-### 6. Rendering Performance (MEDIUM)
+-
+-- `rendering-animate-svg-wrapper` - Animate div wrapper, not SVG element
+-- `rendering-content-visibility` - Use content-visibility for long lists
+-- `rendering-hoist-jsx` - Extract static JSX outside components
+-- `rendering-svg-precision` - Reduce SVG coordinate precision
+-- `rendering-hydration-no-flicker` - Use inline script for client-only data
+-- `rendering-hydration-suppress-warning` - Suppress expected mismatches
+-- `rendering-activity` - Use Activity component for show/hide
+-- `rendering-conditional-render` - Use ternary, not && for conditionals
+-- `rendering-usetransition-loading` - Prefer useTransition for loading state
+-- `rendering-resource-hints` - Use React DOM resource hints for preloading
+-- `rendering-script-defer-async` - Use defer or async on script tags
+-
+-### 7. JavaScript Performance (LOW-MEDIUM)
+-
+-- `js-batch-dom-css` - Group CSS changes via classes or cssText
+-- `js-index-maps` - Build Map for repeated lookups
+-- `js-cache-property-access` - Cache object properties in loops
+-- `js-cache-function-results` - Cache function results in module-level Map
+-- `js-cache-storage` - Cache localStorage/sessionStorage reads
+-- `js-combine-iterations` - Combine multiple filter/map into one loop
+-- `js-length-check-first` - Check array length before expensive comparison
+-- `js-early-exit` - Return early from functions
+-- `js-hoist-regexp` - Hoist RegExp creation outside loops
+-- `js-min-max-loop` - Use loop for min/max instead of sort
+-- `js-set-map-lookups` - Use Set/Map for O(1) lookups
+-- `js-tosorted-immutable` - Use toSorted() for immutability
+-- `js-flatmap-filter` - Use flatMap to map and filter in one pass
+-- `js-request-idle-callback` - Defer non-critical work to browser idle time
+-
+-### 8. Advanced Patterns (LOW)
+-
+-- `advanced-effect-event-deps` - Don't put `useEffectEvent` results in effect deps
+-- `advanced-event-handler-refs` - Store event handlers in refs
+-- `advanced-init-once` - Initialize app once per app load
+-- `advanced-use-latest` - useLatest for stable callback refs
+-
+-## How to Use
+-
+-Read individual rule files for detailed explanations and code examples:
+-
+-```
+-rules/async-parallel.md
+-rules/bundle-barrel-imports.md
+-```
+-
+-Each rule file contains:
+-- Brief explanation of why it matters
+-- Incorrect code example with explanation
+-- Correct code example with explanation
+-- Additional context and references
+-
+-## Full Compiled Document
+-
+-For the complete guide with all rules expanded: `AGENTS.md`
++- Don't put `useEffectEvent` results in effect deps
++- Store event handlers in refs
++- Initialize app once per app load
++- Use useEffectEvent to read the latest values in an effect without re-running it

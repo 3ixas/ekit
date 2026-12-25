@@ -28,4 +28,3 @@ These snapshots preserve the reviewed upstream methods. The steps above are enou
 
 - [huey-accessibility](references/source-methods/huey-accessibility.md)
 - [vercel-design-guidelines](references/source-methods/vercel-design-guidelines.md)
-- [source-2-skill](references/source-methods/source-2-skill.md)
