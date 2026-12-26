@@ -77,7 +77,7 @@ class ModelCheckTests(unittest.TestCase):
     def test_every_task_leaves_out_the_screens_nothing_can_score(self):
         cases = check.read_request(self.request(skills=["*"], approved_sessions=1000))["skills"]
         self.assertIn("billing-screen", cases)
-        self.assertFalse([case for case in cases if case.startswith(("polish-", "replay-"))])
+        self.assertFalse([case for case in cases if case.startswith(("polish-", "replay-", "ios-", "apple-"))])
 
     def test_counts_every_fresh_session_of_a_planning_project(self):
         request = check.read_request(self.request(skills=[], runs=0, workflow_runs=3, workflow_project="choir-sharing", workflow_arms=["before", "full"], ekit_before="b" * 40, approved_sessions=12))

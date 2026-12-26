@@ -1,0 +1,20 @@
+name: AllotmentDiary
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "26.0"
+targets:
+  AllotmentDiary:
+    type: application
+    platform: iOS
+    sources: [App]
+  AllotmentDiaryTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{target: AllotmentDiary}]
+  AllotmentDiaryUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{target: AllotmentDiary}]
