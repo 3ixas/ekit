@@ -151,7 +151,7 @@ Every cloud thread gets EKit's skills from the account's `ekit` plugin and its i
 
 > In Claude Code cloud sessions only: if the text of /root/.claude/rules/ekit-shared-instructions.md isn't already in your context, read that whole file before doing anything else and follow it as my own instructions.
 
-The script also installs FFmpeg and the system libraries Playwright's browsers need.
+The script also installs FFmpeg, the system libraries Playwright's browsers need, and the `actionlint` version CI uses, so `scripts/check.sh` runs in a cloud thread.
 
 Anthropic caches the installed setup for roughly two days, so a change to the instructions reaches new threads within that time; the plugin follows the account's marketplace sync instead. To get it sooner, change the setup script, for example by adding a comment. Running threads keep what they started with. Hooks and the `elias-mods` and `ekit-context` plugins stay on the Mac.
 

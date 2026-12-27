@@ -130,6 +130,9 @@ class EliasModsTests(unittest.TestCase):
 
     def test_mod_tests_pass(self) -> None:
         result = self.run_claude("test")
+        # Cloud threads turn hooks modules off, so these tests can't run there. CI must still run them.
+        if result.returncode != 0 and not REQUIRE_CLAUDE and "hooks modules are turned off here" in result.stdout + result.stderr:
+            self.skipTest("hooks modules are turned off on this machine")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     @unittest.skipUnless(shutil.which("tsc"), "tsc unavailable")
