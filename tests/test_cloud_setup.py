@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import tempfile
 import unittest
@@ -42,6 +43,13 @@ class CloudSetupTests(unittest.TestCase):
             )
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse((home / ".claude" / "rules" / "ekit-shared-instructions.md").exists())
+
+    def test_installs_the_same_actionlint_as_ci(self) -> None:
+        pin = re.compile(r"actionlint/releases/download/\S+\.tar\.gz|\b[0-9a-f]{64}\b")
+        setup = pin.findall((REPOSITORY_ROOT / "scripts" / "cloud-setup.sh").read_text(encoding="utf-8"))
+        workflow = pin.findall((REPOSITORY_ROOT / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8"))
+        self.assertEqual(len(setup), 2, setup)
+        self.assertEqual(setup, workflow)
 
 
 if __name__ == "__main__":

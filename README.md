@@ -108,7 +108,7 @@ After a source change, run the checks (requires Python 3, Node 22 or newer, Git,
 bash scripts/check.sh
 ```
 
-The same command runs in CI on Ubuntu with Python 3.14.6, Node 22.12.0 and actionlint 1.7.12. The test output reports conditional skips: Claude CLI plugin checks require Claude, generated-type checks also require its generated types and TypeScript, and real-browser tests require an explicit opt-in and browser setup. Host projection previews and fresh-session checks remain local.
+The same command runs in CI on Ubuntu with Python 3.14.6, Node 22.12.0 and actionlint 1.7.12. The test output reports conditional skips: Claude CLI plugin checks require Claude, the mod tests also require hooks modules to be on (cloud threads turn them off; CI fails instead of skipping), generated-type checks also require its generated types and TypeScript, and real-browser tests require an explicit opt-in and browser setup. Host projection previews and fresh-session checks remain local.
 
 Then preview the host projections:
 

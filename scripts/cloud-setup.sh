@@ -17,5 +17,11 @@ if [ "$(id -u)" = 0 ] && command -v apt-get >/dev/null; then
   export DEBIAN_FRONTEND=noninteractive
   { apt-get update && apt-get install -y ffmpeg; } || echo 'cloud-setup: FFmpeg was not installed' >&2
   npx --yes playwright@1.65.2 install-deps chromium webkit || echo 'cloud-setup: browser libraries were not installed' >&2
+  # scripts/check.sh needs actionlint. Keep the version and checksum the same as in .github/workflows/check.yml.
+  downloads=$(mktemp -d)
+  { curl -fsSLo "$downloads/actionlint.tar.gz" https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz &&
+    echo '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  '"$downloads/actionlint.tar.gz" | sha256sum -c - &&
+    tar -xzf "$downloads/actionlint.tar.gz" -C /usr/local/bin --no-same-owner actionlint; } || echo 'cloud-setup: actionlint was not installed' >&2
+  rm -rf "$downloads"
 fi
 exit 0
