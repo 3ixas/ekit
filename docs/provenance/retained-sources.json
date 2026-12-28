@@ -5945,7 +5945,7 @@
       "upstream_sha256": "55e937ec30de605b53a11310b446f328a3ce7403de24fff008920a00be1a5ed4",
       "status": "adapted/different",
       "pinned_digest_matches": true,
-      "local_sha256": "409f7d820073ce9f24e79f14a7d6077943fc892e53b3ffedd905a7a96747c942"
+      "local_sha256": "d724fa9febb17351abf1daa6587921ff01d24c051f111f783cee8a14b15fcf72"
     },
     {
       "family": "taste",

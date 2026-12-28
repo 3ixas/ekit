@@ -929,7 +929,9 @@ white with a 1px border; a tertiary is text. The controls in one row share one h
 
 ### 9.3 Colour on dark screens
 
-- **Ground**: #000 (3 screens), #111 (2), #171719 (1). No navy and no slate.
+- **Ground**: #000 (3 screens), #111 (2), #171719 (1). No navy and no slate. That is what six products
+  chose, not a rule. Pick the ground for this product: a slight tint from its own palette, or a plain
+  neutral when the direction asks for one. `colour.md` section 6 has the rest of the dark guidance.
 - **Surfaces**, three ways: a lighter step with no border (#111 on #000, nested panels at
   #222-#2a2a2a); the ground's own fill with a 1px line (#2e2e2e on #111); darker than the ground with
   a soft shadow (once: #131217 on #171719 with 0 12px 28px rgba(0,0,0,.2)).
@@ -996,6 +998,7 @@ rules built in and its colours read from these tokens.
   --font: "Inter", system-ui, sans-serif;                            /* one grotesk */
   --fs-title: 24px;  --fs-section: 16px;  --fs-kpi: 24px;  --fs-body: 14px;  --fs-small: 12px;
 }
+/* a neutral starting point: tint the ground and its steps for the product (9.3) */
 :root[data-theme="dark"] {
   --ground: #000000;  --surface: #111111;  --raised: #222222;  --active: #222222;
   --border: #1a1a1a;  --rule: #161616;     --control: #444444;  /* on a #111 ground the border is #2e2e2e */
@@ -1149,7 +1152,7 @@ Still banned, as on pages, and checked:
 | Emoji in greetings, labels, nav or empty states | Words |
 | Lorem ipsum, Acme, John Doe, "User 1"; vanity figures ("10,000+ teams"); totals that do not add up | Believable sample data computed from rows, listed in the report |
 | Status colour on a zero or undefined change | Grey, or the change in words ("+4 (new)") |
-| A dark or saturated sidebar on a light screen; a navy or slate dark theme | The page ground for the sidebar; true neutral darks |
+| A dark or saturated sidebar on a light screen; a navy or slate dark theme by habit | The page ground for the sidebar; a dark ground chosen for this product (9.3) |
 | The accent on chrome: a tinted nav row with a left bar, coloured tab pills, a brand fill on every button | The accent on data and at most one control; a near-black primary |
 | Uppercase tracked table headers, zebra rows, header bands | 12px grey sentence-case headers; rules or space |
 | Left-aligned numbers, proportional figures in columns | Right-aligned tabular figures |
@@ -1191,7 +1194,7 @@ Each line sets a habit of generated dashboards against what the 23 screens do in
 | Placeholder people and companies, round vanity totals, growth on a week-old account | The product's own data, small numbers at their real size, totals summed from the rows. |
 | Pagination under a short list | Capped rows and "View all". |
 | An equal four-up grid whatever the data, with orphan cells and stretched cards | A column count chosen by the item count; spans that change by row and land on the same lines. |
-| Neon on dark, glowing borders, glass | True neutral darks, lightness steps, colour on the data. |
+| Neon on dark, glowing borders, glass | A dark ground chosen for this product (9.3), lightness steps, colour on the data. |
 | The kit's own face: Geist or Inter on #f8f8f8 with white 12px cards and no hue on the data, or lime on black | One face taken from the brief (a ground from the product's world, a figure face with character, the brand's hue on the main data element) and one element only this product has. |
 | A coloured icon per category in a list | One grey icon set; colour, if any, on the numbers. |
 | An illustration and "No data yet" in an empty chart | The zero line drawn, and one sentence in the frame. |
