@@ -48,7 +48,8 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --t-press: 120ms; --t-hover: 150ms; --t-ui: 200ms;
 }
-/* dark: one true-neutral ground, elevation by lightness; two greys that read apart (not #aaa beside #969696) */
+/* dark: a neutral starting point, tint the ground and its steps for the product (app-screens.md 9.3);
+   elevation by lightness; two greys that read apart (not #aaa beside #969696) */
 :root[data-theme="dark"] {
   --ground: #000000; --surface: #111111; --raised: #222222; --active: #222222;
   --border: #1a1a1a; --rule: #161616; --control: #444444;
