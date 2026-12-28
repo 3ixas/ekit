@@ -24,6 +24,8 @@ Give each text style a job. Reduce unnecessary sizes and weights, set readable m
 
 Assign colours by role: canvas, surface, text, border, action, selection, status, and focus. Check contrast in actual component states. Use borders, shadows, tint, blur, and radius consistently and only to communicate elevation, grouping, focus, or material. Avoid stacking every surface treatment on the same component.
 
+For a dark theme, read section 6, "Dark pages", of the `interface-design` skill's `assets/taste-toolkit/references/colour.md` first. When pale pictures glare on it, use "Darkened for a dark page" in `imagery.md` beside it.
+
 ## Components and states
 
 Normalize control height, icon scale, labels, affordances, focus, hover, pressed, disabled, loading, success, error, and empty states. Make click targets match their visual grouping. Remove one-off variants that should use an existing project component. Use one icon family across the product, preferring the one already installed; mixed stroke weights and styles read as assembled by accident.

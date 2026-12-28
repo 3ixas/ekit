@@ -5799,9 +5799,9 @@
       "source": "skills/taste-skill/assets/app.css",
       "local": "skills/frontend-and-design/interface-design/assets/taste-toolkit/assets/app.css",
       "upstream_sha256": "16518c3a999fb81b2698137f1f743128c189272e8b1d411c4b02598c6755b67f",
-      "status": "exact match",
+      "status": "adapted/different",
       "pinned_digest_matches": true,
-      "local_sha256": "16518c3a999fb81b2698137f1f743128c189272e8b1d411c4b02598c6755b67f"
+      "local_sha256": "056969e5ab7025be51d10bac2b0fcf20153f76f3257a8cdd5df2f9105fdcc915"
     },
     {
       "family": "taste",
@@ -5945,7 +5945,7 @@
       "upstream_sha256": "55e937ec30de605b53a11310b446f328a3ce7403de24fff008920a00be1a5ed4",
       "status": "adapted/different",
       "pinned_digest_matches": true,
-      "local_sha256": "409f7d820073ce9f24e79f14a7d6077943fc892e53b3ffedd905a7a96747c942"
+      "local_sha256": "d724fa9febb17351abf1daa6587921ff01d24c051f111f783cee8a14b15fcf72"
     },
     {
       "family": "taste",
