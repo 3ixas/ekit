@@ -12,7 +12,7 @@ Build the smallest acceptance checks needed for the work. A feature's tests can 
 
 During ordinary work, Grilling or Wayfinder, identify a bounded piece when several plausible approaches need real testing, repeated fixes have failed, interactions make correctness difficult, or an ambitious target needs iterative evidence. Explain the concrete uncertainty, why an ordinary pass is insufficient, likely proof and a finite budget. Offer the specific piece, not the entire project by default. Generic polish, simple chores and rhetorical requests for 'the best' do not earn a climb by themselves.
 
-A suggestion is not execution. If Elias already requested a climb, refine and proceed under that authority once ready. Otherwise seek acceptance of the recommendation before starting the loop; do not add repeated approvals for in-scope steps. If the workflow is unavailable or still a candidate, say so and preserve the proposed brief; do not promote/install it implicitly.
+A suggestion is not execution. If Elias already requested a climb, refine and proceed under that authority once ready. If he has already set a time limit for this work, a climb may start inside what's left of it, as `SKILL.md` says. Otherwise seek acceptance of the recommendation before starting the loop; do not add repeated approvals for in-scope steps. If the workflow is unavailable or still a candidate, say so and preserve the proposed brief; do not promote/install it implicitly.
 
 ## Work through existing owners
 

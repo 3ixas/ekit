@@ -1,6 +1,6 @@
 # Reassess an aging pull request
 
-For a deliberate request only. Decide whether the original goal still belongs before updating the branch. A request to assess an old PR is read-only; a deliberate request to modernize/rebase it authorizes that task's branch update, not merge, closure, changed base or a product rewrite.
+Assessing needs no request; updating does. Decide whether the original goal still belongs before updating the branch. Assessing an old PR is read-only; a deliberate request to modernize/rebase it authorizes that task's branch update, not merge, closure, changed base or a product rewrite.
 
 ## Establish intent and changed context
 

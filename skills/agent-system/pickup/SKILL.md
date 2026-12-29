@@ -1,6 +1,6 @@
 ---
 name: pickup
-description: "Resume or take over a handoff, PR, branch or agent chat, checking its claims first. On request: decide whether an aging PR is still useful, and update it only if so."
+description: "Resume or take over a handoff, PR, branch or agent chat, checking its claims first. Also judge whether an aging PR is still useful."
 ---
 
 # Pickup
@@ -9,7 +9,7 @@ description: "Resume or take over a handoff, PR, branch or agent chat, checking 
 
 A validated resume plan followed by authorized continuation.
 
-**Asked to reassess, modernize or rebase an aging PR?** Follow [aging PRs](references/aging-pr.md) instead. A request to assess is read-only.
+**Is it an aging PR that may no longer be useful, or one to modernize or rebase?** Follow [aging PRs](references/aging-pr.md) instead. Assessing is read-only; updating its branch needs Elias to ask.
 
 ## Find the handoff
 

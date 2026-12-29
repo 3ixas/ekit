@@ -12,7 +12,7 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 
 | Skill | Invocation | Origin |
 |---|---|---|
-| `app-audit` | automatic, explicit | original |
+| `app-audit` | automatic | original |
 | `security-audit` | automatic, supporting, explicit | adapted |
 | `pr` | automatic | adapted |
 | `code-review` | automatic | adapted |
@@ -20,12 +20,12 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | `grill-with-docs` | automatic | adapted |
 | `implement` | automatic | adapted |
 | `full-send` | explicit | adapted |
-| `release` | automatic, supporting, explicit | synthesized |
+| `release` | automatic, supporting | synthesized |
 | `to-spec` | automatic | adapted |
 | `to-tickets` | automatic | adapted |
 | `triage` | automatic | synthesized |
 | `verify` | automatic, supporting | synthesized |
-| `wayfinder` | explicit | adapted |
+| `wayfinder` | automatic | adapted |
 
 ## Engineering Specialists
 
@@ -45,13 +45,13 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | `libraries-dev` | supporting | adapted |
 | `motion` | automatic, supporting | synthesized |
 | `prototype` | automatic | adapted |
-| `ui-polish` | automatic, supporting, explicit | synthesized |
+| `ui-polish` | automatic, supporting | synthesized |
 
 ## Research And Decisions
 
 | Skill | Invocation | Origin |
 |---|---|---|
-| `hill-climb` | explicit | synthesized |
+| `hill-climb` | automatic | synthesized |
 | `ideate` | automatic | synthesized |
 | `product-thinking` | automatic | synthesized |
 | `research` | automatic | synthesized |
@@ -85,7 +85,7 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 |---|---|---|
 | `grilling` | automatic | imported |
 | `handoff` | automatic | adapted |
-| `pickup` | automatic, explicit | synthesized |
+| `pickup` | automatic | synthesized |
 | `retro` | automatic | adapted |
 | `skill-authoring` | automatic, supporting | synthesized |
 | `teach` | explicit | synthesized |
@@ -130,10 +130,10 @@ A later batch the same day folded eighteen more:
 | `blast-radius` | `code-review` |
 | `security` | `security-audit`, as its focused work; the full audit still runs only on request |
 | `pr-feedback` | `pr` |
-| `modernize` | `pickup`, in its guide to aging pull requests, only on request |
-| `dogfood` | `app-audit`, only on request |
+| `modernize` | `pickup`, in its guide to aging pull requests; it changes one only when asked |
+| `dogfood` | `app-audit`; it reports only, unless asked for changes |
 | `observability` | `release` |
-| `accessibility`, `craft-review` | `ui-polish`; the craft review runs only on request |
+| `accessibility`, `craft-review` | `ui-polish`; the craft review changes nothing |
 | `swift`, `apple-design` | `ios` |
 | `user-research` | `product-thinking` |
 | `compare` | `research` |

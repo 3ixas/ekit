@@ -1,13 +1,13 @@
 ---
 name: app-audit
-description: "Whole-app readiness check with fixes: before a first release or deploy, or before an initial build's PR. On request: use the product as a real person would, looking for problems beyond function."
+description: "Whole-app readiness check with fixes: before a first release or deploy, or before an initial build's PR. Also use the product as a real person would, looking for problems beyond function."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
 
 # App Audit
 
-**Asked to dogfood it, or use it as a real person would?** Follow [dogfooding](references/dogfood.md) instead. It fixes only what's authorized.
+**Asked to dogfood it or use it as a real person would, even to say whether it's ready? Or is how it feels to use the open question?** Follow [dogfooding](references/dogfood.md) instead. It only reports unless Elias asked for changes.
 
 Find and fix what makes a whole app unready, and prove it on the running product. Every audit:
 
