@@ -1,5 +1,5 @@
 diff --git a/skills/frontend-and-design/ui-polish/references/source-methods/emil-design-eng.md b/skills/frontend-and-design/ui-polish/references/source-methods/emil-design-eng.md
-index 8590113..de078bc 100644
+index 8590113..740cee3 100644
 --- a/skills/frontend-and-design/ui-polish/references/source-methods/emil-design-eng.md
 +++ b/skills/frontend-and-design/ui-polish/references/source-methods/emil-design-eng.md
 @@ -441,13 +441,25 @@ Overlay two images. Clip the top one with `clip-path: inset(0 50% 0 0)`. Adjust
@@ -20,8 +20,8 @@ index 8590113..de078bc 100644
 +
 +```js
 +// On release: dismiss on a flick, not just on distance. A finger that rested
-+// before lifting has no speed. swipeAmount is the distance along the dismiss
-+// direction; for a one-way sheet, ignore a drag the other way.
++// before lifting has no speed. swipeAmount is y minus where the drag began,
++// with the same sign as velocity. A one-way sheet ignores a drag the other way.
 +const velocity = performance.now() - last.t < 50 ? last.velocity : 0;
 +
 +const flickedBack = Math.sign(velocity) === -Math.sign(swipeAmount) && Math.abs(velocity) > 0.11;
