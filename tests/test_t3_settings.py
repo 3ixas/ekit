@@ -62,6 +62,46 @@ class T3SettingsTests(unittest.TestCase):
     def settings(self) -> dict:
         return json.loads(self.paths.settings.read_text(encoding="utf-8"))
 
+    def test_new_threads_use_isolated_instances_and_keep_provider_settings(self) -> None:
+        managed = t3_settings.load_managed(REPOSITORY_ROOT)
+        managed["projects"]["ekit"]["workspaceRoot"] = str(self.workspace)
+        settings = self.settings()
+        original = self.settings()["providerInstances"]
+        for name, spec in managed["isolatedInstances"].items():
+            home = self.workspace / name
+            home.mkdir()
+            spec["homePath"] = str(home)
+            settings["providerInstances"][name] = {
+                "driver": spec["driver"], "config": {"homePath": str(home), "launchArgs": "keep"},
+            }
+        (self.root / "config/t3-settings.json").write_text(json.dumps(managed))
+        self.paths.settings.write_text(json.dumps(settings))
+        result = t3_settings.plan(self.root, self.paths).desired
+        self.assertEqual(result["defaultModelSelection"]["instanceId"], "claude-t3")
+        self.assertEqual(result["fallbackModelSelection"]["instanceId"], "codex-t3")
+        override = result["projectSettingsOverrides"]["p-1"]
+        self.assertEqual(override["defaultModelSelection"]["instanceId"], "claude-t3")
+        for project in managed["projects"].values():
+            self.assertEqual(project["defaultModelSelection"]["instanceId"], "claude-t3")
+        self.assertTrue({"claude-t3", "codex-t3"} <= {f["provider"] for f in result["favorites"]})
+        self.assertFalse({"claudeAgent", "codex"} & {f["provider"] for f in result["favorites"]})
+        for name, value in original.items():
+            self.assertEqual(result["providerInstances"][name], value)
+        self.assertEqual(result["providerInstances"]["claude-t3"]["config"]["launchArgs"], "keep")
+
+    def test_missing_or_misrouted_instance_stops_before_writing(self) -> None:
+        self.managed["isolatedInstances"] = {"new": {"driver": "codex", "homePath": str(self.workspace)}}
+        (self.root / "config/t3-settings.json").write_text(json.dumps(self.managed))
+        for config in (None, {}, {"homePath": str(self.root)}, {"homePath": str(self.workspace), "shadowHomePath": "other"}):
+            with self.subTest(config=config):
+                settings = self.settings()
+                if config is not None:
+                    settings["providerInstances"]["new"] = {"driver": "codex", "config": config}
+                self.paths.settings.write_text(json.dumps(settings))
+                with self.assertRaisesRegex(t3_settings.CheckError, "isolated T3 instance"):
+                    t3_settings.apply(self.root, self.paths)
+                self.assertEqual(self.settings(), settings)
+
     def test_apply_merges_managed_keys_and_preserves_the_rest(self) -> None:
         backup = t3_settings.apply(self.root, self.paths)
         self.assertIsNotNone(backup)

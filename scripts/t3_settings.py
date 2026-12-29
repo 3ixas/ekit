@@ -66,7 +66,7 @@ def load_managed(root: Path) -> dict[str, Any]:
     managed = skills.read_json(path)
     if not isinstance(managed, dict) or managed.get("schema") != SCHEMA:
         raise CheckError(f"{path}: expected schema {SCHEMA}")
-    for key in ("settings", "providerEnvironment", "projects"):
+    for key in ("settings", "providerEnvironment", "projects", "isolatedInstances"):
         if not isinstance(managed.get(key, {}), dict):
             raise CheckError(f"{path}: {key} must be an object")
     for name, project in managed.get("projects", {}).items():
@@ -167,6 +167,19 @@ def _read_settings(path: Path) -> tuple[dict[str, Any], str | None]:
 def plan(root: Path, paths: T3Paths) -> T3Plan:
     managed = load_managed(root)
     current, source_hash = _read_settings(paths.settings)
+    # Check before _merge_environment can create an instance with a native home.
+    instances = current.get("providerInstances")
+    for name, spec in managed.get("isolatedInstances", {}).items():
+        if not isinstance(spec, dict) or not all(isinstance(spec.get(k), str) and spec[k] for k in ("driver", "homePath")):
+            raise CheckError(f"Invalid isolated instance specification for {name}")
+        instance = instances.get(name) if isinstance(instances, dict) else None
+        config = instance.get("config") if isinstance(instance, dict) else None
+        home = config.get("homePath") if isinstance(config, dict) else None
+        expected = Path(spec["homePath"]).expanduser()
+        if (not isinstance(home, str) or not home or _real(home) != _real(str(expected))
+                or expected.is_symlink() or not expected.is_dir() or config.get("shadowHomePath")
+                or instance.get("driver") != spec["driver"] or instance.get("enabled") is False):
+            raise CheckError(f"Configure and enable the isolated T3 instance {name} before syncing")
     result = T3Plan(copy.deepcopy(current), source_hash)
     desired = result.desired
     _merge(desired, managed.get("settings", {}), "", result.changes)
