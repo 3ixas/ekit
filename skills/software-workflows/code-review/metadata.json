@@ -162,9 +162,7 @@
     }
   ],
   "dependencies": {
-    "skills": [
-      "writing"
-    ],
+    "skills": [],
     "tools": [
       "git",
       "github"

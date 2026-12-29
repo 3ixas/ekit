@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: "Refine or audit an existing interface: type, colour, spacing, states, copy and accessibility. Also stress-test a screen or hunt small visual faults. On request: diagnose why it feels unfinished, changing nothing."
+description: "Refine an interface's type, colour, spacing, states or copy. Make any interface accessible. Also stress-test a screen or hunt small visual faults. On request: diagnose why it feels unfinished, changing nothing."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

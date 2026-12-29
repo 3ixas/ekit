@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: "Refine or audit an existing interface: type, colour, spacing, states, copy and accessibility. Also stress-test a screen or hunt small visual faults. On request: diagnose why it feels unfinished, changing nothing."
+description: "Refine an interface's type, colour, spacing, states or copy. Make any interface accessible. Also stress-test a screen or hunt small visual faults. On request: diagnose why it feels unfinished, changing nothing."
 ---
 
 # Ui Polish

@@ -27,7 +27,7 @@ Probe the judgment behind the work:
 - likely reviewer objection;
 - what evidence would disprove the current conclusion.
 
-If this reveals a real defect or missing evidence, pause the defence and report the evidence. Use verification or implementation only within the current task's authority; on a defend-only request, ask whether Elias wants a correction, and take an approved one through `implement`. Resume after the authorized work is corrected. If it reveals a larger learning gap, explain it briefly and offer `teach` for deliberate study.
+If this reveals a real defect or missing evidence, pause the defence and report the evidence. Use verification or implementation only within the current task's authority; on a defend-only request, ask whether Elias wants a correction, and take an approved one through `implement`, or the `workflows` skill's bug route when its cause isn't known. Resume after the authorized work is corrected. If it reveals a larger learning gap, explain it briefly and offer `teach` for deliberate study.
 
 ## Phase 3: Defend
 
