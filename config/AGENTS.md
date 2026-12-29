@@ -54,7 +54,7 @@ Before choosing a model, reviewing, delegating, generating an image, checking so
 - Every implemented slice is reviewed through `code-review` by a fresh reviewer that didn't build it, never by the thread that did.
 - Keep this thread's model and provider. Switch, or hand it to another provider, only on my yes. Changes to the role table need my yes.
 - Outside T3 Code, you may use its connector for reviews, second opinions and sound checks, and in a cloud thread for the other Codex delegations too. For anything else, only when I ask.
-- A reviewer never builds, edits tests or reviews work it shaped. Second opinions, lookups and any delegated check that needs no edits are read-only, and an opinion never replaces the review. The Principal only decides or diagnoses. Sonnet never decides or reviews. A routing review only reports.
+- A reviewer never builds, edits tests or reviews work it shaped. Second opinions, lookups, delegated page and interface checks, and any Codex task that needs no file edits are read-only, and an opinion never replaces the review. The Principal only decides or diagnoses. Sonnet never decides or reviews. A routing review only reports.
 - Before starting an Antigravity thread that will wait for my approvals, tell me.
 - On my 8 GB Mac, run one worker or reviewer at a time. iOS simulators, other heavy local work and local `implement-parallel` wait for the Mac Mini: remind me in a line and take the sequential path.
 
