@@ -122,9 +122,9 @@ From a loose idea. If Elias didn't ask for a map, say in a line why this work ne
 
 ### Work through the map
 
-The user gives a map (URL or number), or asks to carry one on. A ticket is **optional**: without one, you pick the next decision, not the user.
+The user asks to work or continue a map, by URL, number or name. A ticket is **optional**: without one, you pick the next decision, not the user.
 
-If you only came across a map while doing other work, use it as context. Claim, answer, close or create nothing on it until Elias asks to work it. If its destination was never agreed with him, agree that first.
+A map that's only mentioned, or that you came across while doing other work, is context. Claim, answer, close or create nothing on it until Elias asks to work it. If its destination was never agreed with him, agree that first.
 
 1. Load the **map**: the low-res view, not every ticket body.
 2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: assign it to yourself before any work.
