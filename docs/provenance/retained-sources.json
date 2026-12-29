@@ -4316,7 +4316,7 @@
     {
       "path": "skills/frontend-and-design/motion/references/source-methods/emil-animate.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "da42dd425903f74c536cba2eaeb81e5486a36752919e1d0280cf8498c2b5e79f",
+      "local_file_sha256": "c62aeea0fed215b3a027fb6ae4d107d0f633dff7131edb373bcabc0ed5a592f3",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
         "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
@@ -4480,7 +4480,7 @@
     {
       "path": "skills/frontend-and-design/ui-polish/references/source-methods/emil-design-eng.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "fe07ca282ba2be5e81c24cb365175ea6c3bf65039fabfc4374119b5aa0168db1",
+      "local_file_sha256": "3fb5f17887183f90590e6a9e16012fad89c34b1bd6d62b2c80e202c8957395d8",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
         "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",

@@ -480,7 +480,8 @@ last = { y, t: now, velocity: (y - last.y) / Math.max(now - last.t, 8) };
 
 ```js
 // On release: dismiss on a flick, not just on distance. A finger that rested
-// before lifting has no speed.
+// before lifting has no speed. swipeAmount is the distance along the dismiss
+// direction; for a one-way sheet, ignore a drag the other way.
 const velocity = performance.now() - last.t < 50 ? last.velocity : 0;
 
 const flickedBack = Math.sign(velocity) === -Math.sign(swipeAmount) && Math.abs(velocity) > 0.11;
