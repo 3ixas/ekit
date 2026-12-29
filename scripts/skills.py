@@ -636,7 +636,8 @@ def always_loaded(root: Path = ROOT) -> dict[str, int]:
     listing = sum(
         len(f"- ekit:{item['id']}: {_md_cell(frontmatter(item['path'] / 'SKILL.md').get('description', ''))}\n") for item in active
     )
-    rules = _claude_rules(_job_routes(root), _skill_routing(root))
+    # Claude Code drops HTML comments from a rules file before the model sees it (checked 2026-12-29).
+    rules = re.sub(r"<!--.*?-->\n?", "", _claude_rules(_job_routes(root), _skill_routing(root)), flags=re.S)
     return {
         "shared instructions": len((root / "config" / "AGENTS.md").read_text(encoding="utf-8")),
         "cloud rules": len((root / "config" / "claude-cloud-rules.md").read_text(encoding="utf-8")),
