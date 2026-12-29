@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Investigate a question in primary sources and answer it with citations. Also build competing approaches equally far and judge them against one brief."
+description: "Answer a question from primary sources, with citations. Also build competing approaches and judge them against one brief."
 ---
 
 **Options that need building before they can be judged?** Follow [build and compare](references/compare.md) instead.

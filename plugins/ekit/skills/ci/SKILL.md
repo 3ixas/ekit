@@ -1,6 +1,6 @@
 ---
 name: ci
-description: "Build, fix or review CI workflows, including a new repository's first one."
+description: "Build, fix or review CI workflows, including a new repository's first."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

@@ -1,6 +1,6 @@
 ---
 name: skill-authoring
-description: "Create, change or judge an EKit skill: whether it belongs, format, sources, invocation and tests. Also write or revise AGENTS.md, prompts and other text that agents read."
+description: "Create, change or judge an EKit skill. Also write or revise AGENTS.md, prompts and other text that agents read."
 ---
 
 # Skill Authoring

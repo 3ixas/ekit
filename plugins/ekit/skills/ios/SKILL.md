@@ -1,6 +1,6 @@
 ---
 name: ios
-description: "Design, build, run, debug and profile apps for Apple platforms: current guidelines, Swift, SwiftUI, Xcode and the simulator."
+description: "Design, build, run, debug and profile apps for Apple platforms: Swift, SwiftUI, Xcode and the simulator."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

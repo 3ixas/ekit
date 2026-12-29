@@ -7,70 +7,28 @@ description: "Settle a codebase's terms and decisions in GLOSSARY.md and ADRs."
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+For changing the project's domain model: its terms and its lasting decisions. Only reading `GLOSSARY.md` for vocabulary doesn't need this skill.
 
-## File structure
+## Files
 
-Most repos have a single context:
+- **One context (most repositories):** `GLOSSARY.md` at the root, and decisions in `docs/adr/0001-<slug>.md`, numbered in order.
+- **Several contexts:** a root `GLOSSARY-MAP.md` points to each one's own `GLOSSARY.md` and `docs/adr/`, such as `src/ordering/`. Decisions for the whole system stay in the root `docs/adr/`.
+- **Older projects** may use `CONTEXT.md` and `CONTEXT-MAP.md`. Read those when there's no `GLOSSARY.md`, and suggest a `git mv` to the new names rather than starting a second glossary.
 
-```
-/
-├── GLOSSARY.md
-├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
-└── src/
-```
-
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
-
-```
-/
-├── GLOSSARY-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── GLOSSARY.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── GLOSSARY.md
-│       └── docs/adr/
-```
-
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. Projects created before the rename may keep the glossary in `CONTEXT.md` and `CONTEXT-MAP.md`: read those when no `GLOSSARY.md` exists, and suggest a `git mv` to the new names instead of creating a second glossary. If no `docs/adr/` exists, create it when the first ADR is needed.
+Create a file only when there's something to put in it: the glossary with the first settled term, `docs/adr/` with the first decision.
 
 ## During the session
 
-### Challenge against the glossary
+- **Challenge conflicts at once.** "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
+- **Sharpen vague words.** "You're saying 'account': do you mean the Customer or the User?"
+- **Test relationships with invented edge cases** that force a precise boundary between concepts.
+- **Check claims against the code,** and raise contradictions. "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
+- **Update `GLOSSARY.md` as each term is settled,** not in a batch, in [this format](references/source-companions/GLOSSARY-FORMAT.md). It holds terms only: no implementation details, specs, notes or decisions.
 
-When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
+## Decision records
 
-### Sharpen fuzzy language
+Offer one only when all three are true, and write it in [this format](references/source-companions/ADR-FORMAT.md):
 
-When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
-
-### Discuss concrete scenarios
-
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
-
-### Cross-reference with code
-
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
-
-### Update GLOSSARY.md inline
-
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](references/source-companions/GLOSSARY-FORMAT.md).
-
-`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
-
-### Offer ADRs sparingly
-
-Only offer to create an ADR when all three are true:
-
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
-
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](references/source-companions/ADR-FORMAT.md).
+1. **Hard to reverse:** changing your mind later has a real cost.
+2. **Surprising without context:** a future reader will wonder why.
+3. **A real trade-off:** there were genuine alternatives, and one was picked for specific reasons.

@@ -1,6 +1,6 @@
 ---
 name: product-thinking
-description: "Test whether a product idea is worth building: hard questions, a verdict and the cheapest test. Also plan or make sense of user interviews, usability tests and other user evidence."
+description: "Test whether a product idea is worth building. Also plan or make sense of user interviews, usability tests and other user evidence."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

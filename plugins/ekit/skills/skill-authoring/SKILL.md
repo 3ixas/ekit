@@ -1,6 +1,6 @@
 ---
 name: skill-authoring
-description: "Create, change or judge an EKit skill: whether it belongs, format, sources, invocation and tests. Also write or revise AGENTS.md, prompts and other text that agents read."
+description: "Create, change or judge an EKit skill. Also write or revise AGENTS.md, prompts and other text that agents read."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

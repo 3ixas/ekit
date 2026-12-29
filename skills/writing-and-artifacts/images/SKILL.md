@@ -1,6 +1,6 @@
 ---
 name: images
-description: "Generate or edit images, then check the result against the brief."
+description: "Generate or edit images and check them against the brief."
 ---
 
 # Images

@@ -1,6 +1,6 @@
 ---
 name: workflows
-description: "Start here to build a product, feature or iPhone app, design an interface, fix a bug, speed something up, change live data, research a decision, market something, run a live product or change EKit. Also says which EKit skill to use, whether this thread has the right one, or what changed."
+description: "Start here to build, design, market or run a product, fix a bug, speed something up, change live data, research a decision or change EKit. Also says which EKit skill to use, whether this thread has the right one, or what changed."
 ---
 
 Take a whole job from idea to finished, stopping only where Elias has something to decide.

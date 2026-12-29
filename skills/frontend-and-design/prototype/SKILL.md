@@ -5,42 +5,31 @@ description: "Build a throwaway version to see whether something works, feels ri
 
 # Prototype
 
-A prototype is **throwaway code that answers a question**. The question decides the shape.
+A prototype is **throwaway code that answers a question**. The question decides its shape.
 
 ## Pick a branch
 
-Before building, name the decision and the uncertainty the prototype must retire, and pick the cheapest form that can answer it; see [prototype experiments](references/prototype-experiments.md), which also covers comparing variants fairly.
+Name the decision and the uncertainty to retire, then pick the cheapest form that can answer it. [Prototype experiments](references/prototype-experiments.md) helps with that and with comparing variants fairly.
 
+- **"Does this logic or state model feel right?"** → [LOGIC.md](references/source-companions/LOGIC.md).
+- **"What should this look like?"** → [UI.md](references/source-companions/UI.md).
+- **"What does this decision do, as Elias will see it?"** (a predict-then-reveal page for a grilling check) → [explanation pages](references/explanation-pages.md). That page follows its own guide instead of the rules below, and is kept once agreed as the build's reference.
 
-Identify which question is being answered, using the user's prompt, the surrounding code, or by asking if the user is around:
-
-- **"Does this logic / state model feel right?"** → read [LOGIC.md](references/source-companions/LOGIC.md).
-- **"What should this look like?"** → read [UI.md](references/source-companions/UI.md).
-- **"What does this decision do, as Elias will see it?"** (a predict-then-reveal page for a grilling check) → read [explanation pages](references/explanation-pages.md). An agreed page is kept as the build's reference, not thrown away.
-
-Read the branch file before building; it holds the method, and building from a summary skips it.
-
-The logic and UI branches produce very different artifacts, so getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn't reachable, default to whichever branch better matches the surrounding code (a backend module → logic; a page or component → UI) and state the assumption at the top of the prototype.
+Read the branch file before building; it holds the method. The wrong branch wastes the prototype, so ask when the question is ambiguous. If Elias can't be reached, match the surrounding code (a backend module means logic, a page or component means UI) and state the assumption at the top of the prototype.
 
 ## Rules for logic and UI prototypes
 
-An explanation page follows its own reference instead: it is kept once agreed, and holds each outcome behind a reveal rather than surfacing the state up front.
+1. **Clearly throwaway.** A static HTML file lives in its dated design folder, as UI.md describes. In-app code sits beside what it's for, named so that nobody takes it for production. Throwaway routes follow the project's routing convention.
+2. **Trivial to run.** A static page or logic demo is one file that opens directly. An in-app one starts with one command in the project's task runner.
+3. **No saved data.** State lives in memory. If the question is about a database, use a scratch one or a local file named "PROTOTYPE, wipe me".
+4. **No polish.** No tests, no abstractions, and only the error handling it needs to run.
+5. **Show the state.** After every action or variant switch, show the full relevant state.
+6. **Record the verdict,** the evidence and what's still uncertain, then carry the decision into production through the owning workflow and scope. When a local commit is authorized:
+   - **static files kept as design evidence** stay on main in their dated folder, pruned after approval as the interface-design skill's `references/design-surfaces.md` describes;
+   - **in-app prototype code** goes on a `prototype/*` branch, never main.
 
-1. **Throwaway from day one, and clearly marked as such.** A static HTML prototype lives in its dated design folder, as [UI.md](references/source-companions/UI.md) describes. Locate in-app prototype code close to where it will actually be used (next to the module or page it's prototyping for) so context is obvious, but name it so a casual reader can see it's a prototype, not production. For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure.
-2. **Trivial to run.** A static HTML prototype or logic demo is a single file that opens directly. An in-app UI prototype starts from one command in the project's task runner: `pnpm <name>`, `python <path>`, `bun <path>`, etc. Either way, no thinking required to start it.
-3. **No persistence by default.** State lives in memory. Persistence is the thing the prototype is _checking_, not something it should depend on. If the question explicitly involves a database, hit a scratch DB or a local file with a clear "PROTOTYPE, wipe me" name.
-4. **Skip the polish.** No tests, no error handling beyond what makes the prototype _runnable_, no abstractions. The point is to learn something fast.
-5. **Surface the state.** After every action (logic) or on every variant switch (UI), print or render the full relevant state so the user can see what changed.
-6. **Capture it when done.** Record the verdict, evidence and remaining uncertainty. Carry the validated decision into production through the owning implementation workflow and current task scope. Where the prototype lives depends on its kind:
-   - **Static direction files** (a UI file or a logic demo kept as design evidence) stay on main in their dated folder when a local commit is authorized, pruned after approval as the interface-design skill's `references/design-surfaces.md` describes.
-   - **Code prototypes inside the app** are preserved as a **primary source** on a `prototype/*` branch, out of main, when a local commit is authorized.
+   Leave a pointer on the implementation issue only when that write is authorized. Otherwise give the local path and handoff text in your reply.
 
-   Leave an implementation-issue pointer only when that external write is authorized. Otherwise include the local path and handoff text in the response. Main keeps the validated decision and the cited static files, never throwaway app code.
+## Saved source methods
 
-## Owned source methods
-
-These snapshots preserve the reviewed upstream methods. The steps above are enough for ordinary use; open a snapshot only when the task needs the specific method it names.
-
-- [source-2-skill](references/source-methods/source-2-skill.md)
-- [emil-prototype](references/source-methods/emil-prototype.md): a fixed picker harness for flipping between live UI variants and promoting the winner.
-- [source-4-arena](references/source-methods/source-4-arena.md)
+Open one only when the task needs it: a [fixed picker for flipping between live UI variants](references/source-methods/emil-prototype.md), the [source prototype method](references/source-methods/source-2-skill.md) or the [arena comparison](references/source-methods/source-4-arena.md).

@@ -13,7 +13,7 @@ metadata:
 
 **Review comments to deal with?** Follow [feedback](references/feedback.md) instead. It posts and resolves only within existing authority.
 
-Use this template for writing the PR body:
+Write the PR body from this template. No preamble, brief prose, and the words of `GLOSSARY.md` (or an older `CONTEXT.md`).
 
 ```markdown
 ## Summary
@@ -41,57 +41,13 @@ Use this template for writing the PR body:
 <optional: potential ramifications of merge>
 ```
 
-## Sections
-
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md` (or an older `CONTEXT.md`).
-
-### Summary
-
-Open with exactly one sentence on why the change exists: the problem it solves and what becomes possible once it ships.
-
-Then show the key point in the smallest view that makes it clear, next to the sentence it supports. One is usually enough. Keep only the calls, files, props, states and boundaries the reader needs.
-
-| Point | View |
-|---|---|
-| Logic or an algorithm | Pseudocode in a `text` block |
-| Control flow | A call tree, indented by depth |
-| UI structure | A component tree with the state and package boundaries that matter |
-| File responsibility or a broad refactor | A shallow file tree, with a short comment for each entry |
-| A data contract | The table, type, or request and response, cut to the fields that matter |
-| Several components talking | A Mermaid diagram |
-
-Use a `diff` block of the same view when the shape already exists and the change is the point. Show the whole block when most of it is new, when leaving parts out would hide ownership or order, or when someone needs to copy it.
-
-### Before and After
-
-Show the PR's main change as two labelled pictures of the same scenario. For UI changes, embed comparable screenshots when practical. For anything else, use paired diagrams, such as Mermaid flows. Say so when a state didn't exist before or is gone after. Prose tables, diffs and text-only examples don't replace the pictures; put them in Summary or Evidence.
-
-If there are no screenshots, or the real before state is out of reach, say so and use a labelled illustration where you can. An illustration explains the change. It never proves that it works.
-
-### Evidence
-
-Give what you observed, and name the gaps that matter. Test results and console output are the best evidence, with the command or test named. Show a failing before and a passing after only when you saw both. Never present a sketch or an expected result as an observed one.
-
-When the spec or ticket links an agreed explanation page, link it and list each difference from its binding parts (direction, layout, flow, behaviour) with the reason. Say so when there is none. Differences from rough parts, and extra polish, need no entry.
-
-`gh` and the GitHub API can't upload images. Attach screenshots in this order:
-
-1. **Browser upload (preferred).** With a browser tool signed in to GitHub, open the PR, attach the images to a comment and submit it. GitHub hosts them as lasting `user-attachments` URLs. Posting the comment is publishing, so the delivery caller's authority applies.
-2. **Assets branch.** Commit the images to a throwaway branch such as `pr-assets/<pr-number>` (never the PR's own branch, the target or the default branch), push it, and link the `raw.githubusercontent.com` URLs. In a private repository they don't show for other viewers. Say in the PR that the branch can be deleted after the merge.
-3. **Preview link.** Link the deployment preview, name the routes and viewports to check, and say that the images aren't attached.
-
-Check each image for secrets and private information before publishing it, and keep the files small.
-
-### Merge Danger
-
-**Door:** two-way when the change can be walked back, one-way when it can't, such as deleted data or another step that's hard to reverse. **Blast Radius:** what the change could affect, such as other consumers, layout or phones.
-
-For a consequential change, say how to roll it back or turn it off, and what a code revert can't undo, such as migrated or deleted data. If that route is unknown or untested, say so. Leave this out for a routine change.
+- **Summary.** Exactly one sentence first. Then the smallest view that makes the key point clear, usually one: pseudocode for logic, a call tree for control flow, a component tree for UI structure, a shallow file tree for a broad refactor, the table, type or request for a data contract, or a Mermaid diagram for several components. Use a `diff` of that view when the shape already exists and the change is the point; show it whole when most is new or cutting it would hide ownership or order.
+- **Before and After.** Two labelled pictures of the same scenario: comparable screenshots for UI when practical, paired diagrams for anything else. Say so when a state didn't exist before or is gone after. Tables, diffs and text don't replace the pictures. When the real before is out of reach, say so and use a labelled illustration; it explains the change and never proves it works. To attach images, follow [images](references/images.md).
+- **Evidence.** What you observed, naming the command or test, and the gaps that matter. Show a failing before and a passing after only when you saw both. Never present a sketch or an expected result as observed. When the spec or ticket links an agreed explanation page, link it and list each difference from its binding parts (direction, layout, flow, behaviour) with the reason, or say there are none. Rough parts and extra polish need no entry.
+- **Merge Danger.** Two-way when the change can be walked back; one-way when it can't, such as deleted data. Blast radius is what it could affect, such as other consumers, layout or phones. For a consequential change, say how to roll it back or turn it off, what a code revert can't undo, and whether that route is unknown or untested. Skip this for a routine change.
 
 ## Before it's published
 
-This skill writes the body; it doesn't authorise publishing it. Before submitting, the delivery caller checks for an existing PR for the same branch and base, follows the repository's template and title conventions, and checks all text and attachments for secrets and unrelated private details. Keep credit for human contributors, and leave out generated-tool attribution. The caller also owns submitting, checking the returned URL, attaching it to the chat where possible, and following CI and review.
+This skill writes the body; it doesn't authorise publishing it. The delivery caller first checks for an existing PR for the same branch and base, follows the repository's template and title conventions, and checks all text and attachments for secrets and unrelated private details. Keep credit for human contributors, and leave out generated-tool attribution. The caller also submits it, checks the returned URL, attaches it to the chat where possible, and follows CI and review.
 
-## Credits
-
-The Summary visuals come from Dex Horthy's `show-me` skill; see [credits](references/credits.md).
+The Summary views come from Dex Horthy's `show-me` skill; see [credits](references/credits.md).

@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Review a branch, PR or diff with fresh reviewers, for standards and against the spec, or prove what a change could break elsewhere. Holds the model roles and review order."
+description: "Review a branch, PR or diff with fresh reviewers, or prove what a change could break elsewhere. Holds the model roles and review order."
 ---
 
 **Asked only what a change could break elsewhere, or its blast radius?** Follow [blast radius](references/blast-radius.md) instead. It isn't a review and never replaces one.

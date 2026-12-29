@@ -12,14 +12,14 @@ This session runs on one of Anthropic's cloud machines, not on Elias's Mac. Thes
 
 ## What isn't here
 
-- **The Mac's files and apps:** anything under `/Users/elias/`, the vault, the voice profile, Aside, iOS and real Safari. If `list_devices` shows the Mac, use it: an approved folder for files, Remote Control for commands. Otherwise do the rest and say which part needs a local thread. Don't improvise a substitute, such as writing as Elias without the voice profile. Heavy local work still waits for the Mac Mini.
+- **The Mac's files and apps:** anything under `/Users/elias/`, the vault, the voice profile, Aside, iOS and real Safari. If `list_devices` shows the Mac, use it: an approved folder for files, Remote Control for commands. Otherwise do the rest and say which part needs a local thread. Don't improvise a substitute, such as writing as Elias without the voice profile.
 - **Aside:** on a linked Mac, run `/Users/elias/.local/bin/aside` through Remote Control, `guide` first; if that fails, say so and use the Claude app's built-in browser there. Never install or sign in to it here. Unlinked, use the repository's Playwright for pages that need no sign-in.
 - **Elias's own Claude API key:** calls with it need a local thread.
 - **Anything you leave behind:** only pushed commits and files delivered to the project last. Put evidence in the pull request.
 
 ## Working here
 
-- EKit's skills are listed as `ekit:<name>`, so `verify` means `ekit:verify`. This copy is generated: change a skill only in a checkout of `3ixas/ekit`, through a pull request.
+- This copy of EKit is generated: change a skill only in a checkout of `3ixas/ekit`, through a pull request.
 - `gh pr`, `gh issue` and GraphQL don't work. Use the built-in GitHub tools or `gh api repos/<owner>/<repo>/...`, and add a repository to the thread when the task needs it.
 - Push handoffs and plan notes straight to `3ixas/ekit-plans` `main`: that is Elias's standing permission. If you can't add it, put a handoff in the pull request or your last message, and a private note only in your last message.
 - With no repository yet, deliver notes as project files. Create one only when Elias says so, always private: `gh api user/repos -f name=<name> -F private=true`. Then push the files and ask for it to be added to the project.

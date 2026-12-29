@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Review a branch, PR or diff with fresh reviewers, for standards and against the spec, or prove what a change could break elsewhere. Holds the model roles and review order."
+description: "Review a branch, PR or diff with fresh reviewers, or prove what a change could break elsewhere. Holds the model roles and review order."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

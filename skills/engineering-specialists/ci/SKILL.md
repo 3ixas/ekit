@@ -1,6 +1,6 @@
 ---
 name: ci
-description: "Build, fix or review CI workflows, including a new repository's first one."
+description: "Build, fix or review CI workflows, including a new repository's first."
 ---
 
 # CI

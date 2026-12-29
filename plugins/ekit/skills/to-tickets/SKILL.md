@@ -7,110 +7,58 @@ description: "Break a plan or spec into tickets with their blocking links."
 
 # To Tickets
 
-Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
+Break a plan, spec or conversation into **tickets**: tracer-bullet vertical slices, each naming the tickets that **block** it.
 
-Read the repository's current tracker configuration and project instructions. If tracker details are unavailable, keep the artifact as a local draft and report what is missing.
+## 1. Read
 
-## Process
+Read the plan or spec in full, with its comments, the project instructions, the tracker's configuration, and the code, glossary and decision records in the area. Write tickets in the glossary's words.
 
-### 1. Read
+## 2. Draft vertical slices
 
-Read the plan or spec in full, with its comments, and the code, glossary and decision records in the area. Write tickets in the glossary's words.
+Each ticket cuts a narrow but complete path through every layer, can be shown or checked by itself, and fits one fresh context window. Put any clean-up that makes the change easier first. A ticket's **blocking edges** are the tickets that must complete before it can start; one with none can start immediately.
 
-### 2. Draft vertical slices
+**Explanation pages.** When the plan or spec has an agreed explanation page, link it from every ticket that builds what it shows, naming the binding parts that ticket must match. Rough parts are never the target.
 
-Each ticket cuts a narrow but complete path through every layer, can be shown or checked by itself, and fits one fresh context window. Put any clean-up that makes the change easier first.
+**Tags,** only when a ticket needs more than the default in the Roles section of the shared instructions:
 
-Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
+- `Role: Lead` for the complex work that section gives the Lead from the start. Otherwise the ticket is the **Engineer**'s, frontend included, and has no role tag.
+- `Review: hard` for security or who may see or do what, payments, core architecture or migrations (that section's hard review list), including on a `Role: Lead` ticket. Otherwise the default **Reviewer** needs no tag.
 
-**Explanation pages.** When the plan or spec has an agreed explanation page, link it from every ticket that builds what it shows, naming the binding parts that ticket must match. The page is the build's reference for those parts only; rough parts are never the target.
+**Check-ins.** Where Elias should see the built work before more is built on it, cut a check-in ticket: what to look at and the question it answers. Apply the shared instructions' consequential test to the work before it.
 
-Assign role and review tags only when a ticket needs more than the default bounded path in the Roles section of the shared instructions:
+- If it passes, tag `Check-in: blocking` and make it block only the tickets that build on that direction.
+- Otherwise tag `Check-in: reminder`, with no blocking edges.
 
-- Bounded tickets default to the **Engineer** and omit a role tag, including frontend and UI implementation. Tag `Role: Lead` when a ticket is the complex work the Roles section gives the Lead from the start.
-- Default review is **Reviewer** and omits a review tag. Tag `Review: hard` when a ticket touches security or who may see or do what, payments, core architecture or migrations (the Roles section's hard review list), including on a `Role: Lead` ticket; `code-review` runs it as a hard review.
+No agent implements a check-in, so it has no PR and no `ready-for-agent` label. It is complete only when Elias's go is recorded on it.
 
-**Check-ins.** Where Elias should see the built work before more is built on it, cut a check-in ticket: what to look at and the question it answers. Apply the consequential test from the shared instructions to the work before it. If that work passes, tag `Check-in: blocking` and make it block only the tickets that build on that direction; independent tickets don't depend on it. Otherwise tag `Check-in: reminder` with no blocking edges. A check-in has no PR and no `ready-for-agent` label: no agent implements it. It is complete only when Elias's go is recorded on it.
+**Wide refactors.** When one mechanical change would break callers across the codebase, sequence it as expand, migrate, contract: add the new form beside the old, move the callers in batches that each keep CI green, then delete the old form. When a batch can't stay green alone, use a shared integration branch that ends in an integrate-and-verify ticket.
 
-**Wide refactors are the exception.** When one mechanical change would break callers across the codebase, sequence it as expand, migrate, contract: add the new form beside the old, move the callers in batches that each keep CI green, then delete the old form. When a batch can't stay green alone, use a shared integration branch that ends in an integrate-and-verify ticket.
+## 3. Check with Elias
 
-### 3. Check with the user
+Show a numbered list. For each ticket: its title, what blocks it, any tags, and the end-to-end behaviour it delivers. Ask whether the sizes and blocking edges look right, and iterate until Elias approves, unless Elias said to go ahead without it.
 
-Present the proposed breakdown as a numbered list. For each ticket, show:
+## 4. Publish
 
-- **Title**: short descriptive name
-- **Blocked by**: which other tickets (if any) must complete first
-- **Role / Review / Check-in** (only when non-default): `Role: Lead`, `Review: hard`, or `Check-in: blocking` / `Check-in: reminder`
-- **What it delivers**: the end-to-end behaviour this ticket makes work
+Publish the approved tickets in dependency order, blockers first. Keep them as local drafts, and report what's missing, when the tracker's details are unavailable or writing to it isn't authorized or fails.
 
-Ask whether the sizes and blocking edges look right. Iterate until Elias approves the breakdown, unless Elias said to go ahead without it.
+- **GitHub, Linear or another tracker:** one issue per ticket, using native blocking links where they exist. When the source is an existing issue, make each ticket its native sub-issue where supported. Label every ticket `ready-for-agent` except check-ins, unless told otherwise. Prefer `gh`/`gh api` for GitHub, by [GitHub CLI](references/github-cli.md); use another supported capability when it's materially better or the CLI is unavailable.
+- **Local files:** one file per ticket, never a combined one, at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`.
 
-### 4. Publish the tickets to the configured tracker
+Never close or edit a parent issue or its fields. An authorized native sub-issue link is the only change made to it.
 
-Publish the approved tickets. **How** depends on the repository tracker configuration; the tickets are the same either way, only the shape of the blocking edges changes. Use the most efficient supported tracker capability available on this host, preferring `gh`/`gh api` for structured GitHub state.
+### Ticket body
 
-- **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where available, omitting the body's `Blocked by` section; otherwise use that section to list blocking issues. When the source is an existing issue, make each ticket its native sub-issue where supported; otherwise link the parent in the body. Apply the `ready-for-agent` triage label to every ticket except a check-in, unless instructed otherwise; those tickets are agent-grabbable by construction.
+In an issue, each field is a `##` section. In a local file, start with `# <NN>: <Ticket title>`, write each field as `**Field:** text`, and add `**Status:** ready-for-agent` except on a check-in.
 
-Do not close or edit a parent issue or its existing fields. An authorized native sub-issue relationship is the only parent relationship change made here.
+| Field | Include | Content |
+|---|---|---|
+| Parent | Issues only, when the source was an issue and there are no native sub-issues | A link to the parent |
+| Routing | Only when a tag applies | `Role: Lead`, `Review: hard`, `Check-in: blocking` or `Check-in: reminder` |
+| What to build | Always | The end-to-end behaviour from the user's perspective, not a list of layers |
+| Explanation page | Only when an agreed page shows this work | The link, and the binding parts to match |
+| Acceptance criteria | Always | `- [ ]` items |
+| Blocked by | Always in a local file; in an issue, only without native blocking links | Each blocking ticket, or "None (can start immediately)" |
 
-<local-ticket-template>
-
-# <NN>: <Ticket title>
-
-**What to build:** the end-to-end behaviour this ticket makes work, from the user's perspective, not a layer-by-layer implementation list.
-
-**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
-
-**Explanation page:** omit when none; otherwise link the agreed page and name the binding parts this ticket must match.
-
-**Role:** omit for the default Engineer; set `Lead` for the complex work the Roles section gives the Lead.
-
-**Review:** omit for default Reviewer; set `hard` for an area the Roles section lists for a hard review.
-
-**Check-in:** omit for ordinary tickets; set `blocking` or `reminder` for a check-in.
-
-**Status:** ready-for-agent (omit for a check-in)
-
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
-
-</local-ticket-template>
-
-<issue-template>
-
-## Parent
-
-Include only when the source was an existing issue and the tracker lacks native sub-issues; link the parent issue.
-
-## Routing
-
-Include only when non-default: `Role: Lead` and/or `Review: hard` on an implementation ticket, or `Check-in: blocking` / `Check-in: reminder` on a check-in.
-
-## What to build
-
-The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
-
-## Explanation page
-
-Include only when an agreed page shows this ticket's work: link it and name the binding parts this ticket must match.
-
-## Acceptance criteria
-
-- [ ] Criterion 1
-- [ ] Criterion 2
-
-## Blocked by
-
-Include this section only when the tracker lacks native blocking relationships. List each blocking ticket, or "None (can start immediately)".
-
-</issue-template>
-
-In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype.
-
-
-## Host note
-
-Use the most efficient supported GitHub or issue-tracker capability available in the current host. Prefer `gh`/`gh api` for structured GitHub state, but use another supported capability when it is materially better or the CLI is unavailable. Keep drafts local when external mutation is not authorized or cannot be completed. For the exact `gh` commands and host-context authentication, read [GitHub CLI](references/github-cli.md).
+Leave out file paths and code snippets, which go stale fast. The exception is a snippet from a prototype that states a decision more precisely than prose can, such as a state machine, schema or type; say that it came from a prototype.
 
 Role: this skill's phases call for the Lead. If this thread runs another role's model, name the role once and offer to switch; switch only on Elias's yes.

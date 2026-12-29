@@ -5,45 +5,46 @@ description: "Draft, edit or review emails, essays, posts, docs and other prose,
 
 # Writing
 
-## Outcome
+Usable prose that sounds like Elias, or the intended author, and does its job.
 
-Usable prose that sounds like Elias or the intended author and does its actual job.
+## Every time, before any prose
 
-## Method
+Read both personal context files in full: the `voice-profile.md` that the active personal instructions name, and `writing-preferences.md` beside it. Do this on every invocation, even for a short request, another author's prose or a project with its own style. Memory, summaries and selected sections don't count, and if a tool truncates a file, fetch the rest. Don't open every reference linked inside them.
 
-Name the piece's job as an activity the reader must be moved through (decide, approve, change a belief) rather than the artefact's type; choose the smallest develop, draft, edit, review, humanize, voice, or final route; preserve authorship and sources; structure before line polish; test the argument and intended reader; repair unsupported connective tissue before lexical AI patterns; use optional VOICE and project STYLE evidence when supplied; use a maintained audience source when relevant, distinguish observed reader evidence from editorial assumptions, and let the assignment audience take precedence; return the artifact first. When choosing author examples, prefer recent, representative current-voice evidence; label older or mismatched examples structure-only when their voice no longer fits.
+Tell observed habits from chosen preferences, and apply what suits the task; don't impose Elias's voice on another author. If either file can't be read, name it, say that personal context is incomplete, keep the supplied draft's own voice, and don't claim a full voice match. Ordinary writing needs no new preference interview.
 
-Write naturally for the reader and context. Prefer ordinary, precise language over verbs chosen to sound forceful or authoritative. Do not make an abstraction an actor merely for rhetorical effect, or turn an explanation into a maxim; describe who or what actually does what when that makes the meaning clearer. Keep technical terms and active system subjects when they accurately describe behaviour.
+## Pick the route
 
-Before delivery, check whether the prose states its point or stages a revelation: look for unnecessary contrasts, delayed subjects, claims of significance, theatrical headings or closers, and repeated fragment rhythms. Revise only where they hinder the reader; a meaningful contrast, clear metaphor, useful emphasis, or the author's own cadence can earn its place. Do not replace them with compressed noun stacks, unsupported certainty, or uniform sentences.
+Name the job as what the reader must do (decide, approve, change a belief), not the type of document. Then read only the smallest route that fits:
 
-For personal or persuasive writing, first find the writer's throughline: the turning point, tension, reason, or point of view that makes the piece theirs. Let that throughline organise the draft. Use concrete actions, choices, and observations to show qualities instead of naming generic strengths. When the writing needs to establish fit or motivation, explain both sides of the connection: what the writer has actually done, why this particular context matters to them, and what the reader can reasonably expect them to contribute. Use the target's language only where the supplied evidence supports it; do not mirror a brief or praise an audience in place of making the writer distinctive.
+- [Develop](references/develop.md): the ideas, evidence, angle or structure aren't ready to draft.
+- [Draft](references/draft.md): a first complete version.
+- [Edit](references/edit.md): improve a draft and keep its meaning and voice.
+- [Review](references/review.md): diagnosis, feedback, fact checking or an editorial decision, not a rewrite.
+- [Humanize](references/humanize.md): prose that feels generic, synthetic, over-smoothed or unlike its author.
+- [Technical writing](references/technical-writing.md): documentation, explanations, proposals, incidents and engineering decisions.
+- [Calibration](references/calibration.md): the author wants to learn from edits, or to evaluate a voice change.
+- [Voice and style](references/voice-and-style.md): set up or apply a reusable author or project profile, with optional [VOICE.md](assets/VOICE.md) and [STYLE.md](assets/STYLE.md) templates.
 
-Before returning a draft, run a distinctiveness pass. Ask whether the central point could belong to anyone, whether the most memorable details came from the source, whether each paragraph advances the reader's decision or understanding, and whether the prose sounds like a person with a view rather than a polished profile. Prefer one or two telling specifics over a catalogue of credentials. Stop when the piece has done its job.
+## Write
 
-On every invocation of this skill, before developing, drafting, editing, reviewing, humanizing or finalizing prose, read both personal context files in full: the current `voice-profile.md` named by the active personal instructions and its sibling `writing-preferences.md` in the same directory. This is required even for short requests, another author's prose or a project with its own style. Re-read both for each new invocation; summaries, remembered preferences and selected sections do not satisfy this step. If a tool truncates either file, retrieve the remaining content before proceeding. Do not open every external reference linked inside them.
+- Settle structure before polishing lines, and repair unsupported links in the argument before hunting AI-sounding words.
+- The assignment's audience comes first. Tell observed evidence about readers from editorial guesses.
+- Use ordinary, precise words. Say who or what does what. Don't make an abstraction act for effect, or turn an explanation into a maxim.
+- In personal or persuasive writing, find the turning point, tension or view that makes the piece theirs, and build on it. Show qualities through what they did. For fit or motivation, connect what they've done, why this place matters to them and what the reader can expect. Don't echo the brief or praise the audience.
+- For voice examples, prefer recent, representative ones. Use older or mismatched ones for structure only, and say so.
 
-Distinguish observed habits from chosen development preferences and apply the context appropriate to the task; reading both files does not require using every style or imposing Elias's voice on another author. Before returning the result, check it against both files and the current request. If either file cannot be located or read, explicitly identify the missing file and state that personal-context loading is incomplete; preserve the supplied draft's observable voice and do not claim a full voice match. Ordinary writing does not require a new preference interview.
+## Before returning it
 
-Read only the route that fits the request:
+Check it against both context files and the request, then ask:
 
-- [Develop](references/develop.md) when the ideas, evidence, angle, or structure are not ready to draft.
-- [Draft](references/draft.md) when creating a first complete version.
-- [Edit](references/edit.md) when improving an existing draft while preserving its meaning and voice.
-- [Review](references/review.md) when the user wants diagnosis, feedback, fact checking, or an editorial decision rather than an automatic rewrite.
-- [Humanize](references/humanize.md) when prose feels generic, synthetic, over-smoothed, or unlike its author.
-- [Technical writing](references/technical-writing.md) for documentation, explanations, proposals, incident writing, and engineering decisions.
-- [Calibration](references/calibration.md) when the author explicitly wants to learn from edits or evaluate a voice-guidance change.
-- [Voice and style](references/voice-and-style.md) when establishing or applying a reusable author or project profile. Optional starting templates live in [VOICE.md](assets/VOICE.md) and [STYLE.md](assets/STYLE.md).
+- Does it state its point, or stage a reveal? Look for needless contrasts, delayed subjects, claims of significance, theatrical headings or closers, and repeated fragments. Fix them only where they hinder the reader, and not with noun stacks, false certainty or uniform sentences.
+- Could the central point belong to anyone? Did the memorable details come from the source? Does each paragraph move the reader on? One or two telling specifics beat a list of credentials.
+
+Return the piece first, and stop when it has done its job.
 
 ## Boundaries
 
-Do not invent experiences, motives, feelings, or outcomes to make a piece more compelling. Do not turn a real story into a marketing pitch, imitate named writers, force onboarding, or treat drafting as sending or publishing authority. Never trade factual precision or the author's recognizable voice for a more impressive-sounding result.
+Never invent experiences, motives, feelings or outcomes. Never trade factual precision or the author's voice for a more impressive result. Don't turn a real story into a marketing pitch, imitate named writers or force onboarding. Drafting isn't authority to send or publish.
 
-## Owned source methods
-
-These snapshots preserve the reviewed upstream methods. The steps above are enough for ordinary use; open a snapshot only when the task needs the specific method it names.
-
-- [compound-writing-index](references/source-methods/compound-writing-index.md)
-- [pstack-technical-writing](references/source-methods/pstack-technical-writing.md)
-- [compound-writing-simplify](references/source-methods/compound-writing-simplify.md)
+Saved source methods, only when a task needs one: [compound writing](references/source-methods/compound-writing-index.md), [simplify](references/source-methods/compound-writing-simplify.md), [technical writing](references/source-methods/pstack-technical-writing.md).
