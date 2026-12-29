@@ -1,6 +1,6 @@
 ---
 name: implement-series
-description: "On request: deliver an approved set of tickets one after another, one PR each."
+description: "On request: deliver an approved set of tickets one after another, one PR each. The default when he doesn't say in parallel."
 ---
 
 # Implement Series

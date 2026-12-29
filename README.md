@@ -48,7 +48,7 @@ Naming a workflow counts as requesting it; `$skill-name` in Codex and `/skill-na
 | Look after a live product or its data | `workflows` → `triage` (one weekly list) → `debug` or `implement` → `observability` |
 | Test whether an idea is worth building | `product-thinking` → run the cheapest test → build, reshape or drop |
 | Write something in Elias's voice | `writing` → he sends it |
-| Learn a subject | `teach`; `learn` when it takes several topics |
+| Learn a subject (`learn` when it takes several topics) | `teach` |
 | Plan the week or tomorrow | `planning` → one yes to the whole plan |
 <!-- ekit workflow-paths:end -->
 

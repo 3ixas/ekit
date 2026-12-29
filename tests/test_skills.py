@@ -670,7 +670,7 @@ class ClaudeSyncTests(unittest.TestCase):
         self.assertIn("# EKit skill routing", rule)
         self.assertIn("`ekit:verify`", rule)
         self.assertIn("supporting-only", rule)
-        self.assertIn("supports the skill that owns the job", rule)
+        self.assertIn("never own one: `supporting-only`", rule)
         self.assertIn("Follow each project's `AGENTS.md`; read it", rule)
         self.assertFalse(skills.read_json(backup / "snapshot.json")["runtime_existed"])
         doctor = lambda: skills.claude_doctor(
@@ -1059,7 +1059,7 @@ class AntigravitySyncTests(unittest.TestCase):
         text = self.rule_target.read_text()
         self.assertTrue(text.startswith("<!-- ekit antigravity managed v1 sha256:"))
         self.assertIn("Managed Antigravity skill routing", text)
-        self.assertIn("## Managed Antigravity skill routing", text)
+        self.assertIn("never own one: `supporting-only`", text)
         self.assertFalse((self.config_dir / "GEMINI.md").exists())
         link = self.config_dir / "skills"
         self.assertTrue(link.is_symlink())
@@ -1417,7 +1417,7 @@ class OpenCodeSyncTests(unittest.TestCase):
         backup = self.apply()
         self.assertIsNotNone(backup)
         self.assertTrue(self.agents_target.is_file())
-        self.assertIn("## Managed OpenCode skill routing", self.agents_target.read_text())
+        self.assertIn("never own one: `supporting-only`", self.agents_target.read_text())
         self.assertEqual(user_config.read_text(), '{"model":"user/model"}\n')
         self.assertEqual(private_skill.read_text(), "private OpenCode skill\n")
         self.assertEqual(skills.opencode_doctor(

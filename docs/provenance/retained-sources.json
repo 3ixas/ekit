@@ -412,6 +412,18 @@
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
+      "bundle": "skills/agent-system/workflows",
+      "repository": "https://x.com/voxyz_ai",
+      "ref": "status-2137641376598630413",
+      "path": "status/2137641376598630413",
+      "digest": "version:status-2137641376598630413",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-29. Informed checking each new ask against the project's principles and numbers. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/engineering-specialists/ci",
       "repository": "https://github.com/addyosmani/agent-skills",
       "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",
@@ -2546,6 +2558,18 @@
       "changes": "Entrypoint and four references (grounding, interview, strategy-template, update-run) adapted on 2026-10-02 after the references were lost in d6f0ef4: Compound Engineering skill names mapped to owned equivalents (ideate, product-thinking, grill-with-docs, to-spec, to-tickets, dogfood), ce-product-pulse dropped, and one-question-at-a-time asking replaced with grilling rounds and options rounds for positioning and track choices.",
       "notice": "references/licenses/mit-compound-engineering.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
+      "bundle": "skills/research-and-decisions/strategy",
+      "repository": "https://x.com/voxyz_ai",
+      "ref": "status-2137641376598630413",
+      "path": "status/2137641376598630413",
+      "digest": "version:status-2137641376598630413",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-29. Informed the Principles section, with the decisions that prove each one, and measured goals. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
     },
     {
       "bundle": "skills/research-and-decisions/why",

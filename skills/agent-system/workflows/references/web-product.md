@@ -4,7 +4,7 @@ For a new product or feature. The full route is for work that spans sessions, to
 
 ## 1. Check the ask
 
-When the project has a `STRATEGY.md`, read it first. Does the ask fit a principle, does it move a number, and would a tiny version show it? Come back with "yes, here's the proof" or "no, here's why". **Elias decides.** Skip this for small settled changes and for a new product.
+Read the project's `STRATEGY.md` first. Does the ask fit a principle, does it move a number, and would a tiny version show it? With no file, ask what it should move or what done looks like, suggest `strategy`, and don't invent principles. Come back with "yes, here's the proof" or "no, here's why". **Elias decides.** Skip this for small settled changes. A new product sets its goal in step 2.
 
 ## 2. Agree it (`grill-with-docs`)
 
@@ -19,15 +19,15 @@ When the project has a `STRATEGY.md`, read it first. Does the ask fit a principl
 
 If you can't tell how something should feel or whether it can work, make two or three throwaway versions and let him pick. Skip this when nothing is uncertain.
 
-## 4. Rough version
+## 4. Rough version (`implement`)
 
-Build only the main action, really running. Say how to open it and give one task to try with real values.
+Build only the main action, really running, on `implement`'s branch and unmerged. Say how to open it and give one task to try with real values.
 
 **Stop: keep, change or bin?** After two failed fixes to the same problem, go back to step 2 or 3.
 
 ## 5. Finish it (`implement`)
 
-Build the rest of the agreement and nothing beyond it. If it won't fit in one session, write a short spec and tickets that each work on their own: `to-spec`, `to-tickets`, then `implement-series` or `implement-parallel`.
+Build the rest of the agreement and nothing beyond it, then deliver it. If it won't fit in one session, write a short spec and tickets that each work on their own: `to-spec`, `to-tickets`, then `implement-series` or `implement-parallel`.
 
 ## 6. Try to break it (`verify`)
 

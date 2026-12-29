@@ -43,6 +43,6 @@ Every named principle comes from the [roster](references/roster.md), which lists
 
 ## Boundaries
 
-- `ideate` generates options; `strategy` writes `STRATEGY.md`; `user-research` plans studies. After a **build** or **test first** verdict, `grill-with-docs` shapes the software scope.
+- `ideate` generates options; `strategy` writes `STRATEGY.md`; `user-research` plans studies. After a **build** or **test first** verdict, `grill-with-docs` shapes the software scope. Running an agreed test is in the `workflows` skill.
 - A verdict is judgment from the conversation's evidence, not market research. When a question needs current facts (competitors, pricing, regulation), use `research` rather than guessing.
 - Never contact people, publish, or spend money to run a test; propose it.

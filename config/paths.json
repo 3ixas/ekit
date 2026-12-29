@@ -208,13 +208,12 @@
       ]
     },
     {
-      "situation": "Learn a subject",
+      "situation": "Learn a subject (`learn` when it takes several topics)",
       "steps": [
         {
           "skill": "teach"
         }
-      ],
-      "notes": "`learn` when it takes several topics"
+      ]
     },
     {
       "situation": "Plan the week or tomorrow",

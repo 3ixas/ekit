@@ -1,6 +1,6 @@
 ---
 name: release
-description: "On request: prepare or carry out a release, deployment or publication. Preparing doesn't authorise it."
+description: "On request: prepare or carry out a release, release PR, deployment or publication. Preparing doesn't authorise it."
 ---
 
 Loading this skill grants no additional action authority.

@@ -1,6 +1,6 @@
 ---
 name: release
-description: "On request: prepare or carry out a release, deployment or publication. Preparing doesn't authorise it."
+description: "On request: prepare or carry out a release, release PR, deployment or publication. Preparing doesn't authorise it."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

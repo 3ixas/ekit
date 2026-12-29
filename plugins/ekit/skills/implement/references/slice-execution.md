@@ -14,6 +14,8 @@ Before introducing a helper, component, service or dependency, search the affect
 
 Order work so each increment reduces uncertainty or unlocks an observable check. Update contracts and callers together. Keep domain rules in their real owner and validate untrusted data at boundaries. Treat migrations, permissions, errors, retries, and cleanup as part of the behavior when relevant. Match every exact field name, format, signature, and edge case stated in the spec.
 
+For a migration, work in stages, each with a check and a way back. Remove the old path only once nothing uses it. A question about compatibility doesn't authorize starting one. For speed or cost work, measure before and after under the same conditions, change one thing at a time, and keep only clear gains.
+
 Run the narrowest meaningful check after each risky increment. Diagnose failures rather than weakening assertions or adding guards that conceal the cause. Re-read the diff during implementation to catch scope drift and accidental edits.
 
 Do not create broad abstractions for one local use, rewrite neighboring code for aesthetic consistency, add speculative helper or alias files without a real consumer, or search externally for pre-built solutions to the task without a request (checking official API or dependency documentation when verifying behaviour stays fine).

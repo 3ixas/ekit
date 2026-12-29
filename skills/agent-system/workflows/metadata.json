@@ -6,7 +6,17 @@
     "automatic"
   ],
   "role": "either",
-  "sources": [],
+  "sources": [
+    {
+      "repository": "https://x.com/voxyz_ai",
+      "ref": "status-2137641376598630413",
+      "path": "status/2137641376598630413",
+      "digest": "version:status-2137641376598630413",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-29. Informed checking each new ask against the project's principles and numbers. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest."
+    }
+  ],
   "dependencies": {
     "skills": [
       "accessibility",

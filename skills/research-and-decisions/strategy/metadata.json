@@ -15,6 +15,15 @@
       "license": "mit-compound-engineering",
       "use": "adapted",
       "changes": "Entrypoint and four references (grounding, interview, strategy-template, update-run) adapted on 2026-10-02 after the references were lost in d6f0ef4: Compound Engineering skill names mapped to owned equivalents (ideate, product-thinking, grill-with-docs, to-spec, to-tickets, dogfood), ce-product-pulse dropped, and one-question-at-a-time asking replaced with grilling rounds and options rounds for positioning and track choices."
+    },
+    {
+      "repository": "https://x.com/voxyz_ai",
+      "ref": "status-2137641376598630413",
+      "path": "status/2137641376598630413",
+      "digest": "version:status-2137641376598630413",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-29. Informed the Principles section, with the decisions that prove each one, and measured goals. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest."
     }
   ],
   "dependencies": {
@@ -26,5 +35,5 @@
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-29",
-  "owned_changes": "2026-10-26 writing-for-agents pass: Removed the fixed current-year claim. Resolved conflict between the general no-options rule and the explicit positioning/track options-round method. Made missing STRATEGY.md a valid first-run path consistently with the entrypoint. No upstream snapshot, pinned source identity, licence, lifecycle, or action authority changed.\n\n2026-12-21: Interview rounds follow grilling's lean-first asking (ekit-plans #18): on a consequential question the recommendation comes after the user leans. Independently authored; no external source or retained snapshot changed.\n\n2026-12-24: Cut rules stated in more than one file, so each reference owns its own, and turned the pushback examples into short tables. Sections, headings, ownership tests, interview order, two-round cap and approval step are unchanged. Independently written.\n\n2026-12-29: Added up to five project principles, each with the decisions that prove it, and gave every metric a current figure and a goal, with one main number or a plain finish line. Corrections and new readings go in without an update run. The principles and the goal are informed by Vox's post on Lauren's approach (https://x.com/voxyz_ai/status/2137641376598630413); no text copied. Independently written."
+  "owned_changes": "2026-10-26 writing-for-agents pass: Removed the fixed current-year claim. Resolved conflict between the general no-options rule and the explicit positioning/track options-round method. Made missing STRATEGY.md a valid first-run path consistently with the entrypoint. No upstream snapshot, pinned source identity, licence, lifecycle, or action authority changed.\n\n2026-12-21: Interview rounds follow grilling's lean-first asking (ekit-plans #18): on a consequential question the recommendation comes after the user leans. Independently authored; no external source or retained snapshot changed.\n\n2026-12-24: Cut rules stated in more than one file, so each reference owns its own, and turned the pushback examples into short tables. Sections, headings, ownership tests, interview order, two-round cap and approval step are unchanged. Independently written.\n\n2026-12-29: Added up to five project principles, each with the decisions that prove it, and gave every metric a current figure and a goal, with one main number or a plain finish line. Corrections and new readings skip the interview, and the user still sees the lines first. The principles and the goal are informed by Vox's post on Lauren's approach (https://x.com/voxyz_ai/status/2137641376598630413); no text copied. Independently written."
 }

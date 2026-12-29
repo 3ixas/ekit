@@ -4,3 +4,4 @@ This bundle contains owned guidance and source-derived material; the root MIT li
 
 Applicable records:
 - references/licenses/mit-compound-engineering.txt
+- references/licenses/published-works-reference.txt

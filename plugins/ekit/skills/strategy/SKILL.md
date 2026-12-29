@@ -12,7 +12,7 @@ argument-hint: "[optional: section to revisit, e.g. 'metrics' or 'approach']"
 
 1. reads [grounding](references/grounding.md) first, then [the interview](references/interview.md) for a new file, or [the update run](references/update-run.md) before touching an existing one;
 2. takes its answers from the user, and uses the repo only to ask sharper questions;
-3. shows the user what will be written and gives them one round of edits before writing, except for a correction or a new reading (Phase 2);
+3. shows the user what will be written and gives them one round of edits before writing;
 4. keeps its frontmatter keys and section headings, because `ideate`, `product-thinking`, `grill-with-docs`, `to-spec` and `dogfood` read them.
 
 **Done:** the file exists and the user has had their edit pass. In this skill's house format, every required section holds an answer that survived pushback, or is explicitly deferred to a linked legacy doc, and the file matches the template. In any other shape, only the approved minimal edits are applied. A section that isn't sharp after two rounds is written as given and named in chat as worth revisiting.
@@ -41,7 +41,7 @@ Then fill in [the template](references/strategy-template.md), present the full d
 
 Follow [the update run](references/update-run.md): summarise what's on file, name sections that look stale as candidates, revisit the section that was hinted at or picked, and leave every other section's content untouched. Questions and pushback come from [the interview](references/interview.md), as on a first run.
 
-**A correction isn't an update run.** When the user corrects a choice that a principle should have settled, add the decision to that principle, or draft a new one, and say so in a line. When a goal is measured again, update its figure and date. Skip the interview, but keep to [whose file it is](references/update-run.md#whose-file-is-it), and at five principles merge or replace one, with the user's yes.
+**A correction isn't an update run.** When the user corrects a choice that a principle should have settled, add the decision to that principle, or draft a new one. When a goal is measured again, update its figure and date. Skip the interview, but show the exact lines and give the user their edit before writing, keep to [whose file it is](references/update-run.md#whose-file-is-it), and at five principles merge or replace one, with the user's yes.
 
 ## Phase 3: Handoff
 
