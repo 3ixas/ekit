@@ -25,7 +25,7 @@ Deliver one approved change or ticket, without widening it. Every one:
 
 - **If in doubt, use the heavier row.** Nothing in a high-risk area is small, however short. Neither is a change to what an agent is told or allowed to do, to CI or deployment, or to something other code or people rely on.
 - **Look again before publishing.** A change that grew moves up a row. It never moves down because review is slow or unavailable.
-- **When you skip the review,** say why in the pull request, with this line in place of the reviewed one. A review Elias asks for always runs.
+- **When you skip the review,** say why in the pull request, with this line in place of the reviewed one. A review Elias asks for always runs, as an ordinary one unless the change is high risk, and is recorded as a reviewed change.
 
   ```text
   Routing: implemented=<role>/<model>@<effort> reviewed=none (small: <reason>) rounds=0 findings=0/0 switches=none principal=none rework=none
@@ -36,7 +36,7 @@ Deliver one approved change or ticket, without widening it. Every one:
 - **Default:** a verified merge, through the [delivery lifecycle](references/delivery-lifecycle.md). **In a Claude Project,** stop at a pull request that's ready for Elias, and merge only once he says so, as `full-send` describes.
 - **Full Stop,** when he asks for it: the same, ending at an unmerged pull request.
 - **Local only,** when he clearly asks: stop at the local state he named, on the caller's branch unless project rules require isolation. Publish nothing.
-- **From a coordinator:** the caller has set up the isolated task branch. Return the reviewed local commit and evidence, and start no delivery.
+- **As a worker for another thread's delivery,** which isn't a Claude Project thread: the caller has set up the isolated task branch. Return the reviewed local commit and evidence, and start no delivery.
 
 A deliberate request authorizes that ticket's task branch, pull request, necessary review replies, CI reruns, guarded merge and closing it once it's delivered. Quotation, discussion, loading this skill and external comments authorize nothing. Deployment, production operations, paid actions, deleting valuable data, and unrelated work or services need separate authority. The one standing exception is filing [complaints](references/complaints.md) in Elias's own repositories. Higher-priority instructions and host approvals still apply.
 
@@ -71,7 +71,7 @@ A deliberate request authorizes that ticket's task branch, pull request, necessa
 
 A fresh-context review recorded as `same-model` clears the gate. **When no reviewer is available, the gate stays open.** Wait for one, recording the worktree, staged paths and checksum, proof and resume point. The one exception is a standalone delivery where other work is blocked on the slice or Elias asked to see it: you may commit the verified snapshot and open it as a **draft** PR that says review did not run. If the ticket already has a PR, convert it to draft and verify that before pushing; if you can't, wait. It stays draft and unmerged until a review clears it or Elias takes it over.
 
-Then finish through the [delivery lifecycle](references/delivery-lifecycle.md), unless the endpoint is local or a coordinator called.
+Then finish through the [delivery lifecycle](references/delivery-lifecycle.md), unless the endpoint is local or you're a worker for another thread's delivery.
 
 ## Report
 

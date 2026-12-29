@@ -17,7 +17,8 @@ EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 LINE = re.compile(
     r"Routing: implemented=(?P<implemented>\S+) reviewed=(?P<reviewed>\S+)"
-    r"(?P<notes>(?: \((?:small|fallback|same-model|unknown effort): \S.*?\))*)"
+    r"(?P<small> \(small: [^()\s][^()]*\))?"
+    r"(?P<notes>(?: \((?:fallback|same-model|unknown effort): \S.*?\))*)"
     r" rounds=(?P<rounds>\S+) findings=(?P<findings>\S+)"
     r" switches=(?P<switches>\S.*?) principal=(?P<principal>\S+) rework=(?P<rework>\S.*)"
 )
@@ -55,9 +56,11 @@ def check(body):
 
     problems = check_entries("implemented", match["implemented"])
     unreviewed = match["reviewed"] == "none"
-    if unreviewed != ("(small: " in match["notes"]):
+    if unreviewed != bool(match["small"]):
         problems.append("reviewed: 'none' needs ' (small: <reason>)' after it, and only 'none' may have it")
     if unreviewed:
+        if not re.fullmatch(r"(?: \(unknown effort: [^()]+\))?", match["notes"]):
+            problems.append("an unreviewed change has no fallback or same-model note")
         if match["rounds"] != "0" or match["findings"] != "0/0":
             problems.append("an unreviewed change has rounds=0 and findings=0/0")
     else:

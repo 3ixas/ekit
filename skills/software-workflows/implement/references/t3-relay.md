@@ -32,7 +32,7 @@ For a set, also: the run id, which is the first thread's start time as `YYYYMMDD
 
 ## Launch
 
-1. **Release this thread's hold,** when it delivered a ticket: detach its watcher on the merged pull request (`unwatch_pull_request`), remove any scheduled continuation or wake for the run, and verify the removal. Record any pull request of the set still armed or queued.
+1. **Release this thread's hold,** on every relay: remove any scheduled continuation or wake for the ticket or run, and verify the removal. If it delivered a ticket, also detach its watcher on the merged pull request (`unwatch_pull_request`). Record any pull request of the set still armed or queued.
 2. **Write the handoff.**
 3. **Launch** with `t3_thread_launch` in the same project and environment:
    - `title`: `Ticket: <ticket>`, or `Series: <graph> · <ticket>`;

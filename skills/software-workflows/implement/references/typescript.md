@@ -11,4 +11,4 @@ Read the project's TypeScript version, `tsconfig` and conventions first.
 - **Don't mock what you can run.** Log through the project's structured logger, with no `console.log` in shipped code.
 - **Never loosen strictness** or add broad ambient types to make a check pass.
 
-It's done when the project's type check passes, or you've reported that it couldn't run. Worked examples are in [patterns](typescript-patterns.md); its “principle skills” are the rules above.
+It's done when the project's type check passes, or you've reported that it couldn't run. Worked examples are in [patterns](typescript-patterns.md); its “principle skills” are the rules above. A type doesn't check a value's range: a plain numeric duration still needs validation if negative values are invalid.

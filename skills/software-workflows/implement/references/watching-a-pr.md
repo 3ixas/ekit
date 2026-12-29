@@ -8,7 +8,7 @@ Resolve the exact host, repository, pull request, current head and base, and acc
 
 Read the current task's authority first. A Full Send or Full Stop delivery already authorizes in-scope task-branch pushes and necessary review replies, so don't ask again. **A watch-only request doesn't authorize fixes, pushes or comments.** Carry on read-only, or ask only for what's missing.
 
-Keep one owner and one watcher. Use the host's real event or wake tools when it has them. Otherwise check at intervals, with backoff, while this turn runs; `gh pr checks --watch` watches checks, not review comments. The default active waiting budget is 30 minutes, or Elias's budget. Respect rate limits and yield for user input. Never describe an ended turn as still monitoring without a real wake facility. A future reminder needs the host's automation path and Elias's authority. Don't import an unverified external watcher.
+Keep one owner and one watcher. Use the host's real event or wake tools when it has them. Otherwise check at intervals, with backoff, while this turn runs; `gh pr checks --watch` watches checks, not review comments. The default active waiting budget is 30 minutes, or Elias's budget. Respect rate limits and yield for user input. Never describe an ended turn as still monitoring without a real wake facility. A future reminder or monitor needs the host's automation path and Elias's authority. Don't import an unverified external watcher.
 
 ## One pass
 
