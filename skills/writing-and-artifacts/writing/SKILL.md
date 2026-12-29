@@ -28,6 +28,7 @@ Name the job as what the reader must do (decide, approve, change a belief), not 
 
 ## Write
 
+- Preserve authorship, sources and accurate technical terms, and use a maintained audience source when there is one.
 - Settle structure before polishing lines, and repair unsupported links in the argument before hunting AI-sounding words.
 - The assignment's audience comes first. Tell observed evidence about readers from editorial guesses.
 - Use ordinary, precise words. Say who or what does what. Don't make an abstraction act for effect, or turn an explanation into a maxim.

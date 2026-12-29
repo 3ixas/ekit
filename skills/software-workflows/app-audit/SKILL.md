@@ -13,7 +13,7 @@ Every audit covers all public routes and says what it didn't cover, fixes clear 
 
 ## Method
 
-1. **Establish the target.** Read the project instructions, worktree and design references. Identify the app type and stack, and the running preview, production URL, browser, device or simulator. Preserve unrelated changes. On Vercel, a `vercel.app` URL is normal for a preview and a finding on the public site. Mark what you can't inspect as unverified.
+1. **Establish the target.** Read the project instructions, worktree and design references. Identify the app type and stack, and the running preview, production URL, browser, device or simulator. Preserve unrelated changes. On Vercel, compare the intended production host with the real one: a `vercel.app` URL is normal for a preview and a finding on the public site. Mark what you can't inspect as unverified.
 
 2. **Map coverage.** List every canonical public route, dynamic route family and native screen from the router, content, links and sitemap, with a small matrix of journeys, states and device sizes. Check metadata on every public route, rendered checks on representative routes and states, and every distinct visible control. For a shared control, check the implementation and each variation. Don't imply exhaustive coverage of a large app.
 
@@ -29,7 +29,7 @@ Every audit covers all public routes and says what it didn't cover, fixes clear 
 
 5. **Stateful risks.** For consequential state changes, retries, concurrency or partial failure, use [state-machine investigation](references/state-machine-investigation.md). Choose flows by impact, and record coverage and limits.
 
-6. **Accessibility and responsive craft.** Test the project's real breakpoints from narrow mobile to desktop, with an awkward width between, such as 320, 390, 768, 1024 and 1280 pixels. Include long text, large and empty data, and errors. Check overflow, clipping, wrapping, touch and keyboard use, focus, headings, landmarks, control names, contrast, reduced motion and image alternatives. On native apps use target devices or simulators for safe areas, dynamic text, keyboard, orientation, navigation, permissions, and offline and error recovery; a browser doesn't prove native behaviour.
+6. **Accessibility and responsive craft.** Test the project's real breakpoints from narrow mobile to desktop, with an awkward width between, such as 320, 390, 768, 1024 and 1280 pixels. Include long text, large and empty data, and errors. Check overflow, clipping, wrapping, touch and keyboard use, visible focus, headings, landmarks, control names, contrast, reduced motion and image alternatives. On native apps use target devices or simulators for safe areas, dynamic text, keyboard, orientation, navigation, permissions, and offline and error recovery; a browser doesn't prove native behaviour.
 
 7. **Consistency and runtime.**
    - Load key routes cold on a throttled connection and look for content that jumps, on load and after interaction, using `ui-polish`'s layout stability reference.

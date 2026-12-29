@@ -35,7 +35,7 @@ Map each tool and MCP server here to the one kind it mainly holds: **source cont
 
 Weigh the findings yourself, by [how to state confidence](references/epistemics.md). Code isn't evidence of its own intent, and the user's guess is one hypothesis to test. Merge findings that cite the same item, and show both sides when sources disagree.
 
-Open the source behind each claim the answer rests on and confirm that it says so. Correct or drop what doesn't hold, and say so. Edit for clarity, but **never strengthen a claim's confidence**.
+Open the source behind each claim the answer rests on and confirm that it says so, including tickets, documents and chats that only this thread can reach. Correct or drop what doesn't hold, and say so. Edit for clarity, but **never strengthen a claim's confidence**.
 
 ## Output format
 
