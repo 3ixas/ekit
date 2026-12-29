@@ -1,6 +1,6 @@
 ---
 name: compare
-description: Develop several competing approaches to comparable fidelity and judge them against one shared brief and rubric.
+description: "Build several competing approaches equally far and judge them against one brief."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

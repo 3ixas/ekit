@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: Write or revise AGENTS.md, SKILL.md, prompts, and agent-consumed documents so routing, steps, evidence, and completion remain clear and economical.
+description: "Write or revise AGENTS.md, SKILL.md, prompts and other text that agents read."
 ---
 
 # Writing For Agents

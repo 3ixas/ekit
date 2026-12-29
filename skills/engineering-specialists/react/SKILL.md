@@ -1,6 +1,6 @@
 ---
 name: react
-description: Build or review React components, composition, state, effects, accessibility, and performance using the project's version and architecture.
+description: "Write or review React components, state, effects and performance."
 ---
 
 # React

@@ -1,6 +1,6 @@
 ---
 name: implement-parallel
-description: "Use when Elias requests Implement Parallel or concurrent delivery of an approved ticket graph, with a separate PR per ticket; use implement-series for sequential delivery."
+description: "On request: deliver an approved set of tickets at the same time, one PR each."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -24,3 +24,5 @@ In a Claude Project, the coordinator runs the graph: it starts one thread per in
 9. **Blocked ticket:** preserve its branch, PR, evidence and exact resume point, and carry on with safe independent work. Stop when the graph is complete or nothing can safely advance.
 
 Report each ticket's PR, proof and review, confirmed merge or blocker, and next action, including dependants and any armed auto-merge. If the host can't keep the turn alive or provide an authorized wakeup, say the sequence has stopped and give the exact resume state; auto-merge doesn't resume the graph. Claim no monitoring or continuation without a real host facility.
+
+Role: this skill's phases call for the Lead. If this thread runs another role's model, name the role once and offer to switch; switch only on Elias's yes.

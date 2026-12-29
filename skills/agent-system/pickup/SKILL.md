@@ -1,6 +1,6 @@
 ---
 name: pickup
-description: Resume or take over handed-off work, a PR, branch or agent chat by checking intent, current source state, contributor credit and authorized continuation.
+description: "Resume or take over a handoff, PR, branch or agent chat, checking its claims first."
 ---
 
 # Pickup

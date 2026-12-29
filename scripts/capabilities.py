@@ -273,12 +273,12 @@ def render_report(report: dict[str, Any]) -> str:
     if isinstance(skill_catalogue, dict):
         if skill_catalogue.get("present"):
             lines.append(
-                f"Skill catalogue (which-skill): approximately {skill_catalogue['estimated_tokens']:,} tokens "
+                f"Skill catalogue (workflows): approximately {skill_catalogue['estimated_tokens']:,} tokens "
                 f"({skill_catalogue['characters']:,} characters); status: {skill_catalogue['status']} — {skill_catalogue['message']}"
             )
         else:
             lines.append(
-                f"Skill catalogue (which-skill): {skill_catalogue['status']} — {skill_catalogue['message']}"
+                f"Skill catalogue (workflows): {skill_catalogue['status']} — {skill_catalogue['message']}"
             )
     lines.extend([
         "Tool availability is checked on this host; app/session connector visibility and permissions remain unverified by this CLI.",

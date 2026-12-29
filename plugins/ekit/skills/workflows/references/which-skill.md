@@ -1,14 +1,10 @@
----
-name: which-skill
-description: "Use only when Elias explicitly asks which EKit skill to use for a task, whether this thread is using the right skill, what skills changed since a date, or invokes which-skill directly. Do not select for ordinary task requests that belong to an owning skill."
-argument-hint: "What task, current thread, or date are you asking about?"
----
+# Which skill?
 
-Answer only when Elias asks which EKit skill fits a task, whether this thread is using the right one or missed one, or what changed since a date, or invokes `which-skill` directly. Ordinary language and dictation count. Discussion, quoted mentions, negation and ordinary task requests don't.
+Follow this only when Elias asks which EKit skill fits a task, whether this thread is using the right one or missed one, or what changed since a date. Ordinary language and dictation count. Discussion, quoted mentions, negation and ordinary task requests don't.
 
 Every answer:
 
-- comes from [the Skill catalogue](references/skill-catalogue.md), read first. Don't inspect the EKit repository live or answer from memory;
+- comes from [the Skill catalogue](skill-catalogue.md), read first. Don't inspect the EKit repository live or answer from memory;
 - recommends **active skills only**, which is everything in the catalogue and never a candidate or paused skill;
 - checks the host's loaded skill listing. If the skill is missing there, or the two disagree, report that mismatch as a likely sync gap instead of recommending it as ready to run;
 - **starts nothing**. Offer to start the owner, and wait for Elias's yes. A recommendation grants no authority: explicit-only workflows, and any skill that merges, publishes, deploys, sends, deletes or changes external state, still wait for Elias's own explicit words.

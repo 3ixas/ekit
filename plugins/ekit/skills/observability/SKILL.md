@@ -1,6 +1,6 @@
 ---
 name: observability
-description: Design or improve production logs, metrics, traces, service objectives, alerts, and runbooks when operating evidence matters.
+description: "Logs, metrics, traces, alerts and runbooks for something running in production."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

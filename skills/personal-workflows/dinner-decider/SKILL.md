@@ -1,6 +1,6 @@
 ---
 name: dinner-decider
-description: Choose dinner for Elias and a dinner companion through a focused intake, sourced options, and an exact recipe after selection.
+description: "Choose dinner for Elias and a companion, then give the exact recipe."
 ---
 
 # Dinner Decider

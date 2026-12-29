@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
+description: "Break a plan or spec into tickets with their blocking links."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -112,3 +112,5 @@ In either form, avoid specific file paths or code snippets: they go stale fast. 
 ## Host note
 
 Use the most efficient supported GitHub or issue-tracker capability available in the current host. Prefer `gh`/`gh api` for structured GitHub state, but use another supported capability when it is materially better or the CLI is unavailable. Keep drafts local when external mutation is not authorized or cannot be completed. For the exact `gh` commands and host-context authentication, read [GitHub CLI](references/github-cli.md).
+
+Role: this skill's phases call for the Lead. If this thread runs another role's model, name the role once and offer to switch; switch only on Elias's yes.

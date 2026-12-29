@@ -1,6 +1,6 @@
 ---
 name: dogfood
-description: "Use when Elias requests Dogfood or asks to exercise a running product as a real user for experience and coherence problems beyond functional checks. Do not select for a code-only review."
+description: "On request: use a running product as a real person would, looking for problems beyond function."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

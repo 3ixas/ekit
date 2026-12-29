@@ -130,7 +130,9 @@ def agent_command(arm: str, home: Path, model: str, effort: str, before: str | N
         shutil.copytree(plugin, staged)
         instructions = ekit / "config" / "AGENTS.md" if arm in ("full", "before") else HERE / f"{arm}-ekit" / "instructions.md"
         # --add-dir lets the Read tool open the skills' reference files.
-        command += ["--plugin-dir", str(staged), "--add-dir", str(staged), "--append-system-prompt", instructions.read_text()]
+        # The run can't read the home folder, so point at the staged copy of the same files.
+        text = instructions.read_text().replace("~/.agents/skills/", f"{staged}/skills/")
+        command += ["--plugin-dir", str(staged), "--add-dir", str(staged), "--append-system-prompt", text]
     return command
 
 

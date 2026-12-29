@@ -1,6 +1,6 @@
 ---
 name: observability
-description: Design or improve production logs, metrics, traces, service objectives, alerts, and runbooks when operating evidence matters.
+description: "Logs, metrics, traces, alerts and runbooks for something running in production."
 ---
 
 # Observability

@@ -1,6 +1,6 @@
 ---
 name: defend
-description: Help Elias understand and defend a completed or proposed software change through code-grounded explanation, challenge, teaching, and a final reviewer-facing defence.
+description: "Help Elias understand a software change well enough to defend it to a reviewer."
 ---
 
 # Defend

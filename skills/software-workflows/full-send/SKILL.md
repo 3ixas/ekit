@@ -1,6 +1,6 @@
 ---
 name: full-send
-description: "Use whenever Elias says \"full send\", in any case and in a thread or the project chat, or requests implementation: carry approved work through proof, PR, CI and review fixes, then merge once every gate passes, without asking again. Also the delivery method for an implementation coordinator."
+description: "On request, whenever Elias says \"full send\" or asks for implementation: carry approved work through to a merge once every gate passes."
 ---
 
 # Full Send

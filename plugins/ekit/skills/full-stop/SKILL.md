@@ -1,6 +1,6 @@
 ---
 name: full-stop
-description: "Use only when Elias explicitly requests Full Stop: carry approved work through implementation, proof, PR creation, CI and review fixes, then leave the PR ready for human merging."
+description: "On request, when Elias asks for Full Stop: carry approved work to a PR that's ready for him to merge."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

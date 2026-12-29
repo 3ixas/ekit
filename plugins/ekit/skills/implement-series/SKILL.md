@@ -1,6 +1,6 @@
 ---
 name: implement-series
-description: "Use when Elias requests Implement Series or asks to deliver an approved ticket graph sequentially or without specifying concurrency, one ticket at a time and one PR per ticket; use implement-parallel when concurrency is requested."
+description: "On request: deliver an approved set of tickets one after another, one PR each. The default when he doesn't say in parallel."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

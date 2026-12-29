@@ -1,6 +1,6 @@
 ---
 name: full-stop
-description: "Use only when Elias explicitly requests Full Stop: carry approved work through implementation, proof, PR creation, CI and review fixes, then leave the PR ready for human merging."
+description: "On request, when Elias asks for Full Stop: carry approved work to a PR that's ready for him to merge."
 ---
 
 # Full Stop

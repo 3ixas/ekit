@@ -46,8 +46,11 @@ ANTIGRAVITY_OMITTED_SECTIONS = ("Claude Code",)
 WORKFLOW_PATHS_FILE = Path("config/paths.json")
 README_PATHS_START = "<!-- ekit workflow-paths:start -->"
 README_PATHS_END = "<!-- ekit workflow-paths:end -->"
-WHICH_SKILL_BUNDLE = Path("skills/agent-system/which-skill")
-SKILL_CATALOGUE_FILE = WHICH_SKILL_BUNDLE / "references" / "skill-catalogue.md"
+WORKFLOWS_BUNDLE = Path("skills/agent-system/workflows")
+SKILL_CATALOGUE_FILE = WORKFLOWS_BUNDLE / "references" / "skill-catalogue.md"
+BUDGET_FILE = Path("config/budget.json")
+# Measured in saved Claude sessions, 28 December 2026: about 2.95 characters to a token.
+CHARACTERS_PER_TOKEN = 2.95
 
 
 class CheckError(ValueError):
@@ -495,8 +498,8 @@ def render_readme_with_workflow_table(
     return current, desired
 
 
-def _has_which_skill(root: Path) -> bool:
-    bundle = root / WHICH_SKILL_BUNDLE
+def _has_workflows(root: Path) -> bool:
+    bundle = root / WORKFLOWS_BUNDLE
     return (bundle / "SKILL.md").is_file() and (bundle / "metadata.json").is_file()
 
 
@@ -605,7 +608,7 @@ def catalog_plan(root: Path = ROOT) -> dict[Path, tuple[str, str]]:
     plan: dict[Path, tuple[str, str]] = {
         root / "README.md": render_readme_with_workflow_table(root, paths),
     }
-    if _has_which_skill(root):
+    if _has_workflows(root):
         catalogue_path = root / SKILL_CATALOGUE_FILE
         relative = SKILL_CATALOGUE_FILE
         if any((root / part).is_symlink() for part in [relative, *relative.parents[:-1]]):
@@ -625,6 +628,45 @@ def catalog_apply(root: Path = ROOT) -> list[Path]:
             path.write_text(desired, encoding="utf-8", newline="\n")
             updated.append(path)
     return updated
+
+
+def always_loaded(root: Path = ROOT) -> dict[str, int]:
+    """Characters every Claude cloud thread carries from EKit before any work, by part."""
+    active = [item for item in discover(root) if item["lifecycle"] == "skills"]
+    listing = sum(
+        len(f"- ekit:{item['id']}: {_md_cell(frontmatter(item['path'] / 'SKILL.md').get('description', ''))}\n") for item in active
+    )
+    # Claude Code drops HTML comments from a rules file before the model sees it (checked 2026-12-29).
+    rules = re.sub(r"<!--.*?-->\n?", "", _claude_rules(_job_routes(root), _skill_routing(root)), flags=re.S)
+    return {
+        "shared instructions": len((root / "config" / "AGENTS.md").read_text(encoding="utf-8")),
+        "cloud rules": len((root / "config" / "claude-cloud-rules.md").read_text(encoding="utf-8")),
+        "routing file": len(rules),
+        "skill list": listing,
+    }
+
+
+def estimated_tokens(characters: int) -> int:
+    return round(characters / CHARACTERS_PER_TOKEN)
+
+
+def budget_errors(root: Path = ROOT) -> list[str]:
+    """Fail above the skill count or always-loaded size in config/budget.json. Raising either is Elias's choice."""
+    path = root / BUDGET_FILE
+    try:
+        budget = read_json(path)
+    except CheckError as exc:
+        return [str(exc)]
+    keys = {"schema", "skills", "always_loaded_characters"}
+    if not isinstance(budget, dict) or set(budget) != keys or any(type(value) is not int or value < 1 for value in budget.values()):
+        return [f"{path}: must hold schema, skills and always_loaded_characters as positive integers"]
+    skill_count = sum(item["lifecycle"] == "skills" for item in discover(root))
+    parts = always_loaded(root)
+    measured = {"skills": skill_count, "always_loaded_characters": sum(parts.values())}
+    return [
+        f"{path}: {key} is {value:,}, over the limit of {budget[key]:,}; remove something, or ask Elias to raise it"
+        for key, value in measured.items() if value > budget[key]
+    ]
 
 
 def check_repo(root: Path = ROOT) -> list[str]:
@@ -731,7 +773,7 @@ def check_repo(root: Path = ROOT) -> list[str]:
                 errors.append(
                     f"{root / 'README.md'}: generated workflow table is stale; run `python3 scripts/skills.py catalog --apply`"
                 )
-        if _has_which_skill(root):
+        if _has_workflows(root):
             catalogue_path = root / SKILL_CATALOGUE_FILE
             try:
                 desired_catalogue = render_skill_catalogue(root, paths)
@@ -742,6 +784,8 @@ def check_repo(root: Path = ROOT) -> list[str]:
                     errors.append(
                         f"{catalogue_path}: generated Skill catalogue is stale; run `python3 scripts/skills.py catalog --apply`"
                     )
+    if not errors:
+        errors.extend(budget_errors(root))
     if not errors and (root / CLAUDE_PLUGIN_DIR / ".claude-plugin" / "plugin.json").is_file():
         try:
             stale = claude_plugin_plan(root)
@@ -860,13 +904,13 @@ def runtime_projection(root: Path = ROOT, *, opencode_v2: bool | None = None) ->
 
 
 def _role_note(source: bytes, role: str) -> bytes:
-    """Carry a lead, engineer or principal declaration into the shared runtime, whose hosts never read metadata.json."""
+    """Carry a lead, engineer or principal declaration into the installed skill, because no host reads metadata.json."""
     if role not in {"lead", "engineer", "principal"}:
         return source
     ending = b"" if source.endswith(b"\n") else b"\n"
     note = (
         f"\nRole: this skill's phases call for the {role.capitalize()}. "
-        "If this thread runs another role's model, nudge once as the Roles section of the shared instructions says.\n"
+        "If this thread runs another role's model, name the role once and offer to switch; switch only on Elias's yes.\n"
     )
     return source + ending + note.encode("utf-8")
 
@@ -1230,7 +1274,8 @@ CLAUDE_PLUGIN_NOTE = (
 def claude_plugin_projection(root: Path = ROOT) -> dict[str, bytes]:
     """The ekit plugin's skills: the Claude copy of every active skill, without the Codex-only agents/ metadata.
     Each SKILL.md opens with a note on the ekit: names, because chats and Cowork load no EKit instructions."""
-    projection, _ = claude_projection(root)
+    projection, routing = claude_projection(root)
+    role_by_id = {skill_id: role for role in ("lead", "engineer", "principal") for skill_id in routing[role]}
     files: dict[str, bytes] = {}
     for relative, content in projection.items():
         parts = PurePosixPath(relative).parts
@@ -1240,6 +1285,7 @@ def claude_plugin_projection(root: Path = ROOT) -> dict[str, bytes]:
             lines, end = _claude_frontmatter_lines(content.decode("utf-8"))
             header, body = "".join(lines[:end + 1]), "".join(lines[end + 1:])
             content = f"{header}\n{CLAUDE_PLUGIN_NOTE}\n{body.lstrip()}".encode("utf-8")
+            content = _role_note(content, role_by_id.get(parts[0], "either"))
         files[relative] = content
     return files
 
@@ -1312,29 +1358,50 @@ def claude_plugin_settings_errors(settings_path: Path) -> list[str]:
     return errors
 
 
-def _claude_rules(global_target: Path, routing: dict[str, list[str]]) -> str:
+def _job_routes(root: Path) -> str:
+    """The whole jobs in config/paths.json, one line for each skill they start with."""
+    paths, errors = load_workflow_paths(root)
+    if errors:
+        raise CheckError("\n".join(errors))
+    starts = [(entry["situation"], next((step["skill"] for step in entry["steps"] if "skill" in step), None)) for entry in paths]
+    jobs: dict[str, list[str]] = {}
+    for situation, skill in starts:
+        if skill:
+            jobs.setdefault(skill, []).append(situation[0].lower() + situation[1:])
+    return "".join(f"- `{skill}`: {'; '.join(situations)}\n" for skill, situations in jobs.items())
+
+
+ROUTING_POLICY = (
+    "A skill described as \"On request\" loads only when Elias names it or clearly asks for what it does, in ordinary words; "
+    "discussing or quoting it isn't asking. Loading a skill grants no authority.\n"
+)
+
+
+def _supporting_rule(routing: dict[str, list[str]]) -> str:
+    names = ", ".join(f"`{skill_id}`" for skill_id in routing["supporting_only"])
+    return f"These only support the skill that owns the job, and never own one: {names}.\n" if names else ""
+
+
+def _claude_rules(job_routes: str, routing: dict[str, list[str]]) -> str:
     def list_ids(values: list[str]) -> str:
         return ", ".join(f"`{skill_id}`" for skill_id in values) if values else "(none)"
 
     supporting = "\n".join(f"- `{skill_id}`" for skill_id in routing["supporting_only"]) or "- (none)"
     return (
-        "# Managed routing for Elias's owned skills\n\n"
-        "Generated by `ekit`; update the canonical instructions or skill metadata instead of editing this file.\n\n"
-        f"`~/.claude/CLAUDE.md` is a managed link to `{global_target.resolve(strict=False)}`, the canonical shared user guidance. Keep its meaning intact. "
-        "The skill sources live in the `ekit` repository (GitHub `3ixas/ekit`); the old `elias-agent-skills` repository is archived and is not a source. Installed skill files are generated copies.\n\n"
-        "EKit's skills come from the `ekit` plugin, so Claude lists them as `ekit:<name>`. An EKit skill named in these instructions or in another skill, such as `verify`, means `ekit:verify`: load that copy, not a built-in or another plugin's skill of the same name.\n\n"
-        "For each project, follow its `AGENTS.md`. If Claude has not loaded it through native AGENTS support or a project `CLAUDE.md` import, read the root `AGENTS.md` before work and relevant nested `AGENTS.md` files before editing their scope.\n\n"
-        "## Invocation policy\n\n"
-        f"- Automatically selectable skills: {list_ids(routing['automatic'])}. These may own a request when relevant.\n"
-        f"- Skills requiring explicit invocation: {list_ids(routing['explicit'])}. These are user-requested workflows: load them when Elias names or clearly requests their method in ordinary language or dictation; slash commands are optional. Descriptions and instructions guide request recognition, not a deterministic permission check.\n"
-        "- Supporting-only skills must not own a request. Load one only when a separately selected primary skill needs its expertise.\n\n"
-        "Claude Code has no native supporting-only invocation mode, so the supporting-only list below is routing guidance, "
-        "not a host-enforced restriction. While the `elias-mods` plugin is loaded, its skill guard flags a supporting-only load "
-        "that has no owning primary skill. Requested workflows remain model-loadable. The supporting-skill guard only warns unless the plugin's "
-        "`skill_guard_refuse` option is on. `claude-sync` reports the remaining gap so it is not mistaken for full parity.\n\n"
+        "# EKit skill routing\n\n"
+        "Generated by `ekit`. Its skills are listed as `ekit:<name>`: `verify` means `ekit:verify`, not another plugin's skill of that name. "
+        "Follow each project's `AGENTS.md`; read it if it isn't loaded, and a nested one before editing its folder.\n\n"
+        "Start a whole job with its skill. A small settled change goes straight to `implement`.\n\n"
+        f"{job_routes}\n"
+        f"{ROUTING_POLICY}\n"
+        f"{_supporting_rule(routing)}\n"
+        # Data for the elias-mods skill guard, not guidance.
+        "<!--\n"
+        f"- Automatically selectable skills: {list_ids(routing['automatic'])}\n"
+        f"- Skills requiring explicit invocation: {list_ids(routing['explicit'])}\n\n"
         "## Supporting-only skills\n\n"
-        f"{supporting}\n\n"
-        f"{_role_phases(routing, '## Role phases')}"
+        f"{supporting}\n"
+        "-->\n"
     )
 
 
@@ -1349,19 +1416,6 @@ def _skill_routing(root: Path) -> dict[str, list[str]]:
     )
 
 
-def _role_phases(routing: dict[str, list[str]], heading: str) -> str:
-    def list_ids(values: list[str]) -> str:
-        return ", ".join(f"`{skill_id}`" for skill_id in values) if values else "(none)"
-
-    return (
-        f"{heading}\n\n"
-        "Each skill declares the role its phase calls for; the Roles section of the shared instructions says how to nudge on a mismatch. Every skill not listed here is `either` and never nudges.\n\n"
-        f"- Lead skills: {list_ids(routing.get('lead', []))}.\n"
-        f"- Engineer skills: {list_ids(routing.get('engineer', []))}.\n"
-        f"- Principal skills: {list_ids(routing.get('principal', []))}.\n"
-    )
-
-
 def _without_sections(text: str, headings: tuple[str, ...]) -> str:
     """Drop each named level-two section, up to the next level-two heading or the end."""
     for heading in headings:
@@ -1370,28 +1424,16 @@ def _without_sections(text: str, headings: tuple[str, ...]) -> str:
 
 
 def _managed_routing_instructions(
-    root: Path, heading: str, discovery: str, policy: str, omit: tuple[str, ...] = (),
+    root: Path, heading: str, discovery: str, omit: tuple[str, ...] = (),
 ) -> tuple[bytes, dict[str, list[str]]]:
     routing = _skill_routing(root)
-
-    def list_ids(values: list[str]) -> str:
-        return ", ".join(f"`{skill_id}`" for skill_id in values) if values else "(none)"
-
-    supporting = "\n".join(f"- `{skill_id}`" for skill_id in routing["supporting_only"]) or "- (none)"
-    explicit = "\n".join(f"- `{skill_id}`" for skill_id in routing["explicit"]) or "- (none)"
     suffix = (
         f"## {heading}\n\n"
-        "Generated from this repository's activation metadata. Edit the canonical instructions or skill metadata instead of this section.\n\n"
-        f"{discovery}\n\n"
-        f"- Automatic skills may own a request when their descriptions clearly fit: {list_ids(routing['automatic'])}.\n"
-        "- Supporting-only skills must not own the request. Load one only when a separately selected primary capability needs its expertise.\n"
-        "- Explicit means user-requested: load when Elias names or clearly requests the workflow in ordinary language or dictation; special command syntax is optional.\n\n"
-        f"{policy}\n\n"
-        "### Supporting-only skills\n\n"
-        f"{supporting}\n\n"
-        "### Explicit-only skills\n\n"
-        f"{explicit}\n\n"
-        f"{_role_phases(routing, '### Role phases')}"
+        f"Generated by `ekit`; change it there. {discovery}\n\n"
+        "Start a whole job with its skill. A small settled change goes straight to `implement`.\n\n"
+        f"{_job_routes(root)}\n"
+        f"{ROUTING_POLICY}\n"
+        f"{_supporting_rule(routing)}"
     )
     canonical = _without_sections((root / "config" / "AGENTS.md").read_text(encoding="utf-8"), omit).encode("utf-8")
     ending = b"\n" if not canonical.endswith(b"\n") else b""
@@ -1402,8 +1444,7 @@ def opencode_instructions(root: Path = ROOT) -> tuple[bytes, dict[str, list[str]
     return _managed_routing_instructions(
         root,
         "Managed OpenCode skill routing",
-        "Owned skills are discovered directly from the shared `~/.agents/skills` Agent Skills path; this setup does not create a second skill catalog.",
-        "When OpenCode V2 is installed, shared-runtime sync enables model loading with `metadata.opencode/autoinvoke: true` for user-requested skills. Request recognition follows descriptions and instructions on every host; it is not a deterministic permission check. OpenCode has no native supporting-only policy; that rule is guidance, not enforced routing.",
+        "The skills are in `~/.agents/skills`.",
     )
 
 
@@ -1611,8 +1652,7 @@ def antigravity_instructions(root: Path = ROOT) -> tuple[bytes, dict[str, list[s
     return _managed_routing_instructions(
         root,
         "Managed Antigravity skill routing",
-        "Owned skills reach Antigravity through `~/.gemini/config/skills`, a link to the shared `~/.agents/skills` runtime; this setup does not create a second skill catalog. Where a skill names Codex or Claude Code syntax, such as `$skill` or `/skill`, load the skill by name instead.",
-        "Antigravity has no native supporting-only or user-requested-only policy; these rules are guidance, not enforced routing.",
+        "The skills are in `~/.gemini/config/skills`. Where one names Codex or Claude Code syntax, such as `$skill` or `/skill`, load the skill by name instead.",
         omit=ANTIGRAVITY_OMITTED_SECTIONS,
     )
 
@@ -2240,7 +2280,7 @@ def claude_sync_status(
             else:
                 conflicts.append(f"previously managed Claude skill link changed and will not be removed: {skill_id}")
 
-    rule_content = _claude_rules(global_target, routing)
+    rule_content = _claude_rules(_job_routes(root), routing)
     managed_rule = bool(marker and marker.get("rules_target") == str(rules_target))
     if marker and marker.get("rules_target") != str(rules_target):
         conflicts.append("Claude runtime manifest names a different managed rules path")
@@ -2294,7 +2334,7 @@ def _verify_claude_runtime(
     actual = _runtime_hashes(runtime_target)
     if actual != expected:
         raise CheckError("installed Claude runtime verification failed")
-    expected_rules = _claude_hash_text(_claude_rules(global_target, routing))
+    expected_rules = _claude_hash_text(_claude_rules(_job_routes(root), routing))
     if not rules_target.is_file() or file_hash(rules_target) != expected_rules:
         raise CheckError("installed Claude rules verification failed")
     marker = read_json(runtime_target / MARKER)
@@ -2344,7 +2384,7 @@ def claude_sync_apply(
         return None
 
     desired_content, routing = claude_installed_projection(root)
-    rules_content = _claude_rules(global_target, routing)
+    rules_content = _claude_rules(_job_routes(root), routing)
     touched_links = sorted(set(status.skill_links_adds + status.skill_links_changes + status.skill_links_removes))
     original_links = {
         skill_id: os.readlink(skills_target / skill_id) if (skills_target / skill_id).is_symlink() else None
@@ -2652,7 +2692,11 @@ def command_check(args: argparse.Namespace) -> int:
         print("Check failed:", file=sys.stderr)
         for error in errors: print(f"- {error}", file=sys.stderr)
         return 1
-    print(f"Check passed: {len(discover(ROOT))} owned bundle(s)."); return 0
+    print(f"Check passed: {len(discover(ROOT))} owned bundle(s).")
+    parts = always_loaded(ROOT)
+    total = sum(parts.values())
+    print(f"Every cloud thread loads {total:,} characters, about {estimated_tokens(total):,} tokens: " + ", ".join(f"{name} {size:,}" for name, size in parts.items()) + ".")
+    return 0
 
 
 def command_catalog(args: argparse.Namespace) -> int:

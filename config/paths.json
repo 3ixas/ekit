@@ -2,322 +2,227 @@
   "schema": 1,
   "paths": [
     {
-      "situation": "Deliberate repository security audit",
+      "situation": "Build a web product or feature",
       "steps": [
         {
-          "skill": "security-audit",
-          "before": "Explicit",
-          "after": "(coverage, independent verification, reports)"
-        },
-        {
-          "text": "separately scoped remediation"
-        }
-      ]
-    },
-    {
-      "situation": "App nearing release",
-      "steps": [
-        {
-          "skill": "app-audit",
-          "after": "(whole-app checks, fixes, and evidence)"
-        },
-        {
-          "text": "release when authorized"
-        }
-      ]
-    },
-    {
-      "situation": "Difficult feature, bug fix or uncertain target",
-      "steps": [
-        {
-          "skill": "hill-climb",
-          "after": "(refine through Grilling → establish proof → evidence-led rounds with review checkpoints, using existing owners → confirm)"
-        }
-      ]
-    },
-    {
-      "situation": "Small clear software change",
-      "steps": [
-        {
-          "skill": "implement",
-          "after": "(one slice, review, fixes, PR and guarded merge)"
-        }
-      ]
-    },
-    {
-      "situation": "New product idea",
-      "steps": [
-        {
-          "skill": "product-thinking",
-          "after": "(verdict, riskiest assumption, cheapest test)"
+          "skill": "workflows"
         },
         {
           "skill": "grill-with-docs",
-          "after": "when it earns a build"
-        }
-      ]
-    },
-    {
-      "situation": "Nontrivial or unclear product work",
-      "steps": [
-        {
-          "skill": "grill-with-docs"
+          "after": "(agree it)"
         },
         {
-          "skill": "to-spec"
+          "skill": "prototype",
+          "after": "(only what's uncertain)"
         },
         {
-          "skill": "to-tickets"
+          "text": "rough running version"
         },
         {
-          "skill": "implement",
-          "before": "one-ticket",
-          "after": "per invocation"
-        },
-        {
-          "skill": "verify",
-          "before": "final"
-        },
-        {
-          "skill": "retro"
-        }
-      ]
-    },
-    {
-      "situation": "One ticket",
-      "steps": [
-        {
-          "skill": "implement-ticket"
-        },
-        {
-          "text": "review, monitor and merge its PR"
-        }
-      ]
-    },
-    {
-      "situation": "Approved tickets in parallel",
-      "steps": [
-        {
-          "skill": "implement-parallel"
-        },
-        {
-          "text": "independent ticket PRs and serialized guarded merges"
-        }
-      ]
-    },
-    {
-      "situation": "Approved tickets delivered one at a time",
-      "steps": [
-        {
-          "skill": "implement-series"
-        },
-        {
-          "text": "implement, monitor and merge each ticket's PR"
-        },
-        {
-          "text": "refresh dependencies and continue"
-        }
-      ]
-    },
-    {
-      "situation": "Approved work through PR readiness",
-      "steps": [
-        {
-          "skill": "full-stop",
-          "before": "Add",
-          "label": "“Full stop”",
-          "after": "to the implementation workflow"
-        },
-        {
-          "text": "proof/review"
-        },
-        {
-          "text": "publish and monitor"
-        },
-        {
-          "text": "human merge handoff"
-        }
-      ]
-    },
-    {
-      "situation": "Approved work through merge",
-      "steps": [
-        {
-          "skill": "full-send",
-          "before": "Explicit",
-          "label": "“Full send”"
-        },
-        {
-          "text": "the same delivery lifecycle"
-        },
-        {
-          "text": "guarded merge once all gates pass"
-        }
-      ]
-    },
-    {
-      "situation": "Aging PR",
-      "steps": [
-        {
-          "skill": "modernize",
-          "before": "Explicit"
-        },
-        {
-          "text": "reassess current intent"
-        },
-        {
-          "text": "authorized rebase/update, or REWORK/CLOSE recommendation"
-        }
-      ]
-    },
-    {
-      "situation": "Destination known, route uncertain",
-      "steps": [
-        {
-          "skill": "wayfinder"
-        },
-        {
-          "text": "research/prototypes"
-        },
-        {
-          "skill": "grill-with-docs"
-        }
-      ]
-    },
-    {
-      "situation": "New or substantially changed interface",
-      "steps": [
-        {
-          "skill": "interface-design",
-          "after": "(reference review → direction exploration → sign-off in `DESIGN.md`)"
-        },
-        {
-          "skill": "to-spec"
-        },
-        {
-          "skill": "to-tickets"
-        },
-        {
-          "skill": "implement",
-          "before": "one-ticket",
-          "after": "per invocation"
-        },
-        {
-          "skill": "ui-polish"
+          "skill": "implement"
         },
         {
           "skill": "verify"
         },
         {
-          "skill": "retro"
+          "skill": "release",
+          "before": "on Elias's yes,"
         }
       ]
     },
     {
-      "situation": "Diagnose why an interface feels unfinished",
+      "situation": "Design or redesign an interface",
       "steps": [
         {
-          "skill": "craft-review",
-          "before": "Explicit"
+          "skill": "workflows"
         },
         {
-          "text": "evidenced priorities and existing-owner handoffs"
-        }
-      ]
-    },
-    {
-      "situation": "Existing interface needs craft",
-      "steps": [
+          "skill": "interface-design",
+          "after": "(references, directions, his pick)"
+        },
+        {
+          "skill": "accessibility",
+          "before": "stress it with"
+        },
+        {
+          "text": "one real screen in the product"
+        },
+        {
+          "skill": "implement"
+        },
         {
           "skill": "ui-polish"
         }
-      ],
-      "notes": ", with `motion` and `accessibility` when relevant"
-    },
-    {
-      "situation": "Writing",
-      "steps": [
-        {
-          "skill": "writing"
-        }
-      ],
-      "notes": "`images` owns image output; Word, PDF, spreadsheet and slide files use the host's own tools"
-    },
-    {
-      "situation": "Quick understanding",
-      "steps": [
-        {
-          "text": "ask normally"
-        }
-      ],
-      "notes": "Codex may use `how` or `why`"
-    },
-    {
-      "situation": "Focused learning",
-      "steps": [
-        {
-          "skill": "teach"
-        }
       ]
     },
     {
-      "situation": "Multi-capability learning journey",
+      "situation": "Fix a bug or speed something up",
       "steps": [
         {
-          "skill": "learn"
+          "skill": "workflows"
         },
         {
-          "skill": "teach"
+          "skill": "debug"
         },
         {
-          "text": "evidence and route review"
+          "skill": "implement"
         }
       ]
     },
     {
-      "situation": "Understand completed work",
+      "situation": "Research a decision",
       "steps": [
         {
-          "skill": "defend"
-        }
-      ]
-    },
-    {
-      "situation": "Resume later",
-      "steps": [
-        {
-          "skill": "handoff"
+          "skill": "workflows"
         },
         {
-          "skill": "pickup"
+          "skill": "research"
+        },
+        {
+          "skill": "compare",
+          "before": "when options need building,"
+        },
+        {
+          "text": "Elias decides"
+        },
+        {
+          "text": "record it"
         }
       ]
     },
     {
-      "situation": "Tasks and scheduling",
+      "situation": "Change EKit",
       "steps": [
         {
-          "text": "Todoist for current tasks, through its connected tools"
-        }
-      ],
-      "notes": "weekly and daily planning runs through `planning`"
-    },
-    {
-      "situation": "Personal facts and notes",
-      "steps": [
+          "skill": "workflows"
+        },
         {
-          "skill": "obsidian"
-        }
-      ]
-    },
-    {
-      "situation": "Change this skill system",
-      "steps": [
+          "skill": "retro",
+          "after": "or `skill-review`"
+        },
         {
-          "skill": "skill-review"
+          "text": "Elias approves the change"
         },
         {
           "skill": "skill-authoring"
+        },
+        {
+          "skill": "implement"
+        },
+        {
+          "text": "sync the Mac after his merge"
+        }
+      ]
+    },
+    {
+      "situation": "Build an iPhone app",
+      "steps": [
+        {
+          "skill": "workflows"
+        },
+        {
+          "text": "the web product and interface routes"
+        },
+        {
+          "skill": "ios",
+          "after": "on his phone early"
+        },
+        {
+          "text": "live with it"
+        },
+        {
+          "text": "outside testers"
+        },
+        {
+          "skill": "release"
+        }
+      ]
+    },
+    {
+      "situation": "Market or sell something",
+      "steps": [
+        {
+          "skill": "workflows"
+        },
+        {
+          "skill": "product-thinking",
+          "after": "(one narrow buyer)"
+        },
+        {
+          "skill": "user-research"
+        },
+        {
+          "skill": "writing",
+          "after": "(one message, page and price)"
+        },
+        {
+          "text": "first customers by hand"
+        },
+        {
+          "text": "launch"
+        }
+      ]
+    },
+    {
+      "situation": "Look after a live product or its data",
+      "steps": [
+        {
+          "skill": "workflows"
+        },
+        {
+          "skill": "triage",
+          "after": "(one weekly list)"
+        },
+        {
+          "skill": "debug",
+          "after": "or `implement`"
+        },
+        {
+          "skill": "observability"
+        }
+      ]
+    },
+    {
+      "situation": "Test whether an idea is worth building",
+      "steps": [
+        {
+          "skill": "product-thinking"
+        },
+        {
+          "text": "run the cheapest test"
+        },
+        {
+          "text": "build, reshape or drop"
+        }
+      ]
+    },
+    {
+      "situation": "Write something in Elias's voice",
+      "steps": [
+        {
+          "skill": "writing"
+        },
+        {
+          "text": "he sends it"
+        }
+      ]
+    },
+    {
+      "situation": "Learn a subject (`learn` when it takes several topics)",
+      "steps": [
+        {
+          "skill": "teach"
+        }
+      ]
+    },
+    {
+      "situation": "Plan the week or tomorrow",
+      "steps": [
+        {
+          "skill": "planning"
+        },
+        {
+          "text": "one yes to the whole plan"
         }
       ]
     }

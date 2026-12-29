@@ -15,7 +15,7 @@ Default to the current session, and read more only for a multi-session or period
 
 Never propose an EKit edit from memory.
 
-- For routing, triggers and discovery, check `which-skill`'s generated Skill catalogue, the host's installed listing and the target skill's description.
+- For routing, triggers and discovery, check the `workflows` skill's generated Skill catalogue, the host's installed listing and the target skill's description.
 - For behaviour, handoffs or instructions, read the target `SKILL.md` and its relevant references, or `config/AGENTS.md`. The catalogue summary isn't enough.
 - Prefer the canonical EKit repository. Otherwise read the installed copy and say so. Compare the two when drift could explain the session.
 

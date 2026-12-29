@@ -1,6 +1,6 @@
 ---
 name: implement
-description: "Implement one approved software slice with proof and review, then deliver its PR through guarded merge by default. Use debug for an unknown bug cause."
+description: "Build one approved software change with proof, review and a PR. For an unknown bug, use debug."
 ---
 
 Complete one approved slice or ticket per invocation, without expanding its scope. Every slice:

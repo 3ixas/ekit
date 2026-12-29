@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: "Use when Elias requests Security Audit or a deliberate repository security audit with coverage records, isolated hunters, independent verification, and reports. Focused security questions and reviews use security."
+description: "On request: a full, deliberate security audit of a repository, with verified findings."
 ---
 
 Loading this skill grants no additional action authority.

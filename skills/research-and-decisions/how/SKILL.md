@@ -1,6 +1,6 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models; deepens or refreshes existing codebase research. Can critique architecture. Use why for motivation."
+description: "How something in a codebase works, or where new code should live. For the reasons behind it, use why."
 ---
 
 # How

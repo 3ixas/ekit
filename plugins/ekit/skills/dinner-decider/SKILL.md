@@ -1,6 +1,6 @@
 ---
 name: dinner-decider
-description: Choose dinner for Elias and a dinner companion through a focused intake, sourced options, and an exact recipe after selection.
+description: "Choose dinner for Elias and a companion, then give the exact recipe."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

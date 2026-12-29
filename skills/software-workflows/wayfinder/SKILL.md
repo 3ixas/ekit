@@ -1,6 +1,6 @@
 ---
 name: wayfinder
-description: "Use when Elias requests Wayfinder or its decision-ticket mapping workflow for a known destination with an uncertain route. Do not select for a routine plan or settled implementation."
+description: "On request: map decisions as tickets when the destination is known but the route isn't."
 ---
 
 Loading this skill grants no additional action authority.

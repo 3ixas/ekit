@@ -6,6 +6,7 @@
 Clarify, coordinate learning journeys, teach, preserve continuity, review the workflow, and maintain the skill collection.
 | Skill | Invocation | Purpose |
 |---|---|---|
+| `workflows` | automatic | Take a whole job (web product, interface, bug, research decision, iPhone app, marketing, live product, EKit change) from idea to finished, stopping where Elias decides. Also says which EKit skill to use and what changed since a date. |
 | `grilling` | automatic | Resolve a codebase, product, writing, personal, or life decision through exhaustive rounds until user and agent share a complete understanding. |
 | `handoff` | automatic | Write a concise HANDOFF.md that lets another session continue work without relying on hidden chat history. |
 | `pickup` | automatic | Resume work from HANDOFF.md by checking its claims against current repository and issue state before continuing. |
@@ -15,7 +16,6 @@ Clarify, coordinate learning journeys, teach, preserve continuity, review the wo
 | `teach` | explicit | Teach or drill one coherent topic or mission to mastery using Socratic practice, tool-verified exercises, and a guided workspace. |
 | `learn` | explicit | Coordinate a multi-capability learning journey through bounded Teach tracks, evidence, and route reviews. |
 | `wait-what` | automatic | Recover immediately when Elias says he is lost by restating the current point in plain language and rebuilding only the missing context. |
-| `which-skill` | explicit | Recommend which EKit skill should own a request, check whether this thread is using the right skill, or list what skills changed since a date from the generated Skill catalogue. |
 ## Common paths
 
 - Exhaustive shared understanding: `grilling`. Focused learning: `teach`. Multi-capability learning: `learn` → `teach` → evidence and route review.

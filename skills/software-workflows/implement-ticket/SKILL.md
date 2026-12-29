@@ -1,6 +1,6 @@
 ---
 name: implement-ticket
-description: "Use when Elias requests Implement Ticket or implementation of one identified ticket through its PR and guarded merge; use implement-series or implement-parallel for a graph."
+description: "On request: deliver one named ticket through its PR."
 ---
 
 # Implement Ticket

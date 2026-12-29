@@ -1,6 +1,6 @@
 ---
 name: images
-description: Generate or edit raster images from a clear brief and supplied references, then inspect the actual result against the requested target.
+description: "Generate or edit images, then check the result against the brief."
 ---
 
 # Images

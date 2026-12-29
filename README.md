@@ -38,31 +38,18 @@ Naming a workflow counts as requesting it; `$skill-name` in Codex and `/skill-na
 <!-- ekit workflow-paths:start -->
 | Situation | Usual path |
 |---|---|
-| Deliberate repository security audit | Explicit `security-audit` (coverage, independent verification, reports) → separately scoped remediation |
-| App nearing release | `app-audit` (whole-app checks, fixes, and evidence) → release when authorized |
-| Difficult feature, bug fix or uncertain target | `hill-climb` (refine through Grilling → establish proof → evidence-led rounds with review checkpoints, using existing owners → confirm) |
-| Small clear software change | `implement` (one slice, review, fixes, PR and guarded merge) |
-| New product idea | `product-thinking` (verdict, riskiest assumption, cheapest test) → `grill-with-docs` when it earns a build |
-| Nontrivial or unclear product work | `grill-with-docs` → `to-spec` → `to-tickets` → one-ticket `implement` per invocation → final `verify` → `retro` |
-| One ticket | `implement-ticket` → review, monitor and merge its PR |
-| Approved tickets in parallel | `implement-parallel` → independent ticket PRs and serialized guarded merges |
-| Approved tickets delivered one at a time | `implement-series` → implement, monitor and merge each ticket's PR → refresh dependencies and continue |
-| Approved work through PR readiness | Add “Full stop” to the implementation workflow → proof/review → publish and monitor → human merge handoff |
-| Approved work through merge | Explicit “Full send” → the same delivery lifecycle → guarded merge once all gates pass |
-| Aging PR | Explicit `modernize` → reassess current intent → authorized rebase/update, or REWORK/CLOSE recommendation |
-| Destination known, route uncertain | `wayfinder` → research/prototypes → `grill-with-docs` |
-| New or substantially changed interface | `interface-design` (reference review → direction exploration → sign-off in `DESIGN.md`) → `to-spec` → `to-tickets` → one-ticket `implement` per invocation → `ui-polish` → `verify` → `retro` |
-| Diagnose why an interface feels unfinished | Explicit `craft-review` → evidenced priorities and existing-owner handoffs |
-| Existing interface needs craft | `ui-polish`, with `motion` and `accessibility` when relevant |
-| Writing | `writing`; `images` owns image output; Word, PDF, spreadsheet and slide files use the host's own tools |
-| Quick understanding | ask normally; Codex may use `how` or `why` |
-| Focused learning | `teach` |
-| Multi-capability learning journey | `learn` → `teach` → evidence and route review |
-| Understand completed work | `defend` |
-| Resume later | `handoff` → `pickup` |
-| Tasks and scheduling | Todoist for current tasks, through its connected tools; weekly and daily planning runs through `planning` |
-| Personal facts and notes | `obsidian` |
-| Change this skill system | `skill-review` → `skill-authoring` |
+| Build a web product or feature | `workflows` → `grill-with-docs` (agree it) → `prototype` (only what's uncertain) → rough running version → `implement` → `verify` → on Elias's yes, `release` |
+| Design or redesign an interface | `workflows` → `interface-design` (references, directions, his pick) → stress it with `accessibility` → one real screen in the product → `implement` → `ui-polish` |
+| Fix a bug or speed something up | `workflows` → `debug` → `implement` |
+| Research a decision | `workflows` → `research` → when options need building, `compare` → Elias decides → record it |
+| Change EKit | `workflows` → `retro` or `skill-review` → Elias approves the change → `skill-authoring` → `implement` → sync the Mac after his merge |
+| Build an iPhone app | `workflows` → the web product and interface routes → `ios` on his phone early → live with it → outside testers → `release` |
+| Market or sell something | `workflows` → `product-thinking` (one narrow buyer) → `user-research` → `writing` (one message, page and price) → first customers by hand → launch |
+| Look after a live product or its data | `workflows` → `triage` (one weekly list) → `debug` or `implement` → `observability` |
+| Test whether an idea is worth building | `product-thinking` → run the cheapest test → build, reshape or drop |
+| Write something in Elias's voice | `writing` → he sends it |
+| Learn a subject (`learn` when it takes several topics) | `teach` |
+| Plan the week or tomorrow | `planning` → one yes to the whole plan |
 <!-- ekit workflow-paths:end -->
 
 Full Stop and Full Send accept natural language or dictation; slash/dollar commands are optional. Discussion and quoted mentions do not invoke them. Their delivery endpoint never expands the approved scope.

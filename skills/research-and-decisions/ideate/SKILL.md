@@ -1,6 +1,6 @@
 ---
 name: ideate
-description: "Generate and evaluate grounded ideas, then present the strongest as an options round to pick, combine, or reject. Use when the user wants ideas, improvements, or surprising directions before choosing one to develop. Not for validating an idea they already have (product-thinking) or shaping a settled one (grill-with-docs)."
+description: "Come up with ideas and present the strongest to pick from. Not for testing an idea he already has."
 ---
 
 # Ideate

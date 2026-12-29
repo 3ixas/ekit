@@ -1,6 +1,6 @@
 ---
 name: wayfinder
-description: "Use when Elias requests Wayfinder or its decision-ticket mapping workflow for a known destination with an uncertain route. Do not select for a routine plan or settled implementation."
+description: "On request: map decisions as tickets when the destination is known but the route isn't."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -144,3 +144,5 @@ Use the most efficient supported GitHub or issue-tracker capability available in
 These snapshots preserve the reviewed upstream methods. The steps above are enough for ordinary use; open a snapshot only when the task needs the specific method it names.
 
 - [pstack-architect](references/source-methods/pstack-architect.md)
+
+Role: this skill's phases call for the Lead. If this thread runs another role's model, name the role once and offer to switch; switch only on Elias's yes.

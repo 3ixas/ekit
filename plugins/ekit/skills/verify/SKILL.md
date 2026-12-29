@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Prove software or artifact behaviour against acceptance criteria; automatically establish missing project verification guidance during implementation and maintain affected journeys.
+description: "Prove that software or a file does what was agreed, and set up a project's checks."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

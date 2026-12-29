@@ -1,6 +1,6 @@
 ---
 name: accessibility
-description: Design, implement, or audit accessible interfaces across semantics, keyboard and focus, forms, errors, layout, media, motion, and assistive technology.
+description: "Build or audit accessible interfaces: semantics, keyboard, focus, forms, contrast and motion."
 ---
 
 # Accessibility

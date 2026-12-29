@@ -97,9 +97,9 @@ Advice on which skill should own a request: one owner, the supporting skills it 
 _Avoid_: Routing (that is the agent's own selection), suggestion list
 
 **Workflow path**:
-The usual ordered sequence of skills for a recurring situation, such as grill-with-docs → to-spec → to-tickets → implement for nontrivial product work.
+The usual route through a whole job, such as building a web product, with the points where it stops for Elias. `workflows` holds twelve.
 _Avoid_: Pipeline, chain
 
 **Skill catalogue**:
-The generated summary of every active skill (purpose, invocation, role, workflow paths, added and reviewed dates) that ships with which-skill so its advice matches the installed collection.
+The generated summary of every active skill (purpose, invocation, role, workflow paths, added and reviewed dates) that ships with `workflows` so its advice matches the installed collection.
 _Avoid_: Manifest (that is the human-readable activation record), index

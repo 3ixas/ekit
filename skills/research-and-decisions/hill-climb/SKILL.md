@@ -1,6 +1,6 @@
 ---
 name: hill-climb
-description: "Refine and thoroughly work through a difficult feature, bug fix or improvement through successive evidence-led rounds within an agreed allowance. Use when Elias requests Hill Climb or accepts a specific recommendation for it. A rough goal or missing evaluation starts preparation, not rejection or immediate looping. Recommend it when uncertainty, repeated failures or consequential trade-offs justify experiments; routine settled work stays with its existing owner."
+description: "On request: work through a difficult problem in measured rounds of experiments within an agreed limit."
 ---
 
 # Hill Climb

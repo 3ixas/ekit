@@ -1,6 +1,6 @@
 ---
 name: release
-description: "Use when Elias requests Release or asks to prepare or execute a software release, pull request, deployment, or publication. Execute external actions only within current task authority; preparation alone does not authorize publication."
+description: "On request: prepare or carry out a release, pull request, deployment or publication. Preparing doesn't authorise it."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

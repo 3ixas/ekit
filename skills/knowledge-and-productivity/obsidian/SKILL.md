@@ -1,6 +1,6 @@
 ---
 name: obsidian
-description: Retrieve, create, update, or validate Obsidian knowledge; review personal direction and current focus using live vault context, dated checkpoints and bounded evidence.
+description: "Find, write or update notes in the Obsidian vault, and review personal direction and focus."
 ---
 
 # Obsidian

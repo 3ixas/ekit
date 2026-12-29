@@ -116,8 +116,8 @@ class IsolationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             workspace = evaluation.prepare_workspace(Path(root))
             for parent in (".claude/skills", ".agents/skills"):
-                bundle = workspace / parent / "which-skill"
-                source = REPOSITORY_ROOT / "skills" / "agent-system" / "which-skill" / "SKILL.md"
+                bundle = workspace / parent / "workflows"
+                source = REPOSITORY_ROOT / "skills" / "agent-system" / "workflows" / "SKILL.md"
                 self.assertEqual((bundle / "SKILL.md").read_text(), source.read_text())
                 self.assertTrue((workspace / parent / "implement" / "SKILL.md").exists())
                 self.assertFalse((bundle / "metadata.json").exists())
@@ -389,7 +389,7 @@ class ResumeTests(unittest.TestCase):
         base_fp = evaluation.compute_fingerprint()
         orig_claude, orig_notes = evaluation.skills.claude_projection(evaluation.REPOSITORY_ROOT)
         mutated_claude = dict(orig_claude)
-        mutated_claude["which-skill/SKILL.md"] = mutated_claude["which-skill/SKILL.md"] + b"\n# changed\n"
+        mutated_claude["workflows/SKILL.md"] = mutated_claude["workflows/SKILL.md"] + b"\n# changed\n"
         with mock.patch.object(evaluation.skills, "claude_projection", return_value=(mutated_claude, orig_notes)):
             bundle_changed_fp = evaluation.compute_fingerprint()
         self.assertNotEqual(base_fp, bundle_changed_fp)

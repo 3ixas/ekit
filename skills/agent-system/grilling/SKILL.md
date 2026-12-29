@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Explore a plan, decision, or idea through exhaustive shared questioning until consequential choices are settled. Use when Elias requests Grilling or wants to stress-test their thinking; discussing the workflow or quoting its name is not an invocation.
+description: "Settle a plan, decision or idea outside software through rounds of questions. Also to stress-test his thinking."
 ---
 
 Settle every choice that matters, including the ones Elias wouldn't think to raise, and leave him better able to judge similar choices. Be thorough in what you cover and brief in how you say it.

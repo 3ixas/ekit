@@ -1,6 +1,6 @@
 ---
 name: user-research
-description: "Plan UX research, discovery interviews, usability tests, or synthesis of user evidence for a product decision. Use for evidence-backed recommendations; visual direction belongs to interface-design and settled production coding to implement."
+description: "Plan or make sense of user interviews, usability tests and other user evidence."
 license: MIT
 metadata:
   author: hueyexe

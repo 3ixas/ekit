@@ -1,6 +1,6 @@
 ---
 name: pr-feedback
-description: Evaluate and resolve feedback already left on a pull request, preserving the full review conversation and verifying accepted changes.
+description: "Work through review comments already left on a PR."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

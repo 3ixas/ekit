@@ -1,6 +1,6 @@
 ---
 name: implement-parallel
-description: "Use when Elias requests Implement Parallel or concurrent delivery of an approved ticket graph, with a separate PR per ticket; use implement-series for sequential delivery."
+description: "On request: deliver an approved set of tickets at the same time, one PR each."
 ---
 
 # Implement Parallel

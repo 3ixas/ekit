@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.
+description: "Sort issues and outside PRs: check they're real, recommend what to do and write briefs for agents."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -79,3 +79,5 @@ When PRs are in scope, include *external* ones, as the tracker config defines th
 ```
 
 Put everything resolved during grilling under "established so far". Ask specific questions the reporter can act on.
+
+Role: this skill's phases call for the Lead. If this thread runs another role's model, name the role once and offer to switch; switch only on Elias's yes.

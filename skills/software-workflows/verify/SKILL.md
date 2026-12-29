@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Prove software or artifact behaviour against acceptance criteria; automatically establish missing project verification guidance during implementation and maintain affected journeys.
+description: "Prove that software or a file does what was agreed, and set up a project's checks."
 ---
 
 # Verify

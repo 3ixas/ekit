@@ -1,6 +1,6 @@
 ---
 name: supabase
-description: Operate Supabase projects across migrations, Auth, row-level security, Storage, Edge Functions, logs, and local or remote tooling.
+description: "Supabase migrations, Auth, row-level security, Storage and Edge Functions."
 ---
 
 # Supabase

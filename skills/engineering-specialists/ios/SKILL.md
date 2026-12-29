@@ -1,6 +1,6 @@
 ---
 name: ios
-description: Build, run, debug, profile, and verify iOS or SwiftUI applications with Xcode and simulator evidence.
+description: "Build, run, debug and profile iOS or SwiftUI apps with Xcode and the simulator."
 ---
 
 # IOS

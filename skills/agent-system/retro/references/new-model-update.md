@@ -27,7 +27,7 @@ For each rule:
 
 Keep a rule when removing it causes a failure. Propose removing it when both arms pass. Propose a rewrite when both arms fail, or when the rule is still needed but the guidance says its form misfires. When the result is mixed or unclear, keep the rule and say so. Never remove several rules on one result.
 
-The test sessions are part of this retro. Before launching, count the fresh sessions the plan needs; above the batch-evaluation threshold in `config/AGENTS.md` (Work with me), report the count, model and quota impact and wait for the user's yes.
+The test sessions are part of this retro. Before launching, count the fresh sessions the plan needs; above the batch-evaluation threshold in `config/AGENTS.md` (What needs my yes), report the count, model and quota impact and wait for the user's yes.
 
 ## 3. Report
 

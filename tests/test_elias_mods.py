@@ -26,7 +26,7 @@ class GeneratedGuidanceMarkersTests(unittest.TestCase):
         markers = re.findall(r"^\s*\w+: '([^']+)',?$", block.group(1), re.M)
         self.assertEqual(len(markers), 3, markers)
         routing = {"automatic": ["implement"], "explicit": ["wayfinder"], "supporting_only": ["tdd"]}
-        rules = skills._claude_rules(Path("/home/user/.codex/AGENTS.md"), routing)
+        rules = skills._claude_rules("", routing)
         lines = rules.splitlines()
         for marker in markers:
             self.assertTrue(any(line.startswith(marker) if marker.startswith("- ") else line == marker for line in lines), marker)

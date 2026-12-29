@@ -1,6 +1,6 @@
 ---
 name: writing
-description: Develop, draft, edit, review, humanize, or finalize emails, essays, posts, technical prose, and other writing while preserving facts, voice, audience, and uncertainty.
+description: "Draft, edit or review emails, essays, posts, docs and other prose, in Elias's voice when it's his."
 ---
 
 # Writing

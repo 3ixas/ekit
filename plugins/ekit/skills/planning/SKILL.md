@@ -1,6 +1,6 @@
 ---
 name: planning
-description: "Use when Elias asks to plan tomorrow, plan the week, or run a personal daily or weekly planning review; support direction and focus reviews requested through planning. Runs the Sunday review and the plan-tomorrow check on Todoist against the vault's operating model, Things goals and calendar commitments, proposing one plan within the weekly hours. Not for ordinary task edits or general productivity advice."
+description: "On request: plan the week or tomorrow, or run the Sunday review, in Todoist. Not for ordinary task edits."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
