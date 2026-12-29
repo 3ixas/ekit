@@ -1278,12 +1278,12 @@
     {
       "bundle": "skills/frontend-and-design/motion",
       "repository": "https://github.com/vercel-labs/agent-skills",
-      "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "path": "skills/react-view-transitions",
-      "digest": "git-tree:13063dbbfc1b085cbc11b9bd5d4324aa2f41bb3a",
+      "digest": "git-tree:05dd9148a0484dc2333d85a9fbf2451f5e88a00f",
       "license": "declared-mit-vercel-labs",
       "use": "copied",
-      "changes": "Pinned source bodies retained in source-method snapshots with an owned heading/fence and boundary-newline normalization only: vercel-view-transitions.md. Exact paths, upstream blob IDs, byte hashes and declaration/notice blockers are recorded in docs/provenance/retained-sources.json. The pinned README declares MIT; no upstream copyright notice is invented.",
+      "changes": "Pinned source bodies retained in source-method snapshots with an owned heading/fence and boundary-newline normalization only: vercel-view-transitions.md. Exact paths, upstream blob IDs, byte hashes and declaration/notice blockers are recorded in docs/provenance/retained-sources.json. The pinned README declares MIT; no upstream copyright notice is invented. Refreshed 2026-12-29: stable React 19.3 includes ViewTransition and addTransitionType.",
       "notice": "references/licenses/declared-mit-vercel-labs.txt",
       "disposition": "retained under pinned README MIT declaration, supplied attribution and accompanying standard terms"
     },
@@ -1526,6 +1526,30 @@
       "changes": "Reviewed 2026-12-22. Informed the bar and references lines in rendered-motion.md's brief, and its review loop's consecutive-frame check, rebuild rule, fresh critic and final-export report. Independently written; the post's open-ended time allowance and make-the-calls-yourself instruction were left out. The status identifies a public post, not an immutable content digest.",
       "notice": "references/licenses/published-works-reference.txt",
       "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/frontend-and-design/motion",
+      "repository": "https://github.com/emilkowalski/skills",
+      "ref": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "path": "skills/emil-design-eng/RECIPES.md",
+      "digest": "git-blob:690e7e65c42189292d1d4468e9f477795d3610cf",
+      "license": "mit-emilkowalski",
+      "use": "adapted",
+      "changes": "Corrected drag-to-dismiss recipe (upstream ee43e8a, 2026-12-26) placed into the emil-animate snapshot, with an owned line that starts the tracking on pointerdown. The rest of that snapshot stays at f2a50de.",
+      "notice": "references/licenses/mit-emilkowalski.txt",
+      "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
+      "bundle": "skills/frontend-and-design/motion",
+      "repository": "https://github.com/emilkowalski/skills",
+      "ref": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "path": "skills/improve-animations/FIND.md",
+      "digest": "git-blob:48c6491debf6c53a918e5c49008c9160ecf7acf4",
+      "license": "mit-emilkowalski",
+      "use": "adapted",
+      "changes": "Corrected flick rule (last move, not the average; a flick back cancels) placed into the find, improve and review animation snapshots. The rest of those snapshots stays at f2a50de.",
+      "notice": "references/licenses/mit-emilkowalski.txt",
+      "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
       "bundle": "skills/frontend-and-design/prototype",
@@ -1898,6 +1922,18 @@
       "changes": "Reviewed 2026-11-01; digest fingerprints the retrieved HTML response, not an immutable publisher revision. Independently written; no article text, code or assets copied. Cross-screen coherence and prioritising system-level corrections.",
       "notice": "references/licenses/web-craft-reference.txt",
       "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/frontend-and-design/ui-polish",
+      "repository": "https://github.com/emilkowalski/skills",
+      "ref": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "path": "skills/emil-design-eng/RECIPES.md",
+      "digest": "git-blob:690e7e65c42189292d1d4468e9f477795d3610cf",
+      "license": "mit-emilkowalski",
+      "use": "adapted",
+      "changes": "Corrected drag-to-dismiss recipe (upstream ee43e8a, 2026-12-26) placed into the emil-design-eng snapshot, with an owned line that starts the tracking on pointerdown. The rest of that snapshot stays at f2a50de.",
+      "notice": "references/licenses/mit-emilkowalski.txt",
+      "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
       "bundle": "skills/knowledge-and-productivity/email-assistant",
@@ -3808,6 +3844,18 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/software-workflows/wayfinder",
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "path": "skills/engineering/wayfinder/SKILL.md",
+      "digest": "git-blob:86c3ccac5f012d064e195a169c8d4995c8d8adaf",
+      "license": "mit-mattpocock",
+      "use": "adapted",
+      "changes": "Upstream #1620 (a research ticket always blocks a grilling ticket) and #1621 (a map is not done until Not yet specified is empty), reworded so the second applies only when no open ticket remains.",
+      "notice": "references/licenses/mit-mattpocock.txt",
+      "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
       "bundle": "skills/writing-and-artifacts/images",
       "repository": "openai://curated-skills",
       "ref": "reviewed-2026-09-14",
@@ -4268,7 +4316,7 @@
     {
       "path": "skills/frontend-and-design/motion/references/source-methods/emil-animate.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "d8ec0f3b94cbe59ad0f072de72107858e97ad56e961f9c1394a9605e9d550656",
+      "local_file_sha256": "da42dd425903f74c536cba2eaeb81e5486a36752919e1d0280cf8498c2b5e79f",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
         "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
@@ -4277,7 +4325,9 @@
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
-      "treatment": "adapted; not an exact upstream version"
+      "treatment": "adapted; not an exact upstream version",
+      "adaptation_diff": "docs/provenance/adaptations/skills--frontend-and-design--motion--references--source-methods--emil-animate.md.patch",
+      "modification_provenance": "Drag-to-dismiss rule replaced on 2026-12-29 with the upstream correction at 3ee2f065beba5b627beba0217d79d17b9c2a8423; the diff is against the earlier snapshot."
     },
     {
       "path": "skills/frontend-and-design/motion/references/source-methods/emil-animation-vocabulary.md",
@@ -4296,7 +4346,7 @@
     {
       "path": "skills/frontend-and-design/motion/references/source-methods/emil-find-animation-opportunities.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "d82f675113ec5b50249a11c3006de85b52ee784a0417688b640d79066b6a5a52",
+      "local_file_sha256": "44e74ef7393cade4275d547cfb6a2611f76c48f0b0635bcf85d21eb2e0d6e4af",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
         "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
@@ -4305,12 +4355,14 @@
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
-      "treatment": "adapted; not an exact upstream version"
+      "treatment": "adapted; not an exact upstream version",
+      "adaptation_diff": "docs/provenance/adaptations/skills--frontend-and-design--motion--references--source-methods--emil-find-animation-opportunities.md.patch",
+      "modification_provenance": "Drag-to-dismiss rule replaced on 2026-12-29 with the upstream correction at 3ee2f065beba5b627beba0217d79d17b9c2a8423; the diff is against the earlier snapshot."
     },
     {
       "path": "skills/frontend-and-design/motion/references/source-methods/emil-improve-animations.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "f3606e4dbc605bb76f5a56c4634601c803903fc595acac410ea7e250ac6117bc",
+      "local_file_sha256": "f0102cde34c772bcd61820e86865c0573cb251350e2b7e3718cae7bba4de337d",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
         "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
@@ -4319,12 +4371,14 @@
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
-      "treatment": "adapted; not an exact upstream version"
+      "treatment": "adapted; not an exact upstream version",
+      "adaptation_diff": "docs/provenance/adaptations/skills--frontend-and-design--motion--references--source-methods--emil-improve-animations.md.patch",
+      "modification_provenance": "Drag-to-dismiss rule replaced on 2026-12-29 with the upstream correction at 3ee2f065beba5b627beba0217d79d17b9c2a8423; the diff is against the earlier snapshot."
     },
     {
       "path": "skills/frontend-and-design/motion/references/source-methods/emil-review-animations.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "caf0fd0ce99c8b2a6e15b8a6a023c9a56fe4829f7765d167486486d896de6a54",
+      "local_file_sha256": "c3e6bae1f977b4ce689db8ec820fd33b567a03f5adf6f935ee7df3c5d9301e47",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
         "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
@@ -4333,20 +4387,22 @@
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
-      "treatment": "adapted; not an exact upstream version"
+      "treatment": "adapted; not an exact upstream version",
+      "adaptation_diff": "docs/provenance/adaptations/skills--frontend-and-design--motion--references--source-methods--emil-review-animations.md.patch",
+      "modification_provenance": "Drag-to-dismiss rule replaced on 2026-12-29 with the upstream correction at 3ee2f065beba5b627beba0217d79d17b9c2a8423; the diff is against the earlier snapshot."
     },
     {
       "path": "skills/frontend-and-design/motion/references/source-methods/vercel-view-transitions.md",
       "upstream_path": "skills/react-view-transitions/SKILL.md",
-      "upstream_git_blob": "eea9e89fbe6432801ef7102a095a714f3b33d449",
-      "upstream_sha256": "1520343c8814c972fee001cac6d6185976d6eb3f4edcac33afe95c10f3b3228b",
+      "upstream_git_blob": "02fe6393105985130408cab4ad07deee8f17411f",
+      "upstream_sha256": "1a7db5ba5ee3dfd31f213568f95e5c5d6d7bb37b3db2b56ca8ece53a4f1e472a",
       "status": "exact body match",
-      "local_file_sha256": "601a8457998cbacc35fe270ccedb57eabf3b983d09fc77cfedc6a94f52d9c57b",
+      "local_file_sha256": "d854c0b470e7d179ce250f1be8c05f3366dabcb74ef285b306164198fc9480f8",
       "source": {
         "repository": "https://github.com/vercel-labs/agent-skills",
-        "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
+        "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
         "path": "skills/react-view-transitions",
-        "digest": "git-tree:13063dbbfc1b085cbc11b9bd5d4324aa2f41bb3a",
+        "digest": "git-tree:05dd9148a0484dc2333d85a9fbf2451f5e88a00f",
         "license": "declared-mit-vercel-labs"
       },
       "primary_receipt_blob_verified": true,
@@ -4424,7 +4480,7 @@
     {
       "path": "skills/frontend-and-design/ui-polish/references/source-methods/emil-design-eng.md",
       "status": "see embedded source comparisons",
-      "local_file_sha256": "257a3a5c58ed44dd5de872652deb80ad35afbd5f8e5a096a02e410d89ebf22e0",
+      "local_file_sha256": "fe07ca282ba2be5e81c24cb365175ea6c3bf65039fabfc4374119b5aa0168db1",
       "source": {
         "repository": "https://github.com/emilkowalski/skills",
         "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
@@ -4433,7 +4489,9 @@
         "license": "mit-emilkowalski"
       },
       "comparison": "embedded comparisons or unavailable primary receipt; original status retained",
-      "treatment": "adapted; not an exact upstream version"
+      "treatment": "adapted; not an exact upstream version",
+      "adaptation_diff": "docs/provenance/adaptations/skills--frontend-and-design--ui-polish--references--source-methods--emil-design-eng.md.patch",
+      "modification_provenance": "Drag-to-dismiss rule replaced on 2026-12-29 with the upstream correction at 3ee2f065beba5b627beba0217d79d17b9c2a8423; the diff is against the earlier snapshot."
     },
     {
       "path": "skills/frontend-and-design/ui-polish/references/source-methods/emil-mobile-native.md",
@@ -5623,7 +5681,8 @@
       "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/animate/RECIPES.md",
       "upstream_blob": "20bc376c15b16541b1e45c94b60b23d73ab59656",
-      "status": "exact body match"
+      "status": "differs from declared source",
+      "adaptation_diff": "docs/provenance/adaptations/skills--frontend-and-design--motion--references--source-methods--emil-animate.md.patch"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-animate.md",
@@ -5658,7 +5717,8 @@
       "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/find-animation-opportunities/SKILL.md",
       "upstream_blob": "8a72a1931e82d21ae24cd00834f4f0aaebf58a60",
-      "status": "matches documented greeting removal"
+      "status": "differs from declared source",
+      "adaptation_diff": "docs/provenance/adaptations/skills--frontend-and-design--motion--references--source-methods--emil-find-animation-opportunities.md.patch"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-improve-animations.md",
@@ -5672,7 +5732,8 @@
       "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/improve-animations/AUDIT.md",
       "upstream_blob": "bde2a512b062ca768c01a6b18fc65a42c531bb15",
-      "status": "exact body match"
+      "status": "differs from declared source",
+      "adaptation_diff": "docs/provenance/adaptations/skills--frontend-and-design--motion--references--source-methods--emil-improve-animations.md.patch"
     },
     {
       "local": "skills/frontend-and-design/motion/references/source-methods/emil-improve-animations.md",
@@ -5693,7 +5754,8 @@
       "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/review-animations/STANDARDS.md",
       "upstream_blob": "065db58d4331a93c8efe4ea4e9b5f62b599527dc",
-      "status": "exact body match"
+      "status": "differs from declared source",
+      "adaptation_diff": "docs/provenance/adaptations/skills--frontend-and-design--motion--references--source-methods--emil-review-animations.md.patch"
     },
     {
       "local": "skills/frontend-and-design/prototype/references/source-methods/emil-prototype.md",
@@ -5728,7 +5790,8 @@
       "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "upstream_path": "skills/emil-design-eng/SKILL.md",
       "upstream_blob": "5155a4bf33e99028645dbdad4c049a3d209b1f21",
-      "status": "matches documented greeting removal"
+      "status": "differs from declared source",
+      "adaptation_diff": "docs/provenance/adaptations/skills--frontend-and-design--ui-polish--references--source-methods--emil-design-eng.md.patch"
     },
     {
       "local": "skills/frontend-and-design/ui-polish/references/source-methods/emil-fix-layout-shift.md",

@@ -441,13 +441,24 @@ Overlay two images. Clip the top one with `clip-path: inset(0 50% 0 0)`. Adjust 
 
 ### Momentum-based dismissal
 
-Don't require dragging past a threshold. Calculate velocity: `Math.abs(dragDistance) / elapsedTime`. If velocity exceeds ~0.11, dismiss regardless of distance. A quick flick should be enough.
+Don't require dragging past a threshold. Judge the flick by its last move, not the whole drag's average: faster than ~0.11px/ms toward the way out dismisses at any distance, and a flick back cancels.
 
 ```js
-const timeTaken = new Date().getTime() - dragStartTime.current.getTime();
-const velocity = Math.abs(swipeAmount) / timeTaken;
+// On pointerdown: last = { y, t: performance.now(), velocity: 0 }
+// On every pointermove: how fast is this move, in px/ms?
+const now = performance.now();
+last = { y, t: now, velocity: (y - last.y) / Math.max(now - last.t, 8) };
+```
 
-if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
+```js
+// On release: dismiss on a flick, not just on distance. A finger that rested
+// before lifting has no speed.
+const velocity = performance.now() - last.t < 50 ? last.velocity : 0;
+
+const flickedBack = Math.sign(velocity) === -Math.sign(swipeAmount) && Math.abs(velocity) > 0.11;
+const flicked = Math.sign(velocity) === Math.sign(swipeAmount) && Math.abs(velocity) > 0.11;
+
+if (!flickedBack && (flicked || Math.abs(swipeAmount) >= SWIPE_THRESHOLD)) {
   dismiss();
 }
 ```

@@ -19,12 +19,12 @@
     },
     {
       "repository": "https://github.com/vercel-labs/agent-skills",
-      "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "path": "skills/react-view-transitions",
-      "digest": "git-tree:13063dbbfc1b085cbc11b9bd5d4324aa2f41bb3a",
+      "digest": "git-tree:05dd9148a0484dc2333d85a9fbf2451f5e88a00f",
       "license": "declared-mit-vercel-labs",
       "use": "copied",
-      "changes": "Pinned source bodies retained in source-method snapshots with an owned heading/fence and boundary-newline normalization only: vercel-view-transitions.md. Exact paths, upstream blob IDs, byte hashes and declaration/notice blockers are recorded in docs/provenance/retained-sources.json. The pinned README declares MIT; no upstream copyright notice is invented."
+      "changes": "Pinned source bodies retained in source-method snapshots with an owned heading/fence and boundary-newline normalization only: vercel-view-transitions.md. Exact paths, upstream blob IDs, byte hashes and declaration/notice blockers are recorded in docs/provenance/retained-sources.json. The pinned README declares MIT; no upstream copyright notice is invented. Refreshed 2026-12-29: stable React 19.3 includes ViewTransition and addTransitionType."
     },
     {
       "repository": "https://github.com/emilkowalski/skills",
@@ -205,6 +205,24 @@
       "license": "published-works-reference",
       "use": "informed-by",
       "changes": "Reviewed 2026-12-22. Informed the bar and references lines in rendered-motion.md's brief, and its review loop's consecutive-frame check, rebuild rule, fresh critic and final-export report. Independently written; the post's open-ended time allowance and make-the-calls-yourself instruction were left out. The status identifies a public post, not an immutable content digest."
+    },
+    {
+      "repository": "https://github.com/emilkowalski/skills",
+      "ref": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "path": "skills/emil-design-eng/RECIPES.md",
+      "digest": "git-blob:690e7e65c42189292d1d4468e9f477795d3610cf",
+      "license": "mit-emilkowalski",
+      "use": "adapted",
+      "changes": "Corrected drag-to-dismiss recipe (upstream ee43e8a, 2026-12-26) placed into the emil-animate snapshot, with an owned line that starts the tracking on pointerdown. The rest of that snapshot stays at f2a50de."
+    },
+    {
+      "repository": "https://github.com/emilkowalski/skills",
+      "ref": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "path": "skills/improve-animations/FIND.md",
+      "digest": "git-blob:48c6491debf6c53a918e5c49008c9160ecf7acf4",
+      "license": "mit-emilkowalski",
+      "use": "adapted",
+      "changes": "Corrected flick rule (last move, not the average; a flick back cancels) placed into the find, improve and review animation snapshots. The rest of those snapshots stays at f2a50de."
     }
   ],
   "dependencies": {
@@ -217,5 +235,5 @@
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-29",
-  "owned_changes": "2026-12-29: Dropped the pointer to the removed performance skill.\n\n2026-12-11: Added checks for elements that animate together (one entrance per container, together by default, leaving elements, exits, reduced motion) as questions with starting values, the choreograph source method, and the longer-duration exception for modals, drawers, sheets and toasts; refreshed the Emil source methods.\n\n2026-12-22: The rendered-motion brief's output line now says whether the piece runs live, with a frame-rate target, or is rendered offline. Independently authored from Elias's approved Opus 5.6 instruction review, informed by Addy Osmani's guide (https://claude.dev/blog/getting-the-most-out-of-opus-5-6/, read 2026-12-22); no text copied and no retained upstream source changed.\n\n2026-12-22: The rendered-motion brief names a professional to impress and its references, and the review loop checks consecutive frames and backgrounds, rebuilds a flaw that survives two fixes, adds a fresh critic and reports what is still weak. Independently written from Elias's approved proposal, informed by Alex Albert's post (see sources).\n\n2026-12-22: GPT-6.3 Astra listens to every finished video or game with sound, replacing the claim that a model cannot listen. Independently written from Elias's approved scope after Astra heard both planted faults in a test clip.\n\n2026-12-29: Pointed the sound check to the roles guide. Independently written.\n\n2026-12-29, lean EKit batch 5: Shortened; the list of saved source methods now lives only in references/motion-design.md. Independently authored from Elias's approved plan (ekit-plans #63); no upstream source changed."
+  "owned_changes": "2026-12-29: Dropped the pointer to the removed performance skill.\n\n2026-12-11: Added checks for elements that animate together (one entrance per container, together by default, leaving elements, exits, reduced motion) as questions with starting values, the choreograph source method, and the longer-duration exception for modals, drawers, sheets and toasts; refreshed the Emil source methods.\n\n2026-12-22: The rendered-motion brief's output line now says whether the piece runs live, with a frame-rate target, or is rendered offline. Independently authored from Elias's approved Opus 5.6 instruction review, informed by Addy Osmani's guide (https://claude.dev/blog/getting-the-most-out-of-opus-5-6/, read 2026-12-22); no text copied and no retained upstream source changed.\n\n2026-12-22: The rendered-motion brief names a professional to impress and its references, and the review loop checks consecutive frames and backgrounds, rebuilds a flaw that survives two fixes, adds a fresh critic and reports what is still weak. Independently written from Elias's approved proposal, informed by Alex Albert's post (see sources).\n\n2026-12-22: GPT-6.3 Astra listens to every finished video or game with sound, replacing the claim that a model cannot listen. Independently written from Elias's approved scope after Astra heard both planted faults in a test clip.\n\n2026-12-29: Pointed the sound check to the roles guide. Independently written.\n\n2026-12-29, lean EKit batch 5: Shortened; the list of saved source methods now lives only in references/motion-design.md. Independently authored from Elias's approved plan (ekit-plans #63); no upstream source changed.\n\n2026-12-29: Corrected the drag-to-dismiss rule and refreshed the view transitions snapshot for stable React 19.3. Adapted from upstream after Elias's approval of the first upstream review."
 }

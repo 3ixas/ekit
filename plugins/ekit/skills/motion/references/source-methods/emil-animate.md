@@ -472,11 +472,21 @@ Trigger with `IntersectionObserver`, or Motion's `useInView` with `{ once: true,
 The gesture recipe. Springs, not durations, because the user can reverse mid-motion.
 
 ```js
-// Dismiss on a flick, not just on distance
-const timeTaken = Date.now() - dragStartTime.current;
-const velocity = Math.abs(swipeAmount) / timeTaken;
+// On pointerdown: last = { y, t: performance.now(), velocity: 0 }
+// On every pointermove: how fast is this move, in px/ms?
+const now = performance.now();
+last = { y, t: now, velocity: (y - last.y) / Math.max(now - last.t, 8) };
+```
 
-if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
+```js
+// On release: dismiss on a flick, not just on distance. A finger that rested
+// before lifting has no speed.
+const velocity = performance.now() - last.t < 50 ? last.velocity : 0;
+
+const flickedBack = Math.sign(velocity) === -Math.sign(swipeAmount) && Math.abs(velocity) > 0.11;
+const flicked = Math.sign(velocity) === Math.sign(swipeAmount) && Math.abs(velocity) > 0.11;
+
+if (!flickedBack && (flicked || Math.abs(swipeAmount) >= SWIPE_THRESHOLD)) {
   dismiss();
 }
 ```
