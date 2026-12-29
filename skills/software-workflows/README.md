@@ -10,7 +10,6 @@ GitHub issue and pull-request state is handled through the local `gh` CLI or its
 |---|---|---|
 | `security-audit` | explicit | Audit repository security with deterministic coverage, isolated hunters, independent verification, validated findings, and explicit execution blockers. |
 | `app-audit` | automatic | Run a whole-app web or mobile readiness pass at Elias's checkpoints or on request, fix material defects, recheck routes, metadata, agent readiness, interactions, accessibility, craft and runtime hygiene, and keep what it proved as CI gates. |
-| `architecture` | automatic, supporting | Design or review software architecture when responsibilities, boundaries, interfaces, data flow, dependencies, or structural tradeoffs materially affect the result. |
 | `code-review` | automatic | Review a diff or PR along Standards and Spec axes; automatically choose regular or deep structural review, honour explicit depth requests, and separate regressions from optional improvements. |
 | `debug` | automatic | Diagnose and fix unexpected software behaviour through reproduction, causal evidence, root-cause correction, and regression proof. |
 | `defend` | automatic | Help Elias understand and defend a completed or proposed software change through code-grounded explanation, challenge, teaching, and a final reviewer-facing defence. |
@@ -24,11 +23,9 @@ GitHub issue and pull-request state is handled through the local `gh` CLI or its
 | `full-stop` | explicit | Carry approved work through proof, publication, CI and review to an open PR ready for human merging. |
 | `full-send` | explicit | Carry approved work through the same lifecycle and merge only after the complete current-head gate. |
 | `modernize` | explicit | Reassess an aging PR against current intent and architecture before an authorized branch update. |
-| `migration` | explicit, supporting | Plan and execute substantial data, API, or cross-system migrations through compatible, verifiable stages. |
 | `pr-feedback` | automatic | Evaluate and resolve feedback already left on a pull request, preserving the full review conversation and verifying accepted changes. |
 | `pr` | automatic | Write a pull request body with a visual before-and-after comparison, evidence, and merge danger. |
 | `babysit-pr` | explicit | Monitor an open pull request through checks and review activity, taking only the follow-up actions authorized for the run. |
-| `refactor` | automatic, supporting | Improve code structure or simplify settled code while preserving intended behaviour and proving equivalence. |
 | `release` | explicit | Prepare and execute an authorized software release, pull request, deployment, or publication with exact-target evidence and rollback thinking. |
 | `grill-with-docs` | automatic | Define nontrivial software work through exhaustive clarification and repository evidence, then write durable agreed scope. Use when the problem or product behaviour is not yet clear enough to implement. |
 | `to-spec` | automatic | Convert confirmed scope into a short, decisions-first spec with assumptions, examples, explanation-page links, acceptance checks, and exclusions; skipped when the work fits one session. |

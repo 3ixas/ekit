@@ -5,10 +5,10 @@ The [activation manifest](activation-manifest.md) is the current human-readable 
 The collection covers eight workflow groups:
 
 - software work from clarification through specification, implementation, review, proof, and release;
-- engineering specialists for Elias's current Python and TypeScript product stack plus selected platform concerns;
+- engineering specialists for TypeScript, React, Apple platforms, Supabase, payments, security and CI;
 - reference-led frontend, UI, UX, motion, accessibility, and Apple design;
-- external research, codebase understanding, decisions, and data work;
-- writing and rendered artifacts;
+- external research, codebase understanding, and decisions;
+- writing and images;
 - Todoist planning and Obsidian operations with distinct sources of truth;
 - the dinner workflow that has earned a dedicated personal skill;
 - grilling, coordination, continuity, focused teaching, multi-capability learning, and skill-system maintenance.

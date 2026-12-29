@@ -37,11 +37,11 @@
   ],
   "dependencies": {
     "skills": [
-      "ui-polish",
+      "accessibility",
+      "debug",
       "interface-design",
       "motion",
-      "accessibility",
-      "performance",
+      "ui-polish",
       "verify"
     ],
     "tools": [
@@ -50,6 +50,6 @@
     ]
   },
   "added": "2026-11-01",
-  "reviewed": "2026-12-24",
-  "owned_changes": "2026-12-04: Mobbin as primary reference library; check convention-dependent findings against Mobbin, using interface-design's Mobbin method.\n\n2026-12-24 (detail pass): Requests to list every small fault on every page go to ui-polish's detail pass. Independently written from Elias's request."
+  "reviewed": "2026-12-29",
+  "owned_changes": "2026-12-29: Pointed measured causes to debug, because the performance skill was removed.\n\n2026-12-04: Mobbin as primary reference library; check convention-dependent findings against Mobbin, using interface-design's Mobbin method.\n\n2026-12-24 (detail pass): Requests to list every small fault on every page go to ui-polish's detail pass. Independently written from Elias's request."
 }

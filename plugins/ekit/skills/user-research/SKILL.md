@@ -27,4 +27,4 @@ A decision-ready research plan or recommendation traceable to user evidence, wit
 
 Research planning does not authorize participant contact, recording, incentives, scheduling or publishing. Use the authority supplied by the current task for those actions. Do not invent sessions, quotes, personas or user evidence.
 
-Pure visual styling belongs to `ui-polish` or `interface-design`; settled production coding belongs to `implement`. Rigorous statistical analysis needs `data-analysis`; regulated human-subjects research requires qualified review beyond general UX planning.
+Pure visual styling belongs to `ui-polish` or `interface-design`; settled production coding belongs to `implement`. Rigorous statistical analysis is separate work; regulated human-subjects research requires qualified review beyond general UX planning.

@@ -15,7 +15,7 @@ Inspect framework and versions; prefer composition over boolean-prop matrices; l
 
 ## Boundaries
 
-Do not apply framework advice without checking the repository or duplicate design decisions owned by interface-design.
+Do not apply framework advice without checking the repository or duplicate design decisions owned by interface-design. Never overwrite a project's own copy of a shadcn component without checking its local changes.
 
 
 ## Performance rules

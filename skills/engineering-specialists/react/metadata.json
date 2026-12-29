@@ -40,6 +40,6 @@
     "tools": []
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-25",
-  "owned_changes": "2026-12-25: Removed the misfiled observability source and its licence copy; `observability` owns that subject. Cut the Vercel index to rules that work without its missing files."
+  "reviewed": "2026-12-29",
+  "owned_changes": "2026-12-29: Took over the limit on overwriting local shadcn components from the removed shadcn skill.\n\n2026-12-25: Removed the misfiled observability source and its licence copy; `observability` owns that subject. Cut the Vercel index to rules that work without its missing files."
 }

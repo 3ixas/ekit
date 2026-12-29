@@ -119,7 +119,7 @@ Inspect the actual source, implementation quality, dependencies, accessibility, 
 
 ## Additional component sources
 
-Use these after the project direction identifies the interaction or signature. `shadcn` owns source integration, `motion` owns choreography, and `libraries-dev` keeps its existing seven-effect scope. Search one suitable catalogue for the missing job rather than fetching every library.
+Use these after the project direction identifies the interaction or signature. Add components through the project's own shadcn setup. `motion` owns choreography, and `libraries-dev` keeps its existing seven-effect scope. Search one suitable catalogue for the missing job rather than fetching every library.
 
 | Source | Choose it for | Reuse and integration boundary |
 |---|---|---|
@@ -131,7 +131,7 @@ React Bits (`@react-bits`) and Kokonut (`@kokonutui`) support the shared shadcn 
 
 Before accepting any component, map it to project tokens and real state, inspect its source and licence, test keyboard/touch/responsive behaviour, and provide reduced-motion and unsupported-canvas/WebGL fallbacks. Keep essential text and controls usable without the effect; pause continuous work when hidden where appropriate. Code-based effects still consume bundle, CPU and GPU resources: measure input responsiveness and frame cost on a constrained device. Never assume a shader is cheaper than an image or video.
 
-For dashboard charts, `data-visualization` owns chart selection and its Bklit implementation guidance. For generated brand assets, pass the approved DESIGN.md decisions to `images`; component catalogues do not choose a new brand direction.
+For dashboard charts, choose the chart from the comparison people need to make, then keep the project's chart library. [Bklit](https://bklit.com/docs/installation) (`@bklit`, `https://ui.bklit.com/r/{name}.json`) is an option for React/shadcn: its chart components are MIT, but Bklit Studio's source can't be reused. For generated brand assets, pass the approved DESIGN.md decisions to `images`; component catalogues do not choose a new brand direction.
 
 ## Effects and animated components
 

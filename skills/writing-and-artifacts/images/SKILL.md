@@ -21,4 +21,4 @@ This method uses the existing image-generation capability. It does not require u
 
 ## Boundaries
 
-Interface composition belongs to interface-design and charts to data-visualization. Do not use image generation to typeset critical text.
+Interface composition belongs to interface-design. Draw charts from their data with a charting tool, never as generated images. Do not use image generation to typeset critical text.

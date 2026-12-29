@@ -4,7 +4,7 @@
 
 Read the settled scope in full and trace every affected path in the repository. Identify the current entry points, owners, contracts, persistence, side effects, observability, and tests. Resolve any conflict with the approved scope before designing the solution.
 
-Use architecture or domain modeling only where responsibilities, boundaries, or states materially affect the change. Prefer the smallest design that fully expresses the approved behavior and fits sound project conventions.
+Work on architecture or domain modeling only where responsibilities, boundaries, or states materially affect the change. Prefer the smallest design that fully expresses the approved behavior and fits sound project conventions.
 
 ## Specify what an implementer needs
 

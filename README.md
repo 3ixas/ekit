@@ -4,7 +4,7 @@ EKit is Elias’ kit: the skills and shared instructions I use with Codex, Claud
 
 I keep them here so I can change a workflow in one place and use it across my personal setup. It also gives me a public reference I can download from another machine without signing into GitHub.
 
-The collection covers software development, research, writing, documents and a few personal routines. Some skills are adapted from other people’s work; others are specific to how I use agents.
+The collection covers software development, design, research, writing and a few personal routines. Some skills are adapted from other people’s work; others are specific to how I use agents.
 
 [Browse the skills](skills/) · [Download complete bundles](docs/work-downloads.md) · [Set up the personal system](docs/agent-portability.md)
 
@@ -54,7 +54,7 @@ Naming a workflow counts as requesting it; `$skill-name` in Codex and `/skill-na
 | New or substantially changed interface | `interface-design` (reference review → direction exploration → sign-off in `DESIGN.md`) → `to-spec` → `to-tickets` → one-ticket `implement` per invocation → `ui-polish` → `verify` → `retro` |
 | Diagnose why an interface feels unfinished | Explicit `craft-review` → evidenced priorities and existing-owner handoffs |
 | Existing interface needs craft | `ui-polish`, with `motion` and `accessibility` when relevant |
-| Writing | `writing`; the file-format skill owns DOCX, PDF, spreadsheet, slide, or image output |
+| Writing | `writing`; `images` owns image output; Word, PDF, spreadsheet and slide files use the host's own tools |
 | Quick understanding | ask normally; Codex may use `how` or `why` |
 | Focused learning | `teach` |
 | Multi-capability learning journey | `learn` → `teach` → evidence and route review |
@@ -86,10 +86,10 @@ If you use this at work, keep the work machine’s instructions, accounts and in
 | Group | Responsibility |
 |---|---|
 | [Software workflows](skills/software-workflows/README.md) | Take software from uncertainty through implementation, proof, and release. |
-| [Engineering specialists](skills/engineering-specialists/README.md) | Supply language, platform, security, data, and operational judgment. |
+| [Engineering specialists](skills/engineering-specialists/README.md) | Supply platform, security, payment, and operational judgment. |
 | [Frontend and design](skills/frontend-and-design/README.md) | Create reference-led interfaces and validate their experience and craft. |
-| [Research and decisions](skills/research-and-decisions/README.md) | Find evidence, understand systems, develop options, and analyze data. |
-| [Writing and artifacts](skills/writing-and-artifacts/README.md) | Produce strong prose and correctly rendered files. |
+| [Research and decisions](skills/research-and-decisions/README.md) | Find evidence, understand systems, and develop options. |
+| [Writing and artifacts](skills/writing-and-artifacts/README.md) | Produce strong prose and images. |
 | [Knowledge and productivity](skills/knowledge-and-productivity/README.md) | Use Todoist for current tasks, and Obsidian for durable notes and commitment reviews. |
 | [Personal workflows](skills/personal-workflows/README.md) | Hold the few personal routines that earn dedicated instructions. |
 | [Agent system](skills/agent-system/README.md) | Clarify, coordinate, teach, preserve continuity, and maintain skills. |

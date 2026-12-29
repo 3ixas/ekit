@@ -1,6 +1,6 @@
 # Refresh existing codebase research
 
-Use when the user asks to deepen, verify, refresh, or correct an existing codebase research document. This mode explains current code; planning-document critique belongs to `doc-review`, and unexpected behaviour with an unknown cause belongs to `debug`.
+Use when the user asks to deepen, verify, refresh, or correct an existing codebase research document. This mode explains current code; reviewing a plan or spec is a separate job, and unexpected behaviour with an unknown cause belongs to `debug`.
 
 1. **Read the scoped document and its evidence.** Discover the document from the request and project conventions. Read it whole, including linked evidence relevant to its claims; inspect current repository instructions and revision. If several documents are equally plausible, ask which one. Read prior decisions only when needed to interpret the research; do not treat a desired change in a ticket as evidence of current behaviour.
 2. **Choose investigation targets.** Identify thin sections, unexplained connections, unsupported claims, stale references, and open questions answerable from code or primary dependency sources. Keep targets within the original research question. Prioritize claims whose accuracy changes the explanation rather than adding detail everywhere.
