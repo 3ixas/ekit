@@ -1,6 +1,6 @@
 # Sessions
 
-Read this at the start of every workspace session, before any message that hands work to Elias, and at a deliberate close. It is the single home of the session flow for standalone workspaces and journeys. A journey adds only the journey-level steps (destination, approval, route reviews) in its own `SKILL.md`. Quick drill has no session files and keeps its own shape.
+Read this at the start of every workspace session, before any message that hands work to Elias, and at a deliberate close. It is the single home of the session flow for standalone workspaces and journeys. A journey adds only the journey-level steps (destination, approval, route reviews) from [journeys](journeys.md). Quick drill has no session files and keeps its own shape.
 
 **State file** below means the journey's `STATE.md` in a journey, and the live block of `SKILL-MAP.md` in a standalone workspace ([SKILL-MAP-FORMAT.md](SKILL-MAP-FORMAT.md)). Either way it holds the next action, any pending attempt and a paste-ready resume line.
 

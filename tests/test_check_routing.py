@@ -81,8 +81,9 @@ class CheckRoutingTests(unittest.TestCase):
             "(unknown effort: gone (expired)) rounds=0 findings=0/0 switches=none principal=none rework=none"
         )
         self.assert_accepted(small)
-        self.assert_rejected(small.replace("(unknown effort:", "(fallback:"), "no fallback or same-model note")
+        self.assert_rejected(small.replace("(unknown effort:", "(fallback:"), "takes only a small note")
         self.assert_rejected(small.replace("(README)", "(README"), "doesn't follow the format")
+        self.assert_rejected(small.replace("typo (README)", "()"), "doesn't follow the format")
 
     def test_a_small_change_cannot_hide_a_missing_reason(self):
         line = (
@@ -95,7 +96,7 @@ class CheckRoutingTests(unittest.TestCase):
             (" (small: typo) (small: again)", "needs one ' (small: <reason>)'"),
             (" (fallback: unavailable (small: ))", "needs one ' (small: <reason>)'"),
             (" (same-model: nobody) (small: typo)", "needs one ' (small: <reason>)'"),
-            (" (small: typo) (same-model: nobody available)", "no fallback or same-model note"),
+            (" (small: typo) (same-model: nobody available)", "takes only a small note"),
         ):
             with self.subTest(notes=notes):
                 self.assert_rejected(line.format(notes), reason)

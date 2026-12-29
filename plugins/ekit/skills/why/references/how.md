@@ -11,7 +11,7 @@ Asked where new code should live? Explain the parts it touches, then name the pl
 ## Who explores
 
 - **Open-ended questions** run on the **Lead** at `high`, as the Roles section of the shared instructions sets out. In a Lead thread, run the steps here, with native subagents on this thread's model.
-- **Elsewhere,** settle what the question means here, then hand the exploring and explaining to one fresh, read-only Lead child at `high` (in T3, `delegate_task`). Give it the question, your reading of it, the repository path, this skill's method, the explorer prompt and the output format, and ask for `file:line` citations. It explores by itself, using explorers only for a complex question where its host allows, and they stay on its model.
+- **Elsewhere,** settle what the question means here, then hand the exploring and explaining to one fresh, read-only Lead child at `high` (in T3, `delegate_task`). Give it the question, your reading of it, the repository path, this guide's method, the explorer prompt and the output format, and ask for `file:line` citations. It explores by itself, using explorers only for a complex question where its host allows, and they stay on its model.
 - **A bounded question** (trace one call path, locate files, gather evidence) can go to one fresh, read-only native subagent on the helper model that section names.
 - **Refresh, from another thread:** pick the document here (refresh step 1), then pass it and [research refresh](research-refresh.md) to the child, which does steps 2 and 3 and returns cited corrections.
 - **Critics** follow their own model rule, below.

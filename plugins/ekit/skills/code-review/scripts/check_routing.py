@@ -16,7 +16,7 @@ ROLES = {
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 # A reason holds some text, and may hold one level of brackets, such as "gone (expired)".
-REASON = r"(?=[^\s)])(?:[^()]|\([^()]*\))+"
+REASON = r"(?=\(?[^\s()])(?:[^()]|\([^()]*\))+"
 LINE = re.compile(
     r"Routing: implemented=(?P<implemented>\S+) reviewed=(?P<reviewed>\S+)"
     rf"(?P<notes>(?: \((?:small|fallback|same-model|unknown effort): {REASON}\))*)"
@@ -62,7 +62,7 @@ def check(body):
         problems.append("reviewed: 'none' needs one ' (small: <reason>)' right after it, and only 'none' may have it")
     if unreviewed:
         if [kind for kind in kinds if kind != "small"] not in ([], ["unknown effort"]):
-            problems.append("an unreviewed change has no fallback or same-model note")
+            problems.append("an unreviewed change takes only a small note and one unknown effort note")
         if match["rounds"] != "0" or match["findings"] != "0/0":
             problems.append("an unreviewed change has rounds=0 and findings=0/0")
     else:

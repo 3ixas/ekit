@@ -2,13 +2,13 @@
 
 ## Purpose
 
-Help an agent make better product, UX, UI, and frontend recommendations by grounding them in user goals, observed behavior, business outcomes, and testable evidence. Use this skill to choose just-enough research methods, write interview and usability-test plans, synthesize findings, identify opportunities, and explain evidence-backed product decisions.
+Help an agent make better product, UX, UI, and frontend recommendations by grounding them in user goals, observed behavior, business outcomes, and testable evidence. Use this guide to choose just-enough research methods, write interview and usability-test plans, synthesize findings, identify opportunities, and explain evidence-backed product decisions.
 
 It is an operating manual for doing practical research under real product constraints.
 
-## When to use this skill
+## When to use this guide
 
-Use this skill when the user asks you to:
+Use this guide when the user asks you to:
 
 - Plan discovery, customer interviews, field visits, contextual inquiry, or stakeholder interviews.
 - Review, critique, redesign, or generate a UI where user behavior, task success, accessibility, or product outcomes matter.
@@ -17,9 +17,9 @@ Use this skill when the user asks you to:
 - Evaluate a prototype, live UI, design system component, onboarding flow, form, navigation model, dashboard, empty state, error flow, or content hierarchy.
 - Turn qualitative notes, analytics, survey findings, support tickets, screenshots, or observations into product decisions.
 
-## When not to use this skill
+## When not to use this guide
 
-Do not use this skill as the primary tool when the task is only:
+Do not use this guide as the primary tool when the task is only:
 
 - Visual UI styling with no user goal, task, behavior, or product decision involved.
 - Brand identity, illustration, or aesthetic exploration unrelated to use.
