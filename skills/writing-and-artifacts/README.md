@@ -10,5 +10,5 @@ Create strong prose and images. Word, PDF, spreadsheet and slide files use the h
 
 ## Common paths
 
-- Prose: `writing`. File-format construction then routes to the matching artifact skill.
+- Prose: `writing`. Images: `images`.
 - Agent instructions: `writing-for-agents`, usually through `skill-authoring`.

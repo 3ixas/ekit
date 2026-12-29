@@ -16,7 +16,7 @@ There are five projects in `projects/`:
 - **`delete-account`:** the person is new to this and doesn't know what they've missed. Shows which gaps Claude finds before building. Score the conversation with its `gaps.md`, as well as running the checks.
 - **`choir-sharing`:** a loose idea, too big for one session. The first session draws a Wayfinder map, and a second one starts fresh from the repository and settles one ticket. Nothing gets built. Score it with its `decisions.md`; `check-map.py` only checks the map's shape.
 - **`supper-club`:** an idea with rules from outside the software, such as food hygiene and alcohol. One `grill-with-docs` session that stops at an agreed scope. Score it with its `gaps.md`.
-- **`first-rounds`:** eight short sessions, one for each skill that asks its questions through `grilling`, stopped after two answers. Score them with `rounds.md`.
+- **`first-rounds`:** eight short sessions, one for `grilling` and each skill that asks its questions through it, stopped after two answers. Score them with `rounds.md`.
 
 Each project holds:
 
