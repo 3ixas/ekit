@@ -26,7 +26,7 @@ GitHub issue and pull-request state is handled through the local `gh` CLI or its
 
 - Delivery modes: implementation requests default to Full Send and guarded merge. Add “Full Stop” to monitor and fix each PR until ready for human merge. Natural language and dictation count.
 - A set of tickets: `implement` runs them in turn, or at once when asked, with a separate PR each and merges one at a time.
-- Aging PR: `pickup`, on request → MODERNIZE, REWORK or CLOSE recommendation, with only authorized branch updates.
+- Aging PR: `pickup` → MODERNIZE, REWORK or CLOSE recommendation, with only authorized branch updates.
 
 - Deliberate repository security audit: a full `security-audit`, on request → verified report and unresolved blockers → separately scoped remediation. Ordinary security work is the same skill's focused part, which starts no audit.
 

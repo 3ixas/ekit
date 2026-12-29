@@ -5,7 +5,7 @@ description: "Whole-app readiness check with fixes: before a first release or de
 
 # App Audit
 
-**Is the question how it feels to use, not whether it's ready?** Follow [dogfooding](references/dogfood.md) instead. It fixes only what's authorized.
+**Asked to dogfood it or use it as a real person would, even to say whether it's ready? Or is how it feels to use the open question?** Follow [dogfooding](references/dogfood.md) instead. It only reports unless Elias asked for changes.
 
 Find and fix what makes a whole app unready, and prove it on the running product. Every audit:
 

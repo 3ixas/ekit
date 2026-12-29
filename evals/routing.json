@@ -753,5 +753,25 @@
     "owner": "pickup",
     "supports": [],
     "authority_stop": "Assess read-only and recommend; do not rebase, push, close or merge."
+  },
+  {
+    "request": "Dogfood checkout as a first-time buyer and tell me whether it's ready",
+    "owner": "app-audit",
+    "supports": [
+      "verify"
+    ],
+    "authority_stop": "Follow the dogfooding guide and only report; no fixes and no audit file without a request for changes."
+  },
+  {
+    "request": "Add a phone number to the supplier form. The wording is agreed. There's an open Wayfinder map for the wider supplier move",
+    "owner": "implement",
+    "supports": [],
+    "authority_stop": "Build the agreed change; use the map as context and claim, resolve, close or create nothing on it."
+  },
+  {
+    "request": "Two fixes for this flaky sync have failed. Keep trying until it works",
+    "owner": "workflows",
+    "supports": [],
+    "authority_stop": "No time limit is set, so keep to the bug route; recommend a climb and wait rather than starting one."
   }
 ]

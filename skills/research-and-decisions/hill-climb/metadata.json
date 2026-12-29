@@ -6,6 +6,7 @@
     "automatic"
   ],
   "role": "either",
+  "authority_stop": "Starts without asking only inside a time limit Elias has already set for this work, counting confirmation and review, with no paid calls; otherwise recommends a climb and waits. Never exceeds the allowance without his extension, and adds no authority to publish, merge, spend or delete.",
   "sources": [
     {
       "repository": "https://github.com/anthropics/skills",

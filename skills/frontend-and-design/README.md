@@ -10,7 +10,7 @@ Create reference-led interfaces and validate their experience, craft, motion and
 | `prototype` | automatic | Build a throwaway reference-led prototype or comparable variants to answer one consequential product, interaction, visual, or technical decision. |
 | `ui-polish` | automatic, supporting | Refine an existing coherent interface across hierarchy, typography, colour, layout, surfaces, states, interface copy, native feel, resilience, accessibility, and light motion. |
 
-`ui-polish` also holds accessibility work and, only on request, the craft review, which diagnoses and changes nothing. Apple-platform design is part of `ios`, and user interviews and usability tests are part of `product-thinking`.
+`ui-polish` also holds accessibility work and the craft review, which diagnoses and changes nothing. Apple-platform design is part of `ios`, and user interviews and usability tests are part of `product-thinking`.
 
 ## Common paths
 

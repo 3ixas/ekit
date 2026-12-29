@@ -21,7 +21,7 @@ Resolve exact branch, commit, artifact, environment, and authority; use `gh pr`,
 
 ## Boundaries
 
-Preparing needs no request: gather evidence and draft, but change nothing outside the task branch. Readiness never grants merge, deploy, publish, tag, or message authority. Stop at the first unverified item in a release stack.
+Preparing needs no request: gather evidence and keep drafts local. Edit, commit or push only where the task already allows it. Readiness never grants merge, deploy, publish, tag, or message authority. Stop at the first unverified item in a release stack.
 
 Prefer `gh`/`gh api` for structured GitHub release and PR operations; use another supported capability when it is materially better or the CLI is unavailable. Run it in a host/keyring-enabled context when the sandbox cannot see the macOS keyring; a sandbox-only invalid-token or connection result is not enough to declare the CLI unauthenticated. If no supported capability can perform the authorized operation, preserve prepared artifacts and report the exact blocker.
 
