@@ -8,5 +8,5 @@ For a new screen, a new look or a real redesign. Small polish goes straight to `
 4. **Stop: pick, combine or reject them all.**
 5. **Stress the pick before building it out** (`accessibility`). Every main view, the longest and emptiest content, light and dark, phone size, keyboard, contrast and zoom.
 6. **Build one real screen in the product,** on `implement`'s branch and unmerged. **Stop: Elias uses it.** An approved picture isn't an approved design.
-7. **Roll out** to the rest, deliver it, and write the rules down in `DESIGN.md`.
-8. **Polish** with fresh eyes (`ui-polish`, `motion`), then release as in [the web product route](web-product.md).
+7. **Roll out** to the rest, and write the rules down in `DESIGN.md`.
+8. **Polish** with fresh eyes (`ui-polish`, `motion`). Only then let `implement` review and deliver the final version, and release as in [the web product route](web-product.md).

@@ -21,7 +21,7 @@ This session runs on one of Anthropic's cloud machines, not on Elias's Mac. Thes
 
 - EKit's skills are listed as `ekit:<name>`, so `verify` means `ekit:verify`. This copy is generated: change a skill only in a checkout of `3ixas/ekit`, through a pull request.
 - `gh pr`, `gh issue` and GraphQL don't work. Use the built-in GitHub tools or `gh api repos/<owner>/<repo>/...`, and add a repository to the thread when the task needs it.
-- Push handoffs and plan notes straight to `3ixas/ekit-plans` `main`: that is Elias's standing permission. If you can't add it, put them in the pull request or your last message.
+- Push handoffs and plan notes straight to `3ixas/ekit-plans` `main`: that is Elias's standing permission. If you can't add it, put a handoff in the pull request or your last message, and a private note only in your last message.
 - With no repository yet, deliver notes as project files. Create one only when Elias says so, always private: `gh api user/repos -f name=<name> -F private=true`. Then push the files and ask for it to be added to the project.
 - Node 22 is the default and 24 is in `/opt/node24/bin`; set `PATH` in each command. Check any other download from `nodejs.org` against its published SHA-256. Install the repository's Playwright browser with `npx playwright install <browser>`, adding `--with-deps` only if libraries are missing.
 - The Mac's one-at-a-time limit doesn't apply, but reviews still queue there.

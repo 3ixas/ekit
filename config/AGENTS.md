@@ -40,7 +40,7 @@
 - **Checkpoints:** load `ci` for a new repository or one with no workflows. Run `app-audit` before an app's first release or deploy, before calling a launch task done, and before the PR for an initial build.
 - **Interface text:** default to less. No eyebrows, and no subheadings or helper text that repeat what's shown. Keep what people need to understand, decide, act or avoid mistakes, including for accessibility. Load `ui-polish` for interface strings and `writing` for longer pages before writing them.
 - **Design:** Mobbin Pro is my main reference library. Keep my taste note current as I make choices, without asking about each entry, and tell me in a line what changed.
-- **Browser:** prefer an API, CLI or connector. Otherwise use Aside, my signed-in browser, through `aside-browser`; say so before using a fallback. Repeatable tests stay in the project's Playwright setup, and interface checks go through Aside only when the claim needs a signed-in session or I ask to see it.
+- **Browser:** prefer an API, CLI or connector. Otherwise use Aside, my signed-in browser, through `aside-browser`; say so before using a fallback. Repeatable tests stay in the project's Playwright setup, interface checks go through Aside only when the claim needs a signed-in session or I ask to see it, and research only when it needs an interactive or signed-in page.
 - **Never add generated-tool attribution** to commits or pull requests: no agent `Co-Authored-By` trailers or “Generated with” lines.
 
 ## Web research
@@ -49,12 +49,12 @@ Use one tool for a simple lookup: Parallel by default. You.com for news and as b
 
 ## Roles
 
-Before choosing a model, reviewing, delegating, generating an image, checking sound, checking a page in a rendered browser, or settling a consequential decision that a second opinion could change, read `~/.agents/skills/code-review/references/roles.md`. It holds the role table, review order, quota rules and Codex delegations that skills call "the Roles section".
+Before choosing a model, reviewing, delegating, generating an image, checking sound, checking a rendered page or desktop interface, or settling a consequential decision that a second opinion could change, read `~/.agents/skills/code-review/references/roles.md`. It holds the role table, review order, quota rules and Codex delegations that skills call "the Roles section".
 
 - Every implemented slice is reviewed through `code-review` by a fresh reviewer that didn't build it, never by the thread that did.
 - Keep this thread's model and provider. Switch, or hand it to another provider, only on my yes. Changes to the role table need my yes.
 - Outside T3 Code, you may use its connector for reviews, second opinions and sound checks, and in a cloud thread for the other Codex delegations too. For anything else, only when I ask.
-- A reviewer never builds, edits tests or reviews work it shaped. Second opinions and lookups are read-only, and an opinion never replaces the review. The Principal decides but never builds. Sonnet never decides or reviews. A routing review only reports.
+- A reviewer never builds, edits tests or reviews work it shaped. Second opinions, lookups and any delegated check that needs no edits are read-only, and an opinion never replaces the review. The Principal only decides or diagnoses. Sonnet never decides or reviews. A routing review only reports.
 - Before starting an Antigravity thread that will wait for my approvals, tell me.
 - On my 8 GB Mac, run one worker or reviewer at a time. iOS simulators, other heavy local work and local `implement-parallel` wait for the Mac Mini: remind me in a line and take the sequential path.
 

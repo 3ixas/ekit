@@ -27,11 +27,11 @@ Build only the main action, really running, on `implement`'s branch and unmerged
 
 ## 5. Finish it (`implement`)
 
-Build the rest of the agreement and nothing beyond it, then deliver it. If it won't fit in one session, write a short spec and tickets that each work on their own: `to-spec`, `to-tickets`, then `implement-series` or `implement-parallel`.
+Build the rest of the agreement and nothing beyond it. It isn't delivered until step 6 passes. If it won't fit in one session, write a short spec and tickets that each work on their own: `to-spec`, `to-tickets`, then `implement-series` or `implement-parallel`.
 
 ## 6. Try to break it (`verify`)
 
-Check the running product against the agreement, then try bad input, awkward cases, phone size and keyboard, using `accessibility`. Fix what breaks the agreement and list the rest. `implement` has the change reviewed. Run `app-audit` before a first release. Say what was skipped.
+Check the running product against the agreement, then try bad input, awkward cases, phone size and keyboard, using `accessibility`. Fix what breaks the agreement and list the rest. Then `implement` reviews and delivers the final version. Run `app-audit` before a first release. Say what was skipped.
 
 ## 7. Release (`release`)
 
