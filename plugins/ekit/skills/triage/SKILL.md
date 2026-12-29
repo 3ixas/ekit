@@ -1,6 +1,6 @@
 ---
 name: triage
-description: "Sort issues and outside PRs: check they're real, recommend what to do and write briefs for agents."
+description: "Check and sort issues and outside PRs, and write briefs for agents."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

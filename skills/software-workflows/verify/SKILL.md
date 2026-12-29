@@ -5,32 +5,26 @@ description: "Prove that software or a file does what was agreed, and set up a p
 
 # Verify
 
-## Select the mode
+## Pick the mode
 
-- **Check** (default): prove the current acceptance claims on the real surface. Discover project instructions, verification guides, tests, and harnesses before choosing checks. Reuse sufficient guidance, wherever the project keeps it.
-- **Set up**: during implementation, automatically fill missing launch, interaction, evidence, and cleanup guidance needed for the work. Read [project setup](references/project-setup.md). No separate user invocation is needed. Establish an existing app's baseline before editing where feasible; for a new app, do so once its first journey runs.
-- **Maintain**: when implementation changes a documented journey, update and re-execute that journey as part of the change. For an explicit audit, cover the requested guide or feature set. Read [guide maintenance](references/guide-maintenance.md).
+- **Check** (default): prove the current acceptance claims on the real surface. Look for project instructions, verification guides, tests and harnesses first, and reuse what's sufficient, wherever the project keeps it.
+- **Set up:** while implementing, fill in missing launch, interaction, evidence and cleanup guidance that the work needs, without being asked, by [project setup](references/project-setup.md). Establish an existing app's baseline before editing where feasible; for a new app, once its first journey runs.
+- **Maintain:** when a change alters a documented journey, update that journey and run it again as part of the change. For an explicit audit, cover the guide or features asked for. Read [guide maintenance](references/guide-maintenance.md).
 
-Read-only questions do not trigger setup. Documentation and artifact changes use appropriate artifact checks, without application scaffolding. Reuse a sufficient executable proof path for small changes; do not build a whole-app map to prove one claim.
+Read-only questions don't trigger setup. Documents and artifacts get checks that suit them, without application scaffolding. A small change reuses a sufficient proof path; don't map the whole app to prove one claim.
 
 ## Prove and report
 
-Translate each material acceptance claim into observable setup, action, expected result, observed result, and Pass, Fail, or Skip. Exercise the real path and inspect resulting state and side effects. Read [acceptance evidence](references/acceptance-evidence.md) when preparing the proof matrix or judging evidence.
+Turn each material claim into a setup, action, expected result, observed result, and **Pass**, **Fail** or **Skip**. Exercise the real path and inspect the resulting state and side effects. Read [acceptance evidence](references/acceptance-evidence.md) when preparing the proof matrix or judging evidence.
 
-When an evaluation score will decide whether to retain a change, or before running a batch model or CLI evaluation (more than 15 fresh sessions), read [evaluation validity](references/evaluation-validity.md) before spending on runs. Check that the measurement can distinguish the intended improvement from noise and from a broken harness, verify isolation on a 1–2 case canary before scaling up, and iterate on failing subsets rather than full sweeps; ordinary acceptance checks do not require an optimisation loop.
+- **Tests, typechecks, lint and builds:** keep the complete output and the check's real exit status before summarizing or filtering, by [check output](references/check-output.md). An interrupted run or missing evidence can't establish a pass.
+- **A dependency's behaviour under failure** (reconnects, timeouts, concurrent writes, retries): prove it with a test, its documentation or its source. Never assume it.
+- **Project configuration, scaffolding or build setup:** verify a clean build or run before review.
+- **Rendered interfaces:** check off-screen by default, in a headless browser or simulator against your own checkout's dev server, and attach named screenshots. Read [rendered interfaces](references/rendered-interfaces.md) for ports, widths, evidence and when to show the live preview.
+- **A score that decides whether to keep a change, or a batch model or CLI evaluation of more than 15 fresh sessions:** read [evaluation validity](references/evaluation-validity.md) before spending on runs.
+- **Doubt about whether important tests would catch a fault:** consider a [scoped mutation run](references/acceptance-evidence.md#mutation-runs) when the risk warrants the cost.
+- **Release claims that need more proof:** the [shipping acceptance method](references/source-methods/source-3-skill.md).
 
-When important test sensitivity is uncertain and the risk warrants the cost, consider a scoped mutation run using an appropriate project-supported tool. Establish a passing baseline and inspect its side effects first; investigate meaningful survivors, distinguishing equivalent, irrelevant, invalid, and timed-out mutants. Report the scope and limitations; mutation scores do not prove correctness. Do not install or require a particular tool by default.
+A build, a checkmark, another agent's report or a final screenshot alone isn't integrated proof. Tell product failures, harness failures and unavailable environments apart. Report blockers and carry on with independent checks; a required surface you can't reach stays Skip, never Pass.
 
-For tests, typechecks, lint, and builds, preserve complete stdout/stderr and the check's actual exit status before summarizing or filtering; use [check output](references/check-output.md). An interrupted run or missing evidence cannot establish a pass.
-
-When a change relies on how a dependency behaves under failure (reconnects, timeouts, concurrent writes, retries), prove that behaviour with a test, the dependency's documentation, or its source — never assume it. When a change touches project configuration, scaffolding, or build setup, verify a clean build or run of the project before review.
-
-For a rendered interface, verify off-screen by default, in a headless browser or simulator against your own checkout's dev server, and attach named screenshots to the report. Read [rendered interfaces](references/rendered-interfaces.md) for ports, widths, evidence and when to show the live preview.
-
-A build, checkmark, another agent's report, or final screenshot alone is not integrated proof. Separate product failures, harness failures, and unavailable environments. Report concrete blockers and continue independent checks; inaccessible required surfaces remain Skip, never Pass.
-
-A generated guide is working only after one journey has run end to end and its evidence survives cleanup. Name that journey and distinguish it from unexecuted coverage. Use only resources and actions authorized by the task; a guide grants no authority to send, publish, deploy, pay, or destroy valuable data.
-
-## Owned source methods
-
-- [Shipping acceptance method](references/source-methods/source-3-skill.md), when release claims need additional proof discipline.
+A generated guide works only after one journey has run end to end and its evidence survives cleanup. Name that journey, and say what hasn't been run. Use only resources and actions the task authorizes: a guide grants no authority to send, publish, deploy, pay or destroy valuable data.

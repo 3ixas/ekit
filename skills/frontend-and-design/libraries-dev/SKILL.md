@@ -1,6 +1,6 @@
 ---
 name: libraries-dev
-description: "Libraries.dev UI effects (animated borders, AI thinking states, voice glow, bot avatars): where they fit and how to use them."
+description: "Libraries.dev UI effects (animated borders, AI thinking states, voice glow, bot avatars)."
 ---
 
 # Libraries.dev

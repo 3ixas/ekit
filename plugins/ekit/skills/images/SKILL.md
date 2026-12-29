@@ -1,6 +1,6 @@
 ---
 name: images
-description: "Generate or edit images, then check the result against the brief."
+description: "Generate or edit images and check them against the brief."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

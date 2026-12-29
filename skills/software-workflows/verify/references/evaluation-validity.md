@@ -1,6 +1,6 @@
 # Evaluation validity
 
-Use before a score decides which change to retain, or before running a batch model or CLI evaluation. Reuse the project's harness and evidence; scale these checks to the consequence and cost of a wrong decision.
+Use before a score decides which change to retain, or before running a batch model or CLI evaluation. Reuse the project's harness and evidence; scale these checks to the consequence and cost of a wrong decision. Ordinary acceptance checks don't need an optimisation loop.
 
 ## Establish what the score measures
 

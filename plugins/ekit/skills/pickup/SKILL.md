@@ -7,34 +7,30 @@ description: "Resume or take over a handoff, PR, branch or agent chat, checking 
 
 # Pickup
 
-## Outcome
-
-A validated resume plan followed by authorized continuation.
+Resume someone else's work from a checked picture of where it stands, within the authority already given.
 
 **Is it an aging PR that may no longer be useful, or one to modernize or rebase?** Follow [aging PRs](references/aging-pr.md) instead. Assessing is read-only; updating its branch needs Elias to ask.
 
-## Find the handoff
+## Find the source
 
-Before opening a handoff or repository state in an NDA, client or secret-heavy repository, confirm this thread's provider is allowed there, as the Roles section sets out; if not, stop and report rather than reading it.
+In an NDA, client or secret-heavy repository, first confirm that this thread's provider is allowed there, as the Roles section sets out. If not, stop and report without reading the handoff or repository state.
 
-When given a PR, branch or chat instead of a handoff file, start with that source and read the [inherited-work guidance](references/inherited-pr.md); do not search for an unrelated local handoff. For a handoff file, look in this order and use the first match:
+**Given a PR, branch or chat,** start with it and read the [inherited-work guidance](references/inherited-pr.md). Don't look for an unrelated handoff.
 
-1. A path or URL given with the request.
-2. The newest file for this project in the handoff folder the shared or project instructions name (pull first when it is a Git repository) and in `~/.agents/handoffs/<project>/`, the older home, where `<project>` is the main checkout's directory name, which is the same from any worktree (`basename "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"`), or the current directory's name outside a repository.
-3. Legacy locations: files matching `*handoff*.md` (any case) in the OS temporary directory (`$TMPDIR`), newest first, whose file name contains the project name (with dots and spaces read as hyphens). A file that only mentions the project in its content is a candidate to show and confirm, never one to pick automatically.
+**For a handoff,** use the first match:
 
-A handoff whose first line is `Relay: <workflow>` comes from an authorized relay; `implement` defines the contract in its T3 relay reference. Older handoffs name `implement-ticket` or `implement-series`, which are now part of `implement`. When its path was given with the request, follow that workflow's successor-start rules and continue without asking for confirmation unless they find another active owner or live state contradicts the handoff. A relay handoff found only by searching may be stale: confirm it before acting.
+1. The path or URL given with the request.
+2. The newest file for this project in the handoff folder that the shared or project instructions name (pull first when it's a Git repository) and in `~/.agents/handoffs/<project>/`, the older home. `<project>` is the main checkout's directory name, the same from any worktree (`basename "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"`), or the current directory's name outside a repository.
+3. The newest `*handoff*.md` (any case) in the temporary directory (`$TMPDIR`) whose file name contains the project name, with dots and spaces read as hyphens. If only its content mentions the project, show it and confirm; never pick it automatically.
 
-A handoff whose first line is `Escalation: <workflow>` is an Engineer handing its ticket to the Lead; the `implement` skill's escalation reference defines the Lead side. When its path was given with the request, follow that Lead side without asking for confirmation: settle the decision or ask Elias when it is his, then resume the named workflow. When its `Routing:` line records `escalation=quota`, it is a quota handover instead: follow that reference's quota continuation, also without asking. One found only by searching may be stale: confirm it before acting.
+Say which file you picked and its timestamp. If several recent ones fit, list them and confirm which. If there are none, say so and list where you looked. Never start from scratch silently.
 
-Say which file you picked and its timestamp. If more than one recent candidate fits, list them and confirm which to use. If nothing is found, say so plainly and list every place you looked. Never start from scratch silently.
+If its first line is exactly `Relay: <workflow>` or `Escalation: <workflow>`, naming a real workflow, follow [relays and escalations](references/relays.md).
 
-## Method
+## Resume
 
-1. Read the selected source and its pointed evidence, then inspect current Git/worktree, issue, and test state relevant to the continuation.
-2. Classify the inherited state as clean, diverged, incomplete, or stale. Preserve settled decisions and identify changed assumptions against the live evidence.
-3. State the exact next action and continue within the existing authority when the direction remains valid. Done with reconciliation when each material discrepancy is resolved or raised as a concrete decision; continuation then follows the owning workflow.
+1. Read the source and the evidence it points to, then check the live Git, worktree, issue and test state that matters here.
+2. Call the inherited state clean, diverged, incomplete or stale. Keep the settled decisions, and name each assumption that has changed.
+3. Resolve each real discrepancy, or raise it as a specific decision. State the exact next action, then carry on under the owning workflow and the existing authority.
 
-## Boundaries
-
-Do not repeat all discovery or trust stale checkmarks. Ask only when divergence materially changes direction or risk. Never delete or edit a handoff file.
+Don't repeat all the discovery, and don't trust old checkmarks. Ask only when a difference changes the direction or the risk. Never delete or edit a handoff file.

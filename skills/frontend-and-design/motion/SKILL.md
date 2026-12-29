@@ -5,41 +5,19 @@ description: "Interface animation, gestures and transitions, and video or animat
 
 # Motion
 
-## Outcome
-
-Motion that clarifies cause, continuity, hierarchy, or feedback without harming control or performance.
+Motion should make cause, continuity, hierarchy or feedback clearer without harming control or performance. Avoid decorative motion with no job in the product, and never hide state or delay an essential control.
 
 ## Method
 
-Decide in order: whether it should animate at all given how often it is seen, what job it does, the cheapest tool, property choice with measured layout changes where needed, curve and duration or spring, interruption and asymmetric exit, then reduced-motion and hover gating. Prototype when uncertain, measure jank and input responsiveness, and inspect the real interaction.
+Decide in order: whether it should animate at all given how often it's seen, what job it does, the cheapest tool, which property (with measured layout changes where needed), curve and duration or spring, interruption and asymmetric exit, then reduced-motion and hover gating. Prototype when uncertain, measure jank and input responsiveness, and inspect the real interaction.
 
-For an app-wide motion pass, first assess unnecessary motion and safe removal, then improve retained motion, then profile performance where needed. Use [motion audit and diagnostics](references/motion-audit.md); a focused interaction needs only the relevant steps.
+Read [motion design](references/motion-design.md) for the concrete rules, choreography and review. It also links the saved source methods with exact curves, springs and recipes; open one only when the task needs it.
 
-Read [motion design](references/motion-design.md) for the concrete rules, physical correctness, choreography, and review. When the deliverable is an animation or video drawn by code and recorded frame by frame, read [rendered motion](references/rendered-motion.md) for directed prompts, numbers, the render contract, and the frame-by-frame review loop. It links the source snapshots holding exact curves, durations, spring configurations, and recipes.
+Read these only when they fit:
 
-For web interaction references or a suitable React starting point, consult [Subframe Motion](references/subframe-motion.md) when it fits the task.
-
-For Motion APIs, presence/layout behaviour, MotionValues, Base UI/Radix integration, or a conditional Anime.js/Rive engine, read [implementation sources](references/motion-implementation.md). Match installed versions, preserve the owned design rules, and verify free versus premium access.
-
-For final video files, hero posters or reported video stutter, use [video diagnostics](references/video-diagnostics.md) for bounded file measurements and separate evidence from actual page playback.
-
-## Boundaries
-
-Avoid decorative motion without a product job and never hide state or delay essential control.
-
-
-## Owned source methods
-
-These snapshots preserve historical upstream methods; the owned guidance and current installed-version documentation take precedence, especially for acceleration and layout claims. The steps above are enough for ordinary use; open a snapshot only when the task needs the specific method it names.
-
-- [emil-animate](references/source-methods/emil-animate.md): building a new animation with exact values.
-- [emil-review-animations](references/source-methods/emil-review-animations.md): reviewing motion code.
-- [emil-improve-animations](references/source-methods/emil-improve-animations.md): auditing a codebase's motion.
-- [emil-find-animation-opportunities](references/source-methods/emil-find-animation-opportunities.md): finding where motion would help.
-- [emil-animation-vocabulary](references/source-methods/emil-animation-vocabulary.md): naming motion precisely.
-- [emil-choreograph](references/source-methods/emil-choreograph.md): coordinating several elements that animate together.
-- [vercel-view-transitions](references/source-methods/vercel-view-transitions.md): React view transitions.
-
-## Taste website scenes
-
-For an approved website signature using scroll scenes, use interface-design's shared Taste toolkit and that skill's `references/taste-toolkit.md`. It contains the stage foundation and capture tool, not a scene catalogue. Keep the project dependency method, native scroll and no-script/reduced-motion rest composition. App feedback still follows the owned motion contract; upstream image or moving-element quotas do not override it.
+- **App-wide motion pass:** [motion audit](references/motion-audit.md). First remove unnecessary motion, then improve what stays, then profile performance.
+- **Animation or video drawn by code, frame by frame:** [rendered motion](references/rendered-motion.md).
+- **Final video files, hero posters or reported stutter:** [video diagnostics](references/video-diagnostics.md). A file's measurements aren't proof of how it plays on the page.
+- **Motion APIs, presence or layout, MotionValues, Base UI or Radix, Anime.js or Rive:** [implementation sources](references/motion-implementation.md). Match the installed versions, keep the rules here, and check what's free and what's premium.
+- **Web interaction references or a React starting point:** [Subframe Motion](references/subframe-motion.md).
+- **Scroll scenes for an approved website signature:** `interface-design`'s shared Taste toolkit and that skill's `references/taste-toolkit.md`, which holds the stage foundation and capture tool, not a scene catalogue. Keep the project's way of adding dependencies, native scroll, and the rest composition for no-script and reduced motion. App feedback still follows the rules here; upstream quotas for images or moving elements don't override them.

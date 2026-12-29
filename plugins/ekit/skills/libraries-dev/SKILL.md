@@ -1,6 +1,6 @@
 ---
 name: libraries-dev
-description: "Libraries.dev UI effects (animated borders, AI thinking states, voice glow, bot avatars): where they fit and how to use them."
+description: "Libraries.dev UI effects (animated borders, AI thinking states, voice glow, bot avatars)."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Investigate a question in primary sources and answer it with citations. Also build competing approaches equally far and judge them against one brief."
+description: "Answer a question from primary sources, with citations. Also build competing approaches and judge them against one brief."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

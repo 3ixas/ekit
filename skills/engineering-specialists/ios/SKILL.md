@@ -1,6 +1,6 @@
 ---
 name: ios
-description: "Design, build, run, debug and profile apps for Apple platforms: current guidelines, Swift, SwiftUI, Xcode and the simulator."
+description: "Design, build, run, debug and profile apps for Apple platforms: Swift, SwiftUI, Xcode and the simulator."
 ---
 
 # iOS and other Apple platforms
