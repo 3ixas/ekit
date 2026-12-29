@@ -1,6 +1,6 @@
 # MISSION.md Format
 
-`MISSION.md` lives at the root of a standalone teaching workspace and exists before the first exercise. It records why Elias is learning the topic; every choice of what to teach next should trace back to it. In a `learn` track there is no `MISSION.md`: the track `BRIEF.md` holds the mission.
+`MISSION.md` lives at the root of a standalone teaching workspace and exists before the first exercise. It records why Elias is learning the topic; every choice of what to teach next should trace back to it. In a journey's track there is no `MISSION.md`: the track `BRIEF.md` holds the mission.
 
 ## Template
 

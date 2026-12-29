@@ -1,6 +1,6 @@
 ---
 name: implement
-description: "Build approved software work with proof, the right review and a PR: one change, one ticket, or a set of tickets in turn or at once. For an unknown bug, use debug."
+description: "Build approved software work with proof, the right review and a PR: one change, one ticket, or a set of tickets in turn or at once. For an unknown bug, use workflows."
 ---
 
 Deliver one approved change or ticket, without widening it. Every one:

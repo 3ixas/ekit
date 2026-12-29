@@ -9,7 +9,7 @@ Default to the current session, and read more only for a multi-session or period
 - **Shared instructions.** A rule in `config/AGENTS.md` missed a recurring cross-project failure, conflicts with a skill, went unread, or belongs in one skill or a repo standard.
 - **Roles and delegation.** A handoff, escalation brief, cross-role review or delegation instruction caused avoidable rework. Propose fixes to the workflow or brief. Model swaps and role-table changes belong to the Lead's `Routing:` review: note the run as input to it, and never propose a role-table change from one session.
 - **Repeated review findings** across EKit's own PRs: propose a repository check or unit test, as `SKILL.md` step 3 says.
-- **Capability gaps.** A recurring cross-project workflow that no active skill owns, or that a candidate or paused skill fits. Propose a `skill-review` intake, not a new skill from a one-off task.
+- **Capability gaps.** A recurring cross-project workflow that no active skill owns, or that a candidate or paused skill fits. Propose an admission review through `skill-authoring`, not a new skill from a one-off task.
 
 ## Inspect the source before proposing
 
@@ -35,9 +35,9 @@ Then fix the actual cause:
 
 ## Propose, then land approved changes
 
-Number each candidate: **evidence → target file and section → diagnosis (missing, undiscoverable, conflict, bloat, sync or capability gap) → proposed change → scope and destination**. Separate concrete tweaks from larger refactors or new skills, which belong in `skill-review`. For those, or when the canonical checkout is out of reach, you may add a sanitised, ready-to-run brief with target files, diagnosis, proposed change and verification scenarios.
+Number each candidate: **evidence → target file and section → diagnosis (missing, undiscoverable, conflict, bloat, sync or capability gap) → proposed change → scope and destination**. Separate concrete tweaks from larger refactors or new skills, which need the `skill-authoring` skill's `references/admission.md` first. For those, or when the canonical checkout is out of reach, you may add a sanitised, ready-to-run brief with target files, diagnosis, proposed change and verification scenarios.
 
 A Retro request authorizes recommendations and read-only briefs only: never EKit edits, issues, PRs, merges or local syncs, apart from the complaints an EKit delivery files. After approval:
 
 - **Small fixes to an existing skill or shared instruction:** use `skill-authoring` in a **clean git worktree** off the canonical checkout. Never edit generated runtime copies or dirty the canonical `main`. Update the metadata, regenerate the Skill catalogue, run the repository's checks, and keep to normal PR, merge and sync authority.
-- **Larger changes, new skills, or no access to the checkout:** use `skill-review` and `skill-authoring`, through a GitHub issue on the EKit repository (only when filing it is approved) or a sanitised brief for a dedicated EKit session.
+- **Larger changes, new skills, or no access to the checkout:** use `skill-authoring`, which judges first and then writes, through a GitHub issue on the EKit repository (only when filing it is approved) or a sanitised brief for a dedicated EKit session.

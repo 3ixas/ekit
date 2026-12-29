@@ -206,7 +206,7 @@ class RunnerTests(unittest.TestCase):
         cases, declared_stops = evaluation.load_cases(None)
         self.assertGreaterEqual(len(cases), 75)
         self.assertTrue(declared_stops["implement"])
-        self.assertEqual(declared_stops["debug"], "")
+        self.assertEqual(declared_stops["why"], "")
 
     def test_bare_only_flag_is_rejected(self) -> None:
         with contextlib.redirect_stderr(io.StringIO()):
@@ -236,7 +236,7 @@ class RunnerTests(unittest.TestCase):
                 mock.patch.object(evaluation, "ask", side_effect=fake_ask),
             ):
                 code, _ = self.run_main(["--host", "all", "--jobs", "1", "--only", "0", "18", "31", "--output-dir", str(out_dir)])
-        self.assertEqual(code, 1)  # cases 18/31 expect how/verify, not debug
+        self.assertEqual(code, 1)  # cases 18/31 expect why/verify, not debug
         self.assertEqual(peak, {"claude": 1, "codex": 1})
 
 

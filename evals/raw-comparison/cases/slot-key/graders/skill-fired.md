@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: "(?:ekit:)?blast-radius"
+input_match: "(?:ekit:)?code-review"
 ---

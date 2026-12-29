@@ -11,7 +11,7 @@ argument-hint: "[optional: section to revisit, e.g. 'metrics' or 'approach']"
 1. reads [grounding](references/grounding.md) first, then [the interview](references/interview.md) for a new file, or [the update run](references/update-run.md) before touching an existing one;
 2. takes its answers from the user, and uses the repo only to ask sharper questions;
 3. shows the user what will be written and gives them one round of edits before writing;
-4. keeps its frontmatter keys and section headings, because `ideate`, `product-thinking`, `grill-with-docs`, `to-spec` and `dogfood` read them.
+4. keeps its frontmatter keys and section headings, because `ideate`, `product-thinking`, `grill-with-docs`, `to-spec` and `app-audit` read them.
 
 **Done:** the file exists and the user has had their edit pass. In this skill's house format, every required section holds an answer that survived pushback, or is explicitly deferred to a linked legacy doc, and the file matches the template. In any other shape, only the approved minimal edits are applied. A section that isn't sharp after two rounds is written as given and named in chat as worth revisiting.
 

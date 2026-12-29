@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI Polish"
+  short_description: "Refine or audit an existing interface, or diagnose why it feels unfinished"
+  default_prompt: "Use $ui-polish for this interface."
+policy:
+  allow_implicit_invocation: true

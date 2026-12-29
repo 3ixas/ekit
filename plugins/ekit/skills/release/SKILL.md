@@ -1,6 +1,6 @@
 ---
 name: release
-description: "On request: prepare or carry out a release, pull request, deployment or publication. Preparing doesn't authorise it."
+description: "On request: prepare or carry out a release, pull request, deployment or publication. Preparing doesn't authorise it. Also logs, metrics, traces, alerts and runbooks for something live."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -9,13 +9,15 @@ Loading this skill grants no additional action authority.
 
 # Release
 
+**Logs, metrics, alerts or runbooks for something live?** Follow [observability](references/observability.md). It releases nothing.
+
 ## Outcome
 
 The intended revision reaches the authorized target with verified readiness and post-release evidence.
 
 ## Method
 
-Resolve exact branch, commit, artifact, environment, and authority; use `gh pr`, `gh release`, or `gh api` for GitHub state with the exact repository; review diff and repository template; gather required checks and real-surface proof; assess migrations, security, observability, and rollback; execute only authorized external actions; re-read resulting state.
+Resolve exact branch, commit, artifact, environment, and authority; use `gh pr`, `gh release`, or `gh api` for GitHub state with the exact repository; review diff and repository template; gather required checks and real-surface proof; assess migrations, security, [observability](references/observability.md), and rollback; execute only authorized external actions; re-read resulting state.
 
 ## Boundaries
 

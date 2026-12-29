@@ -4,8 +4,8 @@ The [activation manifest](activation-manifest.md) is the current human-readable 
 
 The collection covers eight workflow groups:
 
-- software work from clarification through specification, implementation, review, proof, and release;
-- engineering specialists for React, Apple platforms, Supabase, payments, security and CI;
+- software work from clarification through specification, implementation, review, security, proof, and release;
+- engineering specialists for React, Apple platforms, Supabase, payments and CI;
 - reference-led frontend, UI, UX, motion, accessibility, and Apple design;
 - external research, codebase understanding, and decisions;
 - writing and images;
@@ -15,6 +15,6 @@ The collection covers eight workflow groups:
 
 One candidate, `design-control-loop`, is retained but inactive. The active `libraries-dev` skill owns the public/free guide to seven React effects; it supports component selection and integration after `interface-design` establishes the approved visual direction. Deferred research is not an installed capability. Historical research and retired source remain in the private archive.
 
-The owned `teach` skill handles one coherent learning mission. The owned `learn` skill coordinates broader journeys across bounded Teach tracks. The older Adaptive Learning repository is not a dependency or design authority for this collection. External connectors, CLIs, and hosted services remain tools; this repository owns the instructions for using them.
+The owned `teach` skill handles one coherent learning mission, and broader journeys across bounded tracks. The older Adaptive Learning repository is not a dependency or design authority for this collection. External connectors, CLIs, and hosted services remain tools; this repository owns the instructions for using them.
 
 Activation evidence is recorded after source validation, repository checks, exact sync parity, and routing review. Behavioral use remains a deliberate workflow choice.

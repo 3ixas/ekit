@@ -1,6 +1,6 @@
 # SKILL-MAP.md Format
 
-`SKILL-MAP.md` lives at the teaching workspace root (in a `learn` track, `tracks/<track-id>/teach/`). It is one of the files that exist before the first exercise. It holds the subskills and their levels, every counted check, and the live block. A check result lives only here; other files link to its row.
+`SKILL-MAP.md` lives at the teaching workspace root (in a journey's track, `tracks/<track-id>/teach/`). It is one of the files that exist before the first exercise. It holds the subskills and their levels, every counted check, and the live block. A check result lives only here; other files link to its row.
 
 ## Template
 
@@ -26,7 +26,7 @@ Target: 4/5 · Mission: {link to MISSION.md, or to the track BRIEF.md}
 | {YYYY-MM-DD} | {subskill} | probe / taught / repair / unaided / unaided fresh / review / review fresh / final | 0–4 | low / medium / high | right / partly right / not yet / uncertain | {link to the output, test result or answer file} |
 ```
 
-A standalone workspace (no `learn` journey, so no `STATE.md`) adds three lines to the live block, written at every boundary:
+A standalone workspace (no journey, so no `STATE.md`) adds three lines to the live block, written at every boundary:
 
 ```md
 - Next action: {one bounded step}

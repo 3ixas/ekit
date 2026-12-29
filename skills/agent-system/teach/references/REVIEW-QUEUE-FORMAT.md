@@ -1,6 +1,6 @@
 # REVIEW-QUEUE.md Format
 
-`REVIEW-QUEUE.md` schedules spaced review. It sits at the workspace root standalone, and at the journey root in a `learn` journey (Teach writes its rows there). It appears when the first item is taught. It is the single home of the row format and the interval rule; levels still change only by [the method](SOCRATIC-METHOD.md) Section 6. The queue only decides when to look again.
+`REVIEW-QUEUE.md` schedules spaced review. It sits at the workspace root standalone, and at the journey root in a journey (Teach writes its rows there). It appears when the first item is taught. It is the single home of the row format and the interval rule; levels still change only by [the method](SOCRATIC-METHOD.md) Section 6. The queue only decides when to look again.
 
 ## Template
 

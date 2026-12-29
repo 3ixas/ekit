@@ -1,7 +1,7 @@
 # Market and sell something
 
 1. **Pick one narrow buyer** (`product-thinking`) and list where they already gather. **Stop: Elias picks.**
-2. **Write to them first** (`user-research`), asking what they do now and what annoys them, not whether they'd buy. Claude drafts; Elias sends. **Then talk to three to five** who reply. If hardly anyone replies, that's a finding: change the buyer or where you look before writing a page.
+2. **Write to them first** (`product-thinking`), asking what they do now and what annoys them, not whether they'd buy. Claude drafts; Elias sends. **Then talk to three to five** who reply. If hardly anyone replies, that's a finding: change the buyer or where you look before writing a page.
 3. **Set the limits:** a goal, a budget and a stop date. **Stop: Elias sets them.**
 4. **One message, one page, one price,** in the buyers' own words (`writing`). **Stop: Elias approves.**
 5. **Win the first customers by hand.** Claude drafts and keeps the log; Elias sends and talks.

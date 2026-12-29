@@ -31,7 +31,7 @@ Build the rest of the agreement and nothing beyond it. It isn't delivered until 
 
 ## 6. Try to break it (`verify`)
 
-Check the running product against the agreement, then try bad input, awkward cases, phone size and keyboard, using `accessibility`. Fix what breaks the agreement and list the rest. Then `implement` reviews and delivers the final version. Run `app-audit` before a first release. Say what was skipped.
+Check the running product against the agreement, then try bad input, awkward cases, phone size and keyboard, using `ui-polish` and, for accessibility, the `ui-polish` skill's `references/accessibility.md`. Fix what breaks the agreement and list the rest. Then `implement` reviews and delivers the final version. Run `app-audit` before a first release. Say what was skipped.
 
 ## 7. Release (`release`)
 

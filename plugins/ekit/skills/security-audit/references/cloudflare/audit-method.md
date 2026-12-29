@@ -4,7 +4,7 @@ Find vulnerabilities that violate a real trust boundary, then give owners the so
 
 ## Owned invocation contract
 
-This reference runs only under the explicit `security-audit` entrypoint. Ordinary questions, focused reviews, and implementation guidance remain with `security`. Loading this reference alone does not authorize a run. Follow the owned entrypoint's target, writable-output, capability, and authority preflight before these six phases.
+This reference runs only under the "Full audit" part of `security-audit`, which Elias must ask for. Ordinary questions, focused reviews and implementation guidance stay with that skill's "Focused work" part. Loading this reference alone does not authorize a run. Follow the owned entrypoint's target, writable-output, capability, and authority preflight before these six phases.
 
 ## Platform terminology
 

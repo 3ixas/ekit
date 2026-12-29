@@ -47,7 +47,7 @@
   ],
   "dependencies": {
     "skills": [
-      "security"
+      "security-audit"
     ],
     "tools": [
       "git",

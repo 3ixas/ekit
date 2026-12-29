@@ -15,10 +15,11 @@ ROLES = {
 }
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
+# A reason holds some text, and may hold one level of brackets, such as "gone (expired)".
+REASON = r"(?=\(?[^\s()])(?:[^()]|\([^()]*\))+"
 LINE = re.compile(
     r"Routing: implemented=(?P<implemented>\S+) reviewed=(?P<reviewed>\S+)"
-    r"(?P<small> \(small: [^()\s][^()]*\))?"
-    r"(?P<notes>(?: \((?:fallback|same-model|unknown effort): \S.*?\))*)"
+    rf"(?P<notes>(?: \((?:small|fallback|same-model|unknown effort): {REASON}\))*)"
     r" rounds=(?P<rounds>\S+) findings=(?P<findings>\S+)"
     r" switches=(?P<switches>\S.*?) principal=(?P<principal>\S+) rework=(?P<rework>\S.*)"
 )
@@ -56,11 +57,12 @@ def check(body):
 
     problems = check_entries("implemented", match["implemented"])
     unreviewed = match["reviewed"] == "none"
-    if unreviewed != bool(match["small"]):
-        problems.append("reviewed: 'none' needs ' (small: <reason>)' after it, and only 'none' may have it")
+    kinds = re.findall(rf" \((small|fallback|same-model|unknown effort): {REASON}\)", match["notes"])
+    if kinds.count("small") != unreviewed or (unreviewed and kinds[0] != "small"):
+        problems.append("reviewed: 'none' needs one ' (small: <reason>)' right after it, and only 'none' may have it")
     if unreviewed:
-        if not re.fullmatch(r"(?: \(unknown effort: [^()]+\))?", match["notes"]):
-            problems.append("an unreviewed change has no fallback or same-model note")
+        if [kind for kind in kinds if kind != "small"] not in ([], ["unknown effort"]):
+            problems.append("an unreviewed change takes only a small note and one unknown effort note")
         if match["rounds"] != "0" or match["findings"] != "0/0":
             problems.append("an unreviewed change has rounds=0 and findings=0/0")
     else:
@@ -79,7 +81,7 @@ def check(body):
         problems.append(f"principal: '{match['principal']}' isn't none or <model>@<effort>×<uses>")
 
     people = ",".join((match["implemented"], match["reviewed"], match["principal"]))
-    if "@unknown" in people and "(unknown effort: " not in match["notes"]:
+    if "@unknown" in people and "unknown effort" not in kinds:
         problems.append(
             "an effort is unknown with no reason: read $CLAUDE_EFFORT, "
             "or add ' (unknown effort: <reason>)' after the reviewers"

@@ -6,6 +6,6 @@ Preserve human author identities, existing human co-author credit, original comm
 
 Honor an explicit in-place, stacked or replacement continuation. Do not assume that takeover permits changing another person's PR, closing it, rewriting their branch or publishing a replacement. Explain when the implementation should be treated as reference instead of a safe starting point; a material rewrite needs its scope accepted. Re-read the source PR before publishing a replacement because it may have progressed.
 
-Reassess the idea against current base changes using the relevant intent and comparison steps in the owned `modernize` skill, without treating that reference as an invocation or branch-update authority. Independently reproduce the original problem and prove the continued solution with `verify`. Resume approved implementation only; a delivery endpoint needs the user's Full Stop/Full Send request or separate publishing instructions.
+Reassess the idea against current base changes using the relevant intent and comparison steps in [aging PRs](aging-pr.md), without treating that reference as an invocation or branch-update authority. Independently reproduce the original problem and prove the continued solution with `verify`. Resume approved implementation only; a delivery endpoint needs the user's Full Stop/Full Send request or separate publishing instructions.
 
 Report what was inherited, what changed, where credit is preserved, observed proof, and any remaining decision.

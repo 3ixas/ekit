@@ -18,7 +18,7 @@ class SkillBundleTests(unittest.TestCase):
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             manifest = json.loads((output / 'bundle-manifest.json').read_text())
-            self.assertTrue({'implement', 'code-review', 'pr', 'pr-feedback', 'pickup'}
+            self.assertTrue({'implement', 'code-review', 'pr', 'pickup'}
                             <= set(manifest['skills']))
             lifecycle = output / 'skills/software-workflows/implement/references/delivery-lifecycle.md'
             self.assertTrue(lifecycle.is_file())

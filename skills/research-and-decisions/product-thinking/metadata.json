@@ -276,6 +276,15 @@
       "license": "published-works-reference",
       "use": "informed-by",
       "changes": "Principles paraphrased and attributed in independently written lens, roster, or case references; no text copied."
+    },
+    {
+      "repository": "https://github.com/hueyexe/frontend-agent-skills",
+      "ref": "2841c079dd8a9c634882227194dc42e25227710d",
+      "path": "ux-research-discovery-testing/SKILL.md",
+      "digest": "git-blob:b97255e5541e6f780e15ae0b23cd872525cecb91",
+      "license": "mit-huey",
+      "use": "adapted",
+      "changes": "Methods selectively consolidated into Elias's owned user-research capability; vendor routing and unrelated framework assumptions removed. The complete existing method is retained in references/user-research-method.md behind a checkable entrypoint, with conditional loading and host-neutral question examples."
     }
   ],
   "dependencies": {
@@ -288,6 +297,6 @@
     "tools": []
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-25",
-  "owned_changes": "Independently authored 2026-10-22 adaptation: load grilling collaborative exploration, develop answers as well as challenge them, explain product lenses, preserve evidence limits and fold reusable thinking into the existing verdict.\n\n2026-10-26 writing-for-agents pass: Removed generic supporting/evidence paragraph already owned by shared instructions. No upstream snapshot, pinned source identity, licence, lifecycle, or action authority changed.\n\n2026-12-16: Made the Claude app the main host. Goes on without the vault note where the vault isn't reachable. Independently authored from Elias's approved change set; no upstream source changed.\n\n2026-12-24: Recommendations now follow `grilling`'s lean-first rule instead of coming with every question, which an independent review found contradictory. Independently written; no upstream source changed.\n\n2026-12-25: Moved the 40% question to an after-launch note as a rule of thumb. The demand lens and the verdict now ask for a fail result and a stop date before a test starts. Independently written."
+  "reviewed": "2026-12-29",
+  "owned_changes": "2026-12-29: `user-research` is now references/user-research.md and user-research-method.md. Its general anti-pattern, checklist, decision-prompt and principle-card files were dropped. From Elias's approved lean-EKit plan (ekit-plans #62). The old folders, with their change history, are in commit f9c1ce5.\n\nIndependently authored 2026-10-22 adaptation: load grilling collaborative exploration, develop answers as well as challenge them, explain product lenses, preserve evidence limits and fold reusable thinking into the existing verdict.\n\n2026-10-26 writing-for-agents pass: Removed generic supporting/evidence paragraph already owned by shared instructions. No upstream snapshot, pinned source identity, licence, lifecycle, or action authority changed.\n\n2026-12-16: Made the Claude app the main host. Goes on without the vault note where the vault isn't reachable. Independently authored from Elias's approved change set; no upstream source changed.\n\n2026-12-24: Recommendations now follow `grilling`'s lean-first rule instead of coming with every question, which an independent review found contradictory. Independently written; no upstream source changed.\n\n2026-12-25: Moved the 40% question to an after-launch note as a rule of thumb. The demand lens and the verdict now ask for a fail result and a stop date before a test starts. Independently written."
 }

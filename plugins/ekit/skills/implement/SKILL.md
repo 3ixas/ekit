@@ -1,6 +1,6 @@
 ---
 name: implement
-description: "Build approved software work with proof, the right review and a PR: one change, one ticket, or a set of tickets in turn or at once. For an unknown bug, use debug."
+description: "Build approved software work with proof, the right review and a PR: one change, one ticket, or a set of tickets in turn or at once. For an unknown bug, use workflows."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

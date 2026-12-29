@@ -1,9 +1,11 @@
 ---
 name: app-audit
-description: "Whole-app readiness check with fixes: before a first release or deploy, or before an initial build's PR."
+description: "Whole-app readiness check with fixes: before a first release or deploy, or before an initial build's PR. On request: use the product as a real person would, looking for problems beyond function."
 ---
 
 # App Audit
+
+**Asked to dogfood it, or use it as a real person would?** Follow [dogfooding](references/dogfood.md) instead. It fixes only what's authorized.
 
 Find and fix what makes a whole app unready, and prove it on the running product. Every audit:
 
@@ -28,7 +30,7 @@ Use `verify` for a bounded change and `ui-polish` for a focused visual refinemen
 
    Private or non-indexed pages don't fail for lacking these. Check current official guidance where framework or platform conventions matter.
 
-4. **Product behaviour.** Follow the important journeys, and use `dogfood`'s first-use pass when onboarding or first-use conversion matters. Try every link, button, menu, form and control on each distinct route for its destination and visible result. Find placeholders, dead clicks, misleading disabled states and unfinished interactions. With safe test data, exercise loading, empty, success, validation, error, recovery and not-found states. Where they apply, interrupt a save and check that input is kept and retry works, submit twice, and use refresh, Back, Forward and scroll restoration. Feedback must tell pending, completed and rejected apart. Never trigger real payments, messages, deletions or other consequential actions to test them.
+4. **Product behaviour.** Follow the important journeys, and use the [first-use pass](references/first-use-pass.md) when onboarding or first-use conversion matters. Try every link, button, menu, form and control on each distinct route for its destination and visible result. Find placeholders, dead clicks, misleading disabled states and unfinished interactions. With safe test data, exercise loading, empty, success, validation, error, recovery and not-found states. Where they apply, interrupt a save and check that input is kept and retry works, submit twice, and use refresh, Back, Forward and scroll restoration. Feedback must tell pending, completed and rejected apart. Never trigger real payments, messages, deletions or other consequential actions to test them.
 
 5. **Stateful risks.** For consequential state changes, retries, repeats, concurrency or partial failure, use [state-machine investigation](references/state-machine-investigation.md). Choose flows by impact, and record coverage and limits.
 
@@ -41,7 +43,7 @@ Use `verify` for a bounded change and `ui-polish` for a focused visual refinemen
    - Inspect console and network failures, debug output, development routes or files, unsafe build artifacts and exposed secrets, without printing a secret.
    - Measure route JavaScript or native performance against the project's own budget or a before and after baseline. Don't invent a universal threshold.
 
-8. **Fix and recheck.** Make the smallest coherent fix that keeps the product's identity and behaviour, at the shared cause rather than page by page. Bring in `accessibility`, `dogfood`, `ui-polish`, `security` or `ios` when a finding needs depth; this skill still owns the matrix and the result. Re-run affected checks and look at the finished interface. When a larger design decision, missing environment or external setting blocks a safe fix, give the evidence and the smallest next action.
+8. **Fix and recheck.** Make the smallest coherent fix that keeps the product's identity and behaviour, at the shared cause rather than page by page. Bring in `ui-polish` (accessibility included), `security-audit`'s focused work or `ios` when a finding needs depth; this skill still owns the matrix and the result. Re-run affected checks and look at the finished interface. When a larger design decision, missing environment or external setting blocks a safe fix, give the evidence and the smallest next action.
 
 9. **Keep what you proved.** If the repository has no `ci` baseline, hand that to `ci` first. Then give `ci` the passing checks that are cheap, deterministic and need no live service, to add to the single check command. For a web app: route and metadata checks, accessibility and copy checks, the detail pass's checks, and the guard that fails when CI doesn't run a verify script. Slow, subjective or live checks stay with the pass; a recurring live one can be a scheduled workflow. Write the audit record.
 

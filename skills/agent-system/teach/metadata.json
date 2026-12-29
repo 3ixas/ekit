@@ -41,7 +41,7 @@
       "digest": "git-blob:93bb7befeb73c41b4354175f9ef765547d4f3506",
       "license": "mit-janestreet",
       "use": "adapted",
-      "changes": "Adapted the Socratic tutoring engine into SKILL.md and references/SOCRATIC-METHOD.md: intent guard and quick-drill mode, 4–10 subskills, 0–5 scale with an unassessed state and ASCII skill map persisted to SKILL-MAP.md, one question with a hard stop, contradiction-exposing nudge within EKit's help levels, fresh-angle re-test after heavy help, no mind-reading, demotion on a missed review, Level 5 bar, final mixed integrative assessment and session commands. The 2026-12-05 revision replaced its up-front diagnostic, devil's-advocate pushback and two-check Level 4 bar with EKit's own placement, probe and spaced-sitting rules. MIT notice retained."
+      "changes": "Adapted the Socratic tutoring engine into SKILL.md and references/SOCRATIC-METHOD.md: intent guard and quick-drill mode, 4–10 subskills, 0–5 scale with an unassessed state and ASCII skill map persisted to SKILL-MAP.md, one question with a hard stop, contradiction-exposing nudge within EKit's help levels, fresh-angle re-test after heavy help, no mind-reading, demotion on a missed review, Level 5 bar, final mixed integrative assessment and session commands. The 2026-12-05 revision replaced its up-front diagnostic, devil's-advocate pushback and two-check Level 4 bar with EKit's own placement, probe and spaced-sitting rules. MIT notice retained. Also informed the part folded in from `learn`: Independently written integration into Learn's track lifecycle, handoff contract and templates: tracks of 4–10 subskills with a 0–5 skill map in SKILL-MAP.md and final mixed integrative assessment for track promotion and destination completion. Since 2026-12-05 the mastery and placement rules are defined only in Teach's references/SOCRATIC-METHOD.md and Learn points to them."
     },
     {
       "repository": "https://github.com/Students-of-Local/aquinas",
@@ -126,10 +126,14 @@
     }
   ],
   "dependencies": {
-    "skills": [],
+    "skills": [
+      "grilling",
+      "research",
+      "verify"
+    ],
     "tools": []
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-22",
-  "owned_changes": "2026-12-22: Shortened the loading paragraph to the sentence that loading grants no action authority; the description still decides when the skill loads. Elias approved it after a with-and-without test (one session per version on each of release, migration and teach, set to use Opus 5.6 but not confirmed from logs) showed no difference. Independently authored; no upstream source changed."
+  "reviewed": "2026-12-29",
+  "owned_changes": "2026-12-29: `learn` is now references/journeys.md, journey-tracks.md and journey-templates.md. It still runs only on request. From Elias's approved lean-EKit plan (ekit-plans #62). The old folders, with their change history, are in commit f9c1ce5.\n\n2026-12-22: Shortened the loading paragraph to the sentence that loading grants no action authority; the description still decides when the skill loads. Elias approved it after a with-and-without test (one session per version on each of release, migration and teach, set to use Opus 5.6 but not confirmed from logs) showed no difference. Independently authored; no upstream source changed."
 }

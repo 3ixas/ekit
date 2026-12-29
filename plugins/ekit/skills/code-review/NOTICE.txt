@@ -8,6 +8,7 @@ Applicable records:
 - references/licenses/mit-addyosmani.txt
 - references/licenses/mit-compound-engineering.txt
 - references/licenses/mit-cursor-team-kit.txt
+- references/licenses/mit-davidondrej.txt
 - references/licenses/mit-mattpocock.txt
 - references/licenses/mit-ponytail.txt
 - references/licenses/mit-pstack.txt

@@ -1,6 +1,6 @@
 # Teaching and Mastery Method
 
-This file is the single source of the teaching protocol and the mastery rules, for standalone `teach` (workspace or quick drill) and for `learn` tracks. Other files point here; none restates these rules.
+This file is the single source of the teaching protocol and the mastery rules, for standalone `teach` (workspace or quick drill) and for journey tracks. Other files point here; none restates these rules.
 
 Read it before the first question of a session. Read Sections 3–6 again at every subskill boundary (a new focus subskill or a level change) before the next question: long sessions drift, and the rules below are the ones that drift.
 
@@ -9,11 +9,11 @@ Read it before the first question of a session. Read Sections 3–6 again at eve
 - **One-off questions stay ordinary.** For `"explain X"`, `"what is X"` or `"how do I use X"`, answer directly. Start no tutoring loop and write no files.
 - **Ambiguous intent gets one line:** *"Want a quick answer, or should I teach you this properly?"*
 - **Quick drill:** chat only, no files, carried across chats only by `"save state"` / `"resume from:"`. Same rules, except that a check leaves no trace in a file, so quick-drill checks reach `4 provisional` at most. A drill is done when every subskill in scope is at `4 provisional` and a short mixed check (Section 7, without files) passes; say plainly that confirmed mastery needs spaced sittings in a workspace.
-- **Workspace:** a durable directory with the files in `SKILL.md`. Always used inside a `learn` track.
+- **Workspace:** a durable directory with the files in `SKILL.md`. Always used inside a journey's track.
 
 ## 2. Subskills, placement and the scale
 
-**Subskills.** Use the track `BRIEF.md` subskills in a `learn` track; standalone, break the topic into 4–10 concrete subskills (fewer for a narrow topic). Tag each one:
+**Subskills.** Use the track `BRIEF.md` subskills in a journey's track; standalone, break the topic into 4–10 concrete subskills (fewer for a narrow topic). Tag each one:
 
 - `procedure`: a sequence Elias carries out (syntax, an API, a command, a standard algorithm, reading a traceback).
 - `concept`: an explanation or judgement (why something works, when to choose it, a trade-off).

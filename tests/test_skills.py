@@ -227,7 +227,7 @@ class RepositoryValidationTests(unittest.TestCase):
             text = (item["path"] / "SKILL.md").read_text(encoding="utf-8")
             description = next(line for line in text.splitlines() if line.startswith("description:"))
             with self.subTest(skill=item["id"]):
-                self.assertEqual("On request" in description, metadata["invocation"] == ["explicit"])
+                self.assertEqual("On request" in description, "explicit" in metadata["invocation"])
 
     def test_shared_runtime_carries_declared_roles(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
