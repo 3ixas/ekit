@@ -12,7 +12,6 @@ Supply platform, payment, security, and operational judgment to the owning workf
 | `security` | automatic, supporting | Threat-model, harden, or review software involving trust boundaries, credentials, permissions, input, sensitive data, dependencies, or public attack surface. |
 | `supabase` | supporting | Operate Supabase projects across migrations, Auth, row-level security, Storage, Edge Functions, logs, and local or remote tooling. |
 | `swift` | supporting | Apply Swift language, concurrency, testing, API, ownership, and performance guidance using the project's deployment target and toolchain. |
-| `typescript` | supporting | Apply TypeScript language and type-system discipline to substantive TS or TSX work while respecting the project's compiler and framework choices. |
 
 ## Use
 

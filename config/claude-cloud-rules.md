@@ -4,8 +4,8 @@ This session runs on one of Anthropic's cloud machines, not on Elias's Mac. Thes
 
 ## Where to stop
 
-- Stop at a pull request that is open and ready for Elias, in `implement-ticket` and `implement-series` too. Merge, arm auto-merge or join a merge queue only when Elias says so in this thread, or in his own message that the coordinator attaches. "Full send" from him, in either place, says so for the PRs of the work it names: load `full-send` and merge each one once every check, review and gate passes, without asking again.
-- Before a pull request is ready, review it through `code-review`, which explains how to start a reviewer from here. The reviewer only sees what's pushed, so commit, push and open a draft first: the pushed commit replaces the staged snapshot in `implement`'s review step. If a hard review can't run, it waits; it is never skipped.
+- Stop at a pull request that is open and ready for Elias. Merge, arm auto-merge or join a merge queue only when Elias says so in this thread, or in his own message that the coordinator attaches. "Full send" from him, in either place, says so for the PRs of the work it names: load `full-send` and merge each one once every check, review and gate passes, without asking again.
+- Before a pull request is ready, review it through `code-review`, unless `implement` counts it as small and settled. That skill explains how to start a reviewer from here. The reviewer only sees what's pushed, so commit, push and open a draft first: the pushed commit replaces the staged snapshot in `implement`'s review step. If a hard review can't run, it waits; it is never skipped.
 - Use the T3 Code connector for reviews, second opinions and the roles guide's Codex jobs, and for nothing else. A reviewer must not edit, commit, push, comment or start threads.
 - When a pull request merges, whoever merged it, close its ticket as `implement`'s delivery lifecycle says under "Close the ticket".
 - When you need an answer or the work is ready, also call `PushNotification` with one short line.

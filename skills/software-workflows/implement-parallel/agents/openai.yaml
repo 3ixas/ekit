@@ -1,6 +1,0 @@
-interface:
-  display_name: "Implement Parallel"
-  short_description: "Deliver ready tickets in parallel"
-  default_prompt: "Use $implement-parallel to deliver this approved ticket graph."
-policy:
-  allow_implicit_invocation: true

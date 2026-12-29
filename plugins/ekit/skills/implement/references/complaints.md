@@ -1,6 +1,6 @@
 # Complaints
 
-After delivering work, record what made it harder than it should have been, so the same problem stops costing every later run. Elias gave standing permission on 2026-12-24 to file these as GitHub issues without asking each time. It covers his own repositories and work delivered through EKit. It doesn't cover fixing the problem, or anyone else's repository.
+Use this when a delivery hit a real problem with its tools, instructions or setup, or when Elias asks. It isn't a routine step. Record what made the work harder than it should have been, so the same problem stops costing every later run. Elias gave standing permission on 2026-12-24 to file these as GitHub issues without asking each time. It covers his own repositories and work delivered through EKit. It doesn't cover fixing the problem, or anyone else's repository.
 
 A local-only request files nothing: put any complaint in the report instead. A worker that hands its commit back to a coordinator reports its complaints there, and the coordinator files them.
 
@@ -8,7 +8,7 @@ A local-only request files nothing: put any complaint in the report instead. A w
 
 Look back over the run for what cost real time and will happen again: a flaky or slow test, a broken script, stale or missing docs, a setup step nobody wrote down, a workaround you repeated, an EKit rule that got in the way. A retry that passed still counts. Then ask which instructions or files you loaded and didn't need, and what would have led you to the useful ones sooner.
 
-File at most two, the most costly first, counting comments and reopened issues. Filing none is normal. Leave out:
+File at most two, the most costly first, counting comments and reopened issues. Filing none is normal, and needs no mention. Leave out:
 
 - anything without both evidence from this run (a command, log or file) and a cost you can state;
 - one-off outages, your own mistakes, and matters of taste;
@@ -28,6 +28,6 @@ File at most two, the most costly first, counting comments and reopened issues. 
    - **Possible cause,** only if you saw one, marked as a guess.
 4. **Keep private details out.** Many of these repositories are public. Leave out secrets, personal details, and names or excerpts from other private projects.
 
-Don't fix it now. In the delivery report, link each complaint in one line, or say there were none. If you can't file one, such as when the repository isn't attached to a cloud thread, put its full text in the report and say it wasn't filed.
+Don't fix it now. In the delivery report, link each complaint in one line. If you can't file one, such as when the repository isn't attached to a cloud thread, put its full text in the report and say it wasn't filed.
 
 A separate agent checks each complaint later, through `retro`'s complaint review, and may reject it. Make your case in the issue, because that agent sees nothing else of this run. Keep what you saw apart from what you think.

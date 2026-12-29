@@ -6,7 +6,7 @@
     "automatic"
   ],
   "role": "either",
-  "authority_stop": "Authorizes its task branch, PR, necessary review replies, CI reruns, guarded merge, closing the delivered ticket, and up to two `friction` issues in Elias's own repositories by default (Full Stop leaves the PR unmerged; a local-only request stops locally); deployment, production operations, paid actions, valuable-data deletion, and unrelated work require separate authority.",
+  "authority_stop": "Authorizes each approved ticket's task branch, PR, necessary review replies, CI reruns, guarded merge, closing the delivered ticket, and up to two `friction` issues per delivery in Elias's own repositories by default; for an approved set, also auto-merge/queue management and completion tracker updates; in T3 Code, also the relay handoff, successor thread launch and settling of the predecessor (Full Stop and Claude Projects leave the PR for Elias; a local-only request stops locally); unrelated tracker changes, deployment, production operations, paid actions, valuable-data deletion, unrelated services and unrelated work require separate authority.",
   "sources": [
     {
       "repository": "https://github.com/mattpocock/skills",
@@ -79,11 +79,163 @@
       "license": "mit-mattpocock",
       "use": "informed-by",
       "changes": "Independently written adaptation of v1.3.2: Resolve and identify supplied tracker references before editing."
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "path": "skills/engineering/implement-spec",
+      "digest": "git-tree:0cfefc751d0cb64f0c948ffcb17e13b94e778f08",
+      "license": "mit-mattpocock",
+      "use": "adapted",
+      "changes": "(From the former `implement-parallel` skill.) Adopted the graduated upstream skill from the open v1.3 pull request (mattpocock/skills#1120), replacing the earlier owned per-slice model-separated review gate. Owned changes: a host-neutral description, the repository tracker lookup in place of /setup-matt-pocock-skills, and the pr skill for draft PR bodies. Owned integration: automatically use verify for project guide discovery/setup, affected-journey upkeep, and acceptance evidence; implement-spec coordinates shared guide and instance ownership."
+    },
+    {
+      "repository": "https://www.youtube.com/watch?v=5Bmp9cz1JN8",
+      "ref": "video:5Bmp9cz1JN8;published:2026-10-26",
+      "path": "transcript#t=1527-1613,1681-1697",
+      "digest": "sha256:3e073bc9fa97ba8b33f1b700cd2bb450bfe843ed279f347dbb15924f888e0ffa",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "(From the former `implement-parallel` skill.) Theo, These 3 skills changed my life (2026-10-26), YouTube 5Bmp9cz1JN8. Transcript inspected 25:27–26:53 and 28:01–28:17. Trigger descriptions and model-loadable workflows; optional command syntax. Independently written adaptation; no transcript text copied. Digest identifies this bounded evidence note, not video bytes or a full transcript."
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+      "path": "skills/engineering/implement-spec/SKILL.md",
+      "digest": "git-blob:77bf59b02e7d3a43afbd7035ad77879cf3ebe783",
+      "license": "mit-mattpocock",
+      "use": "informed-by",
+      "changes": "(From the former `implement-parallel` skill.) Independently written adaptation of v1.3.2: Use fresh worker contexts with explicit task, authority, constraints and evidence pointers."
+    },
+    {
+      "repository": "https://github.com/EveryInc/compound-engineering-plugin",
+      "ref": "fd8abda7f64ead2f410da2cfd86c0c8e7cbf8187",
+      "path": "skills/ce-babysit-pr/SKILL.md",
+      "digest": "git-blob:431d9735268aba63278fd0ee4a8779912fffda30",
+      "license": "mit-compound-engineering",
+      "use": "informed-by",
+      "changes": "(From the former `babysit-pr` skill.) Rewritten 2026-10-02 as a compact owned skill after its nine references and bundled pr-snapshot script were lost or never imported, and the upstream bundle (12 files, ~4,190 lines) proved heavily tied to Compound Engineering. Kept feedback-before-CI ordering, stale-head cancellation, flaky-rerun versus real-failure handling, consumption-only branch currency, honest terminal states, and the resume command; dropped stack postures and merging. Pushes need one per-run approval; the Claude app's CI monitor is used when available."
+    },
+    {
+      "repository": "https://github.com/t3dotgg/tstack",
+      "ref": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "path": "skills/babysit-pr/SKILL.md",
+      "digest": "sha256:fbe43ba3ab76a466a88ef8b46dca1b41fb8101347d24a396903849865173a6ac",
+      "license": "mit-tstack",
+      "use": "adapted",
+      "changes": "(From the former `babysit-pr` skill.) Independently written adaptation. Extend existing owner with authority reuse, bounded host-aware waiting and independent full readiness. No vendor bot assumptions, script import or merge authority."
+    },
+    {
+      "repository": "https://github.com/t3dotgg/tstack",
+      "ref": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "path": "skills/full-stop/SKILL.md",
+      "digest": "sha256:243ed08a040df888e35a5db8da704dced345270efdd0afa74252a766e05a4b09",
+      "license": "mit-tstack",
+      "use": "adapted",
+      "changes": "(From the former `babysit-pr` skill.) Independently written adaptation. Non-merging delivery must prevent auto-merge before push; no duplicate approval when caller already holds task authority."
+    },
+    {
+      "repository": "https://github.com/pingdotgg/t3code",
+      "ref": "21eb9a421aff7a8fbe044b1a34bb3e364fb94a68",
+      "path": "apps/server/src/orchestration-v2/PullRequestWatchReactor.ts",
+      "digest": "git-blob:f668bbd3f10d2b688fc7c5847fed31240a81a49e",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "(From the former `babysit-pr` skill.) Host facts for T3 Code's watch_pull_request (PRs #15057 and #15415): one-minute polling, wake conditions, ten comment-only wakes, fifteen-minute read-failure stop, parent-thread ownership. Independently written host note and reference; no code or text copied."
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "path": "skills/engineering/tdd",
+      "digest": "git-tree:bf1bf5ffcd63aa8abce830f2955a853c121fb463",
+      "license": "mit-mattpocock",
+      "use": "adapted",
+      "changes": "(From the former `tdd` skill.) Copied the pinned upstream method into the owned bundle without semantic changes. Re-pinned to v1.3.1 on 2026-10-05; the only upstream change was the CONTEXT.md to GLOSSARY.md rename, already applied. Updated the stale codebase-design invocation to the owned architecture vocabulary reference on 2026-10-26. Replaced the stale codebase-design loader with the owned architecture vocabulary source on 2026-10-26; preserved seam confirmation and red-green method."
+    },
+    {
+      "repository": "https://github.com/cursor/plugins",
+      "ref": "5bf2b1544db739998121a306340631963c2ff3de",
+      "path": ".",
+      "digest": "git-tree:331716e6a03a58540d1d2c204dc282adf7374039",
+      "license": "mit-pstack",
+      "use": "informed-by",
+      "changes": "(From the former `tdd` skill.) Repository-wide assessment informed the owned design; no upstream prose or assets were copied."
+    },
+    {
+      "repository": "https://github.com/trailofbits/skills",
+      "ref": "321ccfe628eca0d314b0ee4eaffcdd8a05639aaf",
+      "path": "plugins/property-based-testing/skills/property-based-testing/SKILL.md",
+      "digest": "git-blob:1cc39d8d8cba5955bf9c8d7c9a2aef348722a55e",
+      "license": "cc-by-sa-4.0-trailofbits",
+      "use": "copied",
+      "changes": "(From the former `tdd` skill.) Pinned source body retained verbatim in references/source-methods/source-3-skill.md under CC BY-SA 4.0; local changes are the attribution header, Markdown fence and relocation. Owned operational guidance is separate. Corrected the earlier informed-by classification during the 2026-10-26 publication review."
+    },
+    {
+      "repository": "https://github.com/wdm0006/python-skills",
+      "ref": "954796b7fc28e342cf08f80b9a4a39414a419c7a",
+      "path": "skills/python/testing-strategy/SKILL.md",
+      "digest": "git-blob:067f5ce9125b0123f8563aa10bb9db9960e97427",
+      "license": "mit-wdm0006",
+      "use": "adapted",
+      "changes": "(From the former `tdd` skill.) Methods selectively consolidated into Elias's owned tdd capability; vendor routing and unrelated framework assumptions removed."
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+      "path": "skills/engineering/tdd/SKILL.md",
+      "digest": "git-blob:01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+      "license": "mit-mattpocock",
+      "use": "informed-by",
+      "changes": "(From the former `tdd` skill.) Independently written adaptation of v1.3.2: Explain the coverage and limits of proposed test seams."
+    },
+    {
+      "repository": "https://github.com/trailofbits/skills",
+      "ref": "2be6433b39e009cd2b6fd3be1895f6b1faa5af9a",
+      "path": "plugins/post-patch-validation/skills/post-patch-validation/references/evidence-model.md",
+      "digest": "git-blob:341229a0788b7fad6e93d85303a619af08ece5c7",
+      "license": "cc-by-sa-4.0-trailofbits",
+      "use": "informed-by",
+      "changes": "(From the former `tdd` skill.) Independently written regression failure attribution guidance."
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "5bcbabacf49c8158152a05ce361e0b5b846dd888",
+      "path": "skills/engineering/tdd/SKILL.md",
+      "digest": "git-blob:2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
+      "license": "mit-mattpocock",
+      "use": "adapted",
+      "changes": "(From the former `tdd` skill.) Copied upstream #1580's mock-drift anti-pattern bullet verbatim into SKILL.md beside the existing implementation-coupled and tautological anti-patterns. MIT notice already retained."
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "path": "skills/engineering/codebase-design",
+      "digest": "git-tree:07ba1cd60efc12d0d3a083005c1d9651cf15e39a",
+      "license": "mit-mattpocock",
+      "use": "copied",
+      "changes": "(From the former `tdd` skill.) Pinned source body retained verbatim in references/source-methods/matt-codebase-design.md; local changes are the wrapper and relocation. Moved here from the removed architecture skill on 2026-12-29."
+    },
+    {
+      "repository": "https://github.com/cursor/plugins",
+      "ref": "5bf2b1544db739998121a306340631963c2ff3de",
+      "path": "pstack/skills/typescript-best-practices",
+      "digest": "git-tree:924cb1d5fee20dc4028a10bf98b26dec8cbdfd83",
+      "license": "mit-pstack",
+      "use": "adapted",
+      "changes": "(From the former `typescript` skill.) Retained local derivative compared against the pinned source, not claimed as an exact upstream version. Source paths, blob identities, complete local comparison diffs and file hashes are in docs/provenance/retained-sources.json; historical authorship of each delta is not asserted. MIT notice retained."
+    },
+    {
+      "repository": "https://github.com/humanlayer/skills",
+      "ref": "ca7c8088db69e315a8b2deea43820270457f8f3c",
+      "path": "plugins/narrow-react-prop-types/skills/narrow-react-prop-types/SKILL.md",
+      "digest": "git-blob:5ee3644aa827eb2452be3ead8f66c3b97ad7f4e5",
+      "license": "mit-humanlayer-skills",
+      "use": "adapted",
+      "changes": "(From the former `typescript` skill.) Generalised into a narrow-contracts section in type-boundaries.md."
     }
   ],
   "dependencies": {
     "skills": [
-      "babysit-pr",
       "code-review",
       "debug",
       "handoff",
@@ -100,5 +252,5 @@
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-29",
-  "owned_changes": "2026-12-29: Took over two lines from the removed migration and performance skills: migrate in stages with a way back, and measure before and after. Batch 2 of the lean-EKit plan moves them into the workflows skill.\n\n2026-11-20: Replaced same-model review with cross-role code-review (Lead reviews an Engineer-implemented slice; Engineer at High reviews a Lead-implemented slice, per the shared role table), with same-role fallback recorded in the report and code verification before acting so unverifiable findings are rejected with evidence. Independently authored from Elias's request; no upstream source changed.\n\n2026-11-20: Added Engineer-to-Lead escalation (references/escalation.md): an unsettled decision or a stalled review loop makes an Engineer preserve its worktree, write an `Escalation:` handoff naming the decision, launch one Lead thread on that worktree and stop; the Lead settles it or asks Elias when it is his. Independently authored from Elias's request; no upstream source changed.\n\n2026-11-22: Pointed step 4 to verify's role-neutral failure-path proof and clean-build/run rules, passed the implementing model into code-review, assigned single final `Routing:` line ownership on PR review reports to implement/delivery (references/delivery-lifecycle.md), and added the escalation `Routing:` line in references/escalation.md. Independently authored from Elias's model-evidence scope (#74); no upstream source changed.\n\n2026-12-01: Updated role routing references for the four-role model table (Lead, Senior Engineer, Workhorse, Reviewer), repository privacy eligibility, and actual-model cross-role review exclusion. Independently authored from Elias's OpenCode Go routing agreement; no upstream source changed.\n\n2026-12-03: Updated Reviewer reasoning effort in escalation.md from `high` to `medium` to match the shared role table. Independently authored from Elias's request; no upstream source changed.\n\n2026-12-03: Updated role routing for the Claude Max 5x setup (Lead Opus high, Engineer Neon, Reviewer Sol, Principal Fable): retired the Workhorse and Senior Engineer roles and OpenCode Go privacy gates, and kept independent cross-role review without same-model fallback. Independently authored from Elias's Claude Max 5x routing handoff; no upstream source changed. 2026-12-04: Rerouted to preserve the Codex allowance: Opus implements (Engineer at medium, Lead at high), Neon at high is the default Reviewer with Sol as backup and as a one-pass final check on auth/security and payments slices, routine reviews run both axes in one child, later rounds review fixes only, and a Claude five-hour cap waits for the reset. Independently authored from Elias's grilling session; no upstream source changed.\n\n2026-12-05: Replaced restated role rules with pointers to the Roles section of the shared instructions, so a role-table change no longer edits this skill. Independently authored from Elias's engineering-practices audit; no upstream source changed. Added references/t3-relay-launch.md, which now owns the relay role selection, confirmed-launch step, launch-failure recovery and successor ownership check that implement-ticket and implement-series each restated.\n\n2026-12-06: Removed the Sol final check on auth/security and payments slices, so Neon is the only reviewer while it has usage and did not contribute, and Sol reviews only as its fallback. Independently authored at Elias's request to preserve Codex usage; no upstream source changed.\n\n2026-12-10: The review gate, report and escalation resume accept a fresh-context `same-model` review instead of waiting for an independent one, following code-review's same-model rule. Independently authored at Elias's request; no upstream source changed.\n\n2026-12-16: Made the Claude app the main host. Escalation asks Elias in a Claude thread outside T3 instead of launching a Lead thread; removed the Hub branch. Independently authored from Elias's approved change set; no upstream source changed.\n\n2026-12-21: Follows code-review's bounded review loop (B1): blocking findings are fixed, non-blocking ones are fixed after round 1 or deferred to follow-up tickets, and the stall rules match the three-round bound. Independently authored from Elias's approved workflow-review change set (ekit-plans #14); no upstream source changed.\n\n2026-12-21: The escalation `Routing:` line now names the Principal's model, because the role has two. Independently authored from Elias's Opus 5.6 and Sonnet 5.6 routing decision; no upstream source changed.\n\n2026-12-22: Runs the narrowest check per risky increment, then the full check and proof plan once before review, reusing results whose inputs have not changed. Independently authored from Elias's approved Opus 5.6 instruction review, informed by Addy Osmani's guide (https://claude.dev/blog/getting-the-most-out-of-opus-5-6/, read 2026-12-22); no text copied and no retained upstream source changed.\n\n2026-12-22: Slice execution lists where a slice's sources disagree before editing, settles routine differences and treats a consequential one as unresolved behaviour. Independently authored from Elias's approved proposal, informed by Addy Osmani's guide (https://claude.dev/blog/getting-the-most-out-of-opus-5-6/, read 2026-12-22); no text copied and no retained upstream source changed.\n\n2026-12-24: Reorganised and trimmed from 1,745 to about 1,350 words. It opens with the five rules every slice follows; endpoints, roles, quota and escalation are lists. Every gate, authority limit, review bound and report item stays. From Elias's approval to trim how-to advice in batches. Independently written; no retained upstream source changed.\n\n2026-12-24: A delivery ends by filing up to two complaints about what slowed it down, through references/complaints.md, under Elias's standing permission. Independently written, informed by Kent C. Dodds's friction log (https://ai.engineer/talks/Zo4hSRXD1Ww-closing-agentic-loop) and Leo's prompt (https://x.com/leodev/status/2136084230514016266), both read 2026-12-24; no text copied.\n\n2026-12-25: Added the \"Close the ticket\" step to references/delivery-lifecycle.md, because five delivered tickets stayed open after their PRs merged, and made the ready gate run code-review's Routing format check. From a retro of Elias's December work, approved by Elias. Independently written; no retained upstream source changed."
+  "owned_changes": "2026-12-29: Batch 3 of the lean-EKit plan, approved by Elias (ekit-plans #61). Took in `implement-ticket`, `implement-series`, `implement-parallel`, `tdd`, `typescript` and the method of `babysit-pr`: sets of tickets, T3 relay, tests, TypeScript and watching a pull request are now references. A change's size sets its review: none for small and settled, one round and one check of the fixes for ordinary, two reviewers and up to three rounds for high risk. Complaints and `retro` stop being a routine step, and the pull request is the only report. Each folded skill's earlier history is in Git before this change.\n\n2026-12-29: Took over two lines from the removed migration and performance skills: migrate in stages with a way back, and measure before and after. Batch 2 of the lean-EKit plan moves them into the workflows skill.\n\n2026-11-20: Replaced same-model review with cross-role code-review (Lead reviews an Engineer-implemented slice; Engineer at High reviews a Lead-implemented slice, per the shared role table), with same-role fallback recorded in the report and code verification before acting so unverifiable findings are rejected with evidence. Independently authored from Elias's request; no upstream source changed.\n\n2026-11-20: Added Engineer-to-Lead escalation (references/escalation.md): an unsettled decision or a stalled review loop makes an Engineer preserve its worktree, write an `Escalation:` handoff naming the decision, launch one Lead thread on that worktree and stop; the Lead settles it or asks Elias when it is his. Independently authored from Elias's request; no upstream source changed.\n\n2026-11-22: Pointed step 4 to verify's role-neutral failure-path proof and clean-build/run rules, passed the implementing model into code-review, assigned single final `Routing:` line ownership on PR review reports to implement/delivery (references/delivery-lifecycle.md), and added the escalation `Routing:` line in references/escalation.md. Independently authored from Elias's model-evidence scope (#74); no upstream source changed.\n\n2026-12-01: Updated role routing references for the four-role model table (Lead, Senior Engineer, Workhorse, Reviewer), repository privacy eligibility, and actual-model cross-role review exclusion. Independently authored from Elias's OpenCode Go routing agreement; no upstream source changed.\n\n2026-12-03: Updated Reviewer reasoning effort in escalation.md from `high` to `medium` to match the shared role table. Independently authored from Elias's request; no upstream source changed.\n\n2026-12-03: Updated role routing for the Claude Max 5x setup (Lead Opus high, Engineer Neon, Reviewer Sol, Principal Fable): retired the Workhorse and Senior Engineer roles and OpenCode Go privacy gates, and kept independent cross-role review without same-model fallback. Independently authored from Elias's Claude Max 5x routing handoff; no upstream source changed. 2026-12-04: Rerouted to preserve the Codex allowance: Opus implements (Engineer at medium, Lead at high), Neon at high is the default Reviewer with Sol as backup and as a one-pass final check on auth/security and payments slices, routine reviews run both axes in one child, later rounds review fixes only, and a Claude five-hour cap waits for the reset. Independently authored from Elias's grilling session; no upstream source changed.\n\n2026-12-05: Replaced restated role rules with pointers to the Roles section of the shared instructions, so a role-table change no longer edits this skill. Independently authored from Elias's engineering-practices audit; no upstream source changed. Added references/t3-relay-launch.md, which now owns the relay role selection, confirmed-launch step, launch-failure recovery and successor ownership check that implement-ticket and implement-series each restated.\n\n2026-12-06: Removed the Sol final check on auth/security and payments slices, so Neon is the only reviewer while it has usage and did not contribute, and Sol reviews only as its fallback. Independently authored at Elias's request to preserve Codex usage; no upstream source changed.\n\n2026-12-10: The review gate, report and escalation resume accept a fresh-context `same-model` review instead of waiting for an independent one, following code-review's same-model rule. Independently authored at Elias's request; no upstream source changed.\n\n2026-12-16: Made the Claude app the main host. Escalation asks Elias in a Claude thread outside T3 instead of launching a Lead thread; removed the Hub branch. Independently authored from Elias's approved change set; no upstream source changed.\n\n2026-12-21: Follows code-review's bounded review loop (B1): blocking findings are fixed, non-blocking ones are fixed after round 1 or deferred to follow-up tickets, and the stall rules match the three-round bound. Independently authored from Elias's approved workflow-review change set (ekit-plans #14); no upstream source changed.\n\n2026-12-21: The escalation `Routing:` line now names the Principal's model, because the role has two. Independently authored from Elias's Opus 5.6 and Sonnet 5.6 routing decision; no upstream source changed.\n\n2026-12-22: Runs the narrowest check per risky increment, then the full check and proof plan once before review, reusing results whose inputs have not changed. Independently authored from Elias's approved Opus 5.6 instruction review, informed by Addy Osmani's guide (https://claude.dev/blog/getting-the-most-out-of-opus-5-6/, read 2026-12-22); no text copied and no retained upstream source changed.\n\n2026-12-22: Slice execution lists where a slice's sources disagree before editing, settles routine differences and treats a consequential one as unresolved behaviour. Independently authored from Elias's approved proposal, informed by Addy Osmani's guide (https://claude.dev/blog/getting-the-most-out-of-opus-5-6/, read 2026-12-22); no text copied and no retained upstream source changed.\n\n2026-12-24: Reorganised and trimmed from 1,745 to about 1,350 words. It opens with the five rules every slice follows; endpoints, roles, quota and escalation are lists. Every gate, authority limit, review bound and report item stays. From Elias's approval to trim how-to advice in batches. Independently written; no retained upstream source changed.\n\n2026-12-24: A delivery ends by filing up to two complaints about what slowed it down, through references/complaints.md, under Elias's standing permission. Independently written, informed by Kent C. Dodds's friction log (https://ai.engineer/talks/Zo4hSRXD1Ww-closing-agentic-loop) and Leo's prompt (https://x.com/leodev/status/2136084230514016266), both read 2026-12-24; no text copied.\n\n2026-12-25: Added the \"Close the ticket\" step to references/delivery-lifecycle.md, because five delivered tickets stayed open after their PRs merged, and made the ready gate run code-review's Routing format check. From a retro of Elias's December work, approved by Elias. Independently written; no retained upstream source changed."
 }

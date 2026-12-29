@@ -12,11 +12,13 @@ Keep them apart so that a pass on one never hides a failure on the other.
 
 Every review, however small the diff:
 
-1. runs in a fresh-context reviewer, not in this thread: **one** for a routine review, **two separate ones** (one per axis) for a hard review, in parallel unless the host's rules say one after the other;
+1. runs in a fresh-context reviewer, not in this thread: **one** for a routine review, **two separate ones** (one per axis) for a hard review of a high-risk change, in parallel unless the host's rules say one after the other;
 2. edits nothing except the report itself, and commits nothing;
 3. gives `Review depth: <regular or deep>, <reason from this change>`, then `## Standards` and `## Spec`, then the `Routing:` line. This holds wherever the review is written, including a file.
 
-**When another skill calls this one** (`implement` and its coordinators), it passes the fixed point, the staged paths or diff, the spec, the implementing role, model and level, whether the review is hard, any fix-only scope with its finding ledger, and the proof plan. Never ask the user anything then. Repeated reviews follow the [review loop](references/review-loop.md): return stable finding IDs and the reviewed snapshot. A standalone review is one pass.
+`implement` decides whether a change needs a review at all: a small, settled one doesn't, and a review that's asked for always runs.
+
+**When another skill calls this one,** it passes the fixed point, the staged paths or diff, the spec, the implementing role, model and level, its size (an ordinary change gets a routine review, a high-risk one a hard review), any fix-only scope with its finding ledger, and the proof plan. Treat the change as high risk if you see that it is, and say so. Never ask the user anything then. Repeated reviews follow the [review loop](references/review-loop.md): return stable finding IDs and the reviewed snapshot. A standalone review is one pass.
 
 ## 1. Pin the diff
 

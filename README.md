@@ -26,9 +26,9 @@ Review this explanation and make it clearer, keeping my voice.
 
 For software work, I want the agent to understand the task, make a focused change and show evidence that it works. The usual path for a larger change is:
 
-**Work through the problem → write the spec → break it into tickets → implement each slice → verify → review the session.**
+**Work through the problem → write the spec → break it into tickets → implement each slice → verify.**
 
-That maps to [`grill-with-docs`](skills/software-workflows/grill-with-docs/SKILL.md) → [`to-spec`](skills/software-workflows/to-spec/SKILL.md) → [`to-tickets`](skills/software-workflows/to-tickets/SKILL.md) → [`implement`](skills/software-workflows/implement/SKILL.md) → [`verify`](skills/software-workflows/verify/SKILL.md) → [`retro`](skills/agent-system/retro/SKILL.md). Smaller, settled changes can go straight to `implement`. `implement-ticket` delivers one ticket, `implement-series` delivers them sequentially, and `implement-parallel` delivers independent tickets concurrently with a separate PR for each.
+That maps to [`grill-with-docs`](skills/software-workflows/grill-with-docs/SKILL.md) → [`to-spec`](skills/software-workflows/to-spec/SKILL.md) → [`to-tickets`](skills/software-workflows/to-tickets/SKILL.md) → [`implement`](skills/software-workflows/implement/SKILL.md) → [`verify`](skills/software-workflows/verify/SKILL.md). Smaller, settled changes can go straight to `implement`, which also delivers one ticket, or a set of them in turn or at once, with a separate PR for each. The size of a change sets its review. [`retro`](skills/agent-system/retro/SKILL.md) is for when something went wrong.
 
 Naming a workflow counts as requesting it; `$skill-name` in Codex and `/skill-name` in Claude Code are optional shortcuts. The agent can combine requested workflows and supporting skills, but loading a skill does not grant permission to publish, send messages or take other actions outside the task. See the [portability guide](docs/agent-portability.md) for each host’s behaviour and limits.
 
