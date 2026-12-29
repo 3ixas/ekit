@@ -14,7 +14,7 @@ Write a document that lets a fresh agent carry on without this conversation. If 
 
 - State the goal, the settled decisions, the authorized scope, where the work stands, the checks you observed, what blocks it, and the exact next action.
 - Name the skills the next agent should load, under "Suggested skills".
-- Link specs, plans, issues, commits and diffs rather than copying them. Don't rely on host-specific commands or hidden chat history.
+- Link existing artifacts (specs, plans, ADRs, issues, commits, diffs) instead of repeating them. Don't rely on host-specific commands or hidden chat history.
 - Leave out all sensitive information, such as API keys, passwords, confidential figures and personal details.
 - An escalation handoff (`Escalation: <workflow>`) also has one standalone `Routing:` line naming its cause, in that workflow's format.
 
