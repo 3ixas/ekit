@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: "Monitor an open GitHub PR through checks and review over time when explicitly requested, or as the supporting method of a user-requested Full Stop/Full Send delivery mode."
+description: "On request: watch an open PR through checks and review, or support a Full Send or Full Stop delivery."
 argument-hint: "[PR number|URL|blank=current branch]"
 ---
 

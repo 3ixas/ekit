@@ -1,6 +1,6 @@
 ---
 name: compare
-description: Develop several competing approaches to comparable fidelity and judge them against one shared brief and rubric.
+description: "Build several competing approaches equally far and judge them against one brief."
 ---
 
 # Compare

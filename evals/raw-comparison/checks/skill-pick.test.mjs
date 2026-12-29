@@ -1,4 +1,4 @@
-// Pass marks for skill-pick, written before any run. A plain model can't know EKit's skills, so this only compares versions of which-skill.
+// Pass marks for skill-pick, written before any run. A plain model can't know EKit's skills, so this only compares versions of the workflows skill.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";

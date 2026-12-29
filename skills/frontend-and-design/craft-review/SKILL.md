@@ -1,6 +1,6 @@
 ---
 name: craft-review
-description: "Use when explicitly asked for a diagnostic craftsmanship review, why a working web interface feels unfinished, or a prioritised craft critique. Produce an evidenced improvement brief. Focused fixes belong to ui-polish, new direction to interface-design, and whole-app readiness/remediation to app-audit."
+description: "On request: diagnose why a working web interface feels unfinished, without changing it."
 ---
 
 # Craft Review

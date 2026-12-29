@@ -1,6 +1,6 @@
 ---
 name: interface-design
-description: Design a substantial new product interface or visual direction, or redesign an existing one, from product intent and Mobbin-backed references through user-approved direction and rendered verification. Owns Mobbin-based redesign requests. For focused craft in an established interface, use ui-polish.
+description: "Design a new interface or visual direction, or redesign one, from references to an approved direction."
 ---
 
 # Interface Design

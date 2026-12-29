@@ -1,6 +1,6 @@
 ---
 name: email-assistant
-description: "Use when Elias requests Email Assistant or an on-demand personal Gmail triage and briefing with prepared replies and cleanup proposals. Do not select for an isolated writing request or a discussion of email workflows."
+description: "On request: triage personal Gmail, with prepared replies and cleanup proposals."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

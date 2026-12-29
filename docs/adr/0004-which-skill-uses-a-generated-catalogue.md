@@ -1,5 +1,9 @@
 # Which-skill advises from a generated catalogue
 
+> 2026-12-29: `which-skill` is now a reference inside `workflows`, and the
+> catalogue ships there. The decision below is otherwise unchanged. The paths
+> are now the twelve workflows.
+
 `which-skill` recommends which EKit skill should own a request. Its knowledge
 comes from a Skill catalogue that `scripts/skills.py` generates into the
 skill's references from bundle metadata and structured Workflow path data, and

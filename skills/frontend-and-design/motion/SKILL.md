@@ -1,6 +1,6 @@
 ---
 name: motion
-description: Design and improve meaningful interface motion, gestures, transitions, timing, springs, sequencing, reduced-motion behaviour, and runtime performance, and direct animation or video rendered from code (launch videos, loops, Remotion, Three.js).
+description: "Interface animation, gestures and transitions, and video or animation rendered from code."
 ---
 
 # Motion

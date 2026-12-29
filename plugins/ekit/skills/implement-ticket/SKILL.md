@@ -1,6 +1,6 @@
 ---
 name: implement-ticket
-description: "Use when Elias requests Implement Ticket or implementation of one identified ticket through its PR and guarded merge; use implement-series or implement-parallel for a graph."
+description: "On request: deliver one named ticket through its PR."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

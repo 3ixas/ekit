@@ -1,6 +1,6 @@
 ---
 name: skill-authoring
-description: Create or update an approved owned skill with concise instructions, progressive resources, provenance, invocation policy, and meaningful evaluation.
+description: "Create or change an approved EKit skill: format, sources, invocation and tests."
 ---
 
 # Skill Authoring

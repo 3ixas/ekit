@@ -1,6 +1,6 @@
 ---
 name: pr-feedback
-description: Evaluate and resolve feedback already left on a pull request, preserving the full review conversation and verifying accepted changes.
+description: "Work through review comments already left on a PR."
 ---
 
 # Pr Feedback

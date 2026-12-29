@@ -1,6 +1,6 @@
 ---
 name: swift
-description: Apply Swift language, concurrency, testing, API, ownership, and performance guidance using the project's deployment target and toolchain.
+description: "Swift language, concurrency, testing and performance."
 ---
 
 # Swift

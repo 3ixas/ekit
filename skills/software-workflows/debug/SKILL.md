@@ -1,6 +1,6 @@
 ---
 name: debug
-description: Diagnose and fix unexpected software behaviour through reproduction, causal evidence, root-cause correction, and regression proof. Use when the cause of a bug is not yet known.
+description: "Find and fix the cause of a bug or slowdown when the cause isn't known."
 ---
 
 # Debug

@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a short, decisions-first spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. Skip it when the work fits one session."
+description: "Turn this conversation into a short spec on the issue tracker. Skip it when the work fits one session."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -69,3 +69,5 @@ What this spec deliberately leaves out, including deferred work.
 ## Host note
 
 Use the most efficient supported GitHub or issue-tracker capability available in the current host. Prefer `gh`/`gh api` for structured GitHub state, but use another supported capability when it is materially better or the CLI is unavailable. Keep drafts local when external mutation is not authorized or cannot be completed. For the exact `gh` commands and host-context authentication, read [GitHub CLI](references/github-cli.md).
+
+Role: this skill's phases call for the Lead. If this thread runs another role's model, name the role once and offer to switch; switch only on Elias's yes.

@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: "Settle a codebase's terms and decisions in GLOSSARY.md and ADRs."
 ---
 
 # Domain Modeling

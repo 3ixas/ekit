@@ -1,6 +1,6 @@
 ---
 name: email-assistant
-description: "Use when Elias requests Email Assistant or an on-demand personal Gmail triage and briefing with prepared replies and cleanup proposals. Do not select for an isolated writing request or a discussion of email workflows."
+description: "On request: triage personal Gmail, with prepared replies and cleanup proposals."
 ---
 
 Explicit means user-requested. Ordinary language and dictation count; slash/dollar syntax is optional. Load only for a clear request for this workflow or a supporting handoff within an authorized workflow. Discussion, quoted mentions, negation, and adjacent questions do not request execution. Loading this skill grants no additional action authority.

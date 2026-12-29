@@ -59,22 +59,44 @@ Ask in `grilling` rounds: number the questions that can be asked now, give your 
 
 **Capture:** the persona and a job sentence: "Solo founders running their own roadmap. They're hiring the product to keep strategy and execution aligned without a PM on staff."
 
-## 4. Key metrics
+## 4. Principles
 
-**Ask:** "What 3-5 metrics will tell you whether the approach is working?"
+Draft these; don't ask for them cold. Look for the choices the user has already made: decision records, closed issues, corrections, what the product leaves out. Group the ones that share a reason, and name the reason. Then show up to five, each with the decisions behind it, and ask what's wrong.
 
-**Strong:** 3 to 5, mixing ones that move weekly and quarterly, each of which would regress if the product got worse.
+**Strong:** one principle answers many questions, and a sensible product could have chosen the opposite. "One obvious way to do each thing" beats "don't touch the menu".
+
+| Weak draft | Push towards |
+|---|---|
+| A rule about one screen | What reason did they give, and what else does it settle? |
+| True of any product ("simple", "fast") | What did they give up for it? |
+| No decision behind it | Leave it out until one exists. |
+| How the user likes to work | That belongs in their own instructions, not this product's file. |
+
+A new project has no decisions yet, so write "None yet: added as decisions are made." Don't invent any.
+
+**Capture:** each principle in a sentence, with the decisions that prove it.
+
+## 5. Key metrics
+
+**Ask:** "What one number would tell you this is working? What does it read today, and what should it reach?"
+
+Then ask whether any track needs its own number. At most one each, and only when it helps.
+
+**Strong:** it can fall, it would regress if the product got worse, and someone can measure it this week.
 
 | Weak answer | Push towards |
 |---|---|
 | Vanity or cumulative counts (total signups, hours saved) | What moves when users get value? What's the rate or ratio that can fall? |
-| Too many | Which 3 to 5 would you stake the quarter on? |
+| Several, with no main one | If only one could improve this quarter, which? |
 | Team output (deploys per week) | If output doubled and users didn't care, would that be a win? |
 | Unmeasurable ("user delight") | How would you check it on a Tuesday? |
+| No goal ("make sign-up better") | Better than what, and by how much? |
 
-**Capture:** each with a one-line definition and where it's measured. If nowhere, ask whether they can start measuring it.
+**When a number would be false,** as on a personal site, ask for a plain finish line instead: what would be true when it's done?
 
-## 5. Tracks
+**Capture:** each with a one-line definition, how it's measured, today's figure with its date, and the goal. If nobody has measured it, write "not measured yet" and ask whether they can start.
+
+## 6. Tracks
 
 **Ask:** "What are the 2-4 tracks of work you're investing in to execute the approach?"
 
@@ -94,7 +116,7 @@ This is the one section where recent commits or PRs help. Offer them as a questi
 
 ## Stress test
 
-Run this once sections 1 to 5 are captured, before Boundaries and before drafting. Pose 3 to 5 concrete proposals, one at a time, aimed at the draft's fault lines: a tempting feature just off the approach, a second persona pulling elsewhere, a track that would starve another, a metric that looks good while the approach fails. Use real tempting directions from the repo model where there are any. The user must reasonably be able to answer either way; skip a foregone conclusion.
+Run this once sections 1 to 6 are captured, before Boundaries and before drafting. Pose 3 to 5 concrete proposals, one at a time, aimed at the draft's fault lines: a tempting feature just off the approach, a second persona pulling elsewhere, a track that would starve another, a metric that looks good while the approach fails. Use real tempting directions from the repo model where there are any. The user must reasonably be able to answer either way; skip a foregone conclusion.
 
 - The strategy already decides it the same way: confirmed, move on.
 - It can't decide it, or decides it differently: ask the sharpening question and update the captured answer.
@@ -102,7 +124,7 @@ Run this once sections 1 to 5 are captured, before Boundaries and before draftin
 
 One round per proposal. Never add a section or metric to absorb one.
 
-## 6. Boundaries
+## 7. Boundaries
 
 **Ask:** "Is there anything you've explicitly decided *not* to do right now that's worth naming? This is for things the team keeps being tempted by."
 
@@ -110,13 +132,13 @@ Offer the proposals the user resisted; don't invent others or encourage a long l
 
 From the resisted proposals, draft one line completing "Resist a change when ...", which a future reader can apply to a concrete proposal. Show it with the list, and drop it if nothing was resisted.
 
-## 7. Milestones (optional)
+## 8. Milestones (optional)
 
 **Ask:** "Are there any dated milestones worth anchoring: a launch, a fundraise, a conference, a renewal? Skip if none apply."
 
 Skip by default. Capture only real, externally visible ones, verbatim with dates. It isn't an internal schedule.
 
-## 8. Brand (optional)
+## 9. Brand (optional)
 
 **Ask:** "Any positioning or narrative language you want the doc to carry: a one-liner, a tagline, a key message? Skip if not yet."
 

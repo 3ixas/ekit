@@ -1,6 +1,6 @@
 ---
 name: payments
-description: Design, implement, review, or verify payment and subscription flows using current provider documentation and strict money, webhook, and idempotency rules.
+description: "Build or check payments and subscriptions: money, webhooks and idempotency."
 ---
 
 # Payments

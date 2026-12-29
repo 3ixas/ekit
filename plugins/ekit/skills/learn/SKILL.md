@@ -1,6 +1,6 @@
 ---
 name: learn
-description: "Use when Elias requests Learn or a sustained multi-capability learning journey with tracks, learner records, and route reviews. Do not select for a brief explanation or a standalone lesson."
+description: "On request: a long learning journey over several topics, with tracks, records and route reviews."
 argument-hint: "What larger learning destination are you working toward?"
 ---
 

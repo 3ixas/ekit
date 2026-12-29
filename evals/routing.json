@@ -597,10 +597,9 @@
     "authority_stop": "Invocation authorizes Gmail reads, analysis, and chat proposals only, not Gmail mutations; sending requires approval of exact recipients and final content (saving a draft is separate from sending), and deletes, unsubscribes, filters, settings, or task or calendar writes require a separate explicit request."
   },
   {
-    "request": "Use which-skill to advise which EKit skill should own a request or report what changed since 2026-11-01",
-    "owner": "which-skill",
+    "request": "Which EKit skill should own this request, and which skills changed since 2026-11-01?",
+    "owner": "workflows",
     "supports": [],
-    "explicit": true,
     "authority_stop": "Advise on the owning skill and offer to start it; start the owner only on Elias's yes, and wait for Elias's explicit words for explicit-only or side-effecting workflows."
   },
   {
@@ -655,5 +654,46 @@
       "code-review"
     ],
     "authority_stop": "Deliver the one identified ticket through proof, review, PR and guarded merge."
+  },
+  {
+    "request": "I want to build a small web app for splitting bills with friends",
+    "owner": "workflows",
+    "supports": [
+      "grill-with-docs"
+    ],
+    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
+  },
+  {
+    "request": "We're building an iPhone app for tracking runs; take it from idea to the App Store",
+    "owner": "workflows",
+    "supports": [
+      "grill-with-docs",
+      "ios"
+    ],
+    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
+  },
+  {
+    "request": "I need to get people to hear about my app; help me market it",
+    "owner": "workflows",
+    "supports": [
+      "user-research"
+    ],
+    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
+  },
+  {
+    "request": "My app has real users now; help me look after it week by week",
+    "owner": "workflows",
+    "supports": [
+      "observability"
+    ],
+    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
+  },
+  {
+    "request": "Split the full_name column into first and last names in the live database",
+    "owner": "workflows",
+    "supports": [
+      "implement"
+    ],
+    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
   }
 ]

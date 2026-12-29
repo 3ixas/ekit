@@ -1,6 +1,6 @@
 ---
 name: typescript
-description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
+description: "Use when reading or editing .ts or .tsx files."
 paths: ["**/*.ts", "**/*.tsx"]
 ---
 

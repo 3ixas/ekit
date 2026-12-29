@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a short, decisions-first spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. Skip it when the work fits one session."
+description: "Turn this conversation into a short spec on the issue tracker. Skip it when the work fits one session."
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.

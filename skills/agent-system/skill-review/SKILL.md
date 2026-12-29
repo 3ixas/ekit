@@ -1,6 +1,6 @@
 ---
 name: skill-review
-description: Assess a proposed skill, repository, upstream update, or retirement against Elias's needs, existing owners, routing, dependencies, provenance, maintenance cost, and behaviour.
+description: "Decide whether a skill, repository or upstream update belongs in EKit, or an old skill should go."
 ---
 
 # Skill Review

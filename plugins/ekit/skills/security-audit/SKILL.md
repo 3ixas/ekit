@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: "Use when Elias requests Security Audit or a deliberate repository security audit with coverage records, isolated hunters, independent verification, and reports. Focused security questions and reviews use security."
+description: "On request: a full, deliberate security audit of a repository, with verified findings."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

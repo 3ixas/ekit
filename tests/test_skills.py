@@ -31,6 +31,8 @@ def make_repo(root: Path) -> None:
     (root / "config").mkdir()
     (root / "licenses").mkdir()
     (root / "config" / "AGENTS.md").write_text("# Canonical\n", encoding="utf-8")
+    (root / "config" / "claude-cloud-rules.md").write_text("# Cloud\n", encoding="utf-8")
+    write_json(root / "config" / "budget.json", {"schema": 1, "skills": 50, "always_loaded_characters": 100_000})
     write_json(root / "config" / "tools.json", {"git": {"kind": "executable", "probe": ["git", "--version"]}})
     write_json(
         root / "config" / "agent-capabilities.json",
@@ -186,7 +188,7 @@ class RepositoryValidationTests(unittest.TestCase):
                     f"Missing authority_stop validation error for {skill_id}; errors={errors}",
                 )
 
-    def test_generated_routing_lists_role_phases(self) -> None:
+    def test_plugin_copies_carry_declared_roles(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); make_repo(root)
             add_skill(root, "grill", role="lead")
@@ -194,18 +196,38 @@ class RepositoryValidationTests(unittest.TestCase):
             add_skill(root, "frame", role="principal")
             add_skill(root, "both")
             add_skill(root, "later", lifecycle="candidates", role="lead")
-            files, routing = skills.claude_projection(root)
-            self.assertEqual((routing["lead"], routing["engineer"], routing["principal"]), (["grill"], ["build"], ["frame"]))
-            generated = (
-                skills._claude_rules(root / "AGENTS.md", routing),
-                skills.opencode_instructions(root)[0].decode(),
-                skills.antigravity_instructions(root)[0].decode(),
-            )
-            for text in generated:
-                self.assertIn("- Lead skills: `grill`.", text)
-                self.assertIn("- Engineer skills: `build`.", text)
-                self.assertIn("- Principal skills: `frame`.", text)
-                self.assertNotIn("`both`", text.split("Role phases", 1)[1])
+            files = skills.claude_plugin_projection(root)
+            self.assertIn(b"call for the Lead.", files["grill/SKILL.md"])
+            self.assertIn(b"call for the Engineer.", files["build/SKILL.md"])
+            self.assertIn(b"call for the Principal.", files["frame/SKILL.md"])
+            self.assertNotIn(b"Role:", files["both/SKILL.md"])
+            self.assertNotIn("later/SKILL.md", files)
+
+    def test_budget_stops_growth(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); make_repo(root)
+            add_skill(root, "one"); add_skill(root, "two")
+            self.assertEqual(skills.check_repo(root), [])
+            size = sum(skills.always_loaded(root).values())
+            budget = root / "config" / "budget.json"
+            write_json(budget, {"schema": 1, "skills": 2, "always_loaded_characters": size})
+            self.assertEqual(skills.check_repo(root), [])
+            write_json(budget, {"schema": 1, "skills": 1, "always_loaded_characters": size})
+            self.assertTrue(any("skills" in error and "budget" in error for error in skills.check_repo(root)))
+            write_json(budget, {"schema": 1, "skills": 2, "always_loaded_characters": size - 1})
+            self.assertTrue(any("always" in error and "budget" in error for error in skills.check_repo(root)))
+            budget.unlink()
+            self.assertTrue(any("budget.json" in error for error in skills.check_repo(root)))
+
+    def test_on_request_skills_say_so_in_their_description(self) -> None:
+        for item in skills.discover(REPOSITORY_ROOT):
+            if item["lifecycle"] != "skills":
+                continue
+            metadata = json.loads((item["path"] / "metadata.json").read_text(encoding="utf-8"))
+            text = (item["path"] / "SKILL.md").read_text(encoding="utf-8")
+            description = next(line for line in text.splitlines() if line.startswith("description:"))
+            with self.subTest(skill=item["id"]):
+                self.assertEqual("On request" in description, metadata["invocation"] == ["explicit"])
 
     def test_shared_runtime_carries_declared_roles(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -645,11 +667,11 @@ class ClaudeSyncTests(unittest.TestCase):
         self.assertEqual((self.skills_target / "old-dangling-link").readlink(), self.home / "missing" / "old-skill")
         rule = self.rules_target.read_text()
         self.assertFalse(rule.startswith("@"), "the rules file must not import AGENTS.md; CLAUDE.md links to it")
-        self.assertIn(f"managed link to `{self.global_target.resolve()}`", rule)
+        self.assertIn("# EKit skill routing", rule)
         self.assertIn("`ekit:verify`", rule)
         self.assertIn("supporting-only", rule)
-        self.assertIn("no native supporting-only invocation mode", rule)
-        self.assertIn("read the root `AGENTS.md` before work", rule)
+        self.assertIn("supports the skill that owns the job", rule)
+        self.assertIn("Follow each project's `AGENTS.md`; read it", rule)
         self.assertFalse(skills.read_json(backup / "snapshot.json")["runtime_existed"])
         doctor = lambda: skills.claude_doctor(
             self.root, self.skills_target, self.runtime_target, self.rules_target,
@@ -1037,7 +1059,7 @@ class AntigravitySyncTests(unittest.TestCase):
         text = self.rule_target.read_text()
         self.assertTrue(text.startswith("<!-- ekit antigravity managed v1 sha256:"))
         self.assertIn("Managed Antigravity skill routing", text)
-        self.assertIn("`supporting-only`", text)
+        self.assertIn("## Managed Antigravity skill routing", text)
         self.assertFalse((self.config_dir / "GEMINI.md").exists())
         link = self.config_dir / "skills"
         self.assertTrue(link.is_symlink())
@@ -1395,7 +1417,7 @@ class OpenCodeSyncTests(unittest.TestCase):
         backup = self.apply()
         self.assertIsNotNone(backup)
         self.assertTrue(self.agents_target.is_file())
-        self.assertIn("supporting-only", self.agents_target.read_text())
+        self.assertIn("## Managed OpenCode skill routing", self.agents_target.read_text())
         self.assertEqual(user_config.read_text(), '{"model":"user/model"}\n')
         self.assertEqual(private_skill.read_text(), "private OpenCode skill\n")
         self.assertEqual(skills.opencode_doctor(
@@ -1733,8 +1755,8 @@ class WorkflowPathsTests(unittest.TestCase):
 
 
 class SkillCatalogueTests(unittest.TestCase):
-    def _add_which_skill(self, root: Path) -> Path:
-        bundle = add_skill(root, "which-skill", group="agent-system", invocation=["explicit"])
+    def _add_workflows(self, root: Path) -> Path:
+        bundle = add_skill(root, "workflows", group="agent-system", invocation=["explicit"])
         skill_md = bundle / "SKILL.md"
         skill_md.write_text(
             skill_md.read_text(encoding="utf-8") + "\nRead [the Skill catalogue](references/skill-catalogue.md).\n",
@@ -1745,7 +1767,7 @@ class SkillCatalogueTests(unittest.TestCase):
     def test_catalogue_lists_active_skills_and_excludes_inactive_and_detects_staleness(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); make_repo(root)
-            self._add_which_skill(root)
+            self._add_workflows(root)
             local_bundle = add_skill(root, "alpha", group="software-workflows", role="lead")
             stop_bundle = add_skill(
                 root,
@@ -1776,7 +1798,7 @@ class SkillCatalogueTests(unittest.TestCase):
             self.assertIn("### agent-system", text)
             self.assertIn("| `alpha` | automatic | lead | 2026-09-10 | 2026-09-14 | Exercise alpha when its exact workflow applies. | none | No external side effects |", text)
             self.assertIn("| `beta` | explicit | either | 2026-09-10 | 2026-09-14 | Exercise beta when its exact workflow applies. | `alpha` | Stops before merging or deploying. |", text)
-            self.assertIn("| `which-skill` | explicit | either |", text)
+            self.assertIn("| `workflows` | explicit | either |", text)
             self.assertIn("| Ship a slice | `alpha` → `beta` |", text)
             self.assertNotIn("later-candidate", text)
             self.assertNotIn("sleeping-paused", text)
@@ -1815,7 +1837,7 @@ class SkillCatalogueTests(unittest.TestCase):
     def test_catalogue_dates_come_from_metadata_not_git_history(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); make_repo(root)
-            self._add_which_skill(root)
+            self._add_workflows(root)
             alpha = add_skill(root, "alpha")
             candidate = add_skill(root, "later-candidate", lifecycle="candidates")
             meta = skills.read_json(alpha / "metadata.json")
@@ -1865,7 +1887,7 @@ class SkillCatalogueTests(unittest.TestCase):
     def test_invalid_active_bundles_report_errors_instead_of_crashing_the_catalogue(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); make_repo(root)
-            self._add_which_skill(root)
+            self._add_workflows(root)
             broken_invocation = add_skill(root, "alpha")
             meta = skills.read_json(broken_invocation / "metadata.json")
             meta["invocation"] = None
@@ -1881,7 +1903,7 @@ class SkillCatalogueTests(unittest.TestCase):
     def test_symlinked_catalogue_is_refused(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); make_repo(root)
-            self._add_which_skill(root)
+            self._add_workflows(root)
             target = root / "elsewhere.md"
             target.write_text("outside\n", encoding="utf-8")
             catalogue = root / skills.SKILL_CATALOGUE_FILE

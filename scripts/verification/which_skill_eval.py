@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Run every routing case through `which-skill` in fresh Claude and Codex sessions.
+"""Run every routing case through the which-skill part of `workflows` in fresh Claude and Codex sessions.
 
 Local and opt-in: it makes real model calls, so CI never runs it. For each case in
 `evals/routing.json` it starts a non-interactive session in an isolated workspace
 that holds this checkout's active bundles, hides the globally installed copies,
-asks `which-skill` which skill should own the case's request, and parses the answer.
+asks `workflows` which skill should own the case's request, and parses the answer.
 
 A case passes when the `Owner` line names the case's owner exactly. When that owner
 declares an `authority_stop` in its metadata, the `Stops at` line must also name the
@@ -38,7 +38,7 @@ import skills  # noqa: E402
 HOSTS = ("claude", "codex")
 SUBSETS = ("sample", "explicit", "boundary")
 CANARY_THRESHOLD = 5
-SKILL_ID = "which-skill"
+SKILL_ID = "workflows"
 NO_FIT = "(no skill)"
 LABELS = ("owner", "brings in", "say", "stops at", "also worth naming")
 STOPWORDS = frozenset(
@@ -250,8 +250,8 @@ def judge(
 
 def prompt_for(request: str) -> str:
     return (
-        "Use the which-skill skill. Which EKit skill should I use for this request? "
-        "Answer in the which-skill recommendation shape and do not start any work.\n\n"
+        "Use the workflows skill. Which EKit skill should I use for this request? "
+        "Answer in its recommendation shape and do not start any work.\n\n"
         f"Request: {request}"
     )
 
@@ -450,7 +450,7 @@ def _declared_stops() -> dict[str, str]:
 
 
 def compute_fingerprint(declared: dict[str, str] | None = None) -> str:
-    """SHA-256 of the evaluated inputs: projected which-skill bundle, routing cases, and declared stops."""
+    """SHA-256 of the evaluated inputs: projected workflows bundle, routing cases, and declared stops."""
     digest = hashlib.sha256()
 
     def add(label: str, data: bytes) -> None:

@@ -1,6 +1,6 @@
 ---
 name: dogfood
-description: "Use when Elias requests Dogfood or asks to exercise a running product as a real user for experience and coherence problems beyond functional checks. Do not select for a code-only review."
+description: "On request: use a running product as a real person would, looking for problems beyond function."
 ---
 
 Loading this skill grants no additional action authority.

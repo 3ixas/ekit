@@ -1,6 +1,6 @@
 ---
 name: debug
-description: Diagnose and fix unexpected software behaviour through reproduction, causal evidence, root-cause correction, and regression proof. Use when the cause of a bug is not yet known.
+description: "Find and fix the cause of a bug or slowdown when the cause isn't known."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -35,3 +35,5 @@ These snapshots preserve the reviewed upstream methods. The steps above are enou
 - [pstack-poteto-mode](references/source-methods/pstack-poteto-mode.md)
 - [compound-debug](references/source-methods/compound-debug.md)
 - [source-4-skill](references/source-methods/source-4-skill.md)
+
+Role: this skill's phases call for the Lead. If this thread runs another role's model, name the role once and offer to switch; switch only on Elias's yes.

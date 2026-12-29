@@ -1,6 +1,6 @@
 ---
 name: teach
-description: "Use when Elias requests Teach or asks to be taught, tutored, quizzed, or drilled to mastery on a topic through Socratic practice and a guided workspace. Do not select for a brief explanation, one-off 'what is X' question, or a question about Teach itself."
+description: "On request: be taught, quizzed or drilled on one topic until it sticks. Not for a quick explanation."
 argument-hint: "What would you like to learn about?"
 ---
 

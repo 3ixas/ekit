@@ -1,6 +1,6 @@
 ---
 name: release
-description: "Use when Elias requests Release or asks to prepare or execute a software release, pull request, deployment, or publication. Execute external actions only within current task authority; preparation alone does not authorize publication."
+description: "On request: prepare or carry out a release, deployment or publication. Preparing doesn't authorise it."
 ---
 
 Loading this skill grants no additional action authority.

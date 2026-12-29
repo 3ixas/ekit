@@ -1,6 +1,6 @@
 ---
 name: apple-design
-description: Design or review Apple-platform interfaces using current Human Interface Guidelines, native interaction patterns, accessibility, and supplied references.
+description: "Design or review interfaces for Apple platforms against the current guidelines."
 ---
 
 # Apple Design

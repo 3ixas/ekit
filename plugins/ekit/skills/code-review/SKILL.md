@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Review a branch, PR, or staged/working-tree diff from a fixed point along independent Standards and Spec axes. Automatically choose regular or deep structural review from the change; honour explicit regular, deep structural review, or thermonuclear review requests. Runs fresh-context reviewers (one combined, or two separate ones for a hard review) and reports each axis separately."
+description: "Review a branch, PR or diff with fresh reviewers, for standards and against the spec. Holds the model roles and review order."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -39,10 +39,10 @@ The fixed point is whatever the user named; if they named none, ask. Check that 
 
 ## 4. Start the reviewers
 
-Pick the model from the Roles section of the shared instructions, without switching this thread. Track every model that wrote part of the slice, including fallbacks and escalations.
+Pick the model from [the roles guide](references/roles.md), which other skills call the Roles section, without switching this thread. Track every model that wrote part of the slice, including fallbacks and escalations.
 
 - **Implemented slice** (another skill called, or this thread or another agent thread built it): use the **Reviewer** in the Roles section's routine or hard order. Take the first available model that didn't write any of it; if there is none, the first available one that did, recorded as `same-model` with the reason, which still clears the gate. A capped model counts as unavailable: move on without waiting. The Principal, Fable and Sonnet never review. When nothing is available or no fresh context can start, say so, and the caller waits or hands the PR to Elias.
-- **How to start one:** in T3 Code, `delegate_task` with the model, level and the Roles section's runtime mode, never above the caller's mode. In a local Claude thread outside T3 Code, follow [reviewers from a local Claude thread](references/local-claude-review.md). In a cloud thread, follow the cloud thread rules. Elsewhere, use the host's own subagent.
+- **How to start one:** in T3 Code, `delegate_task` with the model, level and the Roles section's runtime mode, never above the caller's mode. In a local Claude thread outside T3 Code, follow [reviewers from a local Claude thread](references/local-claude-review.md). In a cloud thread, follow [reviews from a cloud thread](references/cloud-review.md). Elsewhere, use the host's own subagent.
 - **Later rounds:** a new reviewer each time, given the fix-only scope the caller passed: the changes, the open findings and the code they touch. When a fix changed behaviour beyond its findings, it reviews the whole slice.
 - **Any other work:** keep the current role unless Elias names one.
 

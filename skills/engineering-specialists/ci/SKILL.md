@@ -1,6 +1,6 @@
 ---
 name: ci
-description: Build, debug, or review continuous-integration workflows for fast deterministic feedback, least privilege, safe artifacts, and local parity.
+description: "Build, fix or review CI workflows, including a new repository's first one."
 ---
 
 # CI

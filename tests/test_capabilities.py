@@ -148,16 +148,16 @@ class CapabilityReportTests(unittest.TestCase):
         self.assertFalse(missing["skill_catalogue"]["present"])
         self.assertEqual(missing["skill_catalogue"]["status"], "missing")
         self.assertEqual(missing["skill_catalogue"]["estimated_tokens"], 0)
-        self.assertIn("Skill catalogue (which-skill): missing", capabilities.render_report(missing))
+        self.assertIn("Skill catalogue (workflows): missing", capabilities.render_report(missing))
 
-        bundle = self.root / skills.WHICH_SKILL_BUNDLE
+        bundle = self.root / skills.WORKFLOWS_BUNDLE
         bundle.mkdir(parents=True, exist_ok=True)
         (bundle / "SKILL.md").write_text(
-            "---\nname: which-skill\ndescription: Recommend which skill owns a request.\n---\n\n# Which Skill\n",
+            "---\nname: workflows\ndescription: Recommend which skill owns a request.\n---\n\n# Which Skill\n",
             encoding="utf-8",
         )
         write_json(bundle / "metadata.json", {
-            "id": "which-skill",
+            "id": "workflows",
             "group": "agent-system",
             "origin": "original",
             "invocation": ["explicit"],
@@ -176,7 +176,7 @@ class CapabilityReportTests(unittest.TestCase):
         self.assertEqual(no_threshold["skill_catalogue"]["estimated_tokens"], 100)
         self.assertEqual(no_threshold["skill_catalogue"]["status"], "unverified")
         rendered = capabilities.render_report(no_threshold)
-        self.assertIn("Skill catalogue (which-skill): approximately 100 tokens (400 characters)", rendered)
+        self.assertIn("Skill catalogue (workflows): approximately 100 tokens (400 characters)", rendered)
 
         within = capabilities.build_report(self.root, warning_threshold_tokens=200, which=lambda _: None)
         self.assertEqual(within["skill_catalogue"]["status"], "within-local-threshold")

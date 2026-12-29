@@ -1,6 +1,6 @@
 ---
 name: security
-description: Threat-model, harden, or review software involving trust boundaries, credentials, permissions, input, sensitive data, dependencies, or public attack surface.
+description: "Threat-model, harden or review code that handles credentials, permissions, untrusted input or private data."
 ---
 
 # Security

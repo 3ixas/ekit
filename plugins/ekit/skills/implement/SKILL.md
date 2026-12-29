@@ -1,6 +1,6 @@
 ---
 name: implement
-description: "Implement one approved software slice with proof and review, then deliver its PR through guarded merge by default. Use debug for an unknown bug cause."
+description: "Build one approved software change with proof, review and a PR. For an unknown bug, use debug."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.

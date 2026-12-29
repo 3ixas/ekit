@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Explore a plan, decision, or idea through exhaustive shared questioning until consequential choices are settled. Use when Elias requests Grilling or wants to stress-test their thinking; discussing the workflow or quoting its name is not an invocation.
+description: "Settle a plan, decision or idea outside software through rounds of questions. Also to stress-test his thinking."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -79,3 +79,5 @@ Stop when no open question would change the decision or the next step. Look up a
 3. **Close** with one message: **Decided for you**, then the agreement as short bullets under short headings, with what's left out, still assumed or deferred, and what would settle each deferral. Say each thing once. Add one line naming the most reusable question from the session, if there was one.
 
 Don't act on the agreement until he confirms it.
+
+Role: this skill's phases call for the Lead. If this thread runs another role's model, name the role once and offer to switch; switch only on Elias's yes.

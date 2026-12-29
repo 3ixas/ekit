@@ -1,6 +1,6 @@
 ---
 name: retro
-description: "Review one or more sessions for environment, workflow, EKit skill and shared-instruction improvements, and reusable user preferences; learn from corrections or prune preference guidance; turn repeated review findings into checks; check the complaints agents filed; update EKit for a new model version. Use the relevant design, writing or engineering skill to change the work itself, or skill-review for external skill intake."
+description: "Review sessions for lessons, repeated faults, preferences and filed complaints, or update EKit for a new model."
 ---
 
 Suggest evidence-backed improvements to future runs in three areas: the target repository's environment and workflow, EKit skills and shared instructions, and reusable user preferences. Every retro except a routing or complaint review:

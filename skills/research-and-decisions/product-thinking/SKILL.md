@@ -1,6 +1,6 @@
 ---
 name: product-thinking
-description: Pressure-test one product idea before building it through hard, attributed questions drawn from proven product thinkers, ending in a build, test-first, reshape, or drop verdict with the riskiest assumption and cheapest test named. Use when Elias brings a product or startup idea to validate, asks whether something is worth building, or wants an idea challenged. Not for generating ideas (ideate), writing STRATEGY.md (strategy), or planning a research study (user-research).
+description: "Test whether a product idea is worth building: hard questions, a verdict and the cheapest test."
 ---
 
 # Product Thinking

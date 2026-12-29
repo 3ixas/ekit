@@ -1,6 +1,6 @@
 ---
 name: modernize
-description: "Use when Elias explicitly asks to modernize or rebase an aging PR: reassess its intent against the current base, then update only a still-useful branch within authority."
+description: "On request: reassess an aging PR, and rebase or update it only if it's still useful."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
