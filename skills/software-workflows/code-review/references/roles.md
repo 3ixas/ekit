@@ -4,11 +4,13 @@ The shared instructions and other skills call this "the Roles section". "I" and 
 
 Skills name roles; this table names the models. In the Claude app, a thread's model and effort come from the project's settings, the coordinator's brief or the thread's model picker. In T3, select one with `modelSelection` (`t3_thread_launch`) or `target` (`delegate_task`) using the instance, model and option shown, and always set the reasoning option explicitly.
 
+For every new T3 thread or child, including connector launches, handoffs and fallbacks, use `claude-t3` for Claude and `codex-t3` for Codex. If the isolated instance is unavailable, report it. Never fall back to a native instance. Resume existing threads on their original instance.
+
 | Role | Model | Reasoning | Fallback |
 |---|---|---|---|
-| Lead | Claude Opus 5.6 (`claudeAgent`, `claude-opus-5-6`, option `effort`) | `high` | GPT-6.3 Astra at `medium`, under the Claude quota rule below |
-| Engineer | Claude Opus 5.6 (`claudeAgent`, `claude-opus-5-6`, option `effort`) | `medium` | GPT-6.3 Astra at `medium`, under the Claude quota rule below |
-| Reviewer | Gemini 4 Neon via Antigravity (`antigravity`, `gemini-4-neon`, option `thought_level`) | `medium`; a hard review runs on GPT-6.3 Astra at `high` instead | GPT-6.3 Astra via Codex (`codex`, `gpt-6.3-astra`, option `reasoningEffort`) at `medium` |
+| Lead | Claude Opus 5.6 (`claude-t3`, `claude-opus-5-6`, option `effort`) | `high` | GPT-6.3 Astra at `medium`, under the Claude quota rule below |
+| Engineer | Claude Opus 5.6 (`claude-t3`, `claude-opus-5-6`, option `effort`) | `medium` | GPT-6.3 Astra at `medium`, under the Claude quota rule below |
+| Reviewer | Gemini 4 Neon via Antigravity (`antigravity`, `gemini-4-neon`, option `thought_level`) | `medium`; a hard review runs on GPT-6.3 Astra at `high` instead | GPT-6.3 Astra via Codex (`codex-t3`, `gpt-6.3-astra`, option `reasoningEffort`) at `medium` |
 | Principal | Claude Opus 5.6, as above, in a fresh thread or child | `xhigh` | Claude Fable 5.2 (`claude-fable-5-2`) at `high`, when Opus does not settle it |
 
 - The **Lead** orchestrates ticket graphs and owns grilling (`grill-with-docs`), `wayfinder` and other long-horizon framing, product planning, specs, ideas, `to-tickets`, architecture, product and UI/UX design (flows, hierarchy, visual direction), long interactive sessions, escalations, and the research and diagnosis below. It also implements complex tickets from the start: cross-package changes, migrations, unclear invariants and debugging across components.
@@ -38,7 +40,7 @@ These are provider assignments, not roles. Codex uses `low` unless you set its e
 
 | Job | Model | Effort |
 |---|---|---|
-| Images (generation, editing, mockups) | `gpt-6.3-astra` (`codex`, option `reasoningEffort`) | `medium` |
+| Images (generation, editing, mockups) | `gpt-6.3-astra` (`codex-t3`, option `reasoningEffort`) | `medium` |
 | Read-only checks in a rendered browser or desktop interface, including through Aside; the sound of every finished video or game | As above | `medium` |
 
 Every web-research brief ends with a `Not covered or not verified` section, and the calling thread judges the result by how much relevant detail it covers, not only by whether the questions were answered.
