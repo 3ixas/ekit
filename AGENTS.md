@@ -21,6 +21,6 @@ When an EKit skill or shared-instruction change is merged during your work, merg
 
 In a cloud thread, the canonical checkout and the hosts are on Elias's Mac, so never apply projections or run the doctors in the container: the container's copy comes from `scripts/cloud-setup.sh`, and the doctors' suggested fixes would undo it. Report the merged commit as "host sync pending on the Mac", which completes the thread's part. In a Claude Project the coordinator starts one Remote Control sync on the Mac for each batch of merges; elsewhere, start one on the Mac's `ekit` folder when the thread is linked to the Mac, or tell Elias.
 
-Upstream updates are review inputs. `updates` never overwrites owned work. Use `skill-review`, then `skill-authoring`, then validate and sync.
+Upstream updates are review inputs. `updates` never overwrites owned work. Use `skill-authoring` to judge and then adapt one, then validate and sync.
 
 Preserve unrelated user changes. Commits use concise conventional messages without generated-tool attribution.

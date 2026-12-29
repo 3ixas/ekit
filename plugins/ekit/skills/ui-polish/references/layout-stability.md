@@ -44,4 +44,4 @@ These are starting points. Verify each against the rendered result and the proje
 
 ## Report and prove
 
-List one row per cause, worst first: **Mis-tap** (a control moves while it can be tapped), **Jump** (visible content moves unexplained), **Jitter** (small or repeated movement). Give where, what moved, the cause and the fix with its `file:line`. Record the same route under the same throttling before and after each fix. Name shifts whose cause sits outside the code (a third-party embed, an unpredictable backend) and what would reduce them. Escalate to `debug` when the cause needs a trace, not a layout fix.
+List one row per cause, worst first: **Mis-tap** (a control moves while it can be tapped), **Jump** (visible content moves unexplained), **Jitter** (small or repeated movement). Give where, what moved, the cause and the fix with its `file:line`. Record the same route under the same throttling before and after each fix. Name shifts whose cause sits outside the code (a third-party embed, an unpredictable backend) and what would reduce them. Escalate to the `workflows` skill's `references/bug.md` when the cause needs a trace, not a layout fix.

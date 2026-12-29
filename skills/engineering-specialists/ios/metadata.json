@@ -15,19 +15,56 @@
       "license": "proprietary-reference",
       "use": "informed-by",
       "changes": "Methods selectively consolidated into Elias's owned ios capability; vendor routing and unrelated framework assumptions removed."
+    },
+    {
+      "repository": "https://github.com/emilkowalski/skills",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "path": "skills/write-swift",
+      "digest": "git-tree:631930d487cf9871128f582d309531481d26cabe",
+      "license": "mit-emilkowalski",
+      "use": "adapted",
+      "changes": "Value types, single-threaded-until-profiled concurrency, the Swift 6.2 async isolation rule and the Swift Testing default were adapted into the method. The full guide was bundled until 2026-12-25 and then removed."
+    },
+    {
+      "repository": "https://github.com/swiftlang/swift-evolution",
+      "ref": "d0aae69cad105358714847c79c2d4be5f16019fb",
+      "path": "proposals/0461-async-function-isolation.md",
+      "digest": "git-blob:1817266f66d378a59a0d43346360bddbbfdb68ef",
+      "license": "primary-documentation-reference",
+      "use": "informed-by",
+      "changes": "Checked that nonisolated async functions stay on the caller's actor only when NonisolatedNonsendingByDefault, part of Approachable Concurrency, is enabled. No text copied."
+    },
+    {
+      "repository": "openai://curated-skills",
+      "ref": "reviewed-2026-09-14",
+      "path": "skills/apple-design",
+      "digest": "version:reviewed-2026-09-14",
+      "license": "proprietary-reference",
+      "use": "informed-by",
+      "changes": "Methods selectively consolidated into Elias's owned apple-design capability; vendor routing and unrelated framework assumptions removed."
+    },
+    {
+      "repository": "https://github.com/emilkowalski/skills",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "path": "skills/apple-design",
+      "digest": "git-tree:9bfcd2e17dbac4b390ab231bbf9bd3f3734b21ff",
+      "license": "mit-emilkowalski",
+      "use": "copied",
+      "changes": "Pinned verbatim as an owned source snapshot with the Initial Response greeting removed; linked for Apple-quality feel on the web. Refreshed 2026-12-11 to f2a50de with the upstream corrections up to that commit; the upstream preamble after the greeting, omitted from the earlier snapshot, is restored."
     }
   ],
   "dependencies": {
     "skills": [
-      "swift",
-      "apple-design",
-      "accessibility"
+      "interface-design",
+      "ui-polish"
     ],
     "tools": [
-      "xcode",
-      "official-docs"
+      "design-references",
+      "official-docs",
+      "xcode"
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-10-26"
+  "reviewed": "2026-12-29",
+  "owned_changes": "2026-12-29: `swift` and `apple-design` are now references here. From Elias's approved lean-EKit plan (ekit-plans #62). The old folders, with their change history, are in commit f9c1ce5."
 }

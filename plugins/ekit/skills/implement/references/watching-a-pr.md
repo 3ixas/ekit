@@ -13,8 +13,8 @@ Keep one owner and one watcher. Use the host's real event or wake tools when it 
 ## One pass
 
 1. Read fresh state: the actual head and base SHAs, checks, approvals and change requests, and unresolved threads, every page. Merged or closed ends the run with that status.
-2. Use `pr-feedback` for all unresolved actionable findings, including older ones that still apply. Judge each on evidence. Fix and post only within authority; otherwise keep drafts and local work.
-3. If the head or base moved during the pass, discard stale conclusions and reread. Diagnose an in-scope CI failure with `debug`. Rerun a clearly flaky or infrastructure failure at most once, when you have authority to rerun. An unknown or external failure is a blocker, not a green check.
+2. Use the `pr` skill's `references/feedback.md` for all unresolved actionable findings, including older ones that still apply. Judge each on evidence. Fix and post only within authority; otherwise keep drafts and local work.
+3. If the head or base moved during the pass, discard stale conclusions and reread. Diagnose an in-scope CI failure with the `workflows` skill's `references/bug.md`. Rerun a clearly flaky or infrastructure failure at most once, when you have authority to rerun. An unknown or external failure is a blocker, not a green check.
 4. Prove fixes that change behaviour, and review them as the change's size needs, on their exact snapshot before pushing. Carry the finding list and review record across pushes; a new CI run doesn't reset them.
 5. On its own, watching never rebases or force-pushes. Use an update that doesn't rewrite history, only when it's needed and authorized. A delivery's owner does any rebase or explicit-SHA lease update. Never publish from an unrelated, default or base branch.
 6. Before pushing or triggering CI, inspect the auto-merge and queue settings. A delivery authorizes turning them off until its final gate. A standalone watch needs that authority separately, or must stop before an action that could merge. Verify the state again afterwards.

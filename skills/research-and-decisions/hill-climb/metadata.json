@@ -37,14 +37,13 @@
   ],
   "dependencies": {
     "skills": [
-      "grilling",
+      "code-review",
       "grill-with-docs",
-      "debug",
+      "grilling",
       "implement",
-      "compare",
-      "verify",
+      "research",
       "skill-authoring",
-      "code-review"
+      "verify"
     ],
     "tools": [
       "git"

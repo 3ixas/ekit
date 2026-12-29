@@ -3,7 +3,8 @@
   "group": "software-workflows",
   "origin": "original",
   "invocation": [
-    "automatic"
+    "automatic",
+    "explicit"
   ],
   "role": "either",
   "sources": [
@@ -87,12 +88,30 @@
       "license": "private-intake-reference",
       "use": "informed-by",
       "changes": "Reviewed 2026-11-07. Independently written investigation guidance informed by a user-supplied quotation; no source text copied or author or URL asserted. Digest fingerprints the quoted prompt as UTF-8 without surrounding quotation marks."
+    },
+    {
+      "repository": "https://github.com/EveryInc/compound-engineering-plugin",
+      "ref": "fd8abda7f64ead2f410da2cfd86c0c8e7cbf8187",
+      "path": "skills/ce-dogfood",
+      "digest": "git-tree:f83f627e4803dd245aea7ff0de3987441eb5f8c2",
+      "license": "mit-compound-engineering",
+      "use": "adapted",
+      "changes": "Methods selectively consolidated into Elias's owned dogfood capability; vendor routing and unrelated framework assumptions removed. Writing-for-agents pass on 2026-10-26 makes the existing method stages and completion evidence explicit; removes duplicated shared-instruction boilerplate without changing workflow intent."
+    },
+    {
+      "repository": "https://x.com/roundtablespace/status/2111717667228770611",
+      "ref": "status:2111717667228770611",
+      "path": "user-supplied post text",
+      "digest": "sha256:cb7466ca3b6b4c1bac882100b46d0bbd3f31f922f0dd78ff4606e0bce501970d",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "User-supplied post text reviewed 2026-10-27; independently written first-use pass adapts contrasting browser journeys with proportional coverage, evidence, authority and retest boundaries. Digest identifies the bounded evidence note, not the full post. Original post was not independently retrieved."
     }
   ],
   "dependencies": {
     "skills": [
-      "verify",
-      "ci"
+      "ci",
+      "verify"
     ],
     "tools": [
       "browser",
@@ -101,5 +120,5 @@
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-29",
-  "owned_changes": "2026-12-29: Dropped the pointers to the removed performance, react-native and vercel skills. The limits on deploying are unchanged.\n\n2026-12-11: The consistency step checks key routes for content that jumps, using ui-polish's layout stability reference.\n\n2026-12-24: Cut how-to advice that current models already follow, and put coverage, fixing, kept checks and the audit record first. Coverage areas, authority limits and the four result marks are unchanged. Independently written.\n\n2026-12-24 (detail pass): The consistency step uses ui-polish's detail pass and step 9 keeps its checks. Independently written from Elias's request."
+  "owned_changes": "2026-12-29: `dogfood` is now references/dogfood.md, with its first-use pass. It still runs only on request. From Elias's approved lean-EKit plan (ekit-plans #62). The old folders, with their change history, are in commit f9c1ce5.\n\n2026-12-29: Dropped the pointers to the removed performance, react-native and vercel skills. The limits on deploying are unchanged.\n\n2026-12-11: The consistency step checks key routes for content that jumps, using ui-polish's layout stability reference.\n\n2026-12-24: Cut how-to advice that current models already follow, and put coverage, fixing, kept checks and the audit record first. Coverage areas, authority limits and the four result marks are unchanged. Independently written.\n\n2026-12-24 (detail pass): The consistency step uses ui-polish's detail pass and step 9 keeps its checks. Independently written from Elias's request."
 }

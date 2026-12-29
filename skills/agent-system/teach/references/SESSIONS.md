@@ -1,15 +1,15 @@
 # Sessions
 
-Read this at the start of every workspace session, before any message that hands work to Elias, and at a deliberate close. It is the single home of the session flow for standalone `teach` workspaces and `learn` journeys. `learn` adds only the journey-level steps (destination, approval, route reviews) in its own `SKILL.md`. Quick drill has no session files and keeps its own shape.
+Read this at the start of every workspace session, before any message that hands work to Elias, and at a deliberate close. It is the single home of the session flow for standalone workspaces and journeys. A journey adds only the journey-level steps (destination, approval, route reviews) in its own `SKILL.md`. Quick drill has no session files and keeps its own shape.
 
-**State file** below means the journey's `STATE.md` in a `learn` journey, and the live block of `SKILL-MAP.md` in a standalone workspace ([SKILL-MAP-FORMAT.md](SKILL-MAP-FORMAT.md)). Either way it holds the next action, any pending attempt and a paste-ready resume line.
+**State file** below means the journey's `STATE.md` in a journey, and the live block of `SKILL-MAP.md` in a standalone workspace ([SKILL-MAP-FORMAT.md](SKILL-MAP-FORMAT.md)). Either way it holds the next action, any pending attempt and a paste-ready resume line.
 
 ## First sitting
 
 A new topic or journey contains real practice in its first sitting.
 
-1. **Cap setup** at about three questions, then one confirmation from Elias; no other approval turns. Standalone, the questions give a one-paragraph mission and he confirms it with the workspace path. A journey's setup is in `learn`'s `SKILL.md`.
-2. **Create only the first files:** standalone, the two that `teach`'s `SKILL.md` names above its file table; in a journey, the first row of `learn`'s journey files table. Every other file waits for its trigger.
+1. **Cap setup** at about three questions, then one confirmation from Elias; no other approval turns. Standalone, the questions give a one-paragraph mission and he confirms it with the workspace path. A journey's setup is in [journeys](journeys.md).
+2. **Create only the first files:** standalone, the two that `teach`'s `SKILL.md` names above its file table; in a journey, the first row of the table in [journeys](journeys.md#journey-files). Every other file waits for its trigger.
 3. **Verify only the sources the first exercise needs.** Wider source research waits (see Deferred work).
 4. **Start practice:** list the subskills with their tags, probe only the first one (1–3 quick probes), teach it in this sitting using its entry mode, and end with at least one checked attempt after the teaching. A probe on its own does not count as practice started.
 
@@ -49,7 +49,7 @@ Wider source research (and, in a journey, the roadmap draft) is agent work that 
 
 ## Session log
 
-`SESSION-LOG.md` sits at the workspace root (the journey root in `learn`). It is created at the first close, or at the first open that finds a session without a line. It is permanent: one line per session, newest last.
+`SESSION-LOG.md` sits at the workspace root (the journey root in a journey). It is created at the first close, or at the first open that finds a session without a line. It is permanent: one line per session, newest last.
 
 ```md
 - {YYYY-MM-DD} · gap {days since last session} · {Elias's minutes} min · {closed / handed off / no close} · friction: {his answer, or none asked}

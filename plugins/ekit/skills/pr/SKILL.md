@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Use when writing a PR body."
+description: "Write a PR body, or work through review comments already left on a PR."
 metadata:
   credits:
     skill: show-me
@@ -10,6 +10,8 @@ metadata:
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
+**Review comments to deal with?** Follow [feedback](references/feedback.md) instead. It posts and resolves only within existing authority.
 
 Use this template for writing the PR body:
 

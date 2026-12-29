@@ -41,8 +41,7 @@
           "after": "(references, directions, his pick)"
         },
         {
-          "skill": "accessibility",
-          "before": "stress it with"
+          "text": "stress it: longest content, phone size, keyboard"
         },
         {
           "text": "one real screen in the product"
@@ -62,7 +61,7 @@
           "skill": "workflows"
         },
         {
-          "skill": "debug"
+          "text": "find the cause, with a check that shows it"
         },
         {
           "skill": "implement"
@@ -79,8 +78,7 @@
           "skill": "research"
         },
         {
-          "skill": "compare",
-          "before": "when options need building,"
+          "text": "build the options when they need it"
         },
         {
           "text": "Elias decides"
@@ -98,7 +96,7 @@
         },
         {
           "skill": "retro",
-          "after": "or `skill-review`"
+          "after": "for a complaint or a lesson"
         },
         {
           "text": "Elias approves the change"
@@ -146,10 +144,7 @@
         },
         {
           "skill": "product-thinking",
-          "after": "(one narrow buyer)"
-        },
-        {
-          "skill": "user-research"
+          "after": "(one narrow buyer, then talk to a few)"
         },
         {
           "skill": "writing",
@@ -174,11 +169,11 @@
           "after": "(one weekly list)"
         },
         {
-          "skill": "debug",
-          "after": "or `implement`"
+          "skill": "implement",
+          "after": "(the bug route first when the cause is unknown)"
         },
         {
-          "skill": "observability"
+          "text": "check it live"
         }
       ]
     },
@@ -208,7 +203,7 @@
       ]
     },
     {
-      "situation": "Learn a subject (`learn` when it takes several topics)",
+      "situation": "Learn a subject",
       "steps": [
         {
           "skill": "teach"

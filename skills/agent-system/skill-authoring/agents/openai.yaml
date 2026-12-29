@@ -1,4 +1,4 @@
 interface:
   display_name: "Skill Authoring"
-  short_description: "Author an approved skill and verify its behaviour"
+  short_description: "Judge, write and test a skill or other text that agents read"
   default_prompt: "Use $skill-authoring for this request."

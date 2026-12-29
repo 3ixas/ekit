@@ -1,9 +1,11 @@
 ---
 name: research
-description: "Investigate a question in primary sources and answer it with citations."
+description: "Investigate a question in primary sources and answer it with citations. Also build competing approaches equally far and judge them against one brief."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
+
+**Options that need building before they can be judged?** Follow [build and compare](references/compare.md) instead.
 
 Route the research as the Roles section of the shared instructions sets out. Research that ends in a decision runs on the **Lead** at `high`; a bounded repository lookup (trace a call path, locate files, gather primary evidence) can run as a fresh, read-only native subagent on the helper model that section names. For the web, follow the "Web research" section of the shared instructions, and use Aside only when the task needs an interactive or signed-in browser. When Elias asks for background research, run it as a fresh Lead child at `high` (in T3, `delegate_task`) so independent work can continue; for each claim a child's result rests on, open the cited source or lines and confirm they support it. If the chosen agent is unavailable, perform the same investigation directly and disclose that limitation. Escalate to the **Principal** only when the uncertainty still matters after this pass.
 

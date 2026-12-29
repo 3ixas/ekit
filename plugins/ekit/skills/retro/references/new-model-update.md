@@ -39,4 +39,4 @@ Report, in order:
 - the rules not tested;
 - numbered proposed changes in the main Retro output format.
 
-This routine recommends only. Land approved changes through `skill-review` and `skill-authoring` as [EKit and skill improvements](ekit-improvements.md) describes, and put the report in the pull request that lands them.
+This routine recommends only. Land approved changes through `skill-authoring` as [EKit and skill improvements](ekit-improvements.md) describes, and put the report in the pull request that lands them.

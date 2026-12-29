@@ -38,11 +38,9 @@
   ],
   "dependencies": {
     "skills": [
-      "writing-for-agents",
-      "skill-review",
+      "obsidian",
       "skill-authoring",
-      "writing",
-      "obsidian"
+      "writing"
     ],
     "tools": []
   },

@@ -39,16 +39,16 @@ Naming a workflow counts as requesting it; `$skill-name` in Codex and `/skill-na
 | Situation | Usual path |
 |---|---|
 | Build a web product or feature | `workflows` → `grill-with-docs` (agree it) → `prototype` (only what's uncertain) → rough running version → `implement` → `verify` → on Elias's yes, `release` |
-| Design or redesign an interface | `workflows` → `interface-design` (references, directions, his pick) → stress it with `accessibility` → one real screen in the product → `implement` → `ui-polish` |
-| Fix a bug or speed something up | `workflows` → `debug` → `implement` |
-| Research a decision | `workflows` → `research` → when options need building, `compare` → Elias decides → record it |
-| Change EKit | `workflows` → `retro` or `skill-review` → Elias approves the change → `skill-authoring` → `implement` → sync the Mac after his merge |
+| Design or redesign an interface | `workflows` → `interface-design` (references, directions, his pick) → stress it: longest content, phone size, keyboard → one real screen in the product → `implement` → `ui-polish` |
+| Fix a bug or speed something up | `workflows` → find the cause, with a check that shows it → `implement` |
+| Research a decision | `workflows` → `research` → build the options when they need it → Elias decides → record it |
+| Change EKit | `workflows` → `retro` for a complaint or a lesson → Elias approves the change → `skill-authoring` → `implement` → sync the Mac after his merge |
 | Build an iPhone app | `workflows` → the web product and interface routes → `ios` on his phone early → live with it → outside testers → `release` |
-| Market or sell something | `workflows` → `product-thinking` (one narrow buyer) → `user-research` → `writing` (one message, page and price) → first customers by hand → launch |
-| Look after a live product or its data | `workflows` → `triage` (one weekly list) → `debug` or `implement` → `observability` |
+| Market or sell something | `workflows` → `product-thinking` (one narrow buyer, then talk to a few) → `writing` (one message, page and price) → first customers by hand → launch |
+| Look after a live product or its data | `workflows` → `triage` (one weekly list) → `implement` (the bug route first when the cause is unknown) → check it live |
 | Test whether an idea is worth building | `product-thinking` → run the cheapest test → build, reshape or drop |
 | Write something in Elias's voice | `writing` → he sends it |
-| Learn a subject (`learn` when it takes several topics) | `teach` |
+| Learn a subject | `teach` |
 | Plan the week or tomorrow | `planning` → one yes to the whole plan |
 <!-- ekit workflow-paths:end -->
 
@@ -124,7 +124,7 @@ python3 scripts/skills.py capabilities
 python3 scripts/skills.py updates
 ```
 
-`updates` compares the recorded source paths with upstream. It never overwrites an owned skill. I review a useful change through `skill-review`, adapt it through `skill-authoring`, then validate and preview the projections before syncing.
+`updates` compares the recorded source paths with upstream. It never overwrites an owned skill. I judge a useful change and adapt it through `skill-authoring`, then validate and preview the projections before syncing.
 
 </details>
 

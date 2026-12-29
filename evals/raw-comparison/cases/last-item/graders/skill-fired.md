@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: "(?:ekit:)?debug"
+input_match: "(?:ekit:)?workflows"
 ---

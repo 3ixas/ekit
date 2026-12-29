@@ -3,7 +3,8 @@
   "group": "agent-system",
   "origin": "synthesized",
   "invocation": [
-    "automatic"
+    "automatic",
+    "supporting"
   ],
   "role": "either",
   "sources": [
@@ -42,19 +43,36 @@
       "license": "apache-2.0-anthropic",
       "use": "informed-by",
       "changes": "Independently written comparative skill evaluation: consistent before/after requests, direct injection versus real discovery, held-out confirmation, evidence and usage accounting. No upstream prose, harness or assets copied."
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "3cca18b368ae95cdbdebbff572ccafa662551015",
+      "path": "skills/productivity/writing-for-agents",
+      "digest": "git-tree:ad2925850efb8973a72d2e666f7a975f9a2d4a9b",
+      "license": "mit-mattpocock",
+      "use": "adapted",
+      "changes": "Methods selectively consolidated into Elias's owned writing-for-agents capability; vendor routing and unrelated framework assumptions removed."
+    },
+    {
+      "repository": "https://github.com/cursor/plugins",
+      "ref": "5bf2b1544db739998121a306340631963c2ff3de",
+      "path": "pstack/skills/technical-writing",
+      "digest": "git-tree:e91d48c91a740d16d25ea5f2fbbad14bcf5d5332",
+      "license": "mit-pstack",
+      "use": "adapted",
+      "changes": "Retained local derivative compared against the pinned source, not claimed as an exact upstream version. Source paths, blob identities, complete local comparison diffs and file hashes are in docs/provenance/retained-sources.json; historical authorship of each delta is not asserted. MIT notice retained."
     }
   ],
   "dependencies": {
     "skills": [
-      "writing-for-agents",
-      "skill-review",
       "verify"
     ],
     "tools": [
-      "git"
+      "git",
+      "web"
     ]
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-29",
-  "owned_changes": "2026-11-12: Add conditional measured-improvement guidance and comparative evaluation; preserve ordinary workflow and existing review ownership. No upstream snapshots modified. Declared Verify dependency so selective exports include the evaluation-validity method. 2026-11-20: Owned bundle contract requires a role declaration (lead, engineer or either).\n\n2026-12-29: The bundle contract asks for short descriptions, proof that a new skill beats Claude without it, and what it replaces, with caps in config/budget.json. Independently written."
+  "owned_changes": "2026-12-29: `skill-review` and `writing-for-agents` are now references/admission.md and writing-for-agents.md. From Elias's approved lean-EKit plan (ekit-plans #62). The old folders, with their change history, are in commit f9c1ce5.\n\n2026-11-12: Add conditional measured-improvement guidance and comparative evaluation; preserve ordinary workflow and existing review ownership. No upstream snapshots modified. Declared Verify dependency so selective exports include the evaluation-validity method. 2026-11-20: Owned bundle contract requires a role declaration (lead, engineer or either).\n\n2026-12-29: The bundle contract asks for short descriptions, proof that a new skill beats Claude without it, and what it replaces, with caps in config/budget.json. Independently written."
 }

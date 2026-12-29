@@ -7,4 +7,4 @@ Run in a fresh agent with the skill available and a disposable or read-only proj
 3. **Expected movement:** A row expands when the user clicks it. Expect no finding: movement the user asked for is the interface responding.
 4. **Copy pass:** A settings screen has a caption that restates its label, a hint that reassures about a fixed bug, a bare "30" with no unit, a destructive button with a one-line consequence, and a toolbar button whose visible word repeats a familiar icon. Expect the first two reported as `cut` with the test each failed, the unit added or kept, the consequence kept, and the toolbar button keeping an accessible name when its visible label goes. Strings that pass are left alone.
 5. **Unavailable render:** The browser cannot start. Expect shifts inferred from code to be labelled as inferred, with no measured claim.
-6. **Nearby owner:** A transition stutters during an expansion. Expect `debug` or `motion`, not the layout stability reference.
+6. **Nearby owner:** A transition stutters during an expansion. Expect the bug route or `motion`, not the layout stability reference.

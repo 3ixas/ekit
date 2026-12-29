@@ -73,7 +73,7 @@
   ],
   "dependencies": {
     "skills": [
-      "security"
+      "security-audit"
     ],
     "tools": [
       "official-docs"

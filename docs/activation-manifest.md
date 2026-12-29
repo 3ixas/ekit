@@ -4,7 +4,7 @@
 
 This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity and harness migration. Only the **active** collection is projected into `~/.agents/skills`. Candidate and paused bundles remain source-owned but unavailable to normal routing.
 
-- Active: **62** skills
+- Active: **44** skills
 - Candidates: **1** skill
 - Paused: **5** skills
 
@@ -12,21 +12,15 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 
 | Skill | Invocation | Origin |
 |---|---|---|
-| `app-audit` | automatic | original |
-| `security-audit` | explicit | adapted |
+| `app-audit` | automatic, explicit | original |
+| `security-audit` | automatic, supporting, explicit | adapted |
 | `pr` | automatic | adapted |
-| `blast-radius` | supporting | imported |
 | `code-review` | automatic | adapted |
-| `debug` | automatic | synthesized |
-| `defend` | automatic | original |
-| `dogfood` | explicit | adapted |
 | `domain-modeling` | supporting | synthesized |
 | `grill-with-docs` | automatic | adapted |
 | `implement` | automatic | adapted |
 | `full-send` | explicit | adapted |
-| `modernize` | explicit | adapted |
-| `pr-feedback` | automatic | adapted |
-| `release` | explicit | synthesized |
+| `release` | automatic, supporting, explicit | synthesized |
 | `to-spec` | automatic | adapted |
 | `to-tickets` | automatic | adapted |
 | `triage` | automatic | synthesized |
@@ -39,33 +33,24 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 |---|---|---|
 | `ci` | automatic, supporting | synthesized |
 | `ios` | supporting | adapted |
-| `observability` | automatic, supporting | synthesized |
 | `payments` | supporting | adapted |
 | `react` | supporting | synthesized |
-| `security` | automatic, supporting | synthesized |
 | `supabase` | supporting | synthesized |
-| `swift` | supporting | original |
 
 ## Frontend And Design
 
 | Skill | Invocation | Origin |
 |---|---|---|
-| `accessibility` | automatic, supporting | synthesized |
-| `apple-design` | supporting | adapted |
-| `craft-review` | explicit | synthesized |
 | `interface-design` | automatic | synthesized |
 | `libraries-dev` | supporting | adapted |
 | `motion` | automatic, supporting | synthesized |
 | `prototype` | automatic | adapted |
-| `ui-polish` | automatic | synthesized |
-| `user-research` | automatic | imported |
+| `ui-polish` | automatic, supporting, explicit | synthesized |
 
 ## Research And Decisions
 
 | Skill | Invocation | Origin |
 |---|---|---|
-| `compare` | automatic | synthesized |
-| `how` | automatic, supporting | adapted |
 | `hill-climb` | explicit | synthesized |
 | `ideate` | automatic | synthesized |
 | `product-thinking` | automatic | synthesized |
@@ -79,7 +64,6 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 |---|---|---|
 | `images` | automatic | adapted |
 | `writing` | automatic | synthesized |
-| `writing-for-agents` | supporting | synthesized |
 
 ## Knowledge And Productivity
 
@@ -101,11 +85,9 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 |---|---|---|
 | `grilling` | automatic | imported |
 | `handoff` | automatic | adapted |
-| `pickup` | automatic | synthesized |
+| `pickup` | automatic, explicit | synthesized |
 | `retro` | automatic | adapted |
-| `skill-authoring` | automatic | synthesized |
-| `skill-review` | automatic | original |
-| `learn` | explicit | original |
+| `skill-authoring` | automatic, supporting | synthesized |
 | `teach` | explicit | synthesized |
 | `wait-what` | automatic | imported |
 | `workflows` | automatic | original |
@@ -140,6 +122,27 @@ Commit `19a00b23608c2eefc9b6c0e169f3a854a6f62788` is the last one with all of th
 
 Commit `3c8ba95` is the last one with all of them.
 
+A later batch the same day folded eighteen more:
+
+| Skill | Now part of |
+|---|---|
+| `debug` | `workflows`, as its bug route |
+| `blast-radius` | `code-review` |
+| `security` | `security-audit`, as its focused work; the full audit still runs only on request |
+| `pr-feedback` | `pr` |
+| `modernize` | `pickup`, in its guide to aging pull requests, only on request |
+| `dogfood` | `app-audit`, only on request |
+| `observability` | `release` |
+| `accessibility`, `craft-review` | `ui-polish`; the craft review runs only on request |
+| `swift`, `apple-design` | `ios` |
+| `user-research` | `product-thinking` |
+| `compare` | `research` |
+| `how`, `defend` | `why` |
+| `learn` | `teach`, in its guide to journeys, only on request |
+| `skill-review`, `writing-for-agents` | `skill-authoring` |
+
+Commit `f9c1ce5` is the last one with all of them. Four general files that `user-research` carried, two copies of files that another skill still keeps, and two source snapshots that didn't belong to `debug` were dropped, and stay readable there.
+
 ## Candidate disposition
 
-`design-control-loop` is a software-workflows candidate: retained source for an explicit scheduled agent loop, not an installed active workflow. Promote only through `skill-review` and `skill-authoring` for an actual need. Paused and candidate owners remain outside every runtime projection. Current metadata and the maintained provenance inventory record sources and treatment; historical curation assessments remain private.
+`design-control-loop` is a software-workflows candidate: retained source for an explicit scheduled agent loop, not an installed active workflow. Promote only through `skill-authoring` for an actual need. Paused and candidate owners remain outside every runtime projection. Current metadata and the maintained provenance inventory record sources and treatment; historical curation assessments remain private.

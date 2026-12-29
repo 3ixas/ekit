@@ -21,7 +21,7 @@ Name the route in one line and start. Elias can name a different starting point.
 | Look after a live product | [live product](references/live-product.md) | One weekly list. Urgent faults at once |
 | Test whether an idea is worth building | `product-thinking`, then [run the test](references/idea-test.md) | Answer the hard questions. Accept the verdict |
 | Write in his voice | `writing` | Only the draft. Sending is his |
-| Learn a subject | `teach` for one topic, `learn` when it takes several | He does the work. Approve the destination and route changes |
+| Learn a subject | `teach` | He does the work. Approve the destination and route changes |
 | Plan the week or tomorrow | `planning` | Choose what happens. Say yes to the final plan |
 
 Asked which EKit skill to use, whether this thread has the right one, or what changed since a date? Follow [which skill](references/which-skill.md) instead.

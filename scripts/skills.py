@@ -1372,7 +1372,7 @@ def _job_routes(root: Path) -> str:
 
 
 ROUTING_POLICY = (
-    "A skill described as \"On request\" loads only when Elias names it or clearly asks for what it does, in ordinary words; "
+    "A skill, or the part of one, described as \"On request\" runs only when Elias names it or clearly asks for what it does, in ordinary words; "
     "discussing or quoting it isn't asking. Loading a skill grants no authority.\n"
 )
 

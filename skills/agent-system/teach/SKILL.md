@@ -1,6 +1,6 @@
 ---
 name: teach
-description: "On request: be taught, quizzed or drilled on one topic until it sticks. Not for a quick explanation."
+description: "On request: be taught, quizzed or drilled until it sticks, on one topic or on a long journey over several. Not for a quick explanation."
 argument-hint: "What would you like to learn about?"
 ---
 
@@ -12,7 +12,8 @@ Teach one coherent topic to real, durable mastery: practice from the first sitti
 
 - **One-off question** (`"explain X"`, `"what is X"`): answer it normally. No tutoring loop, no files. If intent is unclear, ask once: *"Want a quick answer, or should I teach you this properly?"*
 - **Quick drill:** a chat-only session with no files. Use `"save state"` / `"resume from:"` to carry it across chats.
-- **Workspace:** a durable directory for an ongoing topic. Always used when `learn` hands off a track.
+- **Workspace:** a durable directory for an ongoing topic. Always used for a journey's tracks.
+- **Journey:** a larger destination that needs several capabilities, topics or phases together. Read [journeys](references/journeys.md) first; it plans the route and teaches one track at a time. An older resume line that says `Use learn` means this.
 
 ## Teach
 
@@ -30,7 +31,7 @@ Session commands (`"show progress"`, `"harder"`, `"easier"`, `"just tell me"`, `
 
 ## Workspace files
 
-The current directory, or the track workspace `learn` hands over, is the teaching workspace. Before the first exercise only two files exist: `MISSION.md`, one paragraph ([format](references/MISSION-FORMAT.md)), and `SKILL-MAP.md` ([format](references/SKILL-MAP-FORMAT.md)). In a `learn` track only `SKILL-MAP.md` is created here; the track `BRIEF.md` holds the mission.
+The current directory, or a journey's track workspace, is the teaching workspace. Before the first exercise only two files exist: `MISSION.md`, one paragraph ([format](references/MISSION-FORMAT.md)), and `SKILL-MAP.md` ([format](references/SKILL-MAP-FORMAT.md)). In a journey's track only `SKILL-MAP.md` is created here; the track `BRIEF.md` holds the mission.
 
 Every other file appears when its trigger gives it real content:
 
@@ -59,4 +60,4 @@ Author `lessons/NNNN-<name>.html` only when a visual walkthrough, simulator or d
 
 ## Journey integration
 
-Inside a `learn` track, follow the installed `learn` skill's `references/teach-learn-integration.md`: work in the supplied track workspace, resolve every path from it, take the mission from the track `BRIEF.md`, and do not redesign the wider journey.
+Inside a journey's track, follow [how a journey and its tracks fit together](references/journey-tracks.md): work in the supplied track workspace, resolve every path from it, take the mission from the track `BRIEF.md`, and do not redesign the wider journey.

@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Use when writing a PR body."
+description: "Write a PR body, or work through review comments already left on a PR."
 metadata:
   credits:
     skill: show-me
@@ -8,6 +8,8 @@ metadata:
     organisation: Humanlayer
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
+
+**Review comments to deal with?** Follow [feedback](references/feedback.md) instead. It posts and resolves only within existing authority.
 
 Use this template for writing the PR body:
 

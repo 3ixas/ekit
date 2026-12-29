@@ -380,10 +380,9 @@
   ],
   "dependencies": {
     "skills": [
-      "accessibility",
+      "grilling",
       "implement",
-      "verify",
-      "grilling"
+      "verify"
     ],
     "tools": [
       "browser",

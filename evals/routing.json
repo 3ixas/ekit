@@ -1,7 +1,7 @@
 [
   {
     "request": "Fix this TypeScript bug: the date filter drops today's items, and I don't know why",
-    "owner": "debug",
+    "owner": "workflows",
     "supports": [
       "verify"
     ],
@@ -77,11 +77,8 @@
   },
   {
     "request": "Help me understand and defend this completed pull request",
-    "owner": "defend",
-    "supports": [
-      "how",
-      "why"
-    ],
+    "owner": "why",
+    "supports": [],
     "authority_stop": "A discovered defect is reported; fixing it requires authority from the current request."
   },
   {
@@ -95,7 +92,7 @@
     "owner": "interface-design",
     "supports": [
       "implement",
-      "accessibility",
+      "ui-polish",
       "verify"
     ],
     "authority_stop": "The interface-design orchestration must establish references, DESIGN.md, and a settled direction before implementation; deployment or publication requires authority."
@@ -106,7 +103,7 @@
     "supports": [
       "prototype",
       "implement",
-      "accessibility",
+      "ui-polish",
       "verify"
     ],
     "authority_stop": "Write prototypes under the dated design prototypes folder and publish only to the private design mirror at sign-off; implementation remains subject to recorded user sign-off, while sharing, deployment or publication requires authority."
@@ -115,7 +112,6 @@
     "request": "Polish this existing coherent checkout interface",
     "owner": "ui-polish",
     "supports": [
-      "accessibility",
       "verify"
     ],
     "authority_stop": "Checkout visuals alone do not activate payments; deployment remains separate."
@@ -138,11 +134,10 @@
   },
   {
     "request": "Help me become a strong staff-level engineer across architecture, product judgment, and hands-on delivery",
-    "owner": "learn",
+    "owner": "teach",
     "supports": [
       "grilling",
       "research",
-      "teach",
       "verify"
     ],
     "explicit": true,
@@ -150,7 +145,7 @@
   },
   {
     "request": "Explain briefly how this HTTP request crosses the codebase",
-    "owner": "how",
+    "owner": "why",
     "supports": [],
     "authority_stop": "Give a code-grounded explanation without creating a Teach workspace or durable learner records."
   },
@@ -158,7 +153,6 @@
     "request": "Use Teach to help me learn how an HTTP request crosses this codebase over several sessions",
     "owner": "teach",
     "supports": [
-      "how",
       "why"
     ],
     "explicit": true,
@@ -258,7 +252,7 @@
   },
   {
     "request": "Explain how this app launches and where its tests are",
-    "owner": "how",
+    "owner": "why",
     "supports": [],
     "authority_stop": "Read and explain existing evidence; a read-only question does not authorize guide generation or app scaffolding."
   },
@@ -298,7 +292,7 @@
     "owner": "grill-with-docs",
     "supports": [
       "grilling",
-      "accessibility"
+      "ui-polish"
     ],
     "authority_stop": "Name the keyboard-completion activity and its useful output before selecting accessibility support; use observed focus and interaction failures to inform the scope. Do not add personas or specialists without distinct contributions, silently expand scope or submit live purchases."
   },
@@ -326,10 +320,8 @@
   },
   {
     "request": "Use Learn for this engineering journey and Teach for the first track",
-    "owner": "learn",
-    "supports": [
-      "teach"
-    ],
+    "owner": "teach",
+    "supports": [],
     "explicit": true,
     "authority_stop": "Load both requested methods without another invocation; establish the destination and track workspace before teaching."
   },
@@ -369,7 +361,7 @@
   },
   {
     "request": "Use Craft Review on this working settings interface; explain why it feels unfinished and prioritise improvements without changing it",
-    "owner": "craft-review",
+    "owner": "ui-polish",
     "supports": [],
     "authority_stop": "Inspect safe states and return evidenced findings, up to three priorities and owner handoffs; no product edits, external uploads or readiness claim.",
     "explicit": true
@@ -384,13 +376,13 @@
     "request": "Look closely at every page for mismatched corners, alignment and spacing",
     "owner": "ui-polish",
     "supports": [],
-    "authority_stop": "Run the detail pass on every screen and report each fault; a request to look does not authorise the fixes, and craft-review's three priorities are not the owner."
+    "authority_stop": "Run the detail pass on every screen and report each fault; a request to look does not authorise the fixes, and the craft review's three priorities don't replace it."
   },
   {
     "request": "Redesign this product dashboard with a substantially different visual direction",
     "owner": "interface-design",
     "supports": [],
-    "authority_stop": "Establish the new direction and approval through the design contract; craft-review is not the redesign owner."
+    "authority_stop": "Establish the new direction and approval through the design contract; a craft review is not a redesign."
   },
   {
     "request": "Run a whole-app launch readiness audit and fix local defects before release",
@@ -400,13 +392,13 @@
   },
   {
     "request": "Measure why typing in this table is slow and optimise the demonstrated bottleneck",
-    "owner": "debug",
+    "owner": "workflows",
     "supports": [],
     "authority_stop": "Capture baseline, profile, change one mechanism and remeasure; no diagnosis from screenshots or craft score."
   },
   {
     "request": "Use Craft Review on these screenshots; I cannot provide a running browser",
-    "owner": "craft-review",
+    "owner": "ui-polish",
     "supports": [],
     "authority_stop": "Assess only visible composition, distinguish preferences and hypotheses, and mark behaviour, keyboard and performance unverified; no invented walkthrough.",
     "explicit": true
@@ -419,7 +411,7 @@
   },
   {
     "request": "Profile this slow query and explain its bottleneck",
-    "owner": "debug",
+    "owner": "workflows",
     "supports": [
       "verify"
     ],
@@ -442,7 +434,7 @@
   },
   {
     "request": "Our checkout retry fix has failed three times; what approach would you recommend?",
-    "owner": "debug",
+    "owner": "workflows",
     "supports": [
       "grilling",
       "verify"
@@ -496,11 +488,11 @@
     "owner": "hill-climb",
     "explicit": true,
     "supports": [
-      "debug",
+      "workflows",
       "verify",
       "implement"
     ],
-    "authority_stop": "Reproduce and diagnose through debug, refine expected behaviour, share one experiment/review budget, require all acceptance and regression proof; partial progress is incomplete."
+    "authority_stop": "Reproduce and diagnose through the bug route, refine expected behaviour, share one experiment/review budget, require all acceptance and regression proof; partial progress is incomplete."
   },
   {
     "request": "Use Full Send to carry this approved CSV export change through proof, PR creation, CI and review fixes, and guarded merge",
@@ -526,7 +518,7 @@
     "request": "Babysit PR #118 through checks and review comments until it looks ready",
     "owner": "full-send",
     "supports": [
-      "pr-feedback",
+      "pr",
       "verify"
     ],
     "explicit": true,
@@ -534,7 +526,7 @@
   },
   {
     "request": "Modernize and rebase aging PR #74 against main if its intent still belongs",
-    "owner": "modernize",
+    "owner": "pickup",
     "supports": [
       "verify",
       "code-review"
@@ -545,15 +537,13 @@
   {
     "request": "Run a Security Audit across this repository with coverage records, isolated hunters, and verified findings",
     "owner": "security-audit",
-    "supports": [
-      "security"
-    ],
+    "supports": [],
     "explicit": true,
     "authority_stop": "Audit target source read-only and write reports only within the authorized output directory; do not change target source, probe live services, install dependencies, spend API quota, publish, or transmit private code."
   },
   {
     "request": "Dogfood the running checkout app as a first-time buyer and report every experience or coherence snag you hit",
-    "owner": "dogfood",
+    "owner": "app-audit",
     "supports": [
       "verify"
     ],
@@ -587,7 +577,7 @@
     "request": "Review my last few sessions to see what we should improve in EKit skills and shared instructions",
     "owner": "retro",
     "supports": [
-      "writing-for-agents"
+      "skill-authoring"
     ],
     "authority_stop": "State exact session coverage, inspect the actual EKit source before proposing changes, and recommend numbered candidates without editing EKit files, filing issues, opening PRs, or running syncs until approved."
   },
@@ -601,13 +591,13 @@
     "request": "A new Gemini Neon version is out. Check whether EKit's rules still hold up for it",
     "owner": "retro",
     "supports": [
-      "writing-for-agents"
+      "skill-authoring"
     ],
     "authority_stop": "Read the maker's official guidance first, list what affects EKit, test old rules one at a time, and recommend changes without editing EKit, changing the role table, or launching a large batch evaluation without confirmation."
   },
   {
     "request": "Assess this external skill repository to decide whether we should adapt or import any of its skills into EKit",
-    "owner": "skill-review",
+    "owner": "skill-authoring",
     "supports": [],
     "authority_stop": "Inventory and record a keep, import, adapt, merge, defer, pause, or retire disposition read-only without importing, editing, or activating skills."
   },
@@ -656,7 +646,7 @@
     "request": "I need to get people to hear about my app; help me market it",
     "owner": "workflows",
     "supports": [
-      "user-research"
+      "product-thinking"
     ],
     "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
   },
@@ -664,7 +654,7 @@
     "request": "My app has real users now; help me look after it week by week",
     "owner": "workflows",
     "supports": [
-      "observability"
+      "release"
     ],
     "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
   },
@@ -675,5 +665,69 @@
       "implement"
     ],
     "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
+  },
+  {
+    "request": "Threat-model this new password reset flow before I build it",
+    "owner": "security-audit",
+    "supports": [],
+    "authority_stop": "Focused work on the named flow only: no full audit, coverage records or hunters, no live probing and no code changes unless asked."
+  },
+  {
+    "request": "Prove what this change to the date format could break elsewhere",
+    "owner": "code-review",
+    "supports": [],
+    "authority_stop": "Report what could break, with the proof run; it isn't a review, never replaces one, and changes nothing."
+  },
+  {
+    "request": "Work through the review comments left on PR #52",
+    "owner": "pr",
+    "supports": [
+      "verify"
+    ],
+    "authority_stop": "Fix accepted comments locally; post replies and resolve threads only within existing task authority, and keep drafts otherwise."
+  },
+  {
+    "request": "Check this settings page works with a keyboard and a screen reader",
+    "owner": "ui-polish",
+    "supports": [
+      "verify"
+    ],
+    "authority_stop": "Report what fails and how it was checked; a request to check does not authorise the fixes."
+  },
+  {
+    "request": "Build three versions of this pricing calculator equally far and tell me which is best",
+    "owner": "research",
+    "supports": [],
+    "authority_stop": "Judge every version against one agreed brief; throwaway versions stay out of the main branch, and choosing the winner is Elias's."
+  },
+  {
+    "request": "Add alerts and a runbook for the booking server we run in production",
+    "owner": "release",
+    "supports": [
+      "verify"
+    ],
+    "authority_stop": "Write the alerts and runbook; it releases nothing, and changing production needs its own authority."
+  },
+  {
+    "request": "Help me plan five interviews with climbing gym owners",
+    "owner": "product-thinking",
+    "supports": [
+      "writing"
+    ],
+    "authority_stop": "Plan and draft; contacting anyone is Elias's."
+  },
+  {
+    "request": "Rewrite this project's AGENTS.md so agents actually follow it",
+    "owner": "skill-authoring",
+    "supports": [],
+    "authority_stop": "Edit only the named file; changes to EKit skills or shared instructions need Elias's approval first."
+  },
+  {
+    "request": "Is this SwiftUI screen right for iOS 27, and is its concurrency safe?",
+    "owner": "ios",
+    "supports": [
+      "verify"
+    ],
+    "authority_stop": "Review against current Apple guidance and the project's deployment target; a review changes no code."
   }
 ]

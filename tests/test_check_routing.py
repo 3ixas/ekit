@@ -63,13 +63,26 @@ class CheckRoutingTests(unittest.TestCase):
             "rounds=0 findings=0/0 switches=none principal=none rework=none"
         )
         self.assert_accepted(small)
-        self.assert_rejected(small.replace(" (small: one spelling fix)", ""), "needs ' (small: <reason>)'")
+        self.assert_rejected(small.replace(" (small: one spelling fix)", ""), "needs one ' (small: <reason>)'")
         self.assert_rejected(small.replace("rounds=0", "rounds=1"), "an unreviewed change has rounds=0")
         self.assert_rejected(GOOD.replace(" rounds=2", " (small: typo) rounds=2"), "only 'none' may have it")
         self.assert_rejected(GOOD.replace("rounds=2", "rounds=0"), "isn't a whole number above 0")
         self.assert_accepted(
             small.replace("@medium", "@unknown").replace(" rounds=", " (unknown effort: thread is gone) rounds=")
         )
+
+    def test_only_an_unreviewed_line_carries_a_small_note(self):
+        for notes in ("(small: typo)", "(fallback: capped) (small: typo)", "(small: typo) (fallback: capped)"):
+            self.assert_rejected(GOOD.replace(" rounds=", f" {notes} rounds="), "only 'none' may have it")
+
+    def test_a_note_may_hold_brackets(self):
+        small = (
+            "Routing: implemented=Engineer/claude-opus-5-6@unknown reviewed=none (small: typo (README)) "
+            "(unknown effort: gone (expired)) rounds=0 findings=0/0 switches=none principal=none rework=none"
+        )
+        self.assert_accepted(small)
+        self.assert_rejected(small.replace("(unknown effort:", "(fallback:"), "no fallback or same-model note")
+        self.assert_rejected(small.replace("(README)", "(README"), "doesn't follow the format")
 
     def test_a_small_change_cannot_hide_a_missing_reason(self):
         line = (
@@ -79,9 +92,9 @@ class CheckRoutingTests(unittest.TestCase):
         for notes, reason in (
             (" (small: )", "doesn't follow the format"),
             (" (small: ) (same-model: nobody available)", "doesn't follow the format"),
-            (" (small: typo) (small: again)", "doesn't follow the format"),
-            (" (fallback: unavailable (small: ))", "needs ' (small: <reason>)'"),
-            (" (same-model: nobody) (small: typo)", "needs ' (small: <reason>)'"),
+            (" (small: typo) (small: again)", "needs one ' (small: <reason>)'"),
+            (" (fallback: unavailable (small: ))", "needs one ' (small: <reason>)'"),
+            (" (same-model: nobody) (small: typo)", "needs one ' (small: <reason>)'"),
             (" (small: typo) (same-model: nobody available)", "no fallback or same-model note"),
         ):
             with self.subTest(notes=notes):

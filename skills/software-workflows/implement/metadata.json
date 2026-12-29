@@ -237,11 +237,9 @@
   "dependencies": {
     "skills": [
       "code-review",
-      "debug",
       "handoff",
       "pickup",
       "pr",
-      "pr-feedback",
       "retro",
       "verify"
     ],

@@ -5,7 +5,7 @@ description: "Review sessions for lessons, repeated faults, preferences and file
 
 Suggest evidence-backed improvements to future runs in three areas: the target repository's environment and workflow, EKit skills and shared instructions, and reusable user preferences. Every retro except a routing or complaint review:
 
-- loads `writing-for-agents`, or reads its installed `SKILL.md`, before proposing anything;
+- reads the `skill-authoring` skill's `references/writing-for-agents.md` before proposing anything;
 - opens its report with exactly which sessions or sources it read, the window covered, and what was missing or partial, ahead of any candidate;
 - numbers its candidates, and gives each one its evidence, change, `Scope:` (`repo-local`, `EKit` or `personal`) and destination;
 - writes nothing lasting until the candidate is approved, with the exceptions in step 6.
@@ -21,7 +21,7 @@ Pick the branch first:
 
 ## Steps
 
-1. Load `writing-for-agents`, or read its installed `SKILL.md`.
+1. Read the `skill-authoring` skill's `references/writing-for-agents.md`.
 
 2. Read the primary sources, defaulting to the current session. For several sessions or a periodic EKit retro, use the conversation history, thread reads, local transcripts or PR `Routing:` outcomes the host gives you. Read the named PRs' review findings when the request points at PRs.
 
@@ -42,7 +42,7 @@ Pick the branch first:
 
 6. Present the candidates in order of consequence: evidence, proposed change with files and sections, reason, scope (`repo-local`, `EKit` or `personal`) and destination, plus unresolved questions, conflicts and useful skipped items. In an EKit retro, number only EKit items; name any other observation in one line with why it's excluded, and draft no fix for it. Settle inferred reasons and scope conflicts, and confirm which proposals are approved, before anything is saved. Reuse approval already given. Asking for a retro authorizes recommendations only, not durable writes, EKit edits, issues, PRs or syncs. The exceptions are Elias's private taste note, as [learning from corrections](references/learning-from-corrections.md) says, and the complaints an EKit delivery files, as the `implement` skill's complaints reference says.
 
-7. Apply only approved items, through their owners. EKit changes follow the worktree, issue and privacy rules in [EKit and skill improvements](references/ekit-improvements.md), through `skill-review` and `skill-authoring`; never edit generated runtime copies. Use `writing` for personal writing context and `obsidian` for personal knowledge. Show the diff and run any new check against the codebase. Report existing violations; don't fix application code or weaken enforcement as part of a retro. External actions need their own authority.
+7. Apply only approved items, through their owners. EKit changes follow the worktree, issue and privacy rules in [EKit and skill improvements](references/ekit-improvements.md), through `skill-authoring`; never edit generated runtime copies. Use `writing` for personal writing context and `obsidian` for personal knowledge. Show the diff and run any new check against the codebase. Report existing violations; don't fix application code or weaken enforcement as part of a retro. External actions need their own authority.
 
 ## Where a rule belongs
 
@@ -51,5 +51,5 @@ The implementing agent carries the most context: exploring, writing and debuggin
 - `CLAUDE.md` / `AGENTS.md` load into every agent's context. Use them sparingly, mostly for pointers.
 - `CODING_STANDARDS.md` is read during review. Past 1,000 lines, point from it to docs.
 - Docs are references other files point to. Look for an existing one first.
-- Repo skills hold project workflows. Follow `writing-for-agents`; their descriptions load into every context.
+- Repo skills hold project workflows. Follow the `skill-authoring` skill's `references/writing-for-agents.md`; their descriptions load into every context.
 - EKit (`skills/` and `config/AGENTS.md` in its canonical repository) is for defects in EKit, and for workflows or preferences backed by evidence from several projects.

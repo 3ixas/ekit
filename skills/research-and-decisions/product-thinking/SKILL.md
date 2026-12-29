@@ -1,9 +1,11 @@
 ---
 name: product-thinking
-description: "Test whether a product idea is worth building: hard questions, a verdict and the cheapest test."
+description: "Test whether a product idea is worth building: hard questions, a verdict and the cheapest test. Also plan or make sense of user interviews, usability tests and other user evidence."
 ---
 
 # Product Thinking
+
+**Planning or making sense of user interviews, usability tests or other user evidence?** Follow [user research](references/user-research.md) instead.
 
 ## Outcome
 
@@ -43,6 +45,6 @@ Every named principle comes from the [roster](references/roster.md), which lists
 
 ## Boundaries
 
-- `ideate` generates options; `strategy` writes `STRATEGY.md`; `user-research` plans studies. After a **build** or **test first** verdict, `grill-with-docs` shapes the software scope. Running an agreed test is in the `workflows` skill.
+- `ideate` generates options; `strategy` writes `STRATEGY.md`; [user research](references/user-research.md) plans studies. After a **build** or **test first** verdict, `grill-with-docs` shapes the software scope. Running an agreed test is in the `workflows` skill.
 - A verdict is judgment from the conversation's evidence, not market research. When a question needs current facts (competitors, pricing, regulation), use `research` rather than guessing.
 - Never contact people, publish, or spend money to run a test; propose it.

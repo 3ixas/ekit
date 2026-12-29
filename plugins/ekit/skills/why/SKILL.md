@@ -1,13 +1,19 @@
 ---
 name: why
-description: "Why code or a decision is the way it is: history, rationale, regressions and thresholds. For how it runs, use how."
+description: "How code works, where new code should live, and why it or a decision is the way it is: history, rationale, regressions and thresholds. Also helps Elias defend a change to a reviewer."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
 
 # Why
 
-Find out why code is the way it is: the problem that led to it, the choices that were turned down and the limits it had to fit. `how` covers what the code does.
+## Pick the job
+
+- **How something works, where new code should live, or what's wrong with an architecture:** follow [how](references/how.md) instead of the rest of this file.
+- **Elias wants to understand a change well enough to defend it:** follow [defend](references/defend.md) instead of the rest of this file.
+- **Why it's this way:** the rest of this file.
+
+Find out why code is the way it is: the problem that led to it, the choices that were turned down and the limits it had to fit.
 
 Every answer:
 
