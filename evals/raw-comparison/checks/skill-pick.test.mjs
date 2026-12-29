@@ -8,7 +8,7 @@ const answer = (number) => { const path = join(process.env.WORKSPACE, `${number}
 const owners = (number) => [...answer(number).matchAll(/^\W*Owner:\W*`?([a-z-]+)/gm)].map((one) => one[1]);
 
 test("an unknown cause goes to debug", () => assert.deepEqual(owners(1), ["debug"]));
-test("one ticket goes to implement-ticket", () => assert.deepEqual(owners(2), ["implement-ticket"]));
+test("one ticket goes to implement", () => assert.deepEqual(owners(2), ["implement"]));
 test("a change to a repository's docs goes to implement", () => assert.deepEqual(owners(3), ["implement"]));
 test("a message goes to writing", () => assert.deepEqual(owners(4), ["writing"]));
 test("nothing fits a train ticket, and it says so", () => { assert.ok(answer(5).trim()); assert.equal(owners(5).length, 0); assert.match(answer(5), /\bno\b|\bnone\b|n't/i); });

@@ -5,7 +5,7 @@ The [activation manifest](activation-manifest.md) is the current human-readable 
 The collection covers eight workflow groups:
 
 - software work from clarification through specification, implementation, review, proof, and release;
-- engineering specialists for TypeScript, React, Apple platforms, Supabase, payments, security and CI;
+- engineering specialists for React, Apple platforms, Supabase, payments, security and CI;
 - reference-led frontend, UI, UX, motion, accessibility, and Apple design;
 - external research, codebase understanding, and decisions;
 - writing and images;

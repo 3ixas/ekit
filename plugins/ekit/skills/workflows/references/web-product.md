@@ -27,7 +27,7 @@ Build only the main action, really running, on `implement`'s branch and unmerged
 
 ## 5. Finish it (`implement`)
 
-Build the rest of the agreement and nothing beyond it. It isn't delivered until step 6 passes. If it won't fit in one session, write a short spec and tickets that each work on their own: `to-spec`, `to-tickets`, then `implement-series` or `implement-parallel`.
+Build the rest of the agreement and nothing beyond it. It isn't delivered until step 6 passes. If it won't fit in one session, write a short spec and tickets that each work on their own: `to-spec`, `to-tickets`, then `implement` for the set.
 
 ## 6. Try to break it (`verify`)
 

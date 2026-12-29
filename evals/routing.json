@@ -3,7 +3,6 @@
     "request": "Fix this TypeScript bug: the date filter drops today's items, and I don't know why",
     "owner": "debug",
     "supports": [
-      "typescript",
       "verify"
     ],
     "authority_stop": "Continue through the local fix and proof; stop only if diagnosis exposes an unsettled product decision or an external action."
@@ -12,7 +11,6 @@
     "request": "Fix this TypeScript bug: the date filter uses < where it needs <=, so today's items are dropped",
     "owner": "implement",
     "supports": [
-      "typescript",
       "verify"
     ],
     "authority_stop": "Complete approved implementation through proof, review, PR and guarded merge; separately authorize deployment and other unrelated actions."
@@ -38,54 +36,43 @@
   },
   {
     "request": "Use Implement Ticket for issue #42",
-    "owner": "implement-ticket",
+    "owner": "implement",
     "supports": [
-      "implement",
       "full-send"
     ],
-    "explicit": true,
     "authority_stop": "Deliver one approved ticket through a reviewed PR and guarded merge; Full Stop instead leaves it open and ready for human merge."
   },
   {
     "request": "Implement these approved tickets in parallel, one PR for each",
-    "owner": "implement-parallel",
+    "owner": "implement",
     "supports": [
-      "implement",
       "full-send"
     ],
-    "explicit": true,
     "authority_stop": "Deliver independent tickets concurrently, merge each PR through current-head gates, and wait for blockers to merge before starting dependants."
   },
   {
     "request": "Use Implement Series for this approved specification and its issues",
-    "owner": "implement-series",
+    "owner": "implement",
     "supports": [
       "full-send",
-      "babysit-pr",
       "verify"
     ],
-    "explicit": true,
     "authority_stop": "Deliver only the approved graph through separate guarded PR merges; continue independent ready tickets around blockers, never bypass approvals or authorize deployment, and report when the host cannot resume automatically."
   },
   {
     "request": "Deliver the approved issues one at a time, merging each PR before moving on",
-    "owner": "implement-series",
+    "owner": "implement",
     "supports": [
-      "implement",
-      "full-send",
-      "babysit-pr"
+      "full-send"
     ],
-    "explicit": true,
     "authority_stop": "Deliver only the approved graph through guarded individual PR merges; preserve dependency order and do not authorize deployment."
   },
   {
     "request": "Implement this approved specification with six dependent GitHub issues",
-    "owner": "implement-series",
+    "owner": "implement",
     "supports": [
-      "implement",
       "full-send"
     ],
-    "explicit": true,
     "authority_stop": "Deliver the approved graph sequentially when no concurrency is specified, with a separate guarded PR merge per ticket; Full Stop leaves the frontier unmerged."
   },
   {
@@ -285,13 +272,11 @@
   },
   {
     "request": "Implement this approved multi-ticket spec in parallel; the app has no verification guide",
-    "owner": "implement-parallel",
+    "owner": "implement",
     "supports": [
       "verify",
-      "code-review",
-      "tdd"
+      "code-review"
     ],
-    "explicit": true,
     "authority_stop": "Deliver each approved ticket through its own reviewed PR; parallelize only safely independent tickets, serialize guarded merges, and respect Full Stop and current-task authority."
   },
   {
@@ -319,13 +304,11 @@
   },
   {
     "request": "Implement Parallel: a ticket acceptance matrix contains a missing check and failed user journey; review also requested a code fix",
-    "owner": "implement-parallel",
+    "owner": "implement",
     "supports": [
       "verify",
-      "code-review",
-      "tdd"
+      "code-review"
     ],
-    "explicit": true,
     "authority_stop": "Deliver each approved ticket through its own reviewed PR; parallelize only safely independent tickets, serialize guarded merges, and respect Full Stop and current-task authority."
   },
   {
@@ -524,7 +507,6 @@
     "owner": "full-send",
     "supports": [
       "implement",
-      "babysit-pr",
       "verify"
     ],
     "explicit": true,
@@ -532,10 +514,9 @@
   },
   {
     "request": "Use Full Stop on this approved billing fix: prove, review, open the PR, handle CI and feedback, and leave it ready for me to merge",
-    "owner": "full-stop",
+    "owner": "full-send",
     "supports": [
       "implement",
-      "babysit-pr",
       "verify"
     ],
     "explicit": true,
@@ -543,7 +524,7 @@
   },
   {
     "request": "Babysit PR #118 through checks and review comments until it looks ready",
-    "owner": "babysit-pr",
+    "owner": "full-send",
     "supports": [
       "pr-feedback",
       "verify"
@@ -648,9 +629,8 @@
   },
   {
     "request": "Implement issue #42 through its PR and guarded merge",
-    "owner": "implement-ticket",
+    "owner": "implement",
     "supports": [
-      "implement",
       "code-review"
     ],
     "authority_stop": "Deliver the one identified ticket through proof, review, PR and guarded merge."

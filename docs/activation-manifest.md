@@ -4,7 +4,7 @@
 
 This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity and harness migration. Only the **active** collection is projected into `~/.agents/skills`. Candidate and paused bundles remain source-owned but unavailable to normal routing.
 
-- Active: **69** skills
+- Active: **62** skills
 - Candidates: **1** skill
 - Paused: **5** skills
 
@@ -15,7 +15,6 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | `app-audit` | automatic | original |
 | `security-audit` | explicit | adapted |
 | `pr` | automatic | adapted |
-| `babysit-pr` | explicit | synthesized |
 | `blast-radius` | supporting | imported |
 | `code-review` | automatic | adapted |
 | `debug` | automatic | synthesized |
@@ -24,15 +23,10 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | `domain-modeling` | supporting | synthesized |
 | `grill-with-docs` | automatic | adapted |
 | `implement` | automatic | adapted |
-| `implement-ticket` | explicit | original |
-| `implement-series` | explicit | original |
-| `implement-parallel` | explicit | adapted |
-| `full-stop` | explicit | adapted |
 | `full-send` | explicit | adapted |
 | `modernize` | explicit | adapted |
 | `pr-feedback` | automatic | adapted |
 | `release` | explicit | synthesized |
-| `tdd` | supporting | synthesized |
 | `to-spec` | automatic | adapted |
 | `to-tickets` | automatic | adapted |
 | `triage` | automatic | synthesized |
@@ -51,7 +45,6 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | `security` | automatic, supporting | synthesized |
 | `supabase` | supporting | synthesized |
 | `swift` | supporting | original |
-| `typescript` | supporting | imported |
 
 ## Frontend And Design
 
@@ -134,6 +127,18 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 Twenty skills left the collection as the first step of making EKit smaller: `api-design`, `architecture`, `data-analysis`, `data-visualization`, `doc-review`, `documents`, `migration`, `nextjs`, `openai`, `pdf`, `performance`, `postgres`, `python`, `react-native`, `refactor`, `shadcn`, `slides`, `spreadsheets`, `to-questionnaire` and `vercel`.
 
 Commit `19a00b23608c2eefc9b6c0e169f3a854a6f62788` is the last one with all of them. To bring one back, run `git checkout 19a00b2 -- skills/<group>/<id>`, restore its row here and in the group README, its entries in `docs/provenance/retained-sources.json` and any tool it names in `config/tools.json`, then rebuild the catalogue and plugin.
+
+## Folded into another skill on 29 December 2026
+
+| Skill | Now part of |
+|---|---|
+| `implement-ticket` | `implement` |
+| `implement-series`, `implement-parallel` | `implement`, in its guide to several tickets |
+| `tdd`, `typescript` | `implement`, in its tests and TypeScript guides |
+| `babysit-pr` | `full-send` takes the request; the method is `implement`'s guide to watching a pull request |
+| `full-stop` | `full-send` |
+
+Commit `3c8ba95` is the last one with all of them.
 
 ## Candidate disposition
 

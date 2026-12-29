@@ -57,6 +57,36 @@ class CheckRoutingTests(unittest.TestCase):
         self.assert_accepted(GOOD.replace("@high ", "@high,Helper/claude-sonnet-5-6@medium "))
         self.assert_rejected(GOOD.replace("Reviewer/", "Helper/"), "reviewed: role 'Helper'")
 
+    def test_a_small_change_says_why_it_was_not_reviewed(self):
+        small = (
+            "Routing: implemented=Engineer/claude-opus-5-6@medium reviewed=none (small: one spelling fix) "
+            "rounds=0 findings=0/0 switches=none principal=none rework=none"
+        )
+        self.assert_accepted(small)
+        self.assert_rejected(small.replace(" (small: one spelling fix)", ""), "needs ' (small: <reason>)'")
+        self.assert_rejected(small.replace("rounds=0", "rounds=1"), "an unreviewed change has rounds=0")
+        self.assert_rejected(GOOD.replace(" rounds=2", " (small: typo) rounds=2"), "only 'none' may have it")
+        self.assert_rejected(GOOD.replace("rounds=2", "rounds=0"), "isn't a whole number above 0")
+        self.assert_accepted(
+            small.replace("@medium", "@unknown").replace(" rounds=", " (unknown effort: thread is gone) rounds=")
+        )
+
+    def test_a_small_change_cannot_hide_a_missing_reason(self):
+        line = (
+            "Routing: implemented=Engineer/claude-opus-5-6@medium reviewed=none{} "
+            "rounds=0 findings=0/0 switches=none principal=none rework=none"
+        )
+        for notes, reason in (
+            (" (small: )", "doesn't follow the format"),
+            (" (small: ) (same-model: nobody available)", "doesn't follow the format"),
+            (" (small: typo) (small: again)", "doesn't follow the format"),
+            (" (fallback: unavailable (small: ))", "needs ' (small: <reason>)'"),
+            (" (same-model: nobody) (small: typo)", "needs ' (small: <reason>)'"),
+            (" (small: typo) (same-model: nobody available)", "no fallback or same-model note"),
+        ):
+            with self.subTest(notes=notes):
+                self.assert_rejected(line.format(notes), reason)
+
     def test_an_unreadable_file_is_reported_without_a_traceback(self):
         result = run("", "/nonexistent/body.md")
         self.assertEqual(result.returncode, 2)

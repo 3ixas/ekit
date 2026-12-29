@@ -18,7 +18,7 @@ class SkillBundleTests(unittest.TestCase):
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             manifest = json.loads((output / 'bundle-manifest.json').read_text())
-            self.assertTrue({'implement', 'babysit-pr', 'pr', 'pr-feedback', 'pickup'}
+            self.assertTrue({'implement', 'code-review', 'pr', 'pr-feedback', 'pickup'}
                             <= set(manifest['skills']))
             lifecycle = output / 'skills/software-workflows/implement/references/delivery-lifecycle.md'
             self.assertTrue(lifecycle.is_file())
@@ -27,7 +27,7 @@ class SkillBundleTests(unittest.TestCase):
 
             stop_output = pathlib.Path(temp) / 'stop-review'
             stop_result = subprocess.run([sys.executable, str(SCRIPT), '--revision', 'a' * 40,
-                                          '--output-dir', str(stop_output), 'full-stop'],
+                                          '--output-dir', str(stop_output), 'full-send'],
                                          capture_output=True, text=True)
             self.assertEqual(stop_result.returncode, 0, stop_result.stderr)
             self.assertTrue((stop_output / 'skills/software-workflows/implement/references/delivery-lifecycle.md').is_file())

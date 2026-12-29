@@ -4,7 +4,7 @@ import re
 import sys
 
 FORMAT = (
-    "Routing: implemented=<role>/<model>@<effort> reviewed=<role>/<model>@<effort>"
+    "Routing: implemented=<role>/<model>@<effort> reviewed=<none (small: <reason>)|<role>/<model>@<effort>>"
     "[ (fallback: <reason>)][ (same-model: <reason>)][ (unknown effort: <reason>)]"
     " rounds=<n> findings=<raised>/<accepted> switches=<none|summary>"
     " principal=<none|<model>@<effort>×<uses>> rework=<none|summary>"
@@ -17,6 +17,7 @@ EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 LINE = re.compile(
     r"Routing: implemented=(?P<implemented>\S+) reviewed=(?P<reviewed>\S+)"
+    r"(?P<small> \(small: [^()\s][^()]*\))?"
     r"(?P<notes>(?: \((?:fallback|same-model|unknown effort): \S.*?\))*)"
     r" rounds=(?P<rounds>\S+) findings=(?P<findings>\S+)"
     r" switches=(?P<switches>\S.*?) principal=(?P<principal>\S+) rework=(?P<rework>\S.*)"
@@ -54,8 +55,17 @@ def check(body):
         return ["the line doesn't follow the format"]
 
     problems = check_entries("implemented", match["implemented"])
-    problems += check_entries("reviewed", match["reviewed"])
-    if not re.fullmatch(r"[1-9]\d*", match["rounds"]):
+    unreviewed = match["reviewed"] == "none"
+    if unreviewed != bool(match["small"]):
+        problems.append("reviewed: 'none' needs ' (small: <reason>)' after it, and only 'none' may have it")
+    if unreviewed:
+        if not re.fullmatch(r"(?: \(unknown effort: [^()]+\))?", match["notes"]):
+            problems.append("an unreviewed change has no fallback or same-model note")
+        if match["rounds"] != "0" or match["findings"] != "0/0":
+            problems.append("an unreviewed change has rounds=0 and findings=0/0")
+    else:
+        problems += check_entries("reviewed", match["reviewed"])
+    if not unreviewed and not re.fullmatch(r"[1-9]\d*", match["rounds"]):
         problems.append(f"rounds: '{match['rounds']}' isn't a whole number above 0")
 
     findings = re.fullmatch(r"(\d+)/(\d+)", match["findings"])
