@@ -69,15 +69,22 @@
       "license": "mit-mattpocock",
       "use": "adapted",
       "changes": "Copied upstream #1580's mock-drift anti-pattern bullet verbatim into SKILL.md beside the existing implementation-coupled and tautological anti-patterns. MIT notice already retained."
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "path": "skills/engineering/codebase-design",
+      "digest": "git-tree:07ba1cd60efc12d0d3a083005c1d9651cf15e39a",
+      "license": "mit-mattpocock",
+      "use": "copied",
+      "changes": "Pinned source body retained verbatim in references/source-methods/matt-codebase-design.md; local changes are the wrapper and relocation. Moved here from the removed architecture skill on 2026-12-29."
     }
   ],
   "dependencies": {
-    "skills": [
-      "architecture"
-    ],
+    "skills": [],
     "tools": []
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-22",
-  "owned_changes": "2026-12-22: Seams settled in a spec or ticket count as agreed; otherwise the agent picks and states the seam, and asks only when the choice changes a public interface or the agreed scope. Elias approved it from the 2026-12-22 prompt audit against Opus 5.6. Independently authored; no retained upstream source changed."
+  "reviewed": "2026-12-29",
+  "owned_changes": "2026-12-29: Took over the codebase-design snapshot from the removed architecture skill, and links to it directly.\n\n2026-12-22: Seams settled in a spec or ticket count as agreed; otherwise the agent picks and states the seam, and asks only when the choice changes a public interface or the agreed scope. Elias approved it from the 2026-12-22 prompt audit against Opus 5.6. Independently authored; no retained upstream source changed."
 }

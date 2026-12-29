@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "reviewed": "2026-12-25",
-  "scope": "Retained owners except documents/pdf/slides/spreadsheets/data-analysis/data-visualization delegated to tickets4/5. This is a factual inventory, not blanket legal clearance.",
+  "reviewed": "2026-12-29",
+  "scope": "All retained owners. This is a factual inventory, not blanket legal clearance.",
   "sources": [
     {
       "bundle": "skills/agent-system/grilling",
@@ -412,18 +412,6 @@
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
-      "bundle": "skills/engineering-specialists/api-design",
-      "repository": "https://github.com/wdm0006/python-skills",
-      "ref": "954796b7fc28e342cf08f80b9a4a39414a419c7a",
-      "path": "skills/python/api-design/SKILL.md",
-      "digest": "git-blob:054a092ab98b8e3165bd7971292423a77b44b796",
-      "license": "mit-wdm0006",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned api-design capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/mit-wdm0006.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
       "bundle": "skills/engineering-specialists/ci",
       "repository": "https://github.com/addyosmani/agent-skills",
       "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",
@@ -484,18 +472,6 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
-      "bundle": "skills/engineering-specialists/nextjs",
-      "repository": "openai://curated-skills",
-      "ref": "reviewed-2026-09-14",
-      "path": "vercel/nextjs",
-      "digest": "version:reviewed-2026-09-14",
-      "license": "proprietary-reference",
-      "use": "informed-by",
-      "changes": "Methods selectively consolidated into Elias's owned nextjs capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/proprietary-reference.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
       "bundle": "skills/engineering-specialists/observability",
       "repository": "https://github.com/addyosmani/agent-skills",
       "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",
@@ -517,30 +493,6 @@
       "use": "adapted",
       "changes": "Methods selectively consolidated into Elias's owned observability capability; vendor routing and unrelated framework assumptions removed.",
       "notice": "references/licenses/apache-2.0-o11y.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/engineering-specialists/openai",
-      "repository": "openai://curated-skills",
-      "ref": "reviewed-2026-09-14",
-      "path": "openai-developers/agents",
-      "digest": "version:reviewed-2026-09-14",
-      "license": "proprietary-reference",
-      "use": "informed-by",
-      "changes": "Methods selectively consolidated into Elias's owned openai capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/proprietary-reference.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/engineering-specialists/openai",
-      "repository": "https://github.com/wdm0006/python-skills",
-      "ref": "954796b7fc28e342cf08f80b9a4a39414a419c7a",
-      "path": "skills/python/llm-features/SKILL.md",
-      "digest": "git-blob:a876984f94d21ebe30fd7206c39424b707ccb882",
-      "license": "mit-wdm0006",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned openai capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/mit-wdm0006.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
@@ -628,198 +580,6 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
-      "bundle": "skills/engineering-specialists/performance",
-      "repository": "https://github.com/cursor/plugins",
-      "ref": "5bf2b1544db739998121a306340631963c2ff3de",
-      "path": "pstack/skills/poteto-mode/playbooks/perf-issue.md",
-      "digest": "git-blob:e153c343190c97b2a34e50c7dd7a8063b9d2cb08",
-      "license": "mit-pstack",
-      "use": "adapted",
-      "changes": "Retained local derivative compared against the pinned source, not claimed as an exact upstream version. Source paths, blob identities, complete local comparison diffs and file hashes are in docs/provenance/retained-sources.json; historical authorship of each delta is not asserted. MIT notice retained.",
-      "notice": "references/licenses/mit-pstack.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/engineering-specialists/performance",
-      "repository": "https://github.com/EveryInc/compound-engineering-plugin",
-      "ref": "fd8abda7f64ead2f410da2cfd86c0c8e7cbf8187",
-      "path": "skills/ce-optimize/SKILL.md",
-      "digest": "git-blob:3e106f3baf196d3a355f817577f890619c84de33",
-      "license": "mit-compound-engineering",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned performance capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/mit-compound-engineering.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/engineering-specialists/performance",
-      "repository": "https://github.com/addyosmani/agent-skills",
-      "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",
-      "path": "skills/observability-and-instrumentation/SKILL.md",
-      "digest": "git-blob:84d9cb373467fe0e15236e190833ecc90f840c38",
-      "license": "mit-addyosmani",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned performance capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/mit-addyosmani.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/engineering-specialists/performance",
-      "repository": "https://github.com/wdm0006/python-skills",
-      "ref": "954796b7fc28e342cf08f80b9a4a39414a419c7a",
-      "path": "skills/python/performance/SKILL.md",
-      "digest": "git-blob:3f5a14f2ccd22ac6392a7e8af57d380bf42e4f13",
-      "license": "mit-wdm0006",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned performance capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/mit-wdm0006.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/engineering-specialists/performance",
-      "repository": "https://felixrieseberg.com",
-      "ref": "published-2026-10-13",
-      "path": "how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
-      "digest": "version:published-2026-10-13",
-      "license": "published-works-reference",
-      "use": "informed-by",
-      "changes": "Propose an expert-level stretch target alongside the stated floor; independently written, no text copied.",
-      "notice": "references/licenses/published-works-reference.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/engineering-specialists/performance",
-      "repository": "https://github.com/cursor/plugins",
-      "ref": "ae5650febf4320793844c12c4adaa937f417f8da",
-      "path": "pstack/skills/principle-explain-the-number/SKILL.md",
-      "digest": "git-blob:3948ad34092437918f366e2cbb270e9ae31977fb",
-      "license": "mit-pstack",
-      "use": "informed-by",
-      "changes": "Independently written decision and workload measurement controls.",
-      "notice": "references/licenses/mit-pstack.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/engineering-specialists/performance",
-      "repository": "private:user-supplied-research",
-      "ref": "sha256:4e2ba472e28fe800eb8e2a8f39dc801f1fc058d29f0f2179be5cfad91e52d768",
-      "path": "The Anatomy of Digital Craftsmanship.md",
-      "digest": "sha256:4e2ba472e28fe800eb8e2a8f39dc801f1fc058d29f0f2179be5cfad91e52d768",
-      "license": "private-intake-reference",
-      "use": "informed-by",
-      "changes": "Reviewed 2026-11-01. Independently written craft review, prioritisation and cross-screen quality methods; private input fingerprint only, no source text or private location retained. Illustrative values and research-count claims are not adopted as standards or verified evidence.",
-      "notice": "references/licenses/private-intake-reference.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/engineering-specialists/performance",
-      "repository": "https://developer.chrome.com",
-      "ref": "sha256:747f445204e28315c0faf5185f7f107b06ee21a9ed97904b397d6d491d88db85",
-      "path": "blog/font-fallbacks",
-      "digest": "sha256:747f445204e28315c0faf5185f7f107b06ee21a9ed97904b397d6d491d88db85",
-      "license": "web-craft-reference",
-      "use": "informed-by",
-      "changes": "Reviewed 2026-11-01; digest fingerprints the retrieved HTML response, not an immutable publisher revision. Independently written; no article text, code or assets copied. Font stability investigation.",
-      "notice": "references/licenses/web-craft-reference.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/engineering-specialists/performance",
-      "repository": "https://web.dev",
-      "ref": "sha256:3988de2cf7ff7dfd3960cca6c5005727a5c050573315da45df933fbe4c22419a",
-      "path": "articles/animations-guide",
-      "digest": "sha256:3988de2cf7ff7dfd3960cca6c5005727a5c050573315da45df933fbe4c22419a",
-      "license": "web-craft-reference",
-      "use": "informed-by",
-      "changes": "Reviewed 2026-11-01; digest fingerprints the retrieved HTML response, not an immutable publisher revision. Independently written; no article text, code or assets copied. Rendering-pipeline evidence for animation costs.",
-      "notice": "references/licenses/web-craft-reference.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/engineering-specialists/performance",
-      "repository": "https://web.dev",
-      "ref": "sha256:fcad2198747f8fb4fb7144edb7f1d3518abc40b5e8afd55e94597c3ba54375e8",
-      "path": "articles/vitals",
-      "digest": "sha256:fcad2198747f8fb4fb7144edb7f1d3518abc40b5e8afd55e94597c3ba54375e8",
-      "license": "web-craft-reference",
-      "use": "informed-by",
-      "changes": "Reviewed 2026-11-01; digest fingerprints the retrieved HTML response, not an immutable publisher revision. Independently written; no article text, code or assets copied. Distinguish field metrics from lab observations without introducing a design score.",
-      "notice": "references/licenses/web-craft-reference.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/engineering-specialists/performance",
-      "repository": "https://github.com/anthropics/skills",
-      "ref": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
-      "path": "skills/claude-api/shared/evals/eval-hillclimb.md",
-      "digest": "git-blob:7e16832bef17a195ee87da35a4fd4df1b6fc9264",
-      "license": "apache-2.0-anthropic",
-      "use": "informed-by",
-      "changes": "Independently written measurement-resolution, useful-gain, noise and headroom guidance. No upstream text or assets copied.",
-      "notice": "references/licenses/apache-2.0-anthropic.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/engineering-specialists/performance",
-      "repository": "https://github.com/Bil0000/Hill-Climb",
-      "ref": "551c997e9eb3ae81fed9edf1d8a66bd32cd0dbf8",
-      "path": "skills/hill-climb/SKILL.md",
-      "digest": "git-blob:7a0411a2a7ce0912a63f5b2ab899bfa320c81d9b",
-      "license": "mit-bil0000-hill-climb",
-      "use": "informed-by",
-      "changes": "Independently written bounded single-hypothesis experiments, comparable measurements, preservation checks and early stopping. Unlimited/soft budgets, automatic commits and broad rollback not adopted; no source text or scripts copied.",
-      "notice": "references/licenses/mit-bil0000-hill-climb.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/engineering-specialists/postgres",
-      "repository": "https://github.com/supabase/agent-skills",
-      "ref": "8331f910845103c08d51f6ca1d86ebb7d1f745e3",
-      "path": "skills/supabase-postgres-best-practices",
-      "digest": "git-tree:27bde25111c4cd5e6f803fc9db5fbffe27bb26cf",
-      "license": "mit-supabase",
-      "use": "adapted",
-      "changes": "Method topics selectively consolidated into the owned postgres capability. The upstream index was bundled until 2026-12-25 and then removed, because it held no rules without its rule files.",
-      "notice": "references/licenses/mit-supabase.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/engineering-specialists/postgres",
-      "repository": "openai://curated-skills",
-      "ref": "reviewed-2026-09-14",
-      "path": "skills/supabase-postgres-best-practices",
-      "digest": "version:reviewed-2026-09-14",
-      "license": "proprietary-reference",
-      "use": "informed-by",
-      "changes": "Methods selectively consolidated into Elias's owned postgres capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/proprietary-reference.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/engineering-specialists/python",
-      "repository": "https://github.com/trailofbits/skills",
-      "ref": "321ccfe628eca0d314b0ee4eaffcdd8a05639aaf",
-      "path": "plugins/modern-python/skills/modern-python/SKILL.md",
-      "digest": "git-blob:cf5e416095b166547d383e96515377695827defd",
-      "license": "cc-by-sa-4.0-trailofbits",
-      "use": "copied",
-      "changes": "Pinned source body retained verbatim in references/source-methods/trailofbits-modern-python.md under CC BY-SA 4.0; local changes are the attribution header, Markdown fence and relocation. Owned operational guidance is separate. Corrected the earlier informed-by classification during the 2026-10-26 publication review.",
-      "notice": "references/licenses/cc-by-sa-4.0-trailofbits.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/engineering-specialists/python",
-      "repository": "https://github.com/wdm0006/python-skills",
-      "ref": "954796b7fc28e342cf08f80b9a4a39414a419c7a",
-      "path": "skills/python",
-      "digest": "git-tree:96d5b46125521598f50c1946e068f6224005d41a",
-      "license": "mit-wdm0006",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned python capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/mit-wdm0006.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
       "bundle": "skills/engineering-specialists/react",
       "repository": "https://github.com/vercel-labs/agent-skills",
       "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
@@ -854,18 +614,6 @@
       "changes": "Live call sites define the prop contract; added to the method. CI loop wiring not adopted.",
       "notice": "references/licenses/mit-humanlayer-skills.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/engineering-specialists/react-native",
-      "repository": "https://github.com/vercel-labs/agent-skills",
-      "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
-      "path": "skills/react-native-skills",
-      "digest": "git-tree:8b4c6a51914e2111ab6f4f00cb81778652aa241d",
-      "license": "declared-mit-vercel-labs",
-      "use": "adapted",
-      "changes": "vercel-react-native.md keeps the one-line rules from the pinned SKILL.md. Removed: frontmatter, the category table, rule identifiers and pointers to upstream rule files that are not bundled. Eleven lines that were vague or misleading without their rule file were reworded from it. The comparison patch is in docs/provenance/adaptations. The pinned README declares MIT; no upstream copyright notice is invented.",
-      "notice": "references/licenses/declared-mit-vercel-labs.txt",
-      "disposition": "retained under pinned README MIT declaration, supplied attribution and accompanying standard terms"
     },
     {
       "bundle": "skills/engineering-specialists/security",
@@ -914,18 +662,6 @@
       "changes": "Independently written everyday finding standards: demonstrated trust-boundary impact, separate confirmed/needs-validation/rejected/hardening dispositions, severity only for confirmed issues, source freshness, narrow remediation and independent verification where available. Full audit orchestration belongs to the explicit security-audit workflow.",
       "notice": "references/licenses/mit-cloudflare-security-audit.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/engineering-specialists/shadcn",
-      "repository": "openai://curated-skills",
-      "ref": "reviewed-2026-09-14",
-      "path": "build-web-apps/shadcn",
-      "digest": "version:reviewed-2026-09-14",
-      "license": "proprietary-reference",
-      "use": "informed-by",
-      "changes": "Methods selectively consolidated into Elias's owned shadcn capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/proprietary-reference.txt",
-      "disposition": "reference-only; no copying grant asserted"
     },
     {
       "bundle": "skills/engineering-specialists/supabase",
@@ -1010,30 +746,6 @@
       "changes": "Generalised into a narrow-contracts section in type-boundaries.md.",
       "notice": "references/licenses/mit-humanlayer-skills.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/engineering-specialists/vercel",
-      "repository": "https://github.com/vercel-labs/agent-skills",
-      "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
-      "path": "skills/deploy-to-vercel",
-      "digest": "git-tree:1378aa506439f26c809dbcfc61515cbd70f93d69",
-      "license": "declared-mit-vercel-labs",
-      "use": "copied",
-      "changes": "Pinned source bodies retained in source-method snapshots with an owned heading/fence and boundary-newline normalization only: source-1-deploy-to-vercel.md. Exact paths, upstream blob IDs, byte hashes and declaration/notice blockers are recorded in docs/provenance/retained-sources.json. The pinned README declares MIT; no upstream copyright notice is invented.",
-      "notice": "references/licenses/declared-mit-vercel-labs.txt",
-      "disposition": "retained under pinned README MIT declaration, supplied attribution and accompanying standard terms"
-    },
-    {
-      "bundle": "skills/engineering-specialists/vercel",
-      "repository": "openai://curated-skills",
-      "ref": "reviewed-2026-09-14",
-      "path": "skills/deploy-to-vercel",
-      "digest": "version:reviewed-2026-09-14",
-      "license": "proprietary-reference",
-      "use": "informed-by",
-      "changes": "Methods selectively consolidated into Elias's owned vercel capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/proprietary-reference.txt",
-      "disposition": "reference-only; no copying grant asserted"
     },
     {
       "bundle": "skills/frontend-and-design/accessibility",
@@ -2320,30 +2032,6 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
-      "bundle": "skills/research-and-decisions/doc-review",
-      "repository": "https://github.com/EveryInc/compound-engineering-plugin",
-      "ref": "fd8abda7f64ead2f410da2cfd86c0c8e7cbf8187",
-      "path": "skills/ce-doc-review",
-      "digest": "git-tree:336d56d200696086c56ff731a7e79cba4c226613",
-      "license": "mit-compound-engineering",
-      "use": "informed-by",
-      "changes": "Rewritten 2026-10-02 as a compact owned skill after its eight references were lost in d6f0ef4 and the upstream bundle (27 files, ~7,150 lines) proved heavily tied to Compound Engineering. Kept the always-on coherence and feasibility lenses, the five conditional lenses and their activation signals, independent review, and the apply/decide/FYI tiers; decisions now run as a grilling round.",
-      "notice": "references/licenses/mit-compound-engineering.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/research-and-decisions/doc-review",
-      "repository": "https://github.com/humanlayer/humanlayer",
-      "ref": "2f66a45b186d88488fa356862be0117db1ccae9f",
-      "path": ".claude/skills/grind-design-discussion/SKILL.md",
-      "digest": "sha256:be3746fbfb46f63f885df29d375c3e64b55263987af780cb326238694af0c8b8",
-      "license": "apache-2.0-humanlayer-2026",
-      "use": "adapted",
-      "changes": "Independently written additions to the feasibility lens: mine implicit assumptions, verify actual patterns, expose competing patterns as decisions and preserve resolved decisions unless contradicted by new evidence. Retained Apply/Decide/FYI, existing routing and scope; no HumanLayer task storage, document precedence or templates. Full Apache-2.0 and current upstream NOTICE retained in licenses/.",
-      "notice": "references/licenses/apache-2.0-humanlayer-2026.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
       "bundle": "skills/research-and-decisions/hill-climb",
       "repository": "https://github.com/anthropics/skills",
       "ref": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
@@ -2860,18 +2548,6 @@
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
-      "bundle": "skills/research-and-decisions/to-questionnaire",
-      "repository": "https://github.com/mattpocock/skills",
-      "ref": "3cca18b368ae95cdbdebbff572ccafa662551015",
-      "path": "skills/productivity/to-questionnaire",
-      "digest": "git-tree:46dfbeeba12a9e52eef446676f42e7551023d9a9",
-      "license": "mit-mattpocock",
-      "use": "copied",
-      "changes": "Copied the pinned upstream method into the owned bundle without semantic changes.",
-      "notice": "references/licenses/mit-mattpocock.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
       "bundle": "skills/research-and-decisions/why",
       "repository": "https://github.com/cursor/plugins",
       "ref": "5bf2b1544db739998121a306340631963c2ff3de",
@@ -2989,66 +2665,6 @@
       "use": "informed-by",
       "changes": "Reviewed 2026-11-07. Independently written investigation guidance informed by a user-supplied quotation; no source text copied or author or URL asserted. Digest fingerprints the quoted prompt as UTF-8 without surrounding quotation marks.",
       "notice": "references/licenses/private-intake-reference.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/software-workflows/architecture",
-      "repository": "https://github.com/mattpocock/skills",
-      "ref": "24fe0ef7737efae15c87225755e9f6f5965e4888",
-      "path": "skills/engineering/codebase-design",
-      "digest": "git-tree:07ba1cd60efc12d0d3a083005c1d9651cf15e39a",
-      "license": "mit-mattpocock",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned architecture capability; vendor routing and unrelated framework assumptions removed. Re-pinned to v1.3.1 on 2026-10-05; the only upstream change was the CONTEXT.md to GLOSSARY.md rename, already applied. Writing-for-agents pass on 2026-10-26 makes the existing method stages and completion evidence explicit; removes duplicated shared-instruction boilerplate without changing workflow intent.",
-      "notice": "references/licenses/mit-mattpocock.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/software-workflows/architecture",
-      "repository": "https://github.com/cursor/plugins",
-      "ref": "5bf2b1544db739998121a306340631963c2ff3de",
-      "path": ".",
-      "digest": "git-tree:331716e6a03a58540d1d2c204dc282adf7374039",
-      "license": "mit-pstack",
-      "use": "adapted",
-      "changes": "Retained local derivative compared against the pinned source, not claimed as an exact upstream version. Source paths, blob identities, complete local comparison diffs and file hashes are in docs/provenance/retained-sources.json; historical authorship of each delta is not asserted. MIT notice retained.",
-      "notice": "references/licenses/mit-pstack.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/software-workflows/architecture",
-      "repository": "https://github.com/EveryInc/compound-engineering-plugin",
-      "ref": "fd8abda7f64ead2f410da2cfd86c0c8e7cbf8187",
-      "path": "skills/ce-plan/SKILL.md",
-      "digest": "git-blob:3d1c55ea4e57710e78d7b8f512d1ad9c0ec9cda0",
-      "license": "mit-compound-engineering",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned architecture capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/mit-compound-engineering.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/software-workflows/architecture",
-      "repository": "https://github.com/unclebob/ub-mode",
-      "ref": "57a8bdd28e45ed41900ace0bafa2ff76dd9ed70f",
-      "path": "SKILL.md",
-      "digest": "git-blob:9ac940b23b61d77e8e5192721d7b6066357f892c",
-      "license": "ub-mode-reference",
-      "use": "informed-by",
-      "changes": "Independently written, proportionate guidance informed by the reviewed principles; no upstream prose or assets copied. Mandatory tools, thresholds and publication actions were not adopted.",
-      "notice": "references/licenses/ub-mode-reference.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/software-workflows/architecture",
-      "repository": "https://x.com/mazeincoding",
-      "ref": "status-2115575731585507796",
-      "path": "status/2115575731585507796",
-      "digest": "version:status-2115575731585507796",
-      "license": "published-works-reference",
-      "use": "informed-by",
-      "changes": "Reviewed 2026-11-01. Independently written contextual checks for structural risks and useful boundaries; no post text or media copied. Status identifies a public post, not an immutable content digest.",
-      "notice": "references/licenses/published-works-reference.txt",
       "disposition": "reference-only; no copying grant asserted"
     },
     {
@@ -3712,78 +3328,6 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
-      "bundle": "skills/software-workflows/migration",
-      "repository": "https://github.com/addyosmani/agent-skills",
-      "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",
-      "path": "skills/shipping-and-launch/SKILL.md",
-      "digest": "git-blob:f3fba8a01265db5547a8755c81902d0aa56c4104",
-      "license": "mit-addyosmani",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned migration capability; vendor routing and unrelated framework assumptions removed. Writing-for-agents pass on 2026-10-26 makes the existing method stages and completion evidence explicit; removes duplicated shared-instruction boilerplate without changing workflow intent.",
-      "notice": "references/licenses/mit-addyosmani.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/software-workflows/migration",
-      "repository": "https://github.com/wdm0006/python-skills",
-      "ref": "954796b7fc28e342cf08f80b9a4a39414a419c7a",
-      "path": "skills/common/cross-surface-changes/SKILL.md",
-      "digest": "git-blob:2d56f6a30346f5331257913d2987f68bade2692b",
-      "license": "mit-wdm0006",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned migration capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/mit-wdm0006.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/software-workflows/migration",
-      "repository": "https://github.com/cursor/plugins",
-      "ref": "5bf2b1544db739998121a306340631963c2ff3de",
-      "path": ".",
-      "digest": "git-tree:331716e6a03a58540d1d2c204dc282adf7374039",
-      "license": "mit-pstack",
-      "use": "informed-by",
-      "changes": "Repository-wide assessment informed the owned design; no upstream prose or assets were copied.",
-      "notice": "references/licenses/mit-pstack.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/software-workflows/migration",
-      "repository": "https://www.youtube.com/watch?v=5Bmp9cz1JN8",
-      "ref": "video:5Bmp9cz1JN8;published:2026-10-26",
-      "path": "transcript#t=1527-1613,1681-1697",
-      "digest": "sha256:3e073bc9fa97ba8b33f1b700cd2bb450bfe843ed279f347dbb15924f888e0ffa",
-      "license": "reference-only-no-copied-text",
-      "use": "informed-by",
-      "changes": "Theo, These 3 skills changed my life (2026-10-26), YouTube 5Bmp9cz1JN8. Transcript inspected 25:27–26:53 and 28:01–28:17. Trigger descriptions and model-loadable workflows; optional command syntax. Independently written adaptation; no transcript text copied. Digest identifies this bounded evidence note, not video bytes or a full transcript.",
-      "notice": "references/licenses/reference-only-no-copied-text.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/software-workflows/migration",
-      "repository": "https://github.com/wdm0006/python-skills",
-      "ref": "c095b43dfac8ca059c6e593bfa1095232c0fa9ff",
-      "path": "skills/common/sync-jobs/SKILL.md",
-      "digest": "git-blob:2e2d5b06a82a2397d2c789820d55461f3d3d8671",
-      "license": "mit-wdm0006",
-      "use": "informed-by",
-      "changes": "Independently written resumable checkpoint safeguards.",
-      "notice": "references/licenses/mit-wdm0006.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/software-workflows/migration",
-      "repository": "https://github.com/wdm0006/python-skills",
-      "ref": "c095b43dfac8ca059c6e593bfa1095232c0fa9ff",
-      "path": "skills/common/destructive-operations/SKILL.md",
-      "digest": "git-blob:729a7acb8ffd2fdd8bbe6aaca0ab0cb05c83b177",
-      "license": "mit-wdm0006",
-      "use": "informed-by",
-      "changes": "Independently written rebuild preview semantics.",
-      "notice": "references/licenses/mit-wdm0006.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
       "bundle": "skills/software-workflows/modernize",
       "repository": "https://github.com/t3dotgg/tstack",
       "ref": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
@@ -3889,42 +3433,6 @@
       "use": "informed-by",
       "changes": "Independently written interrupted feedback reconciliation guidance; no scripts imported.",
       "notice": "references/licenses/mit-compound-engineering.txt",
-      "disposition": "reference-only; no copying grant asserted"
-    },
-    {
-      "bundle": "skills/software-workflows/refactor",
-      "repository": "https://github.com/cursor/plugins",
-      "ref": "5bf2b1544db739998121a306340631963c2ff3de",
-      "path": "pstack/skills/poteto-mode/playbooks/refactoring.md",
-      "digest": "git-blob:dfc5d480f450f1b28d70099650f0d12822ac4b6e",
-      "license": "mit-pstack",
-      "use": "adapted",
-      "changes": "Retained local derivative compared against the pinned source, not claimed as an exact upstream version. Source paths, blob identities, complete local comparison diffs and file hashes are in docs/provenance/retained-sources.json; historical authorship of each delta is not asserted. MIT notice retained.",
-      "notice": "references/licenses/mit-pstack.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/software-workflows/refactor",
-      "repository": "https://github.com/EveryInc/compound-engineering-plugin",
-      "ref": "fd8abda7f64ead2f410da2cfd86c0c8e7cbf8187",
-      "path": "skills/ce-simplify-code/SKILL.md",
-      "digest": "git-blob:08247ef4d88a5875ac66303878b3668e2ebd519b",
-      "license": "mit-compound-engineering",
-      "use": "adapted",
-      "changes": "Methods selectively consolidated into Elias's owned refactor capability; vendor routing and unrelated framework assumptions removed.",
-      "notice": "references/licenses/mit-compound-engineering.txt",
-      "disposition": "retained under recorded upstream terms; preserve companions"
-    },
-    {
-      "bundle": "skills/software-workflows/refactor",
-      "repository": "https://github.com/addyosmani/agent-skills",
-      "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",
-      "path": ".",
-      "digest": "git-tree:58df3a6d8a1683df3e8bb5682de717693b668758",
-      "license": "mit-addyosmani",
-      "use": "informed-by",
-      "changes": "Repository-wide assessment informed the owned design; no upstream prose or assets were copied.",
-      "notice": "references/licenses/mit-addyosmani.txt",
       "disposition": "reference-only; no copying grant asserted"
     },
     {
@@ -4080,6 +3588,18 @@
       "license": "mit-mattpocock",
       "use": "adapted",
       "changes": "Copied upstream #1580's mock-drift anti-pattern bullet verbatim into SKILL.md beside the existing implementation-coupled and tautological anti-patterns. MIT notice already retained.",
+      "notice": "references/licenses/mit-mattpocock.txt",
+      "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
+      "bundle": "skills/software-workflows/tdd",
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "path": "skills/engineering/codebase-design",
+      "digest": "git-tree:07ba1cd60efc12d0d3a083005c1d9651cf15e39a",
+      "license": "mit-mattpocock",
+      "use": "copied",
+      "changes": "Pinned source body retained verbatim in references/source-methods/matt-codebase-design.md; local changes are the wrapper and relocation. Moved here from the removed architecture skill on 2026-12-29.",
       "notice": "references/licenses/mit-mattpocock.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
@@ -4752,80 +4272,6 @@
       "treatment": "copied with wrapper/relocation"
     },
     {
-      "path": "skills/engineering-specialists/performance/references/source-methods/addy-observability.md",
-      "upstream_path": "skills/observability-and-instrumentation/SKILL.md",
-      "upstream_git_blob": "84d9cb373467fe0e15236e190833ecc90f840c38",
-      "upstream_sha256": "e7fcb0820306d46268de9594d676ad98e35040858926c412b7000faa52a61f87",
-      "status": "exact body match",
-      "local_file_sha256": "1ba119f944e41a5a1d9c415cc17400661240893414112de339d85d919341da6f",
-      "source": {
-        "repository": "https://github.com/addyosmani/agent-skills",
-        "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",
-        "path": "skills/observability-and-instrumentation/SKILL.md",
-        "digest": "git-blob:84d9cb373467fe0e15236e190833ecc90f840c38",
-        "license": "mit-addyosmani"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
-      "treatment": "copied with wrapper/relocation"
-    },
-    {
-      "path": "skills/engineering-specialists/performance/references/source-methods/compound-optimize.md",
-      "upstream_path": "skills/ce-optimize/SKILL.md",
-      "upstream_git_blob": "3e106f3baf196d3a355f817577f890619c84de33",
-      "upstream_sha256": "d8e18a7f47721b87a348f42b0b9735d7cb201e0a119131c72f499e5288e94846",
-      "status": "differs from declared source",
-      "local_file_sha256": "208f667cd862bc96cafefe50241ee759f291bde80f8d55df4f78e07ce1720856",
-      "source": {
-        "repository": "https://github.com/EveryInc/compound-engineering-plugin",
-        "ref": "fd8abda7f64ead2f410da2cfd86c0c8e7cbf8187",
-        "path": "skills/ce-optimize/SKILL.md",
-        "digest": "git-blob:3e106f3baf196d3a355f817577f890619c84de33",
-        "license": "mit-compound-engineering"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "locally-adapted-body-differs",
-      "treatment": "adapted; not an exact upstream version",
-      "adaptation_diff": "docs/provenance/adaptations/skills--engineering-specialists--performance--references--source-methods--compound-optimize.md.patch",
-      "modification_provenance": "Recorded local derivative compared against the listed immutable source, not an exact upstream version; the complete comparison diff is supplied. Historical authorship of each delta is not asserted."
-    },
-    {
-      "path": "skills/engineering-specialists/performance/references/source-methods/pstack-performance.md",
-      "upstream_path": "pstack/skills/poteto-mode/playbooks/perf-issue.md",
-      "upstream_git_blob": "e153c343190c97b2a34e50c7dd7a8063b9d2cb08",
-      "upstream_sha256": "dd81d608d6ab19b3d9c900004fd71e9b2e46b3f1b3c2c88f80ef256268717524",
-      "status": "exact body match",
-      "local_file_sha256": "258520ada3c4805c836e6364944c11afdd2f6870df955bd5d64b1d89efd7c3ab",
-      "source": {
-        "repository": "https://github.com/cursor/plugins",
-        "ref": "5bf2b1544db739998121a306340631963c2ff3de",
-        "path": "pstack/skills/poteto-mode/playbooks/perf-issue.md",
-        "digest": "git-blob:e153c343190c97b2a34e50c7dd7a8063b9d2cb08",
-        "license": "mit-pstack"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
-      "treatment": "copied with wrapper/relocation"
-    },
-    {
-      "path": "skills/engineering-specialists/python/references/source-methods/trailofbits-modern-python.md",
-      "upstream_path": "plugins/modern-python/skills/modern-python/SKILL.md",
-      "upstream_git_blob": "cf5e416095b166547d383e96515377695827defd",
-      "upstream_sha256": "ef774b925eb1d1fc12e4f5ddc3f5ad925ecd795315827447228c70cc44c6170c",
-      "status": "exact body match",
-      "local_file_sha256": "0f993917d87984b09c4c76b33993f2691523a48a09fffb1d3cd03a0117b1dc3e",
-      "source": {
-        "repository": "https://github.com/trailofbits/skills",
-        "ref": "321ccfe628eca0d314b0ee4eaffcdd8a05639aaf",
-        "path": "plugins/modern-python/skills/modern-python/SKILL.md",
-        "digest": "git-blob:cf5e416095b166547d383e96515377695827defd",
-        "license": "cc-by-sa-4.0-trailofbits"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
-      "treatment": "copied with wrapper/relocation"
-    },
-    {
       "path": "skills/engineering-specialists/react/references/source-methods/emil-pick-ui-library.md",
       "status": "see embedded source comparisons",
       "local_file_sha256": "b5a6de789b3e86ad1a3d2c00c3d6bd6fa0f52d450fd95213fec611c21109288e",
@@ -4857,26 +4303,6 @@
       "comparison": "locally-adapted-body-differs",
       "treatment": "adapted; not an exact upstream version",
       "adaptation_diff": "docs/provenance/adaptations/skills--engineering-specialists--react--references--source-methods--vercel-react.md.patch",
-      "modification_provenance": "Recorded local derivative compared against the listed immutable source, not an exact upstream version; the complete comparison diff is supplied. Historical authorship of each delta is not asserted."
-    },
-    {
-      "path": "skills/engineering-specialists/react-native/references/source-methods/vercel-react-native.md",
-      "upstream_path": "skills/react-native-skills/SKILL.md",
-      "upstream_git_blob": "73401865dd7440a43c5243b107a3763e0d2f4aae",
-      "upstream_sha256": "4012750a5ccbe064ca04af3835d5d1b011979d2d09d9b6df1c8128fac58e0a66",
-      "status": "differs from declared source",
-      "local_file_sha256": "30448834c405be76d19b9a9141957e0b9aa599030cc9b07e08a2b384bcbb3763",
-      "source": {
-        "repository": "https://github.com/vercel-labs/agent-skills",
-        "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
-        "path": "skills/react-native-skills",
-        "digest": "git-tree:8b4c6a51914e2111ab6f4f00cb81778652aa241d",
-        "license": "declared-mit-vercel-labs"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "locally-adapted-body-differs",
-      "treatment": "adapted; not an exact upstream version",
-      "adaptation_diff": "docs/provenance/adaptations/skills--engineering-specialists--react-native--references--source-methods--vercel-react-native.md.patch",
       "modification_provenance": "Recorded local derivative compared against the listed immutable source, not an exact upstream version; the complete comparison diff is supplied. Historical authorship of each delta is not asserted."
     },
     {
@@ -4928,24 +4354,6 @@
         "path": "skills/supabase",
         "digest": "git-tree:3c890031c3df7b4ea2561bd3a452a94df0e9a53d",
         "license": "mit-supabase"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
-      "treatment": "copied with wrapper/relocation"
-    },
-    {
-      "path": "skills/engineering-specialists/vercel/references/source-methods/source-1-deploy-to-vercel.md",
-      "upstream_path": "skills/deploy-to-vercel/SKILL.md",
-      "upstream_git_blob": "a0251ce89a7636230be9c5b989a81e1a54a52a96",
-      "upstream_sha256": "cfcc3dd479ab2e0ae721ddf39b8af84d977321487672f1487c8d6855f576927b",
-      "status": "exact body match",
-      "local_file_sha256": "e5e436365eefbb70b6e76cd6dcd26c0ffb26a9fd011a8c5931335fc0da4b9d1b",
-      "source": {
-        "repository": "https://github.com/vercel-labs/agent-skills",
-        "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
-        "path": "skills/deploy-to-vercel",
-        "digest": "git-tree:1378aa506439f26c809dbcfc61515cbd70f93d69",
-        "license": "declared-mit-vercel-labs"
       },
       "primary_receipt_blob_verified": true,
       "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
@@ -5278,27 +4686,7 @@
       "modification_provenance": "Recorded local derivative compared against the listed immutable source, not an exact upstream version; the complete comparison diff is supplied. Historical authorship of each delta is not asserted."
     },
     {
-      "path": "skills/software-workflows/architecture/references/source-methods/compound-plan.md",
-      "upstream_path": "skills/ce-plan/SKILL.md",
-      "upstream_git_blob": "3d1c55ea4e57710e78d7b8f512d1ad9c0ec9cda0",
-      "upstream_sha256": "2c3a6ed0188a666ac7397e278699f7620e92bf163f25f7f240a3513089a62c0a",
-      "status": "differs from declared source",
-      "local_file_sha256": "194ab5840ed6373e859764458ab53e9f4268e3b6e01023999a344965cf3efceb",
-      "source": {
-        "repository": "https://github.com/EveryInc/compound-engineering-plugin",
-        "ref": "fd8abda7f64ead2f410da2cfd86c0c8e7cbf8187",
-        "path": "skills/ce-plan/SKILL.md",
-        "digest": "git-blob:3d1c55ea4e57710e78d7b8f512d1ad9c0ec9cda0",
-        "license": "mit-compound-engineering"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "locally-adapted-body-differs",
-      "treatment": "adapted; not an exact upstream version",
-      "adaptation_diff": "docs/provenance/adaptations/skills--software-workflows--architecture--references--source-methods--compound-plan.md.patch",
-      "modification_provenance": "Recorded local derivative compared against the listed immutable source, not an exact upstream version; the complete comparison diff is supplied. Historical authorship of each delta is not asserted."
-    },
-    {
-      "path": "skills/software-workflows/architecture/references/source-methods/matt-codebase-design.md",
+      "path": "skills/software-workflows/tdd/references/source-methods/matt-codebase-design.md",
       "upstream_path": "skills/engineering/codebase-design/SKILL.md",
       "upstream_git_blob": "3f63c8146dd2604b419c929e9876b90c30d410e9",
       "upstream_sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
@@ -5314,26 +4702,6 @@
       "primary_receipt_blob_verified": true,
       "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
       "treatment": "copied with wrapper/relocation"
-    },
-    {
-      "path": "skills/software-workflows/architecture/references/source-methods/pstack-architect.md",
-      "upstream_path": "pstack/skills/architect/SKILL.md",
-      "upstream_git_blob": "923ffc55e8f3f760c80b7ff8a9992fd848c56614",
-      "upstream_sha256": "897a59beaa3cab107d98c256206e062cc4a5e9421a45b9d462fbded19291fea5",
-      "status": "differs from declared source",
-      "local_file_sha256": "693006cf89d62688504602e3e67837af45d068700e3f002e14f6377bbc6e5e9f",
-      "source": {
-        "repository": "https://github.com/cursor/plugins",
-        "ref": "5bf2b1544db739998121a306340631963c2ff3de",
-        "path": ".",
-        "digest": "git-tree:331716e6a03a58540d1d2c204dc282adf7374039",
-        "license": "mit-pstack"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "locally-adapted-body-differs",
-      "treatment": "adapted; not an exact upstream version",
-      "adaptation_diff": "docs/provenance/adaptations/skills--software-workflows--architecture--references--source-methods--pstack-architect.md.patch",
-      "modification_provenance": "Recorded local derivative compared against the listed immutable source, not an exact upstream version; the complete comparison diff is supplied. Historical authorship of each delta is not asserted."
     },
     {
       "path": "skills/software-workflows/code-review/references/source-methods/compound-code-review.md",
@@ -5512,24 +4880,6 @@
       "modification_provenance": "Recorded local derivative compared against the listed immutable source, not an exact upstream version; the complete comparison diff is supplied. Historical authorship of each delta is not asserted."
     },
     {
-      "path": "skills/software-workflows/migration/references/source-methods/source-1-skill.md",
-      "upstream_path": "skills/shipping-and-launch/SKILL.md",
-      "upstream_git_blob": "f3fba8a01265db5547a8755c81902d0aa56c4104",
-      "upstream_sha256": "af610cf4892db7eab2e91c899e33feba90e1000bac4528b2f8dde930816ac125",
-      "status": "exact body match",
-      "local_file_sha256": "dc4f0957d312150a475d73addc9120610ad647e838fee6b5ef0946b76cd13d8b",
-      "source": {
-        "repository": "https://github.com/addyosmani/agent-skills",
-        "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",
-        "path": "skills/shipping-and-launch/SKILL.md",
-        "digest": "git-blob:f3fba8a01265db5547a8755c81902d0aa56c4104",
-        "license": "mit-addyosmani"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "body-equal-excluding-wrapper-and-boundary-newlines",
-      "treatment": "copied with wrapper/relocation"
-    },
-    {
       "path": "skills/software-workflows/pr-feedback/references/source-methods/source-1-ce-resolve-pr-feedback.md",
       "upstream_path": "skills/ce-resolve-pr-feedback/SKILL.md",
       "upstream_git_blob": "59887117fd58f1f82e969444dff76af35e1c1d7b",
@@ -5547,26 +4897,6 @@
       "comparison": "locally-adapted-body-differs",
       "treatment": "adapted; not an exact upstream version",
       "adaptation_diff": "docs/provenance/adaptations/skills--software-workflows--pr-feedback--references--source-methods--source-1-ce-resolve-pr-feedback.md.patch",
-      "modification_provenance": "Recorded local derivative compared against the listed immutable source, not an exact upstream version; the complete comparison diff is supplied. Historical authorship of each delta is not asserted."
-    },
-    {
-      "path": "skills/software-workflows/refactor/references/source-methods/source-2-skill.md",
-      "upstream_path": "skills/ce-simplify-code/SKILL.md",
-      "upstream_git_blob": "08247ef4d88a5875ac66303878b3668e2ebd519b",
-      "upstream_sha256": "e32bc543042d8adb2999902c9922639f78df62ed0a0d8a3597a82970b67846d0",
-      "status": "differs from declared source",
-      "local_file_sha256": "4e481d1bed94a1af6df04e745ebbe1d3df082bfc8917798fe80b433378b26ff4",
-      "source": {
-        "repository": "https://github.com/EveryInc/compound-engineering-plugin",
-        "ref": "fd8abda7f64ead2f410da2cfd86c0c8e7cbf8187",
-        "path": "skills/ce-simplify-code/SKILL.md",
-        "digest": "git-blob:08247ef4d88a5875ac66303878b3668e2ebd519b",
-        "license": "mit-compound-engineering"
-      },
-      "primary_receipt_blob_verified": true,
-      "comparison": "locally-adapted-body-differs",
-      "treatment": "adapted; not an exact upstream version",
-      "adaptation_diff": "docs/provenance/adaptations/skills--software-workflows--refactor--references--source-methods--source-2-skill.md.patch",
       "modification_provenance": "Recorded local derivative compared against the listed immutable source, not an exact upstream version; the complete comparison diff is supplied. Historical authorship of each delta is not asserted."
     },
     {
@@ -6481,7 +5811,6 @@
     }
   ],
   "required_followup": [
-    "Delegated artifact and analytics replacements must integrate their own source dispositions",
     "Reference-only/proprietary records never authorise copied content; any additional copying discovered remains a publication blocker",
     "Final candidate must refresh inventory hashes and repeats notices/extraction proof after integration"
   ],

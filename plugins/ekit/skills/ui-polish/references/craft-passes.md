@@ -8,7 +8,7 @@ Use when an established interface feels unfinished across several kinds of detai
 | Typography | Reading measure, baseline, wrapping, numbers and fallback-to-final font changes. | Give each style a job; compare real cold-load and loaded states. |
 | Interaction | Immediate feedback, truthful completion, dismissal, focus and rapid interruption. | Keep control responsive; confirm the resulting state and recovery. |
 | Resilience | Actual container widths, intermediate sizes, long/empty content, zoom and failed requests. | Prefer layout that absorbs variation and preserves meaningful content and input. |
-| Performance | Visible shifts, delayed input, flickering loading feedback and stutter. | Ask `performance` to measure the suspected mechanism; appearance alone is not a diagnosis. |
+| Performance | Visible shifts, delayed input, flickering loading feedback and stutter. | Measure the suspected mechanism, before and after any fix; appearance alone is not a diagnosis. |
 | Consistency | The same component across pages, themes, content and states. | Correct its shared component or token rather than repeat local overrides. |
 | Restraint | Competing emphasis, effects, redundant containers and unnecessary steps. | Remove friction while retaining useful meaning and the product's character. |
 

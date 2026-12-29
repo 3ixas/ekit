@@ -4,7 +4,7 @@
 
 This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity and harness migration. Only the **active** collection is projected into `~/.agents/skills`. Candidate and paused bundles remain source-owned but unavailable to normal routing.
 
-- Active: **91** skills
+- Active: **69** skills
 - Candidates: **1** skill
 - Paused: **5** skills
 
@@ -14,7 +14,6 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 |---|---|---|
 | `app-audit` | automatic | original |
 | `security-audit` | explicit | adapted |
-| `architecture` | automatic, supporting | synthesized |
 | `pr` | automatic | adapted |
 | `babysit-pr` | explicit | synthesized |
 | `blast-radius` | supporting | imported |
@@ -31,9 +30,7 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | `full-stop` | explicit | adapted |
 | `full-send` | explicit | adapted |
 | `modernize` | explicit | adapted |
-| `migration` | explicit, supporting | synthesized |
 | `pr-feedback` | automatic | adapted |
-| `refactor` | automatic, supporting | synthesized |
 | `release` | explicit | synthesized |
 | `tdd` | supporting | synthesized |
 | `to-spec` | automatic | adapted |
@@ -46,24 +43,15 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 
 | Skill | Invocation | Origin |
 |---|---|---|
-| `api-design` | automatic, supporting | adapted |
 | `ci` | automatic, supporting | synthesized |
 | `ios` | supporting | adapted |
-| `nextjs` | supporting | adapted |
 | `observability` | automatic, supporting | synthesized |
-| `openai` | supporting | synthesized |
 | `payments` | supporting | adapted |
-| `performance` | automatic, supporting | synthesized |
-| `postgres` | supporting | synthesized |
-| `python` | supporting | synthesized |
 | `react` | supporting | synthesized |
-| `react-native` | supporting | adapted |
 | `security` | automatic, supporting | synthesized |
-| `shadcn` | supporting | adapted |
 | `supabase` | supporting | synthesized |
 | `swift` | supporting | original |
 | `typescript` | supporting | imported |
-| `vercel` | supporting | synthesized |
 
 ## Frontend And Design
 
@@ -84,27 +72,19 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | Skill | Invocation | Origin |
 |---|---|---|
 | `compare` | automatic | synthesized |
-| `data-analysis` | automatic | adapted |
-| `data-visualization` | automatic | adapted |
-| `doc-review` | automatic | synthesized |
 | `how` | automatic, supporting | adapted |
 | `hill-climb` | explicit | synthesized |
 | `ideate` | automatic | synthesized |
 | `product-thinking` | automatic | synthesized |
 | `research` | automatic | synthesized |
 | `strategy` | automatic | adapted |
-| `to-questionnaire` | automatic | imported |
 | `why` | automatic, supporting | adapted |
 
 ## Writing And Artifacts
 
 | Skill | Invocation | Origin |
 |---|---|---|
-| `documents` | automatic | adapted |
 | `images` | automatic | adapted |
-| `pdf` | automatic | adapted |
-| `slides` | automatic | adapted |
-| `spreadsheets` | automatic | adapted |
 | `writing` | automatic | synthesized |
 | `writing-for-agents` | supporting | synthesized |
 
@@ -114,6 +94,7 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 |---|---|---|
 | `email-assistant` | explicit | adapted |
 | `obsidian` | automatic | adapted |
+| `planning` | explicit | original |
 
 ## Personal Workflows
 
@@ -147,6 +128,12 @@ This is the reviewed source-to-runtime contract after the 2026-09-15 fidelity an
 | knowledge-and-productivity | `flowsavvy` | original | Todoist owns tasks since 2026-12-22. |
 | knowledge-and-productivity | `flowsavvy-project` | original | Todoist owns tasks since 2026-12-22. |
 | knowledge-and-productivity | `flowsavvy-feature-request` | original | No observed use. |
+
+## Removed on 29 December 2026
+
+Twenty skills left the collection as the first step of making EKit smaller: `api-design`, `architecture`, `data-analysis`, `data-visualization`, `doc-review`, `documents`, `migration`, `nextjs`, `openai`, `pdf`, `performance`, `postgres`, `python`, `react-native`, `refactor`, `shadcn`, `slides`, `spreadsheets`, `to-questionnaire` and `vercel`.
+
+Commit `19a00b23608c2eefc9b6c0e169f3a854a6f62788` is the last one with all of them. To bring one back, run `git checkout 19a00b2 -- skills/<group>/<id>`, restore its row here and in the group README, its entries in `docs/provenance/retained-sources.json` and any tool it names in `config/tools.json`, then rebuild the catalogue and plugin.
 
 ## Candidate disposition
 

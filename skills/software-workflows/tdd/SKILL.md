@@ -23,7 +23,7 @@ A **seam** is the public boundary you test at: the interface where you observe b
 
 For each proposed seam, briefly state what it can catch and what it cannot.
 
-When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), load the owned `architecture` skill and consult its `matt-codebase-design` source snapshot for the vocabulary when choosing that seam. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
+When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), read [codebase design](references/source-methods/matt-codebase-design.md) for the vocabulary when choosing that seam. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
 
 ## Anti-patterns
 

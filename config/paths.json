@@ -241,7 +241,7 @@
           "skill": "writing"
         }
       ],
-      "notes": "the file-format skill owns DOCX, PDF, spreadsheet, slide, or image output"
+      "notes": "`images` owns image output; Word, PDF, spreadsheet and slide files use the host's own tools"
     },
     {
       "situation": "Quick understanding",

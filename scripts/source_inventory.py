@@ -10,8 +10,6 @@ from pathlib import Path
 
 from skill_bundle import checked_source
 
-EXCLUDED_OWNERS = {"documents", "pdf", "slides", "spreadsheets", "data-analysis", "data-visualization"}
-
 
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -24,8 +22,6 @@ def metadata_sources(root: Path) -> list[dict]:
         for path in sorted((root / lifecycle).glob("*/*/metadata.json")):
             checked_source(path, root)
             metadata = json.loads(path.read_text())
-            if metadata["id"] in EXCLUDED_OWNERS:
-                continue
             for source in metadata["sources"]:
                 if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", source["license"]):
                     raise ValueError(f"invalid licence identifier: {source['license']}")
