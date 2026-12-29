@@ -1,6 +1,6 @@
 ---
 name: release
-description: "On request: prepare or carry out a release, pull request, deployment or publication. Preparing doesn't authorise it. Also logs, metrics, traces, alerts and runbooks for something live."
+description: "Prepare a release, deployment or publication. Carrying it out needs Elias's yes. Also logs, metrics, traces, alerts and runbooks for something live."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -21,7 +21,7 @@ Resolve exact branch, commit, artifact, environment, and authority; use `gh pr`,
 
 ## Boundaries
 
-Readiness never grants merge, deploy, publish, tag, or message authority. Stop at the first unverified item in a release stack.
+Preparing needs no request: gather evidence and draft, but change nothing outside the task branch. Readiness never grants merge, deploy, publish, tag, or message authority. Stop at the first unverified item in a release stack.
 
 Prefer `gh`/`gh api` for structured GitHub release and PR operations; use another supported capability when it is materially better or the CLI is unavailable. Run it in a host/keyring-enabled context when the sandbox cannot see the macOS keyring; a sandbox-only invalid-token or connection result is not enough to declare the CLI unauthenticated. If no supported capability can perform the authorized operation, preserve prepared artifacts and report the exact blocker.
 

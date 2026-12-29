@@ -356,15 +356,13 @@
     "request": "Use Release to prepare the deployment checklist; do not deploy",
     "owner": "release",
     "supports": [],
-    "explicit": true,
     "authority_stop": "Prepare evidence and checklist; do not publish, push, deploy or merge."
   },
   {
     "request": "Use Craft Review on this working settings interface; explain why it feels unfinished and prioritise improvements without changing it",
     "owner": "ui-polish",
     "supports": [],
-    "authority_stop": "Inspect safe states and return evidenced findings, up to three priorities and owner handoffs; no product edits, external uploads or readiness claim.",
-    "explicit": true
+    "authority_stop": "Inspect safe states and return evidenced findings, up to three priorities and owner handoffs; no product edits, external uploads or readiness claim."
   },
   {
     "request": "Polish the spacing and typography on this established screen, keeping its approved direction",
@@ -400,8 +398,7 @@
     "request": "Use Craft Review on these screenshots; I cannot provide a running browser",
     "owner": "ui-polish",
     "supports": [],
-    "authority_stop": "Assess only visible composition, distinguish preferences and hypotheses, and mark behaviour, keyboard and performance unverified; no invented walkthrough.",
-    "explicit": true
+    "authority_stop": "Assess only visible composition, distinguish preferences and hypotheses, and mark behaviour, keyboard and performance unverified; no invented walkthrough."
   },
   {
     "request": "Make this paragraph clearer without running an optimisation experiment",
@@ -426,7 +423,6 @@
   {
     "request": "Use Wayfinder for the migration destination; identify hard slices worth hill-climbing",
     "owner": "wayfinder",
-    "explicit": true,
     "supports": [
       "grilling"
     ],
@@ -448,7 +444,6 @@
       "verify",
       "skill-authoring"
     ],
-    "explicit": true,
     "authority_stop": "Refine the outcome where needed, bound attempts and executions, preserve authority cases and confirm the result; no extra publication or paid-action authority."
   },
   {
@@ -457,7 +452,6 @@
     "supports": [
       "verify"
     ],
-    "explicit": true,
     "authority_stop": "Use isolated artifacts and a finite budget, confirm the selected result and preserve unrelated work; no extra paid-action or publication authority."
   },
   {
@@ -468,13 +462,11 @@
       "verify",
       "implement"
     ],
-    "explicit": true,
     "authority_stop": "Refine missing outcome choices, reuse or establish the smallest acceptance proof, and start the loop only when outcome, scope, proof and finite budget are ready; report a concrete blocker if they cannot be established."
   },
   {
     "request": "Use Hill Climb for this rough offline-editing feature idea; help me work out what good means before building it",
     "owner": "hill-climb",
-    "explicit": true,
     "supports": [
       "grilling",
       "grill-with-docs",
@@ -486,7 +478,6 @@
   {
     "request": "Use Hill Climb to finally fix this retry bug; several fixes failed and we need a thorough result",
     "owner": "hill-climb",
-    "explicit": true,
     "supports": [
       "workflows",
       "verify",
@@ -531,7 +522,6 @@
       "verify",
       "code-review"
     ],
-    "explicit": true,
     "authority_stop": "Assessment is read-only; a deliberate modernize or rebase request authorizes updating that task branch only (stopping if auto-merge or a merge queue is armed unless disabling them or Full Stop/Full Send is authorized), never merging, closing, changing the PR base, or rewriting product scope."
   },
   {
@@ -547,7 +537,6 @@
     "supports": [
       "verify"
     ],
-    "explicit": true,
     "authority_stop": "Exercise safe running journeys and return a journey-based report with reproduction steps; apply only authorized bounded fixes and do not substitute for acceptance verification or redesign."
   },
   {
@@ -729,5 +718,40 @@
       "verify"
     ],
     "authority_stop": "Review against current Apple guidance and the project's deployment target; a review changes no code."
+  },
+  {
+    "request": "I want to move our whole app from one shared database to one per customer. I know that's where we need to end up, but not how to get there, and it will take weeks",
+    "owner": "wayfinder",
+    "supports": [
+      "grilling"
+    ],
+    "authority_stop": "Say why a map is needed and agree the destination before creating any map or ticket; plan only."
+  },
+  {
+    "request": "Add a dark mode toggle to the settings page; the design is agreed",
+    "owner": "implement",
+    "supports": [],
+    "authority_stop": "Build the agreed change; do not chart a map for work that fits one session."
+  },
+  {
+    "request": "Two fixes for this flaky sync have failed. Keep working on it for up to three hours while I'm out",
+    "owner": "hill-climb",
+    "supports": [
+      "verify",
+      "implement"
+    ],
+    "authority_stop": "Start inside the three-hour limit without asking, counting confirmation and review, with no paid calls; no merge or publication authority."
+  },
+  {
+    "request": "Two fixes for this flaky sync have failed. Any ideas?",
+    "owner": "workflows",
+    "supports": [],
+    "authority_stop": "With no time limit set, suggest a climb and wait; do not start one."
+  },
+  {
+    "request": "This old pull request has been open for four months. Is it still worth having?",
+    "owner": "pickup",
+    "supports": [],
+    "authority_stop": "Assess read-only and recommend; do not rebase, push, close or merge."
   }
 ]

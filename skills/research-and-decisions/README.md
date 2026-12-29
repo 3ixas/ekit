@@ -4,7 +4,7 @@ Find evidence, understand systems, develop options, and make decisions.
 
 | Skill | Invocation | Purpose |
 |---|---|---|
-| `hill-climb` | explicit | Refine rough goals and thoroughly work through difficult features, bug fixes and improvements through evidence-led rounds with review checkpoints. |
+| `hill-climb` | automatic | Refine rough goals and thoroughly work through difficult features, bug fixes and improvements through evidence-led rounds with review checkpoints. |
 | `ideate` | automatic | Generate and cull grounded possibilities, then present the strongest three as an options round to pick, combine, or reject. |
 | `product-thinking` | automatic | Pressure-test one product idea with attributed questions from proven product thinkers and end in a build, test-first, reshape, or drop verdict. Also plans and makes sense of user interviews and usability tests. |
 | `research` | automatic | Find, evaluate, and synthesize external or current evidence for a question, recommendation, or decision using the strongest available sources. Also builds and judges competing approaches. |

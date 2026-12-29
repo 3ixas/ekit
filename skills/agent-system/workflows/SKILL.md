@@ -34,7 +34,7 @@ Asked which EKit skill to use, whether this thread has the right one, or what ch
 - **At a stop,** say what's done and what's next in one line, and wait. Between stops, keep going.
 - **Keep what was agreed in a file** with the project, so that a new thread can carry on. If the repository is public, as EKit's is, private notes go in `3ixas/ekit-plans` instead. When the job is only to look or advise, write nothing.
 - **When Elias corrects a choice,** put the correction in that file, so that he needn't make it twice. If it's really about what the product should be, it belongs in the principles in `STRATEGY.md`; the `strategy` skill says how.
-- **After two failed fixes to the same problem,** go back to the step that settled it. If it's still uncertain and worth experiments, suggest `hill-climb`, with the benefit, the proof and the likely effort. A suggestion doesn't start it.
+- **After two failed fixes to the same problem,** go back to the step that settled it. If it's still uncertain and worth experiments, start `hill-climb` only inside a time limit Elias has already set for this work. Otherwise suggest it, with the benefit, the proof and the likely effort, and wait.
 - **Changing stored data or a live system:** work in stages, each with a check and a way back. Remove the old path only once nothing uses it. A question about compatibility doesn't authorise starting.
 - **Making something faster or cheaper:** measure before and after under the same conditions, change one thing at a time, and keep only clear gains.
 - **Merging, publishing, spending, sending and deleting need Elias's yes.** Picking a route isn't one. The skill that does the step says what counts.

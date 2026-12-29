@@ -1,6 +1,6 @@
 # Craft review: why it feels unfinished
 
-For a deliberate request only.
+For a working interface that feels unfinished when the cause isn't clear, or when Elias asks. It reports and changes nothing.
 
 ## Outcome
 

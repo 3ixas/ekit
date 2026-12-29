@@ -28,7 +28,7 @@ End with a short offer, such as `Want me to start <skill>?`
 **Owner** is the exact skill id, then a concise reason that teaches Elias the distinction.
 
 - A skill the request asks to use by name is the owner, even when a sibling also fits; say when the sibling would suit better. A quoted or negated name isn't a request.
-- An explicit-only skill is the owner only when the request itself asks for what it does: it names the workflow, or states the situation that its catalogue description opens with, such as a full send, or a named PR to watch. Otherwise the owner is the automatic skill that handles the work, and the explicit-only one goes on `Also worth naming`: `workflows` for a bug that keeps failing, with `hill-climb` named.
+- An explicit-only skill is the owner only when the request itself asks for what it does: it names the workflow, or states the situation that its catalogue description opens with, such as a full send, or a named PR to watch. Otherwise the owner is the automatic skill that handles the work, and the explicit-only one goes on `Also worth naming`: `implement` for approved work, with `full-send` named if he may want it merged. `hill-climb` goes there too, for a bug that keeps failing.
 - A skill marked both automatic and explicit has an "On request" part, which its description names. The skill can own ordinary requests, but that part needs asking for in the same way: a security question goes to `security-audit` without starting its full audit.
 - Changing a file in a repository, including a prose fix in its docs, belongs to `implement`. `writing` owns prose that isn't a repository change, such as emails, essays, posts and drafts.
 

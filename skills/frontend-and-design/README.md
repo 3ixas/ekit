@@ -8,7 +8,7 @@ Create reference-led interfaces and validate their experience, craft, motion and
 | `libraries-dev` | supporting | Reveal, assess, or integrate the seven public Libraries.dev React effects when one fits the approved visual direction. |
 | `motion` | automatic, supporting | Design and improve meaningful interface motion, gestures, transitions, timing, springs, sequencing, reduced-motion behaviour, and runtime performance, and direct animation or video rendered from code. |
 | `prototype` | automatic | Build a throwaway reference-led prototype or comparable variants to answer one consequential product, interaction, visual, or technical decision. |
-| `ui-polish` | automatic, supporting, explicit | Refine an existing coherent interface across hierarchy, typography, colour, layout, surfaces, states, interface copy, native feel, resilience, accessibility, and light motion. |
+| `ui-polish` | automatic, supporting | Refine an existing coherent interface across hierarchy, typography, colour, layout, surfaces, states, interface copy, native feel, resilience, accessibility, and light motion. |
 
 `ui-polish` also holds accessibility work and, only on request, the craft review, which diagnoses and changes nothing. Apple-platform design is part of `ios`, and user interviews and usability tests are part of `product-thinking`.
 

@@ -1,6 +1,6 @@
 ---
 name: hill-climb
-description: "On request: work through a difficult problem in measured rounds of experiments within an agreed limit."
+description: "Work through a hard problem in measured rounds of experiments, when Elias asks or has set the work a time limit."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -53,4 +53,4 @@ Keep one short local record of the goal, scope, proof, allowance, baseline, hypo
 
 Report the baseline against the selected result, requirements met and unmet, alternatives tried, preservation and confirmation, rounds, check-ins, known cost and why it stopped. Separate injected, source-based and live proof. A spent budget is not success.
 
-A recommendation doesn't start a climb. An explicit request or accepted recommendation authorises preparation; existing task authority governs execution and delivery. This skill adds no authority to publish, merge, activate candidates, buy compute, expose private data or delete valuable data. Use scoped patches and existing checks: no upstream runner, runner-controlled commits, broad resets or untracked-file cleanup. Pure taste critique stays with its owner unless a credible check can judge the outcome.
+Without a request or an accepted recommendation, start a climb only inside a time limit Elias has already set for this work, and say so in a line. Its allowance is what's left of that limit, including confirmation and review, with no paid calls. The shared 2-hour default isn't a limit he set. With none, recommend it and wait; a recommendation alone doesn't start one. A request, an accepted recommendation or that limit authorises preparation; existing task authority governs execution and delivery. This skill adds no authority to publish, merge, activate candidates, buy compute, expose private data or delete valuable data. Use scoped patches and existing checks: no upstream runner, runner-controlled commits, broad resets or untracked-file cleanup. Pure taste critique stays with its owner unless a credible check can judge the outcome.
