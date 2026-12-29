@@ -31,11 +31,13 @@ Map each tool and MCP server here to the one kind it mainly holds: **source cont
 
 **Skip a kind only for a written reason:** no tool here reaches it, or it can't possibly apply. "Probably nothing there" isn't a reason. An unreachable repository, missing command or failed sign-in is a gap, not a search, and an empty result shows only that those queries found nothing. Stopping at source control is rare: only when one commit is the whole story, its PR gives the full answer and nothing else would add to it. Say so.
 
-## 3. Weigh and check
+## 3. Weigh the findings
 
 Weigh the findings yourself, by [how to state confidence](references/epistemics.md). Code isn't evidence of its own intent, and the user's guess is one hypothesis to test. Merge findings that cite the same item, and show both sides when sources disagree.
 
-Open the source behind each claim the answer rests on and confirm that it says so, including tickets, documents and chats that only this thread can reach. Correct or drop what doesn't hold, and say so. Edit for clarity, but **never strengthen a claim's confidence**.
+## 4. Check and present
+
+The thread that presents the answer does this itself, even when a child wrote it. Open the source behind each claim the answer rests on and confirm that it says so, including tickets, documents and chats that only this thread can reach. Correct or drop what doesn't hold, and say so. Edit for clarity, but **never strengthen a claim's confidence**.
 
 ## Output format
 

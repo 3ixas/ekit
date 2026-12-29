@@ -25,7 +25,7 @@ In an NDA, client or secret-heavy repository, first confirm that this thread's p
 
 Say which file you picked and its timestamp. If several recent ones fit, list them and confirm which. If there are none, say so and list where you looked. Never start from scratch silently.
 
-If its first line starts with `Relay:` or `Escalation:`, follow [relays and escalations](references/relays.md).
+If its first line is exactly `Relay: <workflow>` or `Escalation: <workflow>`, naming a real workflow, follow [relays and escalations](references/relays.md).
 
 ## Resume
 

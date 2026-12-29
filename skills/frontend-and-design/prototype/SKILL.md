@@ -9,7 +9,7 @@ A prototype is **throwaway code that answers a question**. The question decides 
 
 ## Pick a branch
 
-Name the decision and the uncertainty to retire, then pick the cheapest form that can answer it. [Prototype experiments](references/prototype-experiments.md) helps with that and with comparing variants fairly.
+Write down the decision and the uncertainty to retire, at the top of the prototype, then pick the cheapest form that can answer it. [Prototype experiments](references/prototype-experiments.md) helps with that and with comparing variants fairly.
 
 - **"Does this logic or state model feel right?"** → [LOGIC.md](references/source-companions/LOGIC.md).
 - **"What should this look like?"** → [UI.md](references/source-companions/UI.md).

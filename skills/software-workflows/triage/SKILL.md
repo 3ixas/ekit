@@ -1,6 +1,6 @@
 ---
 name: triage
-description: "Sort issues and outside PRs, and write briefs for agents."
+description: "Check and sort issues and outside PRs, and write briefs for agents."
 ---
 
 # Triage

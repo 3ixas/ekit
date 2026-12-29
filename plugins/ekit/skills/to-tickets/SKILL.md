@@ -48,7 +48,7 @@ Never close or edit a parent issue or its fields. An authorized native sub-issue
 
 ### Ticket body
 
-In an issue, each field is a `##` section. In a local file, start with `# <NN>: <Ticket title>`, write each field as `**Field:** text`, and add `**Status:** ready-for-agent` except on a check-in.
+In an issue, each field is a `##` section. In a local file, start with `# <NN>: <Ticket title>`, write each field as `**Field:** text`, give each tag its own field (`**Role:**`, `**Review:**` or `**Check-in:**`), and add `**Status:** ready-for-agent` except on a check-in.
 
 | Field | Include | Content |
 |---|---|---|
@@ -57,7 +57,7 @@ In an issue, each field is a `##` section. In a local file, start with `# <NN>: 
 | What to build | Always | The end-to-end behaviour from the user's perspective, not a list of layers |
 | Explanation page | Only when an agreed page shows this work | The link, and the binding parts to match |
 | Acceptance criteria | Always | `- [ ]` items |
-| Blocked by | Always in a local file; in an issue, only without native blocking links | Each blocking ticket, or "None (can start immediately)" |
+| Blocked by | Always in a local file; in an issue, only without native blocking links | Each blocking ticket's number and title, or "None (can start immediately)" |
 
 Leave out file paths and code snippets, which go stale fast. The exception is a snippet from a prototype that states a decision more precisely than prose can, such as a state machine, schema or type; say that it came from a prototype.
 

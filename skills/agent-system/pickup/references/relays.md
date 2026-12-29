@@ -1,6 +1,6 @@
 # Relays and escalations
 
-For a handoff whose first line starts with `Relay:` or `Escalation:`. One found only by searching may be stale: confirm it before acting. The rules below apply when its path was given with the request.
+For a handoff whose first line is exactly `Relay: <workflow>` or `Escalation: <workflow>`, naming a real workflow. One found only by searching may be stale: confirm it before acting. The rules below apply when its path was given with the request.
 
 ## `Relay: <workflow>`
 
