@@ -1,6 +1,6 @@
 ---
 name: pickup
-description: "Resume or take over a handoff, PR, branch or agent chat, checking its claims first. On request: decide whether an aging PR is still useful, and update it only if so."
+description: "Resume or take over a handoff, PR, branch or agent chat, checking its claims first. Also judge whether an aging PR is still useful."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -9,7 +9,7 @@ description: "Resume or take over a handoff, PR, branch or agent chat, checking 
 
 Resume someone else's work from a checked picture of where it stands, within the authority already given.
 
-**Asked to reassess, modernize or rebase an aging PR?** Follow [aging PRs](references/aging-pr.md) instead. A request to assess is read-only.
+**Is it an aging PR that may no longer be useful, or one to modernize or rebase?** Follow [aging PRs](references/aging-pr.md) instead. Assessing is read-only; updating its branch needs Elias to ask.
 
 ## Find the source
 

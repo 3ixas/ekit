@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: "Refine an interface's type, colour, spacing, states or copy. Make any interface accessible. Also stress-test a screen or hunt small visual faults. On request: diagnose why it feels unfinished, changing nothing."
+description: "Refine an interface's type, colour, spacing, states or copy. Make any interface accessible. Stress-test a screen or hunt small visual faults. Also diagnose why it feels unfinished, changing nothing."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -15,7 +15,7 @@ A visibly stronger interface that preserves the product's established direction 
 
 - **Refine it:** the method below.
 - **Build or audit accessible interfaces:** [accessibility](references/accessibility.md). It also covers new interfaces, and other skills load it while they build.
-- **Asked why it feels unfinished, or for a craft review:** [craft review](references/craft-review.md). It reports and changes nothing.
+- **It works but feels unfinished and the cause isn't clear, or he asks for a craft review:** [craft review](references/craft-review.md). It reports and changes nothing.
 
 ## Method
 

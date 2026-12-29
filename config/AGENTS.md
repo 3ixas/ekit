@@ -14,7 +14,7 @@
 ## What needs my yes
 
 - Sending, publishing, deploying, production changes, deleting valuable data and meaningful paid actions need authority in the current task. Having access to an account, or loading a skill, doesn't grant it.
-- Stay in the agreed scope. List other work worth doing at the end and leave it alone. Suggesting Hill Climb, or a question about migrating, starts neither.
+- Stay in the agreed scope. List other work worth doing at the end and leave it alone. Hill Climb starts without asking only inside a time limit I've already set for this work. A question about migrating starts nothing.
 - Before starting more than 15 fresh sessions for a batch or model evaluation, tell me the count, model and quota impact and wait, unless I've already authorised that exact sweep.
 - Before long unattended work, agree a time limit and a finish line you can check. With no limit, stop a ticket after 2 hours of work, not counting waits, let the others carry on, and report what's done, what's left and the time needed. Matters of taste come to me.
 - Before opening or sharing an NDA, client or secret-heavy repository's private context with any provider, confirm its terms allow that provider. Otherwise stop, use one they allow, or ask me.

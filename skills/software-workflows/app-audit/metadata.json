@@ -3,8 +3,7 @@
   "group": "software-workflows",
   "origin": "original",
   "invocation": [
-    "automatic",
-    "explicit"
+    "automatic"
   ],
   "role": "either",
   "sources": [
@@ -120,5 +119,5 @@
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-29",
-  "owned_changes": "2026-12-29: `dogfood` is now references/dogfood.md, with its first-use pass. It still runs only on request. From Elias's approved lean-EKit plan (ekit-plans #62). The old folders, with their change history, are in commit f9c1ce5.\n\n2026-12-29: Dropped the pointers to the removed performance, react-native and vercel skills. The limits on deploying are unchanged.\n\n2026-12-11: The consistency step checks key routes for content that jumps, using ui-polish's layout stability reference.\n\n2026-12-24: Cut how-to advice that current models already follow, and put coverage, fixing, kept checks and the audit record first. Coverage areas, authority limits and the four result marks are unchanged. Independently written.\n\n2026-12-24 (detail pass): The consistency step uses ui-polish's detail pass and step 9 keeps its checks. Independently written from Elias's request.\n\n2026-12-29, lean EKit batch 5: Shortened, keeping every phase, limit and the record format. Independently authored from Elias's approved plan (ekit-plans #63); no upstream source changed."
+  "owned_changes": "2026-12-29: Model may start the dogfood pass; without a request for changes it only reports.\n\n2026-12-29: `dogfood` is now references/dogfood.md, with its first-use pass. It still runs only on request. From Elias's approved lean-EKit plan (ekit-plans #62). The old folders, with their change history, are in commit f9c1ce5.\n\n2026-12-29: Dropped the pointers to the removed performance, react-native and vercel skills. The limits on deploying are unchanged.\n\n2026-12-11: The consistency step checks key routes for content that jumps, using ui-polish's layout stability reference.\n\n2026-12-24: Cut how-to advice that current models already follow, and put coverage, fixing, kept checks and the audit record first. Coverage areas, authority limits and the four result marks are unchanged. Independently written.\n\n2026-12-24 (detail pass): The consistency step uses ui-polish's detail pass and step 9 keeps its checks. Independently written from Elias's request.\n\n2026-12-29, lean EKit batch 5: Shortened, keeping every phase, limit and the record format. Independently authored from Elias's approved plan (ekit-plans #63); no upstream source changed."
 }

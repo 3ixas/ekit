@@ -1,6 +1,6 @@
 ---
 name: wayfinder
-description: "On request: map decisions as tickets when the destination is known but the route isn't."
+description: "Map decisions as tickets when the destination is known but the route isn't, and it won't fit one session."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
@@ -113,10 +113,10 @@ Two modes. Either way, **never resolve more than one ticket per session**, with 
 
 ### Chart the map
 
-User invokes with a loose idea.
+From a loose idea. If Elias didn't ask for a map, say in a line why this work needs one, and create no map or ticket until he has agreed the destination.
 
 1. **Name the destination.** Load the owned `grilling` and `domain-modeling` skills to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first.
-2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
+2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed; if they never asked for a map, go back to the ordinary route instead.
 3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
 4. **Create the tickets you can specify now** as child issues of the map, then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
 5. **Fire the research subagents.** For each `research` ticket you just created, start a subagent in a fresh context with its task, scope, authority and evidence pointers. Have it load the owned `research` skill and resolve the ticket in parallel, capturing findings on a throwaway `research/<name>` branch with a context pointer from the ticket. Do not open a PR for a research branch. If fresh context is unavailable, report the limitation.
@@ -124,7 +124,9 @@ User invokes with a loose idea.
 
 ### Work through the map
 
-User invokes with a map (URL or number). A ticket is **optional**: without one, you pick the next decision, not the user.
+The user asks to work or continue a map, by URL, number or name. A ticket is **optional**: without one, you pick the next decision, not the user.
+
+A map that's only mentioned, or that you came across while doing other work, is context. Claim, answer, close or create nothing on it until Elias asks to work it. If its destination was never agreed with him, agree that first.
 
 1. Load the **map**: the low-res view, not every ticket body.
 2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: assign it to yourself before any work.
