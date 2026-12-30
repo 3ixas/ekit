@@ -484,6 +484,42 @@
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
+      "bundle": "skills/agent-system/workflows",
+      "repository": "https://x.com/theo",
+      "ref": "status-2136193752117252340",
+      "path": "status/2136193752117252340",
+      "digest": "version:status-2136193752117252340",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-30. Informed the nine checks in references/improve-a-project.md. Rewritten to look first, rank, and wait for Elias before building, merging or closing; the invented 10x claim, open-ended hunting, self-merging and transcript copying were left out. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/agent-system/workflows",
+      "repository": "https://x.com/_dylanga",
+      "ref": "status-2117099613022732412",
+      "path": "status/2117099613022732412",
+      "digest": "version:status-2117099613022732412",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-30. Informed the async-call part of the Performance check, with conditions for when calls may run together. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/agent-system/workflows",
+      "repository": "https://x.com/pontusab",
+      "ref": "status-2121982070193058191",
+      "path": "status/2121982070193058191",
+      "digest": "version:status-2121982070193058191",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-30. Informed the CI check's parallel gates, time-balanced shards and affected-test selection. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest.",
+      "notice": "references/licenses/published-works-reference.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "skills/engineering-specialists/ci",
       "repository": "https://github.com/addyosmani/agent-skills",
       "ref": "be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39",

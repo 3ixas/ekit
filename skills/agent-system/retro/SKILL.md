@@ -17,6 +17,7 @@ Pick the branch first:
 - **A model in the role table has a new version, or EKit is checked against a new model:** [new-model update](references/new-model-update.md) replaces steps 2 to 5.
 - **Which model fills which role:** [routing review](references/routing-review.md) replaces all the steps.
 - **Check the complaints agents filed,** weekly or when asked: [complaint review](references/complaint-review.md) replaces all the steps.
+- **Time or compute wasted across one project's agent history, or turning repeated agent mistakes into tests:** the Tool-call speed, Compute or Evals check in the `workflows` skill's `references/improve-a-project.md` replaces all the steps. Follow its rules first, including asking before reading history.
 - **Anything else:** every step.
 
 ## Steps

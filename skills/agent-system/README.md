@@ -6,7 +6,7 @@
 Clarify, coordinate learning journeys, teach, preserve continuity, review the workflow, and maintain the skill collection.
 | Skill | Invocation | Purpose |
 |---|---|---|
-| `workflows` | automatic | Take a whole job (web product, interface, bug, research decision, iPhone app, marketing, live product, EKit change) from idea to finished, stopping where Elias decides. Also says which EKit skill to use and what changed since a date. |
+| `workflows` | automatic | Take a whole job (web product, interface, bug, research decision, iPhone app, marketing, live product, EKit change) from idea to finished, stopping where Elias decides. Also looks for improvements across a project, and says which EKit skill to use and what changed since a date. |
 | `grilling` | automatic | Resolve a codebase, product, writing, personal, or life decision through exhaustive rounds until user and agent share a complete understanding. |
 | `handoff` | automatic | Write a concise HANDOFF.md that lets another session continue work without relying on hidden chat history. |
 | `pickup` | automatic | Resume work from HANDOFF.md by checking its claims against current repository and issue state before continuing. Also assess an aging PR, updating it only when asked. |

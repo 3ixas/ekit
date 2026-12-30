@@ -51,11 +51,39 @@
       "license": "mit-compound-engineering",
       "use": "adapted",
       "changes": "Upstream-derived method retained in references/source-methods/compound-debug.md. The 2026-10-26 publication review compared the full local body with this pinned source and retained its adaptation diff; the source was missing from the bundle provenance. Local text changes and the wrapper are adaptations, not a claimed verbatim copy. The existing MIT notice is retained in licenses/mit-compound-engineering.txt."
+    },
+    {
+      "repository": "https://x.com/theo",
+      "ref": "status-2136193752117252340",
+      "path": "status/2136193752117252340",
+      "digest": "version:status-2136193752117252340",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-30. Informed the nine checks in references/improve-a-project.md. Rewritten to look first, rank, and wait for Elias before building, merging or closing; the invented 10x claim, open-ended hunting, self-merging and transcript copying were left out. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest."
+    },
+    {
+      "repository": "https://x.com/_dylanga",
+      "ref": "status-2117099613022732412",
+      "path": "status/2117099613022732412",
+      "digest": "version:status-2117099613022732412",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-30. Informed the async-call part of the Performance check, with conditions for when calls may run together. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest."
+    },
+    {
+      "repository": "https://x.com/pontusab",
+      "ref": "status-2121982070193058191",
+      "path": "status/2121982070193058191",
+      "digest": "version:status-2121982070193058191",
+      "license": "published-works-reference",
+      "use": "informed-by",
+      "changes": "Reviewed 2026-12-30. Informed the CI check's parallel gates, time-balanced shards and affected-test selection. Independently written; no post text or media copied. The status identifies a public post, not an immutable content digest."
     }
   ],
   "dependencies": {
     "skills": [
       "app-audit",
+      "ci",
       "grill-with-docs",
       "grilling",
       "hill-climb",
@@ -85,7 +113,7 @@
     ]
   },
   "added": "2026-12-29",
-  "reviewed": "2026-12-29",
-  "owned_changes": "2026-12-29: Hill Climb may start inside a time limit Elias has already set for the work.\n\n2026-12-29: `debug` is now the bug route here: references/bug.md holds the method, with its causal-debugging guide and two source methods. Its pstack-poteto-mode.md and source-4-skill.md snapshots were dropped, because the first is a general mode and the second is about observability, which `release` keeps. From Elias's approved lean-EKit plan (ekit-plans #62). The old folders, with their change history, are in commit f9c1ce5.\n\n2026-12-29: Replaced which-skill (added 2026-11-26), whose method and generated catalogue are now a reference here. Holds the twelve agreed routes, the rules they share, and how a kind of choice is handed over. Written from Elias's lean-EKit plan (ekit-plans #53 and #60); its idea of project principles, goals and checking each ask is informed by Vox's post on Lauren's approach (https://x.com/voxyz_ai/status/2137641376598630413). No text copied.\n\n2026-12-29, lean EKit batch 5: Shortened the description that every thread loads. Independently authored from Elias's approved plan (ekit-plans #63); no upstream source changed.",
+  "reviewed": "2026-12-30",
+  "owned_changes": "2026-12-30: Added the improve-a-project route: nine on-demand checks that look across a whole project, from Elias's request to keep Theo Browne's improvement prompts. Only the Code quality check was tried first, once, on one app.\n\n2026-12-29: Hill Climb may start inside a time limit Elias has already set for the work.\n\n2026-12-29: `debug` is now the bug route here: references/bug.md holds the method, with its causal-debugging guide and two source methods. Its pstack-poteto-mode.md and source-4-skill.md snapshots were dropped, because the first is a general mode and the second is about observability, which `release` keeps. From Elias's approved lean-EKit plan (ekit-plans #62). The old folders, with their change history, are in commit f9c1ce5.\n\n2026-12-29: Replaced which-skill (added 2026-11-26), whose method and generated catalogue are now a reference here. Holds the twelve agreed routes, the rules they share, and how a kind of choice is handed over. Written from Elias's lean-EKit plan (ekit-plans #53 and #60); its idea of project principles, goals and checking each ask is informed by Vox's post on Lauren's approach (https://x.com/voxyz_ai/status/2137641376598630413). No text copied.\n\n2026-12-29, lean EKit batch 5: Shortened the description that every thread loads. Independently authored from Elias's approved plan (ekit-plans #63); no upstream source changed.",
   "authority_stop": "Picking a route authorises nothing; merging, publishing, spending, sending and deleting need Elias's yes, as the skill that does the step sets out."
 }
