@@ -40,7 +40,7 @@ These are provider assignments, not roles. Codex uses `low` unless you set its e
 
 | Job | Model | Effort |
 |---|---|---|
-| Images (generation, editing, mockups) | `gpt-6.3-astra` (`codex-t3`, option `reasoningEffort`) | `medium` |
+| Images (generation, editing, mockups); sounds (effects, ambience, instrumental music, narration) | `gpt-6.3-astra` (`codex-t3`, option `reasoningEffort`) | `medium` |
 | Read-only checks in a rendered browser or desktop interface, including through Aside; the sound of every finished video or game | As above | `medium` |
 
 Every web-research brief ends with a `Not covered or not verified` section, and the calling thread judges the result by how much relevant detail it covers, not only by whether the questions were answered.
@@ -48,6 +48,7 @@ Every web-research brief ends with a `Not covered or not verified` section, and 
 - In T3, send these through `delegate_task`. In a local Claude thread, use the Codex plugin's `codex:codex-rescue` agent when available, or the T3 Code connector for sound. Headless verification checks stay in the thread. Try Codex before looking up other image or computer-use tools, unless I name a tool.
 - Ask for read-only mode when the task needs no file edits. Keep the owning EKit workflow in its own thread, and verify the evidence that comes back.
 - For an image, tell Codex to call its built-in ImageGen tool, save the returned image, and report the tool used and the file path. Accept it only when Codex confirms ImageGen produced it and you can inspect the saved file.
+- For a sound (effect, ambience, instrumental music or narration), tell Codex to use its Sound plugin, never a substitute made with code. Save the WAV in the project, and report the tool used and the file path.
 - If delegation is unavailable, fails or returns nothing usable, say so and give me a ready-to-run Codex prompt with the target, scope and expected output. A sound check waits instead: open the report with "sound not checked" and retry later.
 
 ## Routing review
