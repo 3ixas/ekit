@@ -4,7 +4,7 @@ This session runs on one of Anthropic's cloud machines, not on Elias's Mac. Thes
 
 ## Where to stop
 
-- Full send is the default: when Elias asked for the work, in this thread or in his own message that the coordinator attaches, merge its pull request once every check, review and gate passes, without asking again. Load `full-send` first: it lists the merges that wait for his yes. Stop at a ready pull request for those, when he says "full stop", or when he only asked a question.
+- Full send is the default: when Elias asked for the work, in this thread or in his own message that the coordinator attaches, merge its pull request once every check, review and gate passes, without asking again. Load `full-send` first: it lists the merges that wait for his yes. Stop at a ready pull request for those, or when he says "full stop". A question only gets an answer.
 - Before a pull request is ready, review it through `code-review`, unless `implement` counts it as small and settled. That skill explains how to start a reviewer from here. The reviewer only sees what's pushed, so commit, push and open a draft first: the pushed commit replaces the staged snapshot in `implement`'s review step. If a hard review can't run, it waits; it is never skipped.
 - Use the T3 Code connector for reviews, second opinions and the roles guide's Codex jobs, and for nothing else. A reviewer must not edit, commit, push, comment or start threads.
 - When a pull request merges, whoever merged it, close its ticket as `implement`'s delivery lifecycle says under "Close the ticket".

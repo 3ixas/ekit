@@ -37,6 +37,8 @@ Keep one owner and watcher per PR. Prefer actual host event/wake tools; use `gh 
 
 ## 5. Verify readiness on the current head and base
 
+**Before any merge, queue entry or auto-merge,** and again when the diff changes, check it against the merges that wait for Elias's yes in the owned `full-send` skill. If one applies and he hasn't said yes to it, or you can't read that list, the endpoint is a pull request that's ready for him: keep auto-merge off, stay out of the queue and ask.
+
 Fetch and re-read live state immediately before handoff or merge. Paginate checks, reviews and unresolved threads where needed. Verify all of the following independently of watcher output:
 
 - The PR is open, not draft, and its actual head/base match the intended revision and target. Its branch is up to date with the target; changes since the last proof/review are accounted for. Head/base movement during the check requires a fresh check.
@@ -53,8 +55,6 @@ If only required human approval is missing, report Waiting for required approval
 ## Verified merge endpoint
 
 Only follow this section and its "Finish merged" steps when the selected endpoint is **verified merge**. For **human merge**, skip directly to Report and close, and [close the ticket](#close-the-ticket) once you learn it merged; never merge, arm auto-merge or enter the queue.
-
-First check the final diff against the merges that wait for Elias's yes, in the owned `full-send` skill. If one applies and he hasn't said yes, the endpoint becomes human merge: leave auto-merge off and ask him.
 
 Immediately before merging, fetch and verify the live head/base, final proof and review, required checks, required human approvals, unresolved findings and mergeability. Unknown or stale evidence blocks merging. Use the repository's permitted merge method and an expected-head guard, such as `gh pr merge --match-head-commit <verified-head>` when supported. Never use administrative bypasses. For a required merge queue, first verify its admission conditions: complete local proof/review, required current-head checks/approvals and no blocker except queue entry or checks generated only after enqueue. Enqueue the verified head through the protected route, then wait for those queue checks and GitHub-confirmed merge; a changed PR head requires reassessment. For auto-merge, arm only when all local proof and review is complete, the live head is the one you verified, and required-check discovery succeeded and shows the checks and approvals that must still pass; with no required checks or unknown protection, auto-merge could fire at once, so do not arm it. Queued or armed is not merged.
 

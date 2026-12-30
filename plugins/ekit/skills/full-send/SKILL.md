@@ -21,7 +21,7 @@ The lifecycle is the owned `implement` skill's `references/delivery-lifecycle.md
 
 It authorizes the lifecycle's task-branch work, pull request creation and updates, necessary review replies, CI reruns, managing this pull request's auto-merge and queue settings to prevent an early merge, the merge once its complete gate passes, and closing the ticket it delivers.
 
-He asked for it when he told you to build, change or fix it, approved its plan or picked it from a list: in this thread, or in his own message that a Claude Project's coordinator attaches. A question, a request for ideas or research, and work an agent proposed that he hasn't answered are not that. Merge each pull request once its complete gate passes, without asking again, and tell him what merged.
+He asked for it when he told you to build, change or fix it, approved its plan or picked it from a list: in this thread, or in his own message that a Claude Project's coordinator attaches. A question, a request for ideas or research, and work an agent proposed that he hasn't answered are not that. Nor is a coordinator's own summary: without his message, stop at a ready pull request. Merge each pull request once its complete gate passes, without asking again, and tell him what merged.
 
 ### Merges that wait for his yes
 
@@ -33,7 +33,7 @@ Take these to a ready pull request, as Full Stop does, and ask once, saying whic
 - **It widens what agents may do without his yes.**
 - **He hasn't had a stop he was due:** a rough version to use, a design to pick, a blocking check-in, or a consequential choice you made that he hasn't seen.
 
-His yes to that merge, or "full send" said about that work after he was told which line applies, settles it. "Full send" said earlier doesn't. When one pull request of a set waits, the independent ones carry on.
+Only a yes or "full send" given after he was told every line that applies and its effect settles it. An earlier one doesn't, and a new effect needs a new yes. When one pull request of a set waits, the independent ones carry on.
 
 ## Full Stop
 

@@ -33,7 +33,7 @@ Deliver one approved change or ticket, without widening it. Every one:
 
 ## Endpoint and authority
 
-- **Default:** a verified merge, through the [delivery lifecycle](references/delivery-lifecycle.md), in a Claude Project too. Before merging, read the merges that wait for Elias's yes in the owned `full-send` skill; those stop at a pull request that's ready for him.
+- **Default:** a verified merge, through the [delivery lifecycle](references/delivery-lifecycle.md), in a Claude Project too. Before merging, read the merges that wait for Elias's yes in the owned `full-send` skill; those, and any merge when you can't read that list, stop at a pull request that's ready for him.
 - **Full Stop,** when he asks for it: the same, ending at an unmerged pull request.
 - **Local only,** when he clearly asks: stop at the local state he named, on the caller's branch unless project rules require isolation. Publish nothing.
 - **As a worker for another thread's delivery,** which isn't a Claude Project thread: the caller has set up the isolated task branch. Return the reviewed local commit and evidence, and start no delivery.
