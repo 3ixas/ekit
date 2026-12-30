@@ -13,18 +13,19 @@ permissions:
   actions: read
   issues: write
 
-# One at a time per watched workflow, so two can't open the same alert. GitHub drops all but one waiting run, so the script reports the newest failure, not its own event's
-concurrency:
-  group: alert-${{ github.event.workflow_run.workflow_id || 'test' }}
-
 jobs:
   alert:
     # This runs with write access, so it ignores forks and never checks out or runs the code that failed
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      !github.event.repository.fork &&
+      (github.event_name == 'workflow_dispatch' ||
       (contains(fromJSON('["failure", "timed_out", "startup_failure"]'), github.event.workflow_run.conclusion) &&
       !startsWith(github.event.workflow_run.event, 'pull_request') &&
-      github.event.workflow_run.head_repository.full_name == github.repository)
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    # One at a time per watched workflow, so two can't open the same alert. It sits on the job because a skipped run would still take a place at
+    # the top level. GitHub drops all but one waiting job, so the script reports the newest failure, whichever run started it
+    concurrency:
+      group: alert-${{ github.event.workflow_run.workflow_id || 'test' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -37,47 +38,63 @@ jobs:
           WORKFLOW: ${{ github.event.workflow_run.name }}
           WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
           BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
           RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
           RUN_URL: ${{ github.event.workflow_run.html_url }}
           SHA: ${{ github.event.workflow_run.head_sha }}
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         run: |
           set -euo pipefail
+          # GitHub's lists run a few seconds behind, so an alert the previous job opened could be missed
+          sleep 15
+
           if [[ "$TEST" == true ]]; then
-            kind=test RUN_NUMBER=0 runs='[]' title='Test alert'
+            kind=test title='Test alert' runs='[]' latest='{"run_number": 0, "run_attempt": 1}'
             details="This is a test, so nothing is broken. It came from $TEST_URL"
           else
             kind="workflow-$WORKFLOW_ID" title="$WORKFLOW fails on $BRANCH"
-            # Every finished run that says how the branch is doing, with this one added in case GitHub's list is behind
-            runs=$(gh api -X GET "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs" -f branch="$BRANCH" -f status=completed -F per_page=100 \
-              | jq --argjson n "$RUN_NUMBER" --arg conclusion "$CONCLUSION" --arg url "$RUN_URL" --arg sha "$SHA" \
-                '[.workflow_runs[] | select(.event | startswith("pull_request") | not) | {run_number, conclusion, html_url, head_sha}]
-                | if any(.[]; .run_number == $n) then . else . + [{run_number: $n, $conclusion, html_url: $url, head_sha: $sha}] end
+            # Every finished run that says how the branch is doing, with this one added in case the list is behind
+            runs=$(gh api --paginate -X GET "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs" -f branch="$BRANCH" -f status=completed -F per_page=100 \
+              | jq -s --argjson id "$RUN_ID" --argjson n "$RUN_NUMBER" --argjson attempt "$RUN_ATTEMPT" --arg conclusion "$CONCLUSION" --arg url "$RUN_URL" --arg sha "$SHA" \
+                '[.[].workflow_runs[] | select(.event | startswith("pull_request") | not) | {id, run_number, run_attempt, conclusion, html_url, head_sha}]
+                | if any(.[]; .run_number == $n) then . else . + [{$id, run_number: $n, run_attempt: $attempt, $conclusion, html_url: $url, head_sha: $sha}] end
                 | map(select(.conclusion | IN("success", "failure", "timed_out", "startup_failure")))')
             latest=$(jq 'max_by(.run_number)' <<<"$runs")
             if jq -e '.conclusion == "success"' <<<"$latest" >/dev/null; then
               echo 'The newest finished run passed, so this raises nothing.'
               exit 0
             fi
-            RUN_NUMBER=$(jq .run_number <<<"$latest")
             details=$(jq -r '"- Result: \(.conclusion)\n- Latest run: \(.html_url)\n- Commit: \(.head_sha)"' <<<"$latest")
           fi
 
           marker="<!-- alert:$kind run:"
-          body=$(printf '%s%s -->\n%s' "$marker" "$RUN_NUMBER" "$details")
+          body=$(jq -r --arg m "$marker" --arg details "$details" '"\($m)\(.run_number) attempt:\(.run_attempt) -->\n\($details)"' <<<"$latest")
           open=$(gh api -X GET "repos/$REPO/issues" -f labels=alert -f state=open -F per_page=100 \
             | jq --arg m "$marker" '[.[] | select(.pull_request | not) | select((.body // "") | startswith($m))
-                | {number, run: (.body | ltrimstr($m) | split(" ")[0] | tonumber)}] | first // empty')
+                | {number} + (.body | capture("run:(?<run>[0-9]+) attempt:(?<attempt>[0-9]+)") | map_values(tonumber))] | first // empty')
 
           if [[ -n "$open" ]]; then
             issue=$(jq .number <<<"$open")
-            # Nothing has passed since the run in the open issue: the same breakage, so update it, which starts nothing
-            if [[ "$TEST" != true ]] && ! jq -e --argjson n "$RUN_NUMBER" --argjson open "$open" \
-              'any(.[]; .run_number >= $open.run and .run_number < $n and .conclusion == "success")' <<<"$runs" >/dev/null; then
-              gh api -X PATCH "repos/$REPO/issues/$issue" -f body="$body" --jq .html_url
-              exit 0
+            if [[ "$TEST" != true ]]; then
+              if jq -e --argjson open "$open" '.run_number < $open.run' <<<"$latest" >/dev/null; then
+                echo 'The open alert is already about a newer run.'
+                exit 0
+              fi
+              # Has it passed since the failure in the open issue: in a later run, or in an attempt between two failures of the same run?
+              passed=$(jq --argjson open "$open" --argjson latest "$latest" \
+                'any(.[]; .run_number >= $open.run and .run_number < $latest.run_number and .conclusion == "success")' <<<"$runs")
+              for attempt in $(jq --argjson open "$open" 'select(.run_number == $open.run) | range($open.attempt + 1; .run_attempt)' <<<"$latest"); do
+                conclusion=$(gh api "repos/$REPO/actions/runs/$(jq .id <<<"$latest")/attempts/$attempt" --jq .conclusion)
+                if [[ "$conclusion" == success ]]; then passed=true; fi
+              done
+              # The same breakage, so update the issue, which starts nothing
+              if [[ "$passed" == false ]]; then
+                gh api -X PATCH "repos/$REPO/issues/$issue" -f body="$body" --jq .html_url
+                exit 0
+              fi
             fi
-            # It passed in between, so the open issue is about an older breakage
+            # The open issue is about an older breakage
             gh api -X PATCH "repos/$REPO/issues/$issue" -f state=closed -f state_reason=completed --jq .html_url
           fi
           gh api "repos/$REPO/issues" -f title="$title" -f body="$body" -f 'labels[]=alert' --jq .html_url

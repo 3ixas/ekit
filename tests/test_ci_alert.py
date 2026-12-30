@@ -22,7 +22,12 @@ fields = dict(args[i + 1].split("=", 1) for i, a in enumerate(args) if a == "-f"
 fields.update(args[i + 1].split("=", 1) for i, a in enumerate(args) if a == "-F")
 if target.endswith("/runs"):
     assert (fields["branch"], fields["status"]) == ("main", "completed"), fields
-    print(json.dumps({{"workflow_runs": state["runs"]}}))
+    assert "--paginate" in args
+    for start in range(0, len(state["runs"]) or 1, 100):
+        print(json.dumps({{"workflow_runs": state["runs"][start:start + 100]}}))
+elif "/attempts/" in target:
+    _, run_id, _, attempt = target.rsplit("/", 3)
+    print(state["attempts"][run_id + "." + attempt])
 elif target.endswith("/issues") and "GET" in args:
     assert (fields["labels"], fields["state"]) == ("alert", "open"), fields
     print(json.dumps([i for i in state["issues"] if i["state"] == "open"]))
@@ -43,8 +48,8 @@ def script() -> str:
     return textwrap.dedent(text.split("        run: |\n", 1)[1])
 
 
-def run(number: int, conclusion: str, event: str = "push") -> dict:
-    return {"run_number": number, "conclusion": conclusion, "event": event,
+def run(number: int, conclusion: str, event: str = "push", attempt: int = 1) -> dict:
+    return {"id": number * 10, "run_number": number, "run_attempt": attempt, "conclusion": conclusion, "event": event,
             "html_url": f"https://example.test/{number}", "head_sha": f"sha{number}"}
 
 
@@ -56,11 +61,14 @@ class AlertTests(unittest.TestCase):
         gh = self.folder / "gh"
         gh.write_text(FAKE_GH.format(python=sys.executable))
         gh.chmod(0o755)
+        sleep = self.folder / "sleep"
+        sleep.write_text("#!/bin/sh\n")
+        sleep.chmod(0o755)
         self.issues: list[dict] = []
 
-    def fail(self, number: int, runs: list[dict], *, test: bool = False) -> list[dict]:
+    def fail(self, number: int, runs: list[dict], *, test: bool = False, attempt: int = 1, attempts: dict | None = None) -> list[dict]:
         state = self.folder / "state.json"
-        state.write_text(json.dumps({"runs": runs, "issues": self.issues}))
+        state.write_text(json.dumps({"runs": runs, "issues": self.issues, "attempts": attempts or {}}))
         env = {
             **os.environ,
             "PATH": f"{self.folder}:{os.environ['PATH']}",
@@ -71,7 +79,9 @@ class AlertTests(unittest.TestCase):
             "WORKFLOW": "Check",
             "WORKFLOW_ID": "7",
             "BRANCH": "main",
+            "RUN_ID": str(number * 10),
             "RUN_NUMBER": str(number),
+            "RUN_ATTEMPT": str(attempt),
             "RUN_URL": f"https://example.test/{number}",
             "SHA": "abc",
             "CONCLUSION": "failure",
@@ -122,7 +132,7 @@ class AlertTests(unittest.TestCase):
         self.assertEqual(len(self.fail(4, [run(2, "failure"), run(3, "success", "pull_request_target")])), 1)
 
     def test_other_alerts_are_left_alone(self):
-        self.issues = [{"number": 1, "state": "open", "title": "App", "body": "<!-- alert:workflow-70 run:1 -->", "label": "alert"},
+        self.issues = [{"number": 1, "state": "open", "title": "App", "body": "<!-- alert:workflow-70 run:1 attempt:1 -->", "label": "alert"},
                        {"number": 2, "state": "open", "title": "Empty", "body": None, "label": "alert"}]
         issues = self.fail(2, [run(1, "success")])
         self.assertEqual([i["state"] for i in issues], ["open"] * 3)
@@ -139,6 +149,36 @@ class AlertTests(unittest.TestCase):
 
     def test_nothing_is_raised_once_a_later_run_passed(self):
         self.assertEqual(self.fail(2, [run(2, "failure"), run(3, "success")]), [])
+
+    def test_pass_between_two_failed_attempts_makes_a_new_alert(self):
+        self.fail(42, [run(42, "failure")])
+        old, new = self.fail(42, [run(42, "failure", attempt=3)], attempt=3, attempts={"420.2": "success"})
+        self.assertEqual((old["state"], new["state"]), ("closed", "open"))
+
+    def test_failed_attempts_of_one_run_share_an_alert(self):
+        self.fail(42, [run(42, "failure")])
+        [issue] = self.fail(42, [run(42, "failure", attempt=3)], attempt=3, attempts={"420.2": "failure"})
+        self.assertIn("run:42 attempt:3 ", issue["body"])
+
+    def test_late_event_with_a_stale_list_keeps_the_newer_alert(self):
+        self.fail(42, [run(42, "failure")])
+        [issue] = self.fail(41, [run(41, "failure")])
+        self.assertIn("https://example.test/42", issue["body"])
+
+    def test_pass_beyond_the_first_page_still_counts(self):
+        self.fail(1, [run(1, "failure")])
+        runs = [run(102, "failure"), *(run(n, "cancelled") for n in range(101, 2, -1)), run(2, "success"), run(1, "failure")]
+        old, new = self.fail(102, runs)
+        self.assertEqual((old["state"], new["state"]), ("closed", "open"))
+
+    def test_skipped_runs_and_forks_stay_out_of_the_queue(self):
+        text = TEMPLATE.read_text()
+        self.assertNotRegex(text, r"(?m)^concurrency:")
+        self.assertRegex(text, r"(?m)^    concurrency:\n      group: alert-")
+        self.assertIn("!github.event.repository.fork &&", text)
+
+    def test_waits_for_githubs_lists_before_reading_them(self):
+        self.assertLess(script().index("sleep 15"), script().index("gh api"))
 
     def test_ekit_uses_the_template_unchanged(self):
         self.assertEqual((ROOT / ".github/workflows/alert.yml").read_text(), TEMPLATE.read_text())
