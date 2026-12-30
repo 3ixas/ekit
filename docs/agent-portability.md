@@ -159,7 +159,7 @@ Anthropic caches the installed setup for roughly two days, so a change to the in
 
 For a new project, create it and start. It can begin as an idea with no repository: a cloud session can create a private one when Elias asks (checked on 2026-12-16 up to the final request), and the coordinator can add it to the project when asked. The Claude GitHub App must cover the new repository, which it does when its access is set to all repositories. A project needs no project instructions: facts about the code belong in the repository's `AGENTS.md`, and a preference for one project can be told to its coordinator, which remembers it.
 
-To check a cloud thread, ask which model reviews a routine change and when it stops and waits. It should open `code-review`'s roles guide, then name its first routine reviewer and an open pull request.
+To check a cloud thread, ask which model reviews a routine change and when it stops and waits. It should open `code-review`'s roles guide, then name its first routine reviewer, a merge once every gate passes for ordinary work he asked for, and a ready pull request for “full stop” and the merges `full-send` lists.
 
 A thread that runs on the Mac through Remote Control uses the Claude Code projection instead. It has no `delegate_task`, so `code-review` starts its Gemini and GPT reviewers [through the T3 Code connector](../skills/software-workflows/code-review/references/local-claude-review.md).
 

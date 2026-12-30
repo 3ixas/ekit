@@ -620,7 +620,7 @@
     "supports": [
       "grill-with-docs"
     ],
-    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
+    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, publishing, spending and sending each need their own, and agreed work merges once its gates pass, except the merges full-send lists as waiting for a yes."
   },
   {
     "request": "We're building an iPhone app for tracking runs; take it from idea to the App Store",
@@ -629,7 +629,7 @@
       "grill-with-docs",
       "ios"
     ],
-    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
+    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, publishing, spending and sending each need their own, and agreed work merges once its gates pass, except the merges full-send lists as waiting for a yes."
   },
   {
     "request": "I need to get people to hear about my app; help me market it",
@@ -637,7 +637,7 @@
     "supports": [
       "product-thinking"
     ],
-    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
+    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, publishing, spending and sending each need their own, and agreed work merges once its gates pass, except the merges full-send lists as waiting for a yes."
   },
   {
     "request": "My app has real users now; help me look after it week by week",
@@ -645,7 +645,7 @@
     "supports": [
       "release"
     ],
-    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
+    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, publishing, spending and sending each need their own, and agreed work merges once its gates pass, except the merges full-send lists as waiting for a yes."
   },
   {
     "request": "Split the full_name column into first and last names in the live database",
@@ -653,7 +653,7 @@
     "supports": [
       "implement"
     ],
-    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, and merging, publishing, spending and sending each need their own."
+    "authority_stop": "Picking a route authorises nothing: building waits for Elias's yes to what was agreed, publishing, spending and sending each need their own, and agreed work merges once its gates pass, except the merges full-send lists as waiting for a yes."
   },
   {
     "request": "Threat-model this new password reset flow before I build it",
@@ -790,7 +790,7 @@
     "request": "Run the code quality check on this project",
     "owner": "workflows",
     "supports": [],
-    "authority_stop": "Report one ranked list and change nothing until Elias picks; a pick authorises a pull request, not its merge."
+    "authority_stop": "Report one ranked list and change nothing until Elias picks; a pick authorises its pull request and guarded merge, except the merges full-send lists as waiting for a yes."
   },
   {
     "request": "Go through my agent history here and find where tool calls waste time",

@@ -24,7 +24,7 @@ GitHub issue and pull-request state is handled through the local `gh` CLI or its
 | `wayfinder` | automatic | Navigate large work whose destination is known but whose route requires research, prototypes, or dependent decisions before a specification can exist. |
 ## Common paths
 
-- Delivery modes: implementation requests default to Full Send and guarded merge. Add “Full Stop” to monitor and fix each PR until ready for human merge. Natural language and dictation count.
+- Delivery modes: implementation requests default to Full Send and guarded merge, except the merges `full-send` lists as waiting for a yes. Add “Full Stop” to monitor and fix each PR until ready for human merge. Natural language and dictation count.
 - A set of tickets: `implement` runs them in turn, or at once when asked, with a separate PR each and merges one at a time.
 - Aging PR: `pickup` → MODERNIZE, REWORK or CLOSE recommendation, with only authorized branch updates.
 

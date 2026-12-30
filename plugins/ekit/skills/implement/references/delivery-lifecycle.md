@@ -1,6 +1,6 @@
 # Shared delivery lifecycle
 
-Use for every delivery, whether it ends at a verified merge (Full Send) or a pull request ready for Elias (Full Stop, and the default in a Claude Project). Record the selected endpoint and current-task authority before acting. The caller owns the complete lifecycle; implementation, monitoring and review helpers do not inherit broader authority.
+Use for every delivery, whether it ends at a verified merge (Full Send) or a pull request ready for Elias (Full Stop, and any merge that waits for his yes). Record the selected endpoint and current-task authority before acting. The caller owns the complete lifecycle; implementation, monitoring and review helpers do not inherit broader authority.
 
 ## 1. Resolve scope and state
 
@@ -37,6 +37,8 @@ Keep one owner and watcher per PR. Prefer actual host event/wake tools; use `gh 
 
 ## 5. Verify readiness on the current head and base
 
+**Before any merge, queue entry or auto-merge,** and again when the diff changes, check it against the merges that wait for Elias's yes in the owned `full-send` skill. If one applies and he hasn't said yes to it, or you can't read that list, the endpoint is a pull request that's ready for him: keep auto-merge off, stay out of the queue and ask.
+
 Fetch and re-read live state immediately before handoff or merge. Paginate checks, reviews and unresolved threads where needed. Verify all of the following independently of watcher output:
 
 - The PR is open, not draft, and its actual head/base match the intended revision and target. Its branch is up to date with the target; changes since the last proof/review are accounted for. Head/base movement during the check requires a fresh check.
@@ -54,13 +56,18 @@ If only required human approval is missing, report Waiting for required approval
 
 Only follow this section and its "Finish merged" steps when the selected endpoint is **verified merge**. For **human merge**, skip directly to Report and close, and [close the ticket](#close-the-ticket) once you learn it merged; never merge, arm auto-merge or enter the queue.
 
+**In a Claude Project,** another thread may be merging into the same target, even when this one has a single ticket. So never arm auto-merge there, whatever the steps below allow; a required merge queue is fine, because it tests the combination. Otherwise:
+
+1. Update from the target, repeat the affected checks and gate, and merge directly only if the target hasn't moved since. If it has, repeat this.
+2. Confirm the merge commit's first parent is the target commit you tested on. If another merge slipped in between, run the full check on the merged target at once and report any failure to Elias.
+
 Immediately before merging, fetch and verify the live head/base, final proof and review, required checks, required human approvals, unresolved findings and mergeability. Unknown or stale evidence blocks merging. Use the repository's permitted merge method and an expected-head guard, such as `gh pr merge --match-head-commit <verified-head>` when supported. Never use administrative bypasses. For a required merge queue, first verify its admission conditions: complete local proof/review, required current-head checks/approvals and no blocker except queue entry or checks generated only after enqueue. Enqueue the verified head through the protected route, then wait for those queue checks and GitHub-confirmed merge; a changed PR head requires reassessment. For auto-merge, arm only when all local proof and review is complete, the live head is the one you verified, and required-check discovery succeeded and shows the checks and approvals that must still pass; with no required checks or unknown protection, auto-merge could fire at once, so do not arm it. Queued or armed is not merged.
 
 ## Finish merged
 
 A standalone Full Send turn ends with the PR merged, or on a named blocker: a failed or disputed gate, a missing required human approval, or the active waiting budget ending with pending work. As a sequential coordinator's supporting method, return that ticket's merged or blocked state to the coordinator, which can continue independent tickets. Pending checks or bot review are never a place to stop and hand back while the active waiting budget remains. A host's CI monitor usually reports failures, comments and conflicts but not success, so a green PR may never wake you; do not rely on a wake to finish.
 
-1. Once the PR is published and its local proof and review are done, arm auto-merge pinned to the verified head (`gh pr merge <n> --auto --match-head-commit <40-character sha>` with the repository's permitted method, or the host's own tool) only when the repository allows it and the auto-merge gate above passes. GitHub then merges on the green gate with no further wake. When tickets run at once, the coordinator admits at most one graph PR to auto-merge or the queue at a time and reassesses the others after its outcome.
+1. Outside a Claude Project, once the PR is published and its local proof and review are done, arm auto-merge pinned to the verified head (`gh pr merge <n> --auto --match-head-commit <40-character sha>` with the repository's permitted method, or the host's own tool) only when the repository allows it and the auto-merge gate above passes. GitHub then merges on the green gate with no further wake. When tickets run at once, the coordinator admits at most one graph PR to auto-merge or the queue at a time and reassesses the others after its outcome.
 2. Keep the turn open through the active waiting budget with bounded PR-state reads (or a host facility that guarantees a merge wake), even when auto-merge is armed. CI/check watchers alone do not establish that a merge occurred. If the gate passes and auto-merge is unavailable, perform the guarded merge; if GitHub merges, return the verified merged state to the caller immediately. Where the host forbids polling and has no merge wake, report that automatic continuation is unavailable rather than claiming it will resume.
 3. Before any push, disable auto-merge as required by the publication step. A push changes the head: repeat affected proof and review, then re-arm only if the refreshed head passes the auto-merge gate, pinned to that head.
 4. Rerun only the failed jobs once when the failing test cannot be affected by the diff or the repository's runbook calls it a known flake. A second failure of the same test on one head is real: investigate.
