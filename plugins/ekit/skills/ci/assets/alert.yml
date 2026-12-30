@@ -13,7 +13,7 @@ permissions:
   actions: read
   issues: write
 
-# One group per watched workflow: a shared one would drop the third alert when several fail together
+# One at a time per watched workflow, so two can't open the same alert. GitHub drops all but one waiting run, so the script reports the newest failure, not its own event's
 concurrency:
   group: alert-${{ github.event.workflow_run.workflow_id || 'test' }}
 
@@ -48,15 +48,19 @@ jobs:
             details="This is a test, so nothing is broken. It came from $TEST_URL"
           else
             kind="workflow-$WORKFLOW_ID" title="$WORKFLOW fails on $BRANCH"
-            details=$(printf -- '- Result: %s\n- Latest run: %s\n- Commit: %s' "$CONCLUSION" "$RUN_URL" "$SHA")
+            # Every finished run that says how the branch is doing, with this one added in case GitHub's list is behind
             runs=$(gh api -X GET "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs" -f branch="$BRANCH" -f status=completed -F per_page=100 \
-              | jq '[.workflow_runs[] | select(.event | startswith("pull_request") | not) | {run_number, conclusion}]')
-          fi
-
-          # An old run was rerun, and a later one already says how the branch is doing
-          if jq -e --argjson n "$RUN_NUMBER" 'any(.[]; .run_number > $n and (.conclusion | IN("success", "failure", "timed_out", "startup_failure")))' <<<"$runs" >/dev/null; then
-            echo 'A later run has finished, so this one raises nothing.'
-            exit 0
+              | jq --argjson n "$RUN_NUMBER" --arg conclusion "$CONCLUSION" --arg url "$RUN_URL" --arg sha "$SHA" \
+                '[.workflow_runs[] | select(.event | startswith("pull_request") | not) | {run_number, conclusion, html_url, head_sha}]
+                | if any(.[]; .run_number == $n) then . else . + [{run_number: $n, $conclusion, html_url: $url, head_sha: $sha}] end
+                | map(select(.conclusion | IN("success", "failure", "timed_out", "startup_failure")))')
+            latest=$(jq 'max_by(.run_number)' <<<"$runs")
+            if jq -e '.conclusion == "success"' <<<"$latest" >/dev/null; then
+              echo 'The newest finished run passed, so this raises nothing.'
+              exit 0
+            fi
+            RUN_NUMBER=$(jq .run_number <<<"$latest")
+            details=$(jq -r '"- Result: \(.conclusion)\n- Latest run: \(.html_url)\n- Commit: \(.head_sha)"' <<<"$latest")
           fi
 
           marker="<!-- alert:$kind run:"

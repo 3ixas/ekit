@@ -44,7 +44,8 @@ def script() -> str:
 
 
 def run(number: int, conclusion: str, event: str = "push") -> dict:
-    return {"run_number": number, "conclusion": conclusion, "event": event}
+    return {"run_number": number, "conclusion": conclusion, "event": event,
+            "html_url": f"https://example.test/{number}", "head_sha": f"sha{number}"}
 
 
 class AlertTests(unittest.TestCase):
@@ -103,6 +104,9 @@ class AlertTests(unittest.TestCase):
         [issue] = self.fail(2, runs)
         self.assertIn("https://example.test/3", issue["body"])
 
+    def test_run_that_passed_on_a_rerun_raises_nothing(self):
+        self.assertEqual(self.fail(2, [run(1, "success"), run(2, "success")]), [])
+
     def test_breakage_after_a_rerun_passed_gets_a_new_issue(self):
         self.fail(2, [run(1, "success"), run(2, "failure")])
         old, new = self.fail(3, [run(2, "success"), run(3, "failure")])
@@ -127,6 +131,14 @@ class AlertTests(unittest.TestCase):
         [issue] = self.fail(0, [], test=True)
         self.assertEqual(issue["title"], "Test alert")
         self.assertEqual([i["state"] for i in self.fail(0, [], test=True)], ["closed", "open"])
+
+    def test_newest_failure_is_reported_when_its_own_event_was_dropped(self):
+        [issue] = self.fail(41, [run(41, "failure"), run(42, "timed_out"), run(43, "cancelled")])
+        for part in ("run:42 ", "Result: timed_out", "https://example.test/42", "sha42"):
+            self.assertIn(part, issue["body"])
+
+    def test_nothing_is_raised_once_a_later_run_passed(self):
+        self.assertEqual(self.fail(2, [run(2, "failure"), run(3, "success")]), [])
 
     def test_ekit_uses_the_template_unchanged(self):
         self.assertEqual((ROOT / ".github/workflows/alert.yml").read_text(), TEMPLATE.read_text())
