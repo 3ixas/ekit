@@ -10,7 +10,7 @@ Active skills: 44
 | Skill | Invocation | Role | Added | Reviewed | Purpose | Brings in | Authority stop |
 |---|---|---|---|---|---|---|---|
 | `app-audit` | automatic | either | 2026-10-27 | 2026-12-29 | Whole-app readiness check with fixes: before a first release or deploy, or before an initial build's PR. Also use the product as a real person would, looking for problems beyond function. | `ci`, `verify` | No external side effects |
-| `code-review` | automatic | either | 2026-10-27 | 2026-12-29 | Review a branch, PR or diff with fresh reviewers, or prove what a change could break elsewhere. Holds the model roles and review order. | none | No external side effects |
+| `code-review` | automatic | either | 2026-10-27 | 2026-12-30 | Review a branch, PR or diff with fresh reviewers, or prove what a change could break elsewhere. Holds the model roles and review order. | none | No external side effects |
 | `domain-modeling` | supporting | either | 2026-10-27 | 2026-12-29 | Settle a codebase's terms and decisions in GLOSSARY.md and ADRs. | none | No external side effects |
 | `full-send` | explicit | either | 2026-10-27 | 2026-12-29 | On request: take approved work to a merge ("full send") or to a PR ready for Elias to merge ("full stop"), or watch an open PR through checks and review. | `implement` | Full Send authorizes task-branch work, PR creation/updates, necessary review replies, up to two `friction` issues per delivery in Elias's own repositories, CI reruns, auto-merge/queue management, guarded merge after all gates pass, and closing the delivered ticket. Full Stop authorizes the same except merging: it only disables auto-merge or leaves the queue, and never merges. Watching a PR is read-only unless the task already authorizes fixes, pushes or replies; it never rebases, force-pushes, merges, enters a merge queue, enables auto-merge, or approves CI runs. Deployment, production operations, valuable-data deletion, paid actions, and unrelated services require separate authority. |
 | `grill-with-docs` | automatic | lead | 2026-10-27 | 2026-12-23 | Settle what software should do through rounds of questions, and record the scope and decisions. | `domain-modeling`, `grilling` | No external side effects |
@@ -59,7 +59,7 @@ Active skills: 44
 
 | Skill | Invocation | Role | Added | Reviewed | Purpose | Brings in | Authority stop |
 |---|---|---|---|---|---|---|---|
-| `images` | automatic | either | 2026-10-27 | 2026-12-29 | Generate or edit images and check them against the brief. | none | No external side effects |
+| `images` | automatic | either | 2026-10-27 | 2026-12-30 | Generate or edit images and check them against the brief. | none | No external side effects |
 | `writing` | automatic | either | 2026-10-27 | 2026-12-29 | Draft, edit or review emails, essays, posts, docs and other prose, in Elias's voice when it's his. | none | No external side effects |
 
 ### knowledge-and-productivity
