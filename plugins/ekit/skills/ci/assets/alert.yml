@@ -1,0 +1,71 @@
+# Opens one issue labelled `alert` when a workflow fails on the default branch. A Claude scheduled task starts on that label.
+name: Alert
+
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+    branches: [main]
+  # Opens a test alert, to prove the whole chain
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  issues: write
+
+concurrency:
+  group: alert
+
+jobs:
+  alert:
+    # This runs with write access, so it ignores forks and never checks out or runs the code that failed
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(fromJSON('["failure", "timed_out", "startup_failure"]'), github.event.workflow_run.conclusion) &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Open or update the alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' }}
+          TEST_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          WORKFLOW: ${{ github.event.workflow_run.name }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          set -euo pipefail
+          if [[ "$TEST" == true ]]; then
+            kind=test previous=success title='Test alert'
+            details="This is a test, so nothing is broken. It came from $TEST_URL"
+          else
+            kind="workflow-$WORKFLOW_ID" title="$WORKFLOW fails on $BRANCH"
+            details=$(printf -- '- Result: %s\n- Latest run: %s\n- Commit: %s' "$CONCLUSION" "$RUN_URL" "$SHA")
+            previous=$(gh api "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs?branch=$BRANCH&status=completed&per_page=50" \
+              | jq -r --argjson n "$RUN_NUMBER" '[.workflow_runs[]
+                  | select(.run_number < $n and .event != "pull_request")
+                  | select(.conclusion | IN("success", "failure", "timed_out", "startup_failure"))]
+                  | max_by(.run_number) | .conclusion // "none"')
+          fi
+          marker="<!-- alert:$kind -->"
+          body=$(printf '%s\n%s' "$marker" "$details")
+          open=$(gh api "repos/$REPO/issues?labels=alert&state=open&per_page=100" \
+            | jq -r --arg m "$marker" '[.[] | select(.pull_request | not) | select((.body // "") | startswith($m)) | .number] | first // empty')
+
+          # The same breakage as last time: update its issue, which starts nothing
+          if [[ -n "$open" && "$previous" != success ]]; then
+            gh api -X PATCH "repos/$REPO/issues/$open" -f body="$body" --jq .html_url
+            exit 0
+          fi
+          # It passed in between, so the open issue is about an older breakage
+          if [[ -n "$open" ]]; then
+            gh api -X PATCH "repos/$REPO/issues/$open" -f state=closed -f state_reason=completed --jq .html_url
+          fi
+          gh api "repos/$REPO/issues" -f title="$title" -f body="$body" -f 'labels[]=alert' --jq .html_url

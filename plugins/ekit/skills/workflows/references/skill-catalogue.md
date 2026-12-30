@@ -28,7 +28,7 @@ Active skills: 44
 
 | Skill | Invocation | Role | Added | Reviewed | Purpose | Brings in | Authority stop |
 |---|---|---|---|---|---|---|---|
-| `ci` | automatic, supporting | either | 2026-10-27 | 2026-12-29 | Build, fix or review CI workflows, including a new repository's first. | `security-audit` | No external side effects |
+| `ci` | automatic, supporting | either | 2026-10-27 | 2026-12-30 | Build, fix or review CI workflows, including a new repository's first. | `security-audit` | No external side effects |
 | `ios` | supporting | either | 2026-10-27 | 2026-12-29 | Design, build, run, debug and profile apps for Apple platforms: Swift, SwiftUI, Xcode and the simulator. | `interface-design`, `ui-polish` | No external side effects |
 | `payments` | supporting | either | 2026-10-27 | 2026-12-29 | Build or check payments and subscriptions: money, webhooks and idempotency. | `security-audit` | No external side effects |
 | `react` | supporting | either | 2026-10-27 | 2026-12-29 | Write or review React components, state, effects and performance. | none | No external side effects |
