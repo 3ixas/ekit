@@ -1,8 +1,8 @@
 diff --git a/skills/frontend-and-design/motion/references/source-methods/emil-animate.md b/skills/frontend-and-design/motion/references/source-methods/emil-animate.md
-index 159c544..469bf37 100644
+index 159c544..9d0e88f 100644
 --- a/skills/frontend-and-design/motion/references/source-methods/emil-animate.md
 +++ b/skills/frontend-and-design/motion/references/source-methods/emil-animate.md
-@@ -472,11 +472,22 @@ Trigger with `IntersectionObserver`, or Motion's `useInView` with `{ once: true,
+@@ -472,11 +472,23 @@ Trigger with `IntersectionObserver`, or Motion's `useInView` with `{ once: true,
  The gesture recipe. Springs, not durations, because the user can reverse mid-motion.
  
  ```js
@@ -17,8 +17,9 @@ index 159c544..469bf37 100644
 +
 +```js
 +// On release: dismiss on a flick, not just on distance. A finger that rested
-+// before lifting has no speed. swipeAmount is y minus where the drag began,
-+// with the same sign as velocity. A one-way sheet ignores a drag the other way.
++// before lifting has no speed. swipeAmount is y minus where the drag began;
++// for it and velocity, down is positive. A one-way sheet ignores a drag the
++// other way.
 +const velocity = performance.now() - last.t < 50 ? last.velocity : 0;
 +
 +const flickedBack = Math.sign(velocity) === -Math.sign(swipeAmount) && Math.abs(velocity) > 0.11;
