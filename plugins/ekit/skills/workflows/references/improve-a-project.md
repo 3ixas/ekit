@@ -2,6 +2,8 @@
 
 Nine checks that look across a whole project for waste nobody has reported. Run the one Elias names. If he names none, list the nine in a line each, recommend one or two for this project with the reason, and wait.
 
+**Noticed a sign during other work?** At the end, suggest the one check that fits in a line, with what you saw: "CI took 14 minutes on each of the three pushes here. Want me to run the CI check?" Say it once in a thread, only for something this work showed you, and start nothing until he says yes.
+
 ## Rules for every check
 
 1. **Look first.** Change nothing until he has picked from the list.

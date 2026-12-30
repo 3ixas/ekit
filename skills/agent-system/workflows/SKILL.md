@@ -1,6 +1,6 @@
 ---
 name: workflows
-description: "Start here to build, design, market or run a product, fix a bug, speed up or tidy a codebase, change live data, research a decision or change EKit. Also says which EKit skill fits, or what changed."
+description: "Start here to build, design, market or run a product, fix a bug, speed up or improve a codebase, change live data, research a decision or change EKit. Also says which EKit skill fits, or what changed."
 ---
 
 Take a whole job from idea to finished, stopping only where Elias has something to decide.

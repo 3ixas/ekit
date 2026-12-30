@@ -1,6 +1,6 @@
 ---
 name: workflows
-description: "Start here to build, design, market or run a product, fix a bug, speed up or tidy a codebase, change live data, research a decision or change EKit. Also says which EKit skill fits, or what changed."
+description: "Start here to build, design, market or run a product, fix a bug, speed up or improve a codebase, change live data, research a decision or change EKit. Also says which EKit skill fits, or what changed."
 ---
 
 > **ekit plugin:** Claude lists EKit's skills as `ekit:<name>`. When these instructions name another EKit skill, such as `verify`, load `ekit:verify`, not a built-in or another plugin's skill of the same name.
