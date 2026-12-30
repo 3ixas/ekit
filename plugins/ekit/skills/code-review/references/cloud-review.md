@@ -13,6 +13,6 @@ If the Mac or the connector is unreachable, or the repository has no T3 project:
 
 A second opinion uses steps 2 and 4 with the roles guide's model and effort, and needs no push or pull request. Start the worktree from the pushed branch, or from the default branch when nothing is pushed, and put any unpushed changes in the brief. When the question doesn't need a repository, or the repository has no T3 project, launch with `scratch` and put all the evidence in the brief.
 
-A Codex delegation runs the same way as steps 2 and 4, in a T3 thread with that table's model and effort, read-only for a browser check. For an image, brief it as the roles guide describes, and tell it to commit the saved file to a new branch you name and push it; then fetch that branch and inspect the image here.
+A Codex delegation runs the same way as steps 2 and 4, in a T3 thread with that table's model and effort, read-only for a browser check. For an image or a sound, brief it as the roles guide describes, and tell it to commit the saved file to a new branch you name and push it; then fetch that branch and inspect the image, or the sound's format and length, here.
 
 Codex's automatic review on GitHub is an extra check and doesn't replace this one.
