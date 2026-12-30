@@ -4,7 +4,7 @@ For a proposed skill, repository or upstream update, or an old skill that might 
 
 1. List every skill and asset in scope at a fixed revision, group them by what they do, and compare each with the skill that owns that job now.
 2. Judge what it adds, its routing, authority, dependencies, quality, licence and upkeep, by the rubric below.
-3. When the risk warrants it, try it on a real job. A new skill has to beat plain Claude there, and name what it replaces. Keep what you saw apart from what you expect, and say what you couldn't test.
+3. When the risk warrants it, try it on a real job. A new skill has to beat plain Claude there, and say why no existing skill should do the job. Keep what you saw apart from what you expect, and say what you couldn't test.
 4. Record keep, import, adapt, merge, defer, pause, retire or reject for every one, with the reason. It's done when the list and the record match and each choice that needs Elias is named.
 
 ## Rubric

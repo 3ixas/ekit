@@ -32,7 +32,7 @@ def make_repo(root: Path) -> None:
     (root / "licenses").mkdir()
     (root / "config" / "AGENTS.md").write_text("# Canonical\n", encoding="utf-8")
     (root / "config" / "claude-cloud-rules.md").write_text("# Cloud\n", encoding="utf-8")
-    write_json(root / "config" / "budget.json", {"schema": 1, "skills": 50, "always_loaded_characters": 100_000})
+    write_json(root / "config" / "budget.json", {"schema": 1, "always_loaded_characters": 100_000})
     write_json(root / "config" / "tools.json", {"git": {"kind": "executable", "probe": ["git", "--version"]}})
     write_json(
         root / "config" / "agent-capabilities.json",
@@ -203,18 +203,16 @@ class RepositoryValidationTests(unittest.TestCase):
             self.assertNotIn(b"Role:", files["both/SKILL.md"])
             self.assertNotIn("later/SKILL.md", files)
 
-    def test_budget_stops_growth(self) -> None:
+    def test_budget_limits_what_every_thread_loads(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); make_repo(root)
             add_skill(root, "one"); add_skill(root, "two")
             self.assertEqual(skills.check_repo(root), [])
             size = sum(skills.always_loaded(root).values())
             budget = root / "config" / "budget.json"
-            write_json(budget, {"schema": 1, "skills": 2, "always_loaded_characters": size})
+            write_json(budget, {"schema": 1, "always_loaded_characters": size})
             self.assertEqual(skills.check_repo(root), [])
-            write_json(budget, {"schema": 1, "skills": 1, "always_loaded_characters": size})
-            self.assertTrue(any("skills" in error and "budget" in error for error in skills.check_repo(root)))
-            write_json(budget, {"schema": 1, "skills": 2, "always_loaded_characters": size - 1})
+            write_json(budget, {"schema": 1, "always_loaded_characters": size - 1})
             self.assertTrue(any("always" in error and "budget" in error for error in skills.check_repo(root)))
             budget.unlink()
             self.assertTrue(any("budget.json" in error for error in skills.check_repo(root)))

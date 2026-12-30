@@ -6,7 +6,7 @@ An active, candidate, or paused bundle lives at `<lifecycle>/<group>/<id>/`. `SK
 
 ## Instructions
 
-- A new skill needs a test showing it beats Claude without it, and it names the skill or text it replaces. `config/budget.json` caps the skill count and the text every thread loads, and `skills.py check` fails above either. Lower a cap when you get under it; only Elias raises one.
+- A new skill has to earn its place: a test shows it beats Claude without it, and it says why the job doesn't belong in an existing skill. There's no limit on the number of skills. `config/budget.json` caps the text every thread loads, which includes every skill's name and description, and `skills.py check` fails above it. Lower the cap when you get under it; only Elias raises it.
 - Make the frontmatter description discriminating enough for routing.
 - Keep the entrypoint focused on outcome, decisions, method, and boundaries.
 - Link conditional detail at the point it becomes relevant.
