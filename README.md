@@ -43,7 +43,7 @@ Naming a workflow counts as requesting it; `$skill-name` in Codex and `/skill-na
 | Fix a bug or speed something up | `workflows` → find the cause, with a check that shows it → `implement` |
 | Look for improvements across a project | `workflows` → one check, a ranked list, his pick → `implement` |
 | Research a decision | `workflows` → `research` → build the options when they need it → Elias decides → record it |
-| Change EKit | `workflows` → `retro` for a complaint or a lesson → Elias approves the change → `skill-authoring` → `implement` → sync the Mac after his merge |
+| Change EKit | `workflows` → `retro` for a complaint or a lesson → Elias approves the change → `skill-authoring` → `implement` → merge and sync the Mac |
 | Build an iPhone app | `workflows` → the web product and interface routes → `ios` on his phone early → live with it → outside testers → `release` |
 | Market or sell something | `workflows` → `product-thinking` (one narrow buyer, then talk to a few) → `writing` (one message, page and price) → first customers by hand → launch |
 | Look after a live product or its data | `workflows` → `triage` (one weekly list) → `implement` (the bug route first when the cause is unknown) → check it live |
@@ -55,7 +55,7 @@ Naming a workflow counts as requesting it; `$skill-name` in Codex and `/skill-na
 
 Full Stop and Full Send accept natural language or dictation; slash/dollar commands are optional. Discussion and quoted mentions do not invoke them. Their delivery endpoint never expands the approved scope.
 
-Implementation requests authorize in-scope PRs and guarded merges by default. Add “Full Stop” to leave each PR ready for human merge.
+Implementation requests authorize in-scope PRs and guarded merges by default, in Claude Projects too. Merges that go live, touch stored data, payments or access, can’t be reverted, or widen what agents may do wait for a yes. Add “Full Stop” to leave each PR ready for human merge.
 
 `grilling` is the general exhaustive alignment workflow. It works with codebases, product ideas, writing, documents, and personal or life decisions. `grill-with-docs` is the software wrapper that runs `grilling` with `domain-modeling` and durable project documents.
 

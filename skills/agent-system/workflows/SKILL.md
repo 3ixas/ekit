@@ -14,9 +14,9 @@ Name the route in one line and start. Elias can name a different starting point.
 | Web product or feature | [web product](references/web-product.md) | Agree it. Use the rough version. Approve the release |
 | New or redesigned interface | [interface](references/interface.md) | Give examples, or say there are none. Agree what to take from references. Pick a direction. Use one real screen |
 | Bug, or something slow | [bug](references/bug.md) | Only if the right behaviour is a choice |
-| Look for improvements in a project: speed, cost, code quality, tests, CI, a backlog, agent time or repeated agent mistakes | [improve a project](references/improve-a-project.md) | Pick the check. Allow reading of agent history. Pick from its list. Approve each merge or batch of closures |
+| Look for improvements in a project: speed, cost, code quality, tests, CI, a backlog, agent time or repeated agent mistakes | [improve a project](references/improve-a-project.md) | Pick the check. Allow reading of agent history. Pick from its list. Approve each batch of closures |
 | Research that ends in a decision | [research](references/research.md) | Make the decision |
-| Change to EKit | [EKit](references/ekit.md) | Approve the change. Approve the merge |
+| Change to EKit | [EKit](references/ekit.md) | Approve the change |
 | iPhone app | [iPhone app](references/iphone-app.md) | As the first two, then: live with it, invite testers, approve submission |
 | Market or sell something | [marketing](references/marketing.md) | Pick the buyer. Write to them, then talk to a few. Set the limits. Approve the message. Paying and staying? |
 | Look after a live product | [live product](references/live-product.md) | One weekly list. Urgent faults at once |
@@ -38,7 +38,7 @@ Asked which EKit skill to use, whether this thread has the right one, or what ch
 - **After two failed fixes to the same problem,** go back to the step that settled it. If it's still uncertain and worth experiments, start `hill-climb` only inside a time limit Elias has already set for this work. Otherwise suggest it, with the benefit, the proof and the likely effort, and wait.
 - **Changing stored data or a live system:** work in stages, each with a check and a way back. Remove the old path only once nothing uses it. A question about compatibility doesn't authorise starting.
 - **Making something faster or cheaper:** measure before and after under the same conditions, change one thing at a time, and keep only clear gains.
-- **Merging, publishing, spending, sending and deleting need Elias's yes.** Picking a route isn't one. The skill that does the step says what counts.
+- **Publishing, spending, sending and deleting need Elias's yes.** Picking a route isn't one. The skill that does the step says what counts. Work he asked for merges once its gates pass, except the merges `full-send` lists.
 
 ## Hand choices over slowly
 

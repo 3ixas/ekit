@@ -5,4 +5,4 @@
 3. **Find the smallest change:** a line in a workflow, then an existing skill, then a new skill. Look for something to remove as well. A new skill earns its place by beating plain Claude on a real job that no existing skill should own. There's no limit on how many.
 4. **Stop: Elias approves the change.** Raising the text limit in `config/budget.json` is always his choice.
 5. **Write it and test it** on a real job, with and without (`skill-authoring`). Drop it if it doesn't help.
-6. **Deliver** through `implement`. **Stop: Elias approves the merge.** Then the Mac is synced and checked, as EKit's `AGENTS.md` says.
+6. **Deliver** through `implement`. It merges once its gates pass; one that widens what agents may do without his yes waits for him. Then the Mac is synced and checked, as EKit's `AGENTS.md` says.
