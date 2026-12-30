@@ -19,9 +19,12 @@ path = os.environ["FAKE_STATE"]
 state = json.load(open(path))
 target = next(a for a in args if a.startswith("repos/"))
 fields = dict(args[i + 1].split("=", 1) for i, a in enumerate(args) if a == "-f")
-if "/runs?" in target:
+fields.update(args[i + 1].split("=", 1) for i, a in enumerate(args) if a == "-F")
+if target.endswith("/runs"):
+    assert (fields["branch"], fields["status"]) == ("main", "completed"), fields
     print(json.dumps({{"workflow_runs": state["runs"]}}))
-elif "/issues?" in target:
+elif target.endswith("/issues") and "GET" in args:
+    assert (fields["labels"], fields["state"]) == ("alert", "open"), fields
     print(json.dumps([i for i in state["issues"] if i["state"] == "open"]))
 elif "PATCH" in args:
     issue = next(i for i in state["issues"] if i["number"] == int(target.rsplit("/", 1)[1]))
@@ -89,6 +92,22 @@ class AlertTests(unittest.TestCase):
         [issue] = self.fail(4, [run(2, "failure"), run(3, "cancelled")])
         self.assertIn("https://example.test/4", issue["body"])
 
+    def test_rerun_that_fails_again_updates_the_same_issue(self):
+        runs = [run(1, "success"), run(2, "failure")]
+        self.fail(2, runs)
+        self.assertEqual(len(self.fail(2, runs)), 1)
+
+    def test_rerun_of_an_old_run_leaves_the_newer_alert_alone(self):
+        runs = [run(1, "success"), run(2, "failure"), run(3, "failure")]
+        self.fail(3, runs)
+        [issue] = self.fail(2, runs)
+        self.assertIn("https://example.test/3", issue["body"])
+
+    def test_breakage_after_a_rerun_passed_gets_a_new_issue(self):
+        self.fail(2, [run(1, "success"), run(2, "failure")])
+        old, new = self.fail(3, [run(2, "success"), run(3, "failure")])
+        self.assertEqual((old["state"], new["state"]), ("closed", "open"))
+
     def test_new_breakage_after_a_pass_replaces_the_old_issue(self):
         self.fail(2, [run(1, "success")])
         old, new = self.fail(4, [run(2, "failure"), run(3, "success")])
@@ -96,10 +115,10 @@ class AlertTests(unittest.TestCase):
 
     def test_pull_request_runs_do_not_count_as_a_pass(self):
         self.fail(2, [run(1, "success")])
-        self.assertEqual(len(self.fail(4, [run(2, "failure"), run(3, "success", "pull_request")])), 1)
+        self.assertEqual(len(self.fail(4, [run(2, "failure"), run(3, "success", "pull_request_target")])), 1)
 
     def test_other_alerts_are_left_alone(self):
-        self.issues = [{"number": 1, "state": "open", "title": "App", "body": "<!-- alert:app -->", "label": "alert"},
+        self.issues = [{"number": 1, "state": "open", "title": "App", "body": "<!-- alert:workflow-70 run:1 -->", "label": "alert"},
                        {"number": 2, "state": "open", "title": "Empty", "body": None, "label": "alert"}]
         issues = self.fail(2, [run(1, "success")])
         self.assertEqual([i["state"] for i in issues], ["open"] * 3)
@@ -107,6 +126,7 @@ class AlertTests(unittest.TestCase):
     def test_manual_run_opens_a_test_alert(self):
         [issue] = self.fail(0, [], test=True)
         self.assertEqual(issue["title"], "Test alert")
+        self.assertEqual([i["state"] for i in self.fail(0, [], test=True)], ["closed", "open"])
 
     def test_ekit_uses_the_template_unchanged(self):
         self.assertEqual((ROOT / ".github/workflows/alert.yml").read_text(), TEMPLATE.read_text())
