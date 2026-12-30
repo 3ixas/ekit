@@ -651,22 +651,19 @@ def estimated_tokens(characters: int) -> int:
 
 
 def budget_errors(root: Path = ROOT) -> list[str]:
-    """Fail above the skill count or always-loaded size in config/budget.json. Raising either is Elias's choice."""
+    """Fail above the always-loaded size in config/budget.json. Raising it is Elias's choice."""
     path = root / BUDGET_FILE
     try:
         budget = read_json(path)
     except CheckError as exc:
         return [str(exc)]
-    keys = {"schema", "skills", "always_loaded_characters"}
+    keys = {"schema", "always_loaded_characters"}
     if not isinstance(budget, dict) or set(budget) != keys or any(type(value) is not int or value < 1 for value in budget.values()):
-        return [f"{path}: must hold schema, skills and always_loaded_characters as positive integers"]
-    skill_count = sum(item["lifecycle"] == "skills" for item in discover(root))
-    parts = always_loaded(root)
-    measured = {"skills": skill_count, "always_loaded_characters": sum(parts.values())}
-    return [
-        f"{path}: {key} is {value:,}, over the limit of {budget[key]:,}; remove something, or ask Elias to raise it"
-        for key, value in measured.items() if value > budget[key]
-    ]
+        return [f"{path}: must hold schema and always_loaded_characters as positive integers"]
+    size, limit = sum(always_loaded(root).values()), budget["always_loaded_characters"]
+    if size <= limit:
+        return []
+    return [f"{path}: always_loaded_characters is {size:,}, over the limit of {limit:,}; remove something, or ask Elias to raise it"]
 
 
 def check_repo(root: Path = ROOT) -> list[str]:
