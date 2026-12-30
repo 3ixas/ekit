@@ -60,7 +60,7 @@ Before choosing a model, reviewing, delegating, generating an image, checking so
 ## Claude Code
 
 - You're in T3 Code only when `delegate_task` is in your tool list. Outside it, skip every "In T3 Code" step, and never use its connector to relay, settle, reconfigure or watch your own work.
-- In a Claude Project thread, deliver your ticket and merge it once its gates pass, unless I said "full stop" or `full-send` lists it as waiting for me. The coordinator starts the next thread, holding a ticket behind an open blocking check-in until I say go, so write no relay handoff.
+- In a Claude Project thread, merge your ticket once its gates pass, unless I said "full stop" or `full-send` makes it wait for me. The coordinator starts the next thread, holding a ticket behind an open blocking check-in until I say go, so write no relay handoff.
 
 ## Where things live
 
