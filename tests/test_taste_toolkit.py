@@ -125,17 +125,23 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const markup = [];
-const node = () => ({style: {}, set innerHTML(v) { markup.push(String(v)); }, setAttribute() {}, append() {}, appendChild() {}});
-const document = {documentElement: {}, createElement: node, createElementNS: node};
+const listeners = {};
+const node = () => ({style: {}, classList: {add() {}}, clientWidth: 600, offsetWidth: 80, set innerHTML(v) { markup.push(String(v)); },
+  setAttribute() {}, append() {}, appendChild() {}, replaceChildren() {}, remove() {}, querySelector: () => null, querySelectorAll: () => [],
+  getBoundingClientRect: () => ({left: 0, top: 0, width: 600, height: 220}), getBBox: () => ({x: 0, y: 0, width: 40, height: 12}), getComputedTextLength: () => 40,
+  get ownerSVGElement() { return node(); }, parentNode: {}, addEventListener(type, listener) { listeners[type] = listener; }});
+const document = {documentElement: {}, head: node(), createElement: node, createElementNS: node, createTextNode: node, getElementById: () => null, querySelector: () => null};
 const window = {};
 vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), {document, window, Intl, getComputedStyle: () => ({getPropertyValue: () => ''})});
 const bad = '<img src=x onerror=alert(1)>';
 window.Charts.ring(node(), {value: .5, label: bad, sub: bad});
 window.Charts.plan(node(), [{label: bad, planned: 10, spent: 5}], {format: () => bad, note: () => bad});
 window.Charts.bullet(node(), [{label: bad, value: .5, target: .4}], {format: () => bad});
+window.Charts.line(node(), {labels: [bad, bad], series: [{name: bad, values: [1, 2]}, {name: bad, values: [2, 3]}], format: () => bad});
+listeners.pointermove({clientX: 300});
 const all = markup.join('');
 assert.ok(!all.includes('<img'), all);
-assert.equal(all.split('&#60;img').length - 1, 10);
+assert.equal(all.split('&#60;img').length - 1, 15);
 """
         result = subprocess.run([NODE, '-e', script, str(TOOLKIT / 'assets/charts.js')], text=True, capture_output=True, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)

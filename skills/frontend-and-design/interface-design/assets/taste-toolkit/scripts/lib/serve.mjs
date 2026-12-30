@@ -68,6 +68,7 @@ function mediaRange(header, size) {
 
 // Serve `root` for the page `file`. Resolves to { url, close }.
 export async function servePage(root, file) {
+  root = path.resolve(root); file = path.resolve(file);
   const dirs = (from, to) => path.relative(from, to).split(path.sep).filter(Boolean);
   const realRoot = fs.realpathSync(root);
   const pageDir = fs.statSync(file).isDirectory() ? file : path.dirname(file);
