@@ -55,7 +55,7 @@ Naming a workflow counts as requesting it; `$skill-name` in Codex and `/skill-na
 
 Full Stop and Full Send accept natural language or dictation; slash/dollar commands are optional. Discussion and quoted mentions do not invoke them. Their delivery endpoint never expands the approved scope.
 
-Implementation requests authorize in-scope PRs and guarded merges by default, in Claude Projects too. Merges that go live, touch stored data, payments or access, can’t be reverted, or widen what agents may do wait for a yes. Add “Full Stop” to leave each PR ready for human merge.
+Implementation requests authorize in-scope PRs and guarded merges by default, in Claude Projects too. Merges that go live, change how stored data, money or access works, can’t be reverted, or widen what agents may do wait for a yes. Add “Full Stop” to leave each PR ready for human merge.
 
 `grilling` is the general exhaustive alignment workflow. It works with codebases, product ideas, writing, documents, and personal or life decisions. `grill-with-docs` is the software wrapper that runs `grilling` with `domain-modeling` and durable project documents.
 
