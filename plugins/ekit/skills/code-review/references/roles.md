@@ -1,6 +1,6 @@
 # Roles, reviews and delegation
 
-The shared instructions and other skills call this "the Roles section". "I" and "me" are Elias. Read it before choosing a model, reviewing, delegating, generating an image, checking sound or getting a second opinion.
+The shared instructions and other skills call this "the Roles section". "I" and "me" are Elias. Read it before choosing a model, reviewing, delegating, generating an image or a sound, checking sound or getting a second opinion.
 
 Skills name roles; this table names the models. In the Claude app, a thread's model and effort come from the project's settings, the coordinator's brief or the thread's model picker. In T3, select one with `modelSelection` (`t3_thread_launch`) or `target` (`delegate_task`) using the instance, model and option shown, and always set the reasoning option explicitly.
 
@@ -45,7 +45,7 @@ These are provider assignments, not roles. Codex uses `low` unless you set its e
 
 Every web-research brief ends with a `Not covered or not verified` section, and the calling thread judges the result by how much relevant detail it covers, not only by whether the questions were answered.
 
-- In T3, send these through `delegate_task`. In a local Claude thread, use the Codex plugin's `codex:codex-rescue` agent when available, or the T3 Code connector for sound. Headless verification checks stay in the thread. Try Codex before looking up other image or computer-use tools, unless I name a tool.
+- In T3, send these through `delegate_task`. In a local Claude thread, use the Codex plugin's `codex:codex-rescue` agent when available, or the T3 Code connector for sound checks. Headless verification checks stay in the thread. Try Codex before looking up other image, sound or computer-use tools, unless I name a tool.
 - Ask for read-only mode when the task needs no file edits. Keep the owning EKit workflow in its own thread, and verify the evidence that comes back.
 - For an image, tell Codex to call its built-in ImageGen tool, save the returned image, and report the tool used and the file path. Accept it only when Codex confirms ImageGen produced it and you can inspect the saved file.
 - For a sound (effect, ambience, instrumental music or narration), tell Codex to use its Sound plugin, never a substitute made with code. Save the WAV in the project, and report the tool used and the file path.
