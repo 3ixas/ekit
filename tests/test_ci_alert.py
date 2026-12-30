@@ -25,7 +25,9 @@ if target.endswith("/runs"):
     print(json.dumps({{"workflow_runs": state["runs"]}}))
 elif target.endswith("/issues") and "GET" in args:
     assert (fields["labels"], fields["state"]) == ("alert", "open"), fields
-    print(json.dumps([i for i in state["issues"] if i["state"] == "open"]))
+    found = [i for i in state["issues"] if i["state"] == "open"]
+    for start in range(0, len(found) if "--paginate" in args else 1, 100):
+        print(json.dumps(found[start:start + 100]))
 elif "PATCH" in args:
     issue = next(i for i in state["issues"] if i["number"] == int(target.rsplit("/", 1)[1]))
     issue.update({{k: v for k, v in fields.items() if k in ("body", "state")}})
@@ -135,6 +137,17 @@ class AlertTests(unittest.TestCase):
         self.after(run(2, "success"))
         self.assertEqual(self.states(), ["open", "open", "closed"])
 
+    def test_alert_behind_a_hundred_others_is_found(self):
+        self.issues = [{"number": n, "state": "open", "title": "App", "body": "", "label": "alert"} for n in range(1, 101)]
+        self.after(run(1, "failure"))
+        self.after(run(2, "failure"))
+        self.assertEqual(len(self.issues), 101)
+
+    def test_copies_of_an_alert_are_closed(self):
+        self.issues = [{"number": n, "state": "open", "title": "Check fails on main", "body": "<!-- alert:workflow-7 -->", "label": "alert"} for n in (1, 2, 3)]
+        self.after(run(2, "failure"))
+        self.assertEqual(self.states(), ["open", "closed", "closed"])
+
     def test_every_manual_run_opens_a_test_alert(self):
         self.after(test=True)
         self.after(test=True)
@@ -143,7 +156,7 @@ class AlertTests(unittest.TestCase):
     def test_skipped_runs_and_forks_stay_out_of_the_queue(self):
         text = TEMPLATE.read_text()
         self.assertNotRegex(text, r"(?m)^concurrency:")
-        self.assertRegex(text, r"(?m)^    concurrency:\n      group: alert-")
+        self.assertRegex(text, r"(?m)^    concurrency:\n      group: alert-.+workflow_id \|\| github\.run_id")
         self.assertIn("!github.event.repository.fork &&", text)
 
     def test_waits_for_githubs_lists_before_reading_them(self):
