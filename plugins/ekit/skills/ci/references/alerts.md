@@ -4,7 +4,7 @@ When something breaks with no thread watching, it opens a GitHub issue labelled 
 
 ## Add a repository
 
-1. **Default branch.** Copy [alert.yml](../assets/alert.yml) to `.github/workflows/`. Set `workflows` to the `name:` of each workflow that runs on the default branch, not its filename, and `branches` to that branch. It opens one issue per breakage and updates it while the branch stays red. It only runs on a failure, so green runs cost no minutes.
+1. **Default branch.** Copy [alert.yml](../assets/alert.yml) to `.github/workflows/`. Set `workflows` to the `name:` of each workflow that runs on the default branch, not its filename, and `branches` to that branch. It opens one issue when the branch goes red, updates it while the branch stays red and closes it once the branch passes. Each finished run on that branch costs a private repository about one Actions minute.
 2. **A live app or a scheduled job,** if the project has one. Its own error handling opens the issue: one open issue per kind of problem, found again by a hidden marker in the body and updated on repeats, with the `alert` label set when the issue is created. Give it a fine-grained token from Elias's account that can only write issues in that repository; the task ignores other apps' accounts. Keep secrets and users' data out of the issue.
 3. **The task.** Add the repository to the **Explain alerts** task, with a GitHub trigger for **Issue: labeled**, filtered to `alert` where the form allows it. Elias does this at [claude.ai/code/routines](https://claude.ai/code/routines), or a local Claude Code session does it with `/schedule`.
 4. **Prove it.** Once the workflow is on the default branch, run it by hand; it opens a test alert.
@@ -32,4 +32,5 @@ Don't change code, open pull requests, close an alert that isn't fixed, merge, r
 
 - **A fix is ordinary work.** Elias asks for it, and it goes through the usual review and merge gates. An alert never grants "full send".
 - **Pull requests aren't covered.** A failed check there already wakes the thread that owns it.
+- **It follows the newest finished run.** If the branch passes and fails again within the few seconds the alert job takes, that counts as one breakage.
 - **Billing limits stay silent.** When GitHub refuses to start jobs, the alert workflow can't start either.
