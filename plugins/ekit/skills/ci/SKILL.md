@@ -13,6 +13,8 @@ A pipeline whose gates are relevant, reproducible, and safe to operate.
 
 ## Method
 
+**Asked to make CI faster or cheaper, with nothing named to fix?** Follow the CI check in the `workflows` skill's `references/improve-a-project.md` instead, and come back here for the changes he picks.
+
 Inspect current workflow and repository commands; reproduce failures locally where possible; minimize permissions; pin third-party actions appropriately; separate read-only checks from mutations; validate cache keys and artifacts; protect secrets and untrusted PR contexts; make failures actionable.
 
 For a new repository, or one with no workflow, start from the [bootstrap baseline](references/bootstrap.md): propose it on day one and add gates as they are proved; `app-audit` hands over its lasting checks to add. Proposing is not pushing.
