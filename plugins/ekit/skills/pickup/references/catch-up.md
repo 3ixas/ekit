@@ -8,7 +8,7 @@ He's coming back to a thread or project after time away. Get him from "what was 
 
 Your last message here is a claim about the past. Since Elias last wrote, or the date he gives:
 
-- **A thread:** has its PR merged, closed, fallen behind or started to conflict? Read the default branch: does the problem still exist, and does the work still fit? Look for edits of his that aren't committed.
+- **A thread:** has its PR merged, closed, fallen behind or started to conflict? Fetch, then read the live default branch: does the problem still exist, and does the work still fit? Look for edits of his that aren't committed.
 - **A project:** also read its open PRs and issues, its newest handoffs and plans, and, where this host lists them, the threads waiting on him.
 
 If the work has been overtaken, recommend dropping it, with the evidence. If it's borderline, keep it.

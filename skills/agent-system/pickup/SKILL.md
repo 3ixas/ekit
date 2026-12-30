@@ -7,13 +7,13 @@ description: "Catch Elias up on a thread or project. Resume or take over a hando
 
 Resume someone else's work from a checked picture of where it stands, within the authority already given.
 
+In an NDA, client or secret-heavy repository, first confirm that this thread's provider is allowed there, as the Roles section sets out. If not, stop and report without reading the handoff or repository state.
+
 **Does Elias want to know where things stand,** such as “catch me up”? Follow [catching up](references/catch-up.md) instead. It's read-only.
 
 **Is it an aging PR that may no longer be useful, or one to modernize or rebase?** Follow [aging PRs](references/aging-pr.md) instead. Assessing is read-only; updating its branch needs Elias to ask.
 
 ## Find the source
-
-In an NDA, client or secret-heavy repository, first confirm that this thread's provider is allowed there, as the Roles section sets out. If not, stop and report without reading the handoff or repository state.
 
 **Given a PR, branch or chat,** start with it and read the [inherited-work guidance](references/inherited-pr.md). Don't look for an unrelated handoff.
 
