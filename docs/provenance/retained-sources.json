@@ -1240,6 +1240,18 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/frontend-and-design/interface-design",
+      "repository": "https://github.com/Leonxlnx/taste-skill",
+      "ref": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
+      "path": "skills/taste-skill/scripts/lib/serve.mjs",
+      "digest": "git-blob:317c69be8a1c2dafccdd6180bf1ec56073f8e173",
+      "license": "mit-taste-skill",
+      "use": "adapted",
+      "changes": "The page checker's local server: hidden files, links out of the served folder, local host names and media byte ranges. Cut to what inspect and scenes need, without the kit folder, gzip or port range. Owned additions: a link that ends at a hidden file is refused, and a page that cannot be served stops the run.",
+      "notice": "references/licenses/mit-taste-skill.txt",
+      "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
       "bundle": "skills/frontend-and-design/libraries-dev",
       "repository": "https://github.com/Jakubantalik/Libraries.dev",
       "ref": "f20116327f4e3b28d0fb70b04437dfd092bf88fe",
@@ -1550,6 +1562,30 @@
       "changes": "Corrected flick rule (last move, not the average; a flick back cancels) placed into the find, improve and review animation snapshots. The rest of those snapshots stays at f2a50de.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
+      "bundle": "skills/frontend-and-design/motion",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "ref": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+      "path": "plugin/skills/impeccable/reference/animate.md",
+      "digest": "git-blob:60d9fa210b9e52f0d62081d0feeafdc34d2919df",
+      "license": "apache-2.0-impeccable",
+      "use": "informed-by",
+      "changes": "Informed the rule that a hovered element stays still while something inside it moves. Independently written; no text copied.",
+      "notice": "references/licenses/apache-2.0-impeccable.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
+      "bundle": "skills/frontend-and-design/motion",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "ref": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+      "path": "plugin/skills/impeccable/reference/degraded/motion-reviewer.md",
+      "digest": "git-blob:422b5c0b7effd6ad285a3404989dc907ca4a519c",
+      "license": "apache-2.0-impeccable",
+      "use": "informed-by",
+      "changes": "Its five continuity faults and the comparison of normal with reduced motion informed the frame check in motion-design.md. Independently written; no text copied.",
+      "notice": "references/licenses/apache-2.0-impeccable.txt",
+      "disposition": "reference-only; no copying grant asserted"
     },
     {
       "bundle": "skills/frontend-and-design/prototype",
@@ -1934,6 +1970,18 @@
       "changes": "Corrected drag-to-dismiss recipe (upstream ee43e8a, 2026-12-26) placed into the emil-design-eng snapshot, with an owned line that starts the tracking on pointerdown. The rest of that snapshot stays at f2a50de.",
       "notice": "references/licenses/mit-emilkowalski.txt",
       "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
+      "bundle": "skills/frontend-and-design/ui-polish",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "ref": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+      "path": "plugin/skills/impeccable/reference/audit.md",
+      "digest": "git-blob:eb2e1b42f8ec66471acfc1d83206b316ad30a180",
+      "license": "apache-2.0-impeccable",
+      "use": "informed-by",
+      "changes": "Prompted the minimum target size in accessibility.md, checked against WCAG 2.2. No text copied.",
+      "notice": "references/licenses/apache-2.0-impeccable.txt",
+      "disposition": "reference-only; no copying grant asserted"
     },
     {
       "bundle": "skills/knowledge-and-productivity/email-assistant",
@@ -4036,6 +4084,18 @@
       "disposition": "reference-only; no copying grant asserted"
     },
     {
+      "bundle": "skills/writing-and-artifacts/writing",
+      "repository": "https://github.com/Leonxlnx/taste-skill",
+      "ref": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
+      "path": "skills/taste-skill/references/writing.md",
+      "digest": "git-blob:784af19966bd240ba9635fa0afba7bfb28a835d4",
+      "license": "reference-only-no-copied-text",
+      "use": "informed-by",
+      "changes": "Its instruction to check joining words for guessed causes informed one check question in SKILL.md. Independently written; no text copied.",
+      "notice": "references/licenses/reference-only-no-copied-text.txt",
+      "disposition": "reference-only; no copying grant asserted"
+    },
+    {
       "bundle": "candidates/software-workflows/design-control-loop",
       "repository": "https://github.com/humanlayer/skills",
       "ref": "ca7c8088db69e315a8b2deea43820270457f8f3c",
@@ -4996,9 +5056,9 @@
       "source": "skills/taste-skill/assets/charts.js",
       "local": "skills/frontend-and-design/interface-design/assets/taste-toolkit/assets/charts.js",
       "upstream_sha256": "89071120bd09eb276d9e568bab433ed035ea8b3a1b72750a1fa204a63e3d4ab4",
-      "status": "exact match",
+      "status": "adapted/different",
       "pinned_digest_matches": true,
-      "local_sha256": "89071120bd09eb276d9e568bab433ed035ea8b3a1b72750a1fa204a63e3d4ab4"
+      "local_sha256": "7915543990f0d9cd1bb4ddbffef773925d9a8ca7f03fbe8df320369deff05a4a"
     },
     {
       "family": "taste",
@@ -5232,7 +5292,7 @@
       "upstream_sha256": "9482c546288d4d5c738a915905959e99394551ec27bc202ed443af12a02bd1f7",
       "status": "adapted/different",
       "pinned_digest_matches": true,
-      "local_sha256": "133e62f7a9ea34b7bb820611b273572c1652e871e5dbeb08b0b3f6eddc00e9b5"
+      "local_sha256": "240e352cd0b6f9fa65dd32fe35b6c4d7e857745dc3a289feaf2a053b48d1c0b2"
     },
     {
       "family": "taste",
@@ -5286,7 +5346,7 @@
       "upstream_sha256": "234ec582e2b841457c33033feeeba8535f9ac285495a74d08dc533a1566c90d5",
       "status": "adapted/different",
       "pinned_digest_matches": true,
-      "local_sha256": "ed91cca07b3ea1267f5896cadcca069484a293dc70d5ca2cde2eecea38f380cc"
+      "local_sha256": "f2a08e618eb9cf7be92d5a82838e9eabe9bf0fd2e1031e038ef83cb82dab8664"
     },
     {
       "family": "cloudflare",
