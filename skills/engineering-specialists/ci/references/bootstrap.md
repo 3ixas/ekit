@@ -14,6 +14,7 @@ CI starts on day one and only ever gains gates. It does not wait for an audit. T
 - **Reproducible.** Pin the toolchain version and use a frozen-lockfile install. Cache the package manager's store.
 - **Cheap guards.** Lint the workflow files (actionlint), run `git diff --check`, set `timeout-minutes`, and cancel superseded runs with a `concurrency` group.
 - **A coverage guard.** Once the repository has more than one verify script, add a check that fails when a script named `verify*` is not run by CI. This stops CI quietly rotting as the repository grows.
+- **An alert when the default branch fails.** Add the alert workflow and connect it as [alerts](alerts.md) describes, so an agent finds the cause.
 
 ## By stack
 

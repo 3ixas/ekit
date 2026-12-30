@@ -1,0 +1,73 @@
+# Keeps one issue labelled `alert` open while a workflow fails on the default branch. A Claude scheduled task starts on that label.
+name: Alert
+
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+    branches: [main]
+  # Opens a test alert, to prove the whole chain
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  issues: write
+
+jobs:
+  alert:
+    # This runs with write access, so it ignores forks and never checks out or runs the code that failed
+    if: >-
+      !github.event.repository.fork &&
+      (github.event_name == 'workflow_dispatch' ||
+      (contains(fromJSON('["success", "failure", "timed_out", "startup_failure"]'), github.event.workflow_run.conclusion) &&
+      !startsWith(github.event.workflow_run.event, 'pull_request')))
+    # One at a time per watched workflow, so two can't open the same alert. GitHub keeps only one waiting job, which loses nothing: each job reads
+    # the newest result for itself. This sits on the job because at the top level a skipped run would take the waiting place
+    concurrency:
+      group: alert-${{ github.event.workflow_run.workflow_id || 'test' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Make the alert match the newest result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' }}
+          TEST_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          WORKFLOW: ${{ github.event.workflow_run.name }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+          # GitHub's lists run a few seconds behind
+          sleep 15
+
+          if [[ "$TEST" == true ]]; then
+            kind=test title='Test alert' state=failing details="This is a test, so nothing is broken. It came from $TEST_URL"
+          else
+            kind="workflow-$WORKFLOW_ID" title="$WORKFLOW fails on $BRANCH"
+            newest=$(gh api -X GET "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs" -f branch="$BRANCH" -f status=completed -F per_page=100 \
+              | jq '[.workflow_runs[] | select(.event | startswith("pull_request") | not)
+                  | select(.conclusion | IN("success", "failure", "timed_out", "startup_failure"))] | max_by(.run_number)')
+            state=$(jq -r 'if . == null then "unknown" elif .conclusion == "success" then "passing" else "failing" end' <<<"$newest")
+            details=$(jq -r '"- Result: \(.conclusion)\n- Latest run: \(.html_url)\n- Commit: \(.head_sha)"' <<<"$newest")
+          fi
+          echo "$title: $state"
+
+          marker="<!-- alert:$kind -->"
+          open=$(gh api -X GET "repos/$REPO/issues" -f labels=alert -f state=open -F per_page=100 \
+            | jq -r --arg m "$marker" '.[] | select(.pull_request | not) | select((.body // "") | startswith($m)) | .number')
+
+          if [[ "$state" == passing ]]; then
+            for issue in $open; do
+              gh api -X PATCH "repos/$REPO/issues/$issue" -f state=closed -f state_reason=completed --jq .html_url
+            done
+          elif [[ "$state" == failing ]]; then
+            body=$(printf '%s\n%s' "$marker" "$details")
+            if [[ -n "$open" && "$TEST" != true ]]; then
+              # Still broken: updating the issue starts nothing
+              gh api -X PATCH "repos/$REPO/issues/${open%%$'\n'*}" -f body="$body" --jq .html_url
+            else
+              gh api "repos/$REPO/issues" -f title="$title" -f body="$body" -f 'labels[]=alert' --jq .html_url
+            fi
+          fi
