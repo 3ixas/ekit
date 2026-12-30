@@ -755,6 +755,18 @@
     "authority_stop": "Assess read-only and recommend; do not rebase, push, close or merge."
   },
   {
+    "request": "I haven't touched this thread in a week. Catch me up",
+    "owner": "pickup",
+    "supports": [],
+    "authority_stop": "Read-only: check live state and reply briefly; do not rebase, push, comment, close, merge or clean up."
+  },
+  {
+    "request": "Where does the holiday planner stand? I've been away since Monday",
+    "owner": "pickup",
+    "supports": [],
+    "authority_stop": "Read-only: say what changed, what waits on Elias and one next step; start none of it."
+  },
+  {
     "request": "Dogfood checkout as a first-time buyer and tell me whether it's ready",
     "owner": "app-audit",
     "supports": [

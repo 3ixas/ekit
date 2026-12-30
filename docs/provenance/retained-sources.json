@@ -148,6 +148,18 @@
       "disposition": "retained under recorded upstream terms; preserve companions"
     },
     {
+      "bundle": "skills/agent-system/pickup",
+      "repository": "https://github.com/t3dotgg/tstack",
+      "ref": "b4260d887cf22bd26617cdf86847138577d46414",
+      "path": "skills/catch-up/SKILL.md",
+      "digest": "sha256:da480666b63dcb371ba14f9d0c170797e842f0d40488ea2aebaf54cf742be4c7",
+      "license": "mit-tstack",
+      "use": "adapted",
+      "changes": "Independently written adaptation in references/catch-up.md. Keeps the check that the work is still needed and the short plain summary. Left out: closing pull requests and issues, commenting to teammates, rebasing and force-pushing, clean-up and settling the thread, all of which need Elias's yes. Added: catching up on a whole project, his open questions and a length limit.",
+      "notice": "references/licenses/mit-tstack.txt",
+      "disposition": "retained under recorded upstream terms; preserve companions"
+    },
+    {
       "bundle": "skills/agent-system/retro",
       "repository": "https://github.com/mattpocock/skills",
       "ref": "24fe0ef7737efae15c87225755e9f6f5965e4888",

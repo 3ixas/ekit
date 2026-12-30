@@ -1,11 +1,13 @@
 ---
 name: pickup
-description: "Resume or take over a handoff, PR, branch or agent chat, checking its claims first. Also judge whether an aging PR is still useful."
+description: "Catch Elias up on a thread or project. Resume or take over a handoff, PR, branch or chat, checking its claims. Or judge an aging PR."
 ---
 
 # Pickup
 
 Resume someone else's work from a checked picture of where it stands, within the authority already given.
+
+**Does Elias want to know where things stand,** such as “catch me up”? Follow [catching up](references/catch-up.md) instead. It's read-only.
 
 **Is it an aging PR that may no longer be useful, or one to modernize or rebase?** Follow [aging PRs](references/aging-pr.md) instead. Assessing is read-only; updating its branch needs Elias to ask.
 
