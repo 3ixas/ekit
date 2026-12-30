@@ -73,7 +73,7 @@ Then finish through the [delivery lifecycle](references/delivery-lifecycle.md), 
 
 ## Report
 
-The pull request holds the record: what changed, each claim's result, the risk, every finding with what you did about it, and the `Routing:` line. Write no second report. To Elias, give the link, its state, anything that weakens the result, and what's needed from him. If blocked, state the exact blocker, worktree state and resume point; after an escalation, the decision, the handoff path and the Lead thread or resume command. A worker returns the same facts to its coordinator, with any complaint.
+The pull request holds the record: what changed, each claim's result, the risk, every finding with what you did about it, and the `Routing:` line. Write no second report. To Elias, give the link, its state, anything that weakens the result, and what's needed from him. After interface work, also list the few design choices worth reviewing that he didn't ask for, each with the main alternative and why. If blocked, state the exact blocker, worktree state and resume point; after an escalation, the decision, the handoff path and the Lead thread or resume command. A worker returns the same facts to its coordinator, with any complaint.
 
 ## Owned source methods
 

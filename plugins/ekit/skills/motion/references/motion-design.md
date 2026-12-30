@@ -22,6 +22,7 @@ Each step gates the next. Do not pick a curve before deciding whether anything a
 ## Physical correctness
 
 - Popovers, dropdowns, and tooltips scale from their trigger (`transform-origin`), not their centre. Modals stay centred.
+- On hover, keep the element that catches the pointer still and move something inside it. An element that moves itself slips out from under a pointer at its edge and flickers.
 - Never animate from `scale(0)`. Start from roughly 0.9–0.97 scale with opacity.
 - After the first tooltip, show subsequent ones without delay.
 - A subtle blur can bridge two states where a crossfade would jar.
@@ -45,7 +46,7 @@ As starting points, product staggers run about 30–80 ms per item and under abo
 
 ## Inspect and measure
 
-Write review notes as specific changes, not feelings: "it feels sluggish" becomes a shorter duration or a stronger ease-out on a named element. Never flash content more than three times a second. Review at normal speed on the target device. Use slow playback only to diagnose. Test first run, repeated use, rapid input, interrupted navigation, slow data, and reduced-motion settings. When performance is in doubt, measure dropped frames, long tasks, layout work, and input latency. In React, write per-frame values to a ref's style rather than to state. A smooth but confusing animation still fails.
+Write review notes as specific changes, not feelings: "it feels sluggish" becomes a shorter duration or a stronger ease-out on a named element. Never flash content more than three times a second. Review at normal speed on the target device. Use slow playback only to diagnose. Test first run, repeated use, rapid input, interrupted navigation, slow data, and reduced-motion settings. For a transition that matters, capture frames from before the first move until after the last, in normal and reduced motion, and look for five faults: an entrance that replays on content already on screen, a dip in brightness mid-crossfade, an old or new element that outlasts the rest, a layer swap as the motion ends, and a shadow or opacity that jumps at the start or end. When performance is in doubt, measure dropped frames, long tasks, layout work, and input latency. In React, write per-frame values to a ref's style rather than to state. A smooth but confusing animation still fails.
 
 ## Source snapshots
 

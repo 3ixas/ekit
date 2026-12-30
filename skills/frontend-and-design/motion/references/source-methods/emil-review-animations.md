@@ -253,7 +253,7 @@ Slow where the user is deciding, fast where the system responds.
 
 ## Gestures & drag
 
-- **Momentum dismissal**: don't require crossing a distance threshold — compute velocity (`Math.abs(distance)/elapsedMs`); dismiss if `> ~0.11`. A flick should be enough.
+- **Momentum dismissal**: don't require crossing a distance threshold — dismiss on velocity too (the last move faster than `~0.11px/ms` toward the way out; a flick back cancels). Averaging speed over the whole drag misses a late flick.
 - **Damping at boundaries**: dragging past a natural edge moves less the further you go (real things slow before stopping).
 - **Pointer capture** once dragging starts, so it continues when the pointer leaves bounds.
 - **Multi-touch protection**: ignore extra touch points after the drag begins (`if (isDragging) return`) — prevents jumps.

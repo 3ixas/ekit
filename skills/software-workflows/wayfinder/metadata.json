@@ -52,6 +52,15 @@
       "license": "mit-mattpocock",
       "use": "informed-by",
       "changes": "Independently written adaptation of upstream #1549: a Prototype ticket loads the owned prototype skill, which decides what to build, instead of following wayfinder's own summary of prototype forms. Later upstream wayfinder changes (#1620, #1621) were not reviewed here."
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "path": "skills/engineering/wayfinder/SKILL.md",
+      "digest": "git-blob:86c3ccac5f012d064e195a169c8d4995c8d8adaf",
+      "license": "mit-mattpocock",
+      "use": "adapted",
+      "changes": "Upstream #1620 (a research ticket always blocks a grilling ticket) and #1621 (a map is not done until Not yet specified is empty), reworded so the second applies only when no open ticket remains."
     }
   ],
   "dependencies": {
@@ -67,5 +76,5 @@
   },
   "added": "2026-10-27",
   "reviewed": "2026-12-29",
-  "owned_changes": "2026-12-29: Model may start it when a job is too big and unclear for one session. No map or ticket before Elias agrees the destination.\n\n\n\n2026-11-12 follow-up: User-requested extension for rough-goal preparation, difficult feature/fix experiments, existing-owner handoffs and proactive recommendations. Outcomes and acceptance proof are settled before looping; ordinary-work and planning authority stay intact. Independently authored from the current user instructions; no new external source or retained snapshot changed. Candidate remains inactive.\n\n2026-12-03: Declared the `principal` role so a Wayfinder phase nudges toward the Principal (Fable) at `medium`. Independently authored from Elias's Claude Max 5x routing handoff; no upstream source changed.\n\n2026-12-21: Upstream skill-review intake (ekit-plans #17); see the matching mattpocock/skills source entry.\n\n2026-12-21: Changed the declared role from `principal` to `lead`: the Principal now runs on the Lead's model at a higher effort and only for stuck diagnoses and blocked decisions. Independently authored from Elias's Opus 5.6 and Sonnet 5.6 routing decision; no upstream source changed.\n\n2026-12-22: Shortened the loading paragraph to the sentence that loading grants no action authority; the description still decides when the skill loads. Elias approved it after a with-and-without test (one session per version on each of release, migration and teach, set to use Opus 5.6 but not confirmed from logs) showed no difference. Independently authored; no upstream source changed."
+  "owned_changes": "2026-12-29: Model may start it when a job is too big and unclear for one session. No map or ticket before Elias agrees the destination.\n\n\n\n2026-11-12 follow-up: User-requested extension for rough-goal preparation, difficult feature/fix experiments, existing-owner handoffs and proactive recommendations. Outcomes and acceptance proof are settled before looping; ordinary-work and planning authority stay intact. Independently authored from the current user instructions; no new external source or retained snapshot changed. Candidate remains inactive.\n\n2026-12-03: Declared the `principal` role so a Wayfinder phase nudges toward the Principal (Fable) at `medium`. Independently authored from Elias's Claude Max 5x routing handoff; no upstream source changed.\n\n2026-12-21: Upstream skill-review intake (ekit-plans #17); see the matching mattpocock/skills source entry.\n\n2026-12-21: Changed the declared role from `principal` to `lead`: the Principal now runs on the Lead's model at a higher effort and only for stuck diagnoses and blocked decisions. Independently authored from Elias's Opus 5.6 and Sonnet 5.6 routing decision; no upstream source changed.\n\n2026-12-22: Shortened the loading paragraph to the sentence that loading grants no action authority; the description still decides when the skill loads. Elias approved it after a with-and-without test (one session per version on each of release, migration and teach, set to use Opus 5.6 but not confirmed from logs) showed no difference. Independently authored; no upstream source changed.\n\n2026-12-29: Research tickets always block a discussion of their findings, and a map with open questions but no tickets isn't done. Adapted from upstream #1620 and #1621 after Elias's approval."
 }

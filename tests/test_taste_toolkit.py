@@ -66,6 +66,86 @@ assert.equal(window.Stage.split(el, 'words')[1], first[1]);
                                 text=True, capture_output=True, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_page_server_keeps_private_files_back_and_seeks_media(self):
+        project = self.root / 'project'
+        page_dir = project / '.taste-skill' / 'draft'
+        page_dir.mkdir(parents=True)
+        (page_dir / 'index.html').write_text('<h1>Draft</h1>')
+        (page_dir / '.env').write_text('CANARY')
+        (project / 'index.html').write_text('<h1>Page</h1>')
+        (project / 'site.css').write_text('h1{}')
+        (project / '.env').write_text('CANARY')
+        (project / 'clip.mp4').write_bytes(b'0123456789')
+        (self.root / 'outside.txt').write_text('CANARY')
+        (project / 'outside.txt').symlink_to(self.root / 'outside.txt')
+        (project / 'settings.txt').symlink_to(project / '.env')
+        (project / 'styles.css').symlink_to(project / 'site.css')
+        (project / 'elsewhere.html').symlink_to(self.root / 'outside.txt')
+        script = r"""
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import {join} from 'node:path';
+const {servePage} = await import(process.argv[1]);
+const root = process.argv[2];
+const site = await servePage(root, join(root, 'index.html'));
+const base = new URL(site.url).origin;
+const ask = (path, options = {}) => new Promise((done, fail) => {
+  const req = http.request(base, {path, ...options}, (res) => { let body = ''; res.on('data', (d) => body += d); res.on('end', () => done({status: res.statusCode, headers: res.headers, body})); });
+  req.on('error', fail); req.end();
+});
+for (const path of ['/', '/index.html', '/site.css', '/styles.css', '/clip.mp4']) assert.equal((await ask(path)).status, 200, path);
+for (const path of ['/.env', '/%2eenv', '/./.env', '/x/../.env', '/.taste-skill/draft/index.html', '/outside.txt', '/settings.txt', '/../outside.txt', '/..%2foutside.txt', '/missing.css', '/%']) {
+  const reply = await ask(path);
+  assert.ok(reply.status >= 400, path + ' ' + reply.status);
+  assert.ok(!reply.body.includes('CANARY'), path);
+}
+assert.equal((await ask('/', {method: 'POST'})).status, 405);
+assert.equal((await ask('/', {headers: {host: 'example.org'}})).status, 403);
+const part = await ask('/clip.mp4', {headers: {range: 'bytes=4-6'}});
+assert.deepEqual([part.status, part.body, part.headers['content-range']], [206, '456', 'bytes 4-6/10']);
+assert.equal((await ask('/clip.mp4', {headers: {range: 'bytes=7-'}})).body, '789');
+assert.equal((await ask('/clip.mp4', {headers: {range: 'bytes=-2'}})).body, '89');
+assert.equal((await ask('/clip.mp4', {headers: {range: 'bytes=10-'}})).status, 416);
+assert.equal((await ask('/clip.mp4', {headers: {range: 'nonsense'}})).body, '0123456789');
+site.close();
+// A page kept in a hidden folder still opens, and that folder's own hidden files stay back.
+const draft = await servePage(root, join(root, '.taste-skill/draft/index.html'));
+assert.equal((await fetch(draft.url)).status, 200);
+for (const path of ['.env', '../../.env']) assert.equal((await fetch(new URL(path, draft.url))).status, 404, path);
+draft.close();
+await assert.rejects(servePage(root, join(root, 'elsewhere.html')), /outside/);
+"""
+        result = subprocess.run([NODE, '--input-type=module', '-e', script, (TOOLKIT / 'scripts/lib/serve.mjs').as_uri(), str(project)],
+                                text=True, capture_output=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_html_charts_show_labels_as_text(self):
+        script = r"""
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const markup = [];
+const listeners = {};
+const node = () => ({style: {}, classList: {add() {}}, clientWidth: 600, offsetWidth: 80, set innerHTML(v) { markup.push(String(v)); },
+  setAttribute() {}, append() {}, appendChild() {}, replaceChildren() {}, remove() {}, querySelector: () => null, querySelectorAll: () => [],
+  getBoundingClientRect: () => ({left: 0, top: 0, width: 600, height: 220}), getBBox: () => ({x: 0, y: 0, width: 40, height: 12}), getComputedTextLength: () => 40,
+  get ownerSVGElement() { return node(); }, parentNode: {}, addEventListener(type, listener) { listeners[type] = listener; }});
+const document = {documentElement: {}, head: node(), createElement: node, createElementNS: node, createTextNode: node, getElementById: () => null, querySelector: () => null};
+const window = {};
+vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), {document, window, Intl, getComputedStyle: () => ({getPropertyValue: () => ''})});
+const bad = '<img src=x onerror=alert(1)>';
+window.Charts.ring(node(), {value: .5, label: bad, sub: bad});
+window.Charts.plan(node(), [{label: bad, planned: 10, spent: 5}], {format: () => bad, note: () => bad});
+window.Charts.bullet(node(), [{label: bad, value: .5, target: .4}], {format: () => bad});
+window.Charts.line(node(), {labels: [bad, bad], series: [{name: bad, values: [1, 2]}, {name: bad, values: [2, 3]}], format: () => bad});
+listeners.pointermove({clientX: 300});
+const all = markup.join('');
+assert.ok(!all.includes('<img'), all);
+assert.equal(all.split('&#60;img').length - 1, 15);
+"""
+        result = subprocess.run([NODE, '-e', script, str(TOOLKIT / 'assets/charts.js')], text=True, capture_output=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_seeded_page_draw_saved_reuse_and_project_history(self):
         args = ('draw', '--sector', 'personal-portfolio', '--brief', 'A portfolio',
                 '--sections', 'work,about,contact', '--direction', 'name-as-monument', '--seed', '42')
