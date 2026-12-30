@@ -56,6 +56,10 @@ _Avoid_: Main model, orchestrator model, Opus (when meaning the role)
 The default implementing role for approved, bounded tickets: scoped feature slices, routine backend work, frontend and UI implementation, bounded refactors and tests. It escalates to the Lead rather than settling an open decision. The role table names the model that fills it.
 _Avoid_: Senior Engineer, Workhorse (retired role names), Opus or Neon (when meaning the role)
 
+**Helper**:
+The role for settled, bounded work: syncs, lookups, mechanical edits and small builds with an agreed spec, as a Claude Project thread or a native subagent. It hands stalled work to the Engineer, and never decides or reviews. The role table names the model that fills it.
+_Avoid_: Sonnet (when meaning the role), worker
+
 **Reviewer**:
 The role that reviews every implemented slice, including hard reviews, in a fresh context and preferably from a model that did not contribute to it. It never implements or designs. The role table names the model that fills it.
 _Avoid_: Neon, Astra or Opus (when meaning the role), Codex reviewer
