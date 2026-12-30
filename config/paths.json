@@ -69,6 +69,20 @@
       ]
     },
     {
+      "situation": "Look for improvements across a project",
+      "steps": [
+        {
+          "skill": "workflows"
+        },
+        {
+          "text": "one check, a ranked list, his pick"
+        },
+        {
+          "skill": "implement"
+        }
+      ]
+    },
+    {
       "situation": "Research a decision",
       "steps": [
         {

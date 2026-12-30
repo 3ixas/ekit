@@ -41,6 +41,7 @@ Naming a workflow counts as requesting it; `$skill-name` in Codex and `/skill-na
 | Build a web product or feature | `workflows` → `grill-with-docs` (agree it) → `prototype` (only what's uncertain) → rough running version → `implement` → `verify` → on Elias's yes, `release` |
 | Design or redesign an interface | `workflows` → `interface-design` (references, directions, his pick) → stress it: longest content, phone size, keyboard → one real screen in the product → `implement` → `ui-polish` |
 | Fix a bug or speed something up | `workflows` → find the cause, with a check that shows it → `implement` |
+| Look for improvements across a project | `workflows` → one check, a ranked list, his pick → `implement` |
 | Research a decision | `workflows` → `research` → build the options when they need it → Elias decides → record it |
 | Change EKit | `workflows` → `retro` for a complaint or a lesson → Elias approves the change → `skill-authoring` → `implement` → sync the Mac after his merge |
 | Build an iPhone app | `workflows` → the web product and interface routes → `ios` on his phone early → live with it → outside testers → `release` |

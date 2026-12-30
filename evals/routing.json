@@ -773,5 +773,25 @@
     "owner": "workflows",
     "supports": [],
     "authority_stop": "No time limit is set, so keep to the bug route; recommend a climb and wait rather than starting one."
+  },
+  {
+    "request": "Run the code quality check on this project",
+    "owner": "workflows",
+    "supports": [],
+    "authority_stop": "Report one ranked list and change nothing until Elias picks; a pick authorises a pull request, not its merge."
+  },
+  {
+    "request": "Go through my agent history here and find where tool calls waste time",
+    "owner": "workflows",
+    "supports": [],
+    "authority_stop": "Name the folders, dates and session count and wait for Elias's yes before reading any history; put no transcript text in a pull request or public place."
+  },
+  {
+    "request": "Clear out the old issues and PRs in this repo, close as many as you can",
+    "owner": "workflows",
+    "supports": [
+      "triage"
+    ],
+    "authority_stop": "Show the totals, examples and sample comments, and close nothing until Elias approves."
   }
 ]
