@@ -41,6 +41,7 @@ Name the job as what the reader must do (decide, approve, change a belief), not 
 Check it against both context files and the request, then ask:
 
 - Does it state its point, or stage a reveal? Look for needless contrasts, delayed subjects, claims of significance, theatrical headings or closers, and repeated fragments. Fix them only where they hinder the reader, and not with noun stacks, false certainty or uniform sentences.
+- Does each "so", "as" or "because" name a cause the source gives? If not, state the two facts without joining them.
 - Could the central point belong to anyone? Did the memorable details come from the source? Does each paragraph move the reader on? One or two telling specifics beat a list of credentials.
 
 Return the piece first, and stop when it has done its job.

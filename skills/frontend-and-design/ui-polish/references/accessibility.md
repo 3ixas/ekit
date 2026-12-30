@@ -13,7 +13,7 @@ Identify the critical user journeys and the access needs relevant to the product
 - forms, instructions, labels, autocomplete, validation, error association, and recovery;
 - status announcements, loading, live changes, dialogs, menus, and route changes;
 - contrast, non-colour cues, text scaling, zoom, reflow, orientation, and spacing overrides;
-- touch target size, pointer alternatives, gesture alternatives, and timing;
+- touch target size (WCAG 2.2 AA asks for [at least 24 by 24 CSS pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), or enough clear space around a smaller target), pointer alternatives, gesture alternatives, and timing;
 - image alternatives, captions, transcripts, and meaningful data visualization descriptions;
 - animation, flashing, autoplay, vestibular impact, and reduced-motion settings;
 - authentication, session expiry, destructive actions, and help.
