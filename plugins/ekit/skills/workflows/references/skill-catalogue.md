@@ -87,7 +87,7 @@ Active skills: 44
 | `skill-authoring` | automatic, supporting | either | 2026-10-27 | 2026-12-29 | Create, change or judge an EKit skill. Also write or revise AGENTS.md, prompts and other text that agents read. | `verify` | No external side effects |
 | `teach` | explicit | either | 2026-10-27 | 2026-12-29 | On request: be taught, quizzed or drilled until it sticks, on one topic or on a long journey over several. Not for a quick explanation. | `grilling`, `research`, `verify` | No external side effects |
 | `wait-what` | automatic | either | 2026-10-27 | 2026-12-30 | The last message didn't land: explain it again, plainly. | none | No external side effects |
-| `workflows` | automatic | either | 2026-12-29 | 2026-12-29 | Start here to build, design, market or run a product, fix a bug, speed something up, change live data, research a decision or change EKit. Also says which EKit skill to use, whether this thread has the right one, or what changed. | `app-audit`, `grill-with-docs`, `grilling`, `hill-climb`, `implement`, `interface-design`, `ios`, `motion`, `payments`, `planning`, `product-thinking`, `prototype`, `release`, `research`, `retro`, `skill-authoring`, `strategy`, `teach`, `to-spec`, `to-tickets`, `triage`, `ui-polish`, `verify`, `writing` | Picking a route authorises nothing; merging, publishing, spending, sending and deleting need Elias's yes, as the skill that does the step sets out. |
+| `workflows` | automatic | either | 2026-12-29 | 2026-12-30 | Start here to build, design, market or run a product, fix a bug, speed up or tidy a codebase, change live data, research a decision or change EKit. Also says which EKit skill fits, or what changed. | `app-audit`, `ci`, `grill-with-docs`, `grilling`, `hill-climb`, `implement`, `interface-design`, `ios`, `motion`, `payments`, `planning`, `product-thinking`, `prototype`, `release`, `research`, `retro`, `skill-authoring`, `strategy`, `teach`, `to-spec`, `to-tickets`, `triage`, `ui-polish`, `verify`, `writing` | Picking a route authorises nothing; merging, publishing, spending, sending and deleting need Elias's yes, as the skill that does the step sets out. |
 
 ## Workflow paths
 
@@ -96,6 +96,7 @@ Active skills: 44
 | Build a web product or feature | `workflows` → `grill-with-docs` (agree it) → `prototype` (only what's uncertain) → rough running version → `implement` → `verify` → on Elias's yes, `release` |
 | Design or redesign an interface | `workflows` → `interface-design` (references, directions, his pick) → stress it: longest content, phone size, keyboard → one real screen in the product → `implement` → `ui-polish` |
 | Fix a bug or speed something up | `workflows` → find the cause, with a check that shows it → `implement` |
+| Look for improvements across a project | `workflows` → one check, a ranked list, his pick → `implement` |
 | Research a decision | `workflows` → `research` → build the options when they need it → Elias decides → record it |
 | Change EKit | `workflows` → `retro` for a complaint or a lesson → Elias approves the change → `skill-authoring` → `implement` → sync the Mac after his merge |
 | Build an iPhone app | `workflows` → the web product and interface routes → `ios` on his phone early → live with it → outside testers → `release` |

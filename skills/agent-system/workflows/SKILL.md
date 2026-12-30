@@ -1,6 +1,6 @@
 ---
 name: workflows
-description: "Start here to build, design, market or run a product, fix a bug, speed something up, change live data, research a decision or change EKit. Also says which EKit skill to use, whether this thread has the right one, or what changed."
+description: "Start here to build, design, market or run a product, fix a bug, speed up or tidy a codebase, change live data, research a decision or change EKit. Also says which EKit skill fits, or what changed."
 ---
 
 Take a whole job from idea to finished, stopping only where Elias has something to decide.
@@ -14,6 +14,7 @@ Name the route in one line and start. Elias can name a different starting point.
 | Web product or feature | [web product](references/web-product.md) | Agree it. Use the rough version. Approve the release |
 | New or redesigned interface | [interface](references/interface.md) | Give examples, or say there are none. Agree what to take from references. Pick a direction. Use one real screen |
 | Bug, or something slow | [bug](references/bug.md) | Only if the right behaviour is a choice |
+| Look for improvements in a project: speed, cost, code quality, tests, CI, a backlog, agent time or repeated agent mistakes | [improve a project](references/improve-a-project.md) | Pick the check. Pick from its list. Approve each merge |
 | Research that ends in a decision | [research](references/research.md) | Make the decision |
 | Change to EKit | [EKit](references/ekit.md) | Approve the change. Approve the merge |
 | iPhone app | [iPhone app](references/iphone-app.md) | As the first two, then: live with it, invite testers, approve submission |
