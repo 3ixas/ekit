@@ -20,5 +20,3 @@ Clarify, coordinate learning journeys, teach, preserve continuity, review the wo
 - One place per project to start and track work: the Claude Project's coordinator. It needs no skill or project instructions.
 - Cross-session work: `handoff` → `pickup`. Taking over an inherited PR/branch also loads Pickup’s conditional intent, credit and continuation guidance; publishing and merge endpoints need their own authority.
 - Collection change: `skill-authoring`, which judges before it writes → repository checks and sync.
-
-
