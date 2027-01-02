@@ -9,7 +9,7 @@ They are the teaching equivalent of ADRs: each captures one corrected misconcept
 ```md
 # {The corrected misconception, in a few words}
 
-{1-3 sentences: what Elias believed, what is true instead, and why it matters for future sessions.}
+{1-3 sentences: what the learner believed, what is true instead, and why it matters for future sessions.}
 ```
 
 That is the whole format. A learning record can be a single paragraph.
@@ -28,7 +28,7 @@ Scan `./learning-records/` for the highest existing number and increment by one.
 
 ## When to write a learning record
 
-Write one only when **a misconception was corrected**: Elias believed something wrong, a check showed it, and he now sees why. These records predict stumbling blocks on related topics. The directory appears with the first such record.
+Write one only when **a misconception was corrected**: the learner believed something wrong, a check showed it, and they now see why. These records predict stumbling blocks on related topics. The directory appears with the first such record.
 
 ### What does _not_ qualify
 

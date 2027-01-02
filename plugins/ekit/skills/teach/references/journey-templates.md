@@ -69,7 +69,7 @@ Read the template for a file when its trigger in [journeys](journeys.md) first c
 {The real-world reason this journey matters.}
 
 ## Independent outcome
-{What Elias can do without the teaching workflow's help, and the observable actions that count.}
+{What the learner can do without the teaching workflow's help, and the observable actions that count.}
 
 ## Baseline and constraints
 - {starting point, time, access, practice contexts}
@@ -114,7 +114,7 @@ Written only for a capability claim.
 ```md
 # Evidence: {track} — {date}
 
-- Claim: {what Elias can now do independently}
+- Claim: {what the learner can now do independently}
 - Checks: {links to the skill-map rows that support it}
 - Conditions: {allowed support, novelty of the variants, sittings and gaps}
 - External feedback: {who or what else assessed it, with a link; or none}

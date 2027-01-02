@@ -126,14 +126,10 @@
     }
   ],
   "dependencies": {
-    "skills": [
-      "grilling",
-      "research",
-      "verify"
-    ],
+    "skills": [],
     "tools": []
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-29",
-  "owned_changes": "2026-12-29: `learn` is now references/journeys.md, journey-tracks.md and journey-templates.md. It still runs only on request. From Elias's approved lean-EKit plan (ekit-plans #62). The old folders, with their change history, are in commit f9c1ce5.\n\n2026-12-22: Shortened the loading paragraph to the sentence that loading grants no action authority; the description still decides when the skill loads. Elias approved it after a with-and-without test (one session per version on each of release, migration and teach, set to use Opus 5.6 but not confirmed from logs) showed no difference. Independently authored; no upstream source changed."
+  "reviewed": "2027-01-02",
+  "owned_changes": "2027-01-02: Made shareable at Elias's request: written for any learner instead of Elias, no required EKit skills, a README.md for people, a safe default workspace, and no `argument-hint`, which claude.ai uploads reject. The teaching method is unchanged.\n\n2026-12-29: `learn` is now references/journeys.md, journey-tracks.md and journey-templates.md. It still runs only on request. From Elias's approved lean-EKit plan (ekit-plans #62). The old folders, with their change history, are in commit f9c1ce5.\n\n2026-12-22: Shortened the loading paragraph to the sentence that loading grants no action authority; the description still decides when the skill loads. Elias approved it after a with-and-without test (one session per version on each of release, migration and teach, set to use Opus 5.6 but not confirmed from logs) showed no difference. Independently authored; no upstream source changed."
 }
