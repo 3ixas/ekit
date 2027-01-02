@@ -9,13 +9,13 @@
 
 | Capability | Subskill | Vary by | Last result | Interval | Next due | Last variant |
 |---|---|---|---|---|---|---|
-| {what Elias can do, in one line} | {track-id / subskill in a journey; the subskill standalone} | {what changes between variants; or exact recall: fact} | new / clean / hinted / missed | {whole days} | {YYYY-MM-DD} | {the last variant posed, or -} |
+| {what the learner can do, in one line} | {track-id / subskill in a journey; the subskill standalone} | {what changes between variants; or exact recall: fact} | new / clean / hinted / missed | {whole days} | {YYYY-MM-DD} | {the last variant posed, or -} |
 ```
 
 ## Rows are item families
 
 - A row names a **capability** and **how to vary it**, never one fixed prompt. Each review poses a new variant from the family, then records it in Last variant so the next one differs.
-- Word-for-word recall is only for real facts (a name, a flag, a constant). Mark those `exact recall: fact` in Vary by. The answer stays fixed, so the variant is the cue or context that asks for it: a cue Elias has not seen is a fresh variant, and Last variant records it.
+- Word-for-word recall is only for real facts (a name, a flag, a constant). Mark those `exact recall: fact` in Vary by. The answer stays fixed, so the variant is the cue or context that asks for it: a cue the learner has not seen is a fresh variant, and Last variant records it.
 - The Capability text is the row's key: keep it unique in the file. Escape a `|` inside a cell as `\|`. Leave a blank line between the table and any text after it: the table ends only at a blank line, and every line above that must be a row.
 
 ## Interval rule
@@ -41,7 +41,7 @@ python3 scripts/review_queue.py record REVIEW-QUEUE.md "<exact Capability text>"
 
 Without Python, apply the same rule by hand: pick at most three rows with Next due on or before today, oldest first; after the review, set Last result, the interval by the rule above, Next due and Last variant on that row only.
 
-Never tell Elias how many items are overdue or remain; offer the chosen items as the warm-up.
+Never tell the learner how many items are overdue or remain; offer the chosen items as the warm-up.
 
 ## Older queues
 

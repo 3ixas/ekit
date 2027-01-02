@@ -11,7 +11,7 @@ Have these ready each time:
 - `REVIEW-QUEUE.md`, `LEARNER.md` and `SOURCES.md` paths when they exist;
 - the specific request for this teaching boundary.
 
-The track `BRIEF.md` carries the mission, subskills with their tags, target level, constraints, allowed support and evidence target. There is no track `MISSION.md`. If the brief and what Elias now wants differ materially, reconcile them with him before changing either.
+The track `BRIEF.md` carries the mission, subskills with their tags, target level, constraints, allowed support and evidence target. There is no track `MISSION.md`. If the brief and what the learner now wants differ materially, reconcile them with the learner before changing either.
 
 Within an active journey, teach with every relative path resolved from the teaching workspace, whatever the agent's starting directory. The request for the journey covers this; do not wait for another one. In a later session, start from the absolute paths in `STATE.md`'s resume line.
 
@@ -42,11 +42,11 @@ At a meaningful boundary (a level change, a subskill closed, a stuck prerequisit
 - misconceptions, uncertainty and blocked prerequisites;
 - one bounded next step, and any request to change the brief.
 
-Never return a lesson count, time total, score, or Elias's or the tutor's sense of progress as a capability claim. If nothing has been shown independently, say so.
+Never return a lesson count, time total, score, or the learner's or the tutor's sense of progress as a capability claim. If nothing has been shown independently, say so.
 
 ## Promotion and route changes
 
-The journey decides whether the track continues, splits, contracts, pauses or is promoted. Promotion needs the method's bar (every subskill at target, confirmed and fresh, plus a passing final mixed assessment) and the evidence named in the brief. A route or destination change that affects other tracks goes to Elias before the roadmap changes. If Elias is stuck, prefer a smaller prerequisite, another explanation or a new practice context; do not open a second active track to hide the gap.
+The journey decides whether the track continues, splits, contracts, pauses or is promoted. Promotion needs the method's bar (every subskill at target, confirmed and fresh, plus a passing final mixed assessment) and the evidence named in the brief. A route or destination change that affects other tracks goes to the learner before the roadmap changes. If the learner is stuck, prefer a smaller prerequisite, another explanation or a new practice context; do not open a second active track to hide the gap.
 
 ## Boundaries
 

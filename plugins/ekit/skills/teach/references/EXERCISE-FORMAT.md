@@ -6,16 +6,16 @@ Read this before writing the first exercise or the first counted check of a work
 
 ```text
 exercises/0003-parse-arguments/
-  SPEC.md        the task as Elias sees it
-  KEY.md         the key, written before Elias sees the task
-  attempt.py     his work (or ANSWER.md for a spoken or written answer)
-  test_attempt.py  the check he runs himself, when the domain allows one
+  SPEC.md        the task as the learner sees it
+  KEY.md         the key, written before the learner sees the task
+  attempt.py     their work (or ANSWER.md for a spoken or written answer)
+  test_attempt.py  the check they run themselves, when the domain allows one
 ```
 
 - **`SPEC.md`:** the subskill, exercise type, task, allowed support, how to run the check, and the size in minutes when it is handed off.
-- **`KEY.md`:** written before the task is shown, following [SOCRATIC-METHOD.md](SOCRATIC-METHOD.md) Section 5. Elias agrees not to open it before his attempt; in a Git workspace, commit it before the task is shown.
-- **The attempt:** his original attempt stays as written. A correction goes beside it (`attempt-2.py`), never over it. Spoken or chat answers go into `ANSWER.md` in his own words, unpolished.
-- **The check:** for code, a test file he runs from the terminal. Confirm it fails before his attempt.
+- **`KEY.md`:** written before the task is shown, following [SOCRATIC-METHOD.md](SOCRATIC-METHOD.md) Section 5. The learner agrees not to open it before their attempt; in a Git workspace, commit it before the task is shown.
+- **The attempt:** the original attempt stays as written. A correction goes beside it (`attempt-2.py`), never over it. Spoken or chat answers go into `ANSWER.md` in the learner's own words, unpolished.
+- **The check:** for code, a test file the learner runs from the terminal. Confirm it fails before their attempt.
 
 A run of chat checks on one subskill in one sitting may share a folder: `SPEC.md` lists each question as it is asked, `KEY.md` holds each key written before its question, and `ANSWER.md` holds each answer.
 
@@ -36,7 +36,7 @@ Written {YYYY-MM-DD}, before the task was shown.
 
 Ordered from most support to least. The subskill's level picks the starting point ([SOCRATIC-METHOD.md](SOCRATIC-METHOD.md) Section 3).
 
-| Type | Elias… |
+| Type | The learner… |
 |---|---|
 | Trace | predicts what given code does, step by step with the values of its variables, then runs it to check |
 | Explain | says in plain words what a snippet does and why |
