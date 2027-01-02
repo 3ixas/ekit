@@ -58,7 +58,7 @@ Interface text is part of the design. Give it one voice and check every string o
 - **Headlines** carry one idea in a dozen words or fewer, without exclamation marks or claims the screen cannot support.
 - **Consistency:** one label per action across the product; concrete numbers over "some"; no "just", "simply", or filler such as "seamless" and "robust"; text that survives translation (no idioms, no variables mid-sentence).
 
-Use `writing` for longer marketing or editorial prose; this mode covers the strings inside the interface.
+This mode covers the strings inside the interface, not longer marketing or editorial prose.
 
 ## Resilience
 

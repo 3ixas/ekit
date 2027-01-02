@@ -47,6 +47,10 @@ python3 scripts/skills.py antigravity-sync --apply
 
 List external skill directory names in `config/runtime.json` under `external_skills` before syncing (for example `aside-browser`). EKit carries those directories through its shared-runtime sync but does not own, update, or include them in its file manifest. The external provider remains responsible for installing and updating them. An absent external directory is left absent; symlinked external directories and collisions with EKit-owned skill IDs stop the sync. Unregistered extras are still proposed for removal, so inspect every preview. A concurrent external change detected during staging aborts the sync; avoid running vendor setup at the same time.
 
+### Private skills
+
+To keep some skills out of this public repository, put them in a private one as `<folder>/<skill-id>/`, each with `SKILL.md` and `metadata.json`, and set `private_skills` in `config/runtime.json` to that folder. `sync` then installs them in the shared runtime beside EKit's own. They never enter the `ekit` plugin, the catalogue or the routing rules. Claude gets them from the private repository's own plugin. When the folder isn't on a machine, they're left out, and `sync` lists any installed copies as removals; an id that matches an EKit or external skill stops the sync.
+
 Use `sync --apply --adopt-unmanaged` only for the one-time migration when the Codex/shared skill directory already exists without this repository's ownership marker. The command backs up that directory before replacing it. Do not hand-edit installed skill copies.
 
 ## Routine updates and checks

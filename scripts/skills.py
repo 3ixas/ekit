@@ -21,7 +21,7 @@ from typing import Any, Iterable, Sequence
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-GROUPS = ("software-workflows", "engineering-specialists", "frontend-and-design", "research-and-decisions", "writing-and-artifacts", "knowledge-and-productivity", "personal-workflows", "agent-system")
+GROUPS = ("software-workflows", "engineering-specialists", "frontend-and-design", "research-and-decisions", "writing-and-artifacts", "agent-system")
 LIFECYCLES = ("skills", "candidates", "paused")
 INVOCATIONS = {"automatic", "supporting", "explicit"}
 ROLES = {"lead", "engineer", "principal", "either"}
@@ -720,10 +720,11 @@ def check_repo(root: Path = ROOT) -> list[str]:
     for lifecycle in LIFECYCLES:
         base = root / lifecycle
         if not base.is_dir():
-            errors.append(f"{base}: lifecycle directory is required"); continue
+            if lifecycle == "skills":
+                errors.append(f"{base}: skills directory is required")
+            continue
         present = {p.name for p in base.iterdir() if p.is_dir()}
         errors.extend(f"{base / name}: unknown group" for name in sorted(present - set(GROUPS)))
-        errors.extend(f"{base / name}: group directory is required" for name in sorted(set(GROUPS) - present))
     bundles = discover(root)
     by_id: dict[str, dict[str, Any]] = {}
     dependencies: dict[str, list[str]] = {}
@@ -797,22 +798,77 @@ def check_repo(root: Path = ROOT) -> list[str]:
     return sorted(set(errors))
 
 
+def _bundle_files(skill_id: str, bundle: Path) -> dict[str, Path]:
+    """The files of one skill that get installed."""
+    result: dict[str, Path] = {}
+    for child in bundle.iterdir():
+        if child.name not in RUNTIME_ENTRIES:
+            continue
+        if child.is_symlink():
+            raise CheckError(f"{child}: symlinks are not allowed in the runtime projection")
+        if child.is_file():
+            result[f"{skill_id}/{child.name}"] = child
+        else:
+            for path in files_under(child):
+                result[f"{skill_id}/{path.relative_to(bundle).as_posix()}"] = path
+    return result
+
+
 def active_projection(root: Path = ROOT) -> dict[str, Path]:
     result: dict[str, Path] = {}
     for item in discover(root):
         if item["lifecycle"] != "skills":
             continue
-        bundle: Path = item["path"]
-        for child in bundle.iterdir():
-            if child.name not in RUNTIME_ENTRIES:
-                continue
-            if child.is_symlink():
-                raise CheckError(f"{child}: symlinks are not allowed in the runtime projection")
-            if child.is_file():
-                result[f"{item['id']}/{child.name}"] = child
-            else:
-                for path in files_under(child):
-                    result[f"{item['id']}/{path.relative_to(bundle).as_posix()}"] = path
+        result.update(_bundle_files(item["id"], item["path"]))
+    return result
+
+
+def private_skills_root(root: Path = ROOT) -> Path | None:
+    """The folder of skills kept in a private repository, when config/runtime.json names one and it's on this machine."""
+    configured = read_json(root / "config" / "runtime.json").get("private_skills")
+    if configured is None:
+        return None
+    if not isinstance(configured, str) or not configured.strip():
+        raise CheckError("private_skills must be a path")
+    folder = Path(os.path.expanduser(configured))
+    if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
+        raise CheckError(f"{folder}: private_skills must be a real directory")
+    return folder if folder.is_dir() else None
+
+
+def private_bundles(root: Path = ROOT) -> dict[str, Path]:
+    """Private skills by id. They join the shared runtime only: never the plugin, the catalogue or the routing rules."""
+    folder = private_skills_root(root)
+    if folder is None:
+        return {}
+    bundles = {path.name: path for path in sorted(folder.iterdir()) if path.is_dir() and not path.name.startswith(".")}
+    for skill_id, bundle in bundles.items():
+        if bundle.is_symlink():
+            raise CheckError(f"{bundle}: a private skill must be a real directory")
+        if not SKILL_ID_RE.fullmatch(skill_id) or not (bundle / "SKILL.md").is_file() or not (bundle / "metadata.json").is_file():
+            raise CheckError(f"{bundle}: a private skill needs a valid id, SKILL.md and metadata.json")
+        if frontmatter(bundle / "SKILL.md").get("name") != skill_id:
+            raise CheckError(f"{bundle}: the skill's name must match its folder")
+        metadata = read_json(bundle / "metadata.json")
+        invocation = metadata.get("invocation") if isinstance(metadata, dict) else None
+        if (
+            not isinstance(invocation, list) or not invocation
+            or not all(isinstance(value, str) and value in INVOCATIONS for value in invocation)
+            or not isinstance(metadata.get("role"), str) or metadata["role"] not in ROLES
+        ):
+            raise CheckError(f"{bundle / 'metadata.json'}: a private skill needs a valid invocation and role")
+    owned = {item["id"] for item in discover(root) if item["lifecycle"] == "skills"}
+    overlap = sorted(set(bundles) & (owned | external_skill_ids(root)))
+    if overlap:
+        raise CheckError("private skill has the same id as an EKit or external skill: " + ", ".join(overlap))
+    return bundles
+
+
+def runtime_sources(root: Path = ROOT, *, private: dict[str, Path] | None = None) -> dict[str, Path]:
+    """Every file the shared runtime installs, with the file it comes from."""
+    result = active_projection(root)
+    for skill_id, bundle in (private_bundles(root) if private is None else private).items():
+        result.update(_bundle_files(skill_id, bundle))
     return result
 
 
@@ -882,17 +938,23 @@ def opencode_major_version() -> int | None:
     return int(match.group(1)) if match else None
 
 
-def runtime_projection(root: Path = ROOT, *, opencode_v2: bool | None = None) -> dict[str, bytes]:
-    """Return shared Agent Skills files with the minimal OpenCode runtime adapter."""
+def runtime_projection(
+    root: Path = ROOT, *, opencode_v2: bool | None = None, include_private: bool = True,
+) -> dict[str, bytes]:
+    """Return shared Agent Skills files with the minimal OpenCode runtime adapter.
+
+    Checks and evals of this repository leave private skills out, so they give the same result on every machine.
+    """
     if opencode_v2 is None:
         opencode_v2 = opencode_major_version() == 2
-    bundles = {item["id"]: item for item in discover(root) if item["lifecycle"] == "skills"}
+    private = private_bundles(root) if include_private else {}
+    bundles = {item["id"]: item["path"] for item in discover(root) if item["lifecycle"] == "skills"} | private
     result: dict[str, bytes] = {}
-    for relative, path in active_projection(root).items():
+    for relative, path in runtime_sources(root, private=private).items():
         content = path.read_bytes()
         parts = PurePosixPath(relative).parts
         if len(parts) == 2 and parts[1] == "SKILL.md":
-            metadata = read_json(bundles[parts[0]]["path"] / "metadata.json")
+            metadata = read_json(bundles[parts[0]] / "metadata.json")
             if opencode_v2:
                 content = _opencode_skill_text(content, metadata["invocation"])
             content = _role_note(content, metadata["role"])
@@ -1087,7 +1149,7 @@ def sync_apply(
             "runtime_files": _runtime_hashes(target) if had_runtime else {},
             "global_agents": file_hash(global_target) if had_global and global_target.is_file() else None,
         })
-        sources, projection = active_projection(root), runtime_projection(root)
+        sources, projection = runtime_sources(root), runtime_projection(root)
         external = external_skill_ids(root)
         external_before = {key: value for key, value in _runtime_hashes(target).items() if PurePosixPath(key).parts[0] in external}
         for skill_id in external:

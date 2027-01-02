@@ -21,4 +21,4 @@ Clarify, coordinate learning journeys, teach, preserve continuity, review the wo
 - Cross-session work: `handoff` → `pickup`. Taking over an inherited PR/branch also loads Pickup’s conditional intent, credit and continuation guidance; publishing and merge endpoints need their own authority.
 - Collection change: `skill-authoring`, which judges before it writes → repository checks and sync.
 
-`parallel` and `hub` are retained under `paused/` and are not installed. `hub` ran a project's pinned T3 thread; the coordinator replaced it on 2026-12-16.
+

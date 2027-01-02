@@ -5,7 +5,6 @@ Create reference-led interfaces and validate their experience, craft, motion and
 | Skill | Invocation | Purpose |
 |---|---|---|
 | `interface-design` | automatic | Orchestrate substantial product interface design from reference review and direction exploration through sign-off in `DESIGN.md` and rendered verification when implementation is in scope. |
-| `libraries-dev` | supporting | Reveal, assess, or integrate the seven public Libraries.dev React effects when one fits the approved visual direction. |
 | `motion` | automatic, supporting | Design and improve meaningful interface motion, gestures, transitions, timing, springs, sequencing, reduced-motion behaviour, and runtime performance, and direct animation or video rendered from code. |
 | `prototype` | automatic | Build a throwaway reference-led prototype or comparable variants to answer one consequential product, interaction, visual, or technical decision. |
 | `ui-polish` | automatic, supporting | Refine an existing coherent interface across hierarchy, typography, colour, layout, surfaces, states, interface copy, native feel, resilience, accessibility, and light motion. |

@@ -19,7 +19,7 @@ Elias holding three strong, genuinely different ideas side by side, with the rea
 6. **Present an options round.** Show the top three survivors as `grilling`'s options round: side by side, each diverging on a named axis, one of them a stretch option, with a recommendation. Offer the full ranked list and the rejections on request. Elias can pick, combine, reject all, or ask for another round along a different axis.
 7. **Hand off the chosen idea.** To validate whether it is worth building, use `product-thinking`. When it is already settled and needs a software scope, use `grill-with-docs`. Never skip from ideas straight to planning or code.
 
-When Elias approves, save the chosen idea, the three options, and the exploration trail to the idea's home: the project's docs in a repository, otherwise a vault note through `obsidian`.
+When Elias approves, save the chosen idea, the three options, and the exploration trail to the idea's home: the project's docs in a repository, otherwise the user's own notes, through a notes skill when one is installed.
 
 ## Boundaries
 

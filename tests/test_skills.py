@@ -526,6 +526,71 @@ class SyncTests(unittest.TestCase):
         skills.sync_apply(self.root, self.target, self.global_target, self.backups)
         self.assertEqual((external / "SKILL.md").read_text(), "vendor version 3")
 
+    def _private_skill(self, skill_id: str = "secret-notes") -> Path:
+        folder = self.root.parent / f"{self.root.name}-private"
+        folder.mkdir(exist_ok=True)
+        self.addCleanup(shutil.rmtree, folder, ignore_errors=True)
+        bundle = add_skill(folder, skill_id)
+        bundle.rename(folder / skill_id)
+        shutil.rmtree(folder / "skills")
+        config_path = self.root / "config" / "runtime.json"
+        config = skills.read_json(config_path)
+        config["private_skills"] = str(folder)
+        write_json(config_path, config)
+        return folder / skill_id
+
+    def test_private_skills_reach_the_shared_runtime_only(self) -> None:
+        bundle = self._private_skill()
+        skills.sync_apply(self.root, self.target, self.global_target, self.backups)
+        self.assertTrue((self.target / "secret-notes" / "SKILL.md").is_file())
+        self.assertFalse((self.target / "secret-notes" / "metadata.json").exists())
+        self.assertEqual(skills.doctor(self.root, self.target, self.global_target, probe_tools=False), [])
+        self.assertNotIn("secret-notes/SKILL.md", skills.claude_plugin_projection(self.root))
+        self.assertNotIn("secret-notes", json.dumps(skills._skill_routing(self.root)))
+        # Without the private folder, the next sync takes them out again.
+        shutil.rmtree(bundle.parent)
+        self.assertIn("secret-notes/SKILL.md", skills.sync_status(self.root, self.target, self.global_target).removes)
+
+    def test_private_skill_collision_and_incomplete_bundle_are_rejected(self) -> None:
+        bundle = self._private_skill("example")
+        with self.assertRaisesRegex(skills.CheckError, "same id"):
+            skills.sync_apply(self.root, self.target, self.global_target, self.backups)
+        bundle.rename(bundle.parent / "renamed")
+        with self.assertRaisesRegex(skills.CheckError, "must match its folder"):
+            skills.sync_status(self.root, self.target, self.global_target)
+        (bundle.parent / "renamed" / "SKILL.md").unlink()
+        with self.assertRaisesRegex(skills.CheckError, "needs a valid id"):
+            skills.sync_status(self.root, self.target, self.global_target)
+        self.assertFalse(self.target.exists())
+
+    def test_private_skill_symlinks_metadata_and_external_ids_are_checked(self) -> None:
+        bundle = self._private_skill()
+        status = lambda: skills.sync_status(self.root, self.target, self.global_target)
+        config_path = self.root / "config" / "runtime.json"
+        config = skills.read_json(config_path)
+        write_json(config_path, {**config, "external_skills": ["secret-notes"]})
+        with self.assertRaisesRegex(skills.CheckError, "same id"):
+            status()
+        write_json(config_path, config)
+        metadata = skills.read_json(bundle / "metadata.json")
+        for broken in ([], {**metadata, "role": "boss"}, {**metadata, "invocation": []}):
+            write_json(bundle / "metadata.json", broken)
+            with self.assertRaisesRegex(skills.CheckError, "valid invocation and role"):
+                status()
+        write_json(bundle / "metadata.json", metadata)
+        link = bundle.parent / "linked"
+        link.symlink_to(bundle, target_is_directory=True)
+        with self.assertRaisesRegex(skills.CheckError, "real directory"):
+            status()
+        link.unlink()
+        for path in (bundle / "SKILL.md", self.root.parent / f"{self.root.name}-link"):
+            if not path.exists():
+                path.symlink_to(bundle.parent, target_is_directory=True)
+            write_json(config_path, {**config, "private_skills": str(path)})
+            with self.assertRaisesRegex(skills.CheckError, "real directory"):
+                status()
+        self.assertNotIn("secret-notes/SKILL.md", skills.runtime_projection(self.root, include_private=False))
+
     def test_external_owned_collision_and_unsafe_ids_are_rejected(self) -> None:
         config_path = self.root / "config" / "runtime.json"
         config = skills.read_json(config_path)
@@ -1481,7 +1546,7 @@ class RoutingFixtureTests(unittest.TestCase):
         bundles = [item for item in skills.discover(REPOSITORY_ROOT) if item["lifecycle"] == "skills"
                    and "explicit" in skills.read_json(item["path"] / "metadata.json")["invocation"]]
         self.assertTrue(bundles)
-        shared = skills.runtime_projection(REPOSITORY_ROOT, opencode_v2=True)
+        shared = skills.runtime_projection(REPOSITORY_ROOT, opencode_v2=True, include_private=False)
         claude, _ = skills.claude_projection(REPOSITORY_ROOT)
         for item in bundles:
             with self.subTest(skill=item["id"]):

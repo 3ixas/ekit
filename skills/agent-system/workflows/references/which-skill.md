@@ -31,7 +31,7 @@ End with a short offer, such as `Want me to start <skill>?`
 - An explicit-only skill is the owner only when the request itself asks for what it does: it names the workflow, or states the situation that its catalogue description opens with, such as a full send, or a named PR to watch. Otherwise the owner is the automatic skill that handles the work, and the explicit-only one goes on `Also worth naming`: `implement` for approved work, which merges by default, with `full-send` named if he may want it left for him or watched.
 - `hill-climb` is the owner when he asks for one, or has set a time limit for working on a hard problem. For a bug that keeps failing with neither, the owner is `workflows`, and `hill-climb` goes on `Also worth naming`.
 - A skill marked both automatic and explicit has an "On request" part, which its description names. The skill can own ordinary requests, but that part needs asking for in the same way: a security question goes to `security-audit` without starting its full audit.
-- Changing a file in a repository, including a prose fix in its docs, belongs to `implement`. `writing` owns prose that isn't a repository change, such as emails, essays, posts and drafts.
+- Changing a file in a repository, including a prose fix in its docs, belongs to `implement`. Prose that isn't a repository change, such as emails, essays, posts and drafts, needs no EKit skill: use an installed writing skill, or just write it.
 
 **Brings in** lists what the owner will use for this request, from its catalogue `Brings in` column, plus any specialist the request clearly needs.
 

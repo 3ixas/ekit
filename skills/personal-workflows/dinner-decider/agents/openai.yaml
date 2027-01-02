@@ -1,4 +1,0 @@
-interface:
-  display_name: "Dinner Decider"
-  short_description: "Choose dinner through a focused intake, sourced options, and an exact recipe"
-  default_prompt: "Use $dinner-decider for this request."

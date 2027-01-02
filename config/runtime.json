@@ -19,6 +19,7 @@
   "t3_backups": "~/.t3/ekit-backups",
   "antigravity_config": "~/.gemini/config",
   "antigravity_backups": "~/.gemini/ekit-backups",
+  "private_skills": "~/_LifeOS/03_ENGINEERING/repos/personal/ekit-plans/plugins/ekit-private/skills",
   "external_skills": [
     "aside-browser"
   ]

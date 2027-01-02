@@ -38,9 +38,7 @@
   ],
   "dependencies": {
     "skills": [
-      "obsidian",
-      "skill-authoring",
-      "writing"
+      "skill-authoring"
     ],
     "tools": []
   },
