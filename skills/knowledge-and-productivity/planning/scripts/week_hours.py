@@ -13,8 +13,8 @@ registry note. It never calls a service, writes a file or holds a personal rule.
         Hours of tasks ticked that week, counting each at its estimate.
 
 --open and --completed are every saved page of list_items for tasks, with completed false and true.
---schedule is get_schedule for that week. For done it also covers the seven days before and the day after, so
-work ticked across a Sunday night is counted in one week only.
+--schedule is get_schedule for that week. For done it also covers the three weeks before and the day after, so
+work ticked over several weeks is counted once.
 
 --changes adds up a proposal before anything is written:
   {"choose": {"<Inbox task id>": "<list name>"}, "estimates": {"<task id>": 45}, "return": ["<task id>"],
@@ -277,18 +277,19 @@ def done_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, An
     earlier: dict[str, float] = {}
     unread, work, outside = [], set(), set()
     ticked = [block for block in schedule if block.get("completed") or block.get("thisPartCompleted")]
-    finished_later = {str(block["itemId"]) for block in ticked if day_of(block) >= end}
     starts = {(str(block["itemId"]), block["startTime"][:16]) for block in ticked}
 
-    def runs_on(block: dict[str, Any]) -> bool:
-        """Whether midnight cut one tick in two here. Its first half belongs to the day after."""
-        return block["endTime"][11:16] == "00:00" and (str(block["itemId"]), block["endTime"][:16]) in starts
+    def owner_day(block: dict[str, Any]) -> dt.date:
+        """The day a block counts on. Midnight can cut one tick in two; both halves count on the later day."""
+        cut = block["endTime"][11:16] == "00:00" and (str(block["itemId"]), block["endTime"][:16]) in starts
+        return day_of(block) + dt.timedelta(days=cut)
 
+    finished_later = {str(block["itemId"]) for block in ticked if owner_day(block) >= end}
     for block in ticked:
-        if day_of(block) < start and not (day_of(block) == start - dt.timedelta(days=1) and runs_on(block)):
+        if owner_day(block) < start:
             earlier[str(block["itemId"])] = earlier.get(str(block["itemId"]), 0) + block_minutes(block)
     for block in ticked:
-        if not start <= day_of(block) < end:
+        if not start <= owner_day(block) < end:
             continue
         row, task_id = tasks.rows.get(str(block["itemId"])), str(block["itemId"])
         if not row:
@@ -297,13 +298,10 @@ def done_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, An
             work.add(task_id)
         elif bare(row["title"]) in tasks.uncounted or not (str(row["listId"]) == "inbox" or tasks.counted(row)):
             outside.add(task_id)
-        elif row.get("completed"):
-            if task_id not in finished_later:
-                counted[task_id] = tasks.brief(row, hours=hours(max(size(row) - earlier.get(task_id, 0), 0)))
-            elif not (day_of(block) == end - dt.timedelta(days=1) and runs_on(block)):
-                parts[task_id] = parts.get(task_id, 0) + block_minutes(block)  # next week counts the rest
+        elif row.get("completed") and task_id not in finished_later:
+            counted[task_id] = tasks.brief(row, hours=hours(max(size(row) - earlier.get(task_id, 0), 0)))
         else:
-            parts[task_id] = parts.get(task_id, 0) + block_minutes(block)  # one part of a split task
+            parts[task_id] = parts.get(task_id, 0) + block_minutes(block)  # the week it is finished counts the rest
     for task_id, minutes in parts.items():
         counted[task_id] = tasks.brief(tasks.rows[task_id], hours=hours(minutes), part_done=True)
     return {"week": {"start": start.isoformat(), "end": (start + dt.timedelta(days=6)).isoformat()},

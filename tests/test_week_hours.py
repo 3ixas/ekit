@@ -130,16 +130,22 @@ class HoursTests(unittest.TestCase):
         rows = [task("a", "inbox", durationMinutes=120, progressMinutes=90)]
         self.assertEqual(self.week(rows, (), {"choose": {"a": "Aims"}})["total_hours"], 0.5)
 
-    def test_work_across_a_sunday_night_counts_in_one_week(self):
-        over = [block("a", "10T22:14", "11T00:00", True), block("a", "11T00:00", "11T00:14", True)]
-        tasks = wh.Tasks(self.model, [], [task("a", completed=True, durationMinutes=120)])
-        weeks = [wh.done_report(self.model, tasks, over, monday)["completed_hours"] for monday in (MONDAY, dt.date(2027, 1, 11))]
-        self.assertEqual(weeks, [0, 2.0])
+    def test_work_over_several_weeks_adds_up_to_the_estimate(self):
+        mondays = [MONDAY, dt.date(2027, 1, 11), dt.date(2027, 1, 18)]
+        cut = [block("a", "10T22:14", "11T00:00", True), block("a", "11T00:00", "11T00:14", True)]
         apart = [block("a", "10T18:00", "10T18:30", True), block("a", "11T18:00", "11T18:30", True)]
-        weeks = [wh.done_report(self.model, tasks, apart, monday)["completed_hours"] for monday in (MONDAY, dt.date(2027, 1, 11))]
-        self.assertEqual(weeks, [0.5, 1.5])
-        split = [block("a", "02T18:00", "02T18:30", True), block("a", "04T18:00", "04T18:30", True)]
-        self.assertEqual(self.done(split, [task("a", completed=True)])["completed_hours"], 0.5)
+        three = [block("a", f"{day}T18:00", f"{day}T18:30", True) for day in ("04", "11", "18")]
+        cases = [(cut, 2, [0, 2.0]), (apart, 2, [0.5, 1.5]), (three, 3, [0.5, 0.5, 1.0])]
+        for blocks, weeks, expected in cases:
+            # Each review reads what had been ticked by then: the task is complete only at the last one.
+            found = []
+            for number, monday in enumerate(mondays[:weeks], 1):
+                seen = [b for b in blocks if wh.day_of(b) <= monday + dt.timedelta(days=7)]
+                row = task("a", durationMinutes=120, completed=number == weeks)
+                tasks = wh.Tasks(self.model, [] if row["completed"] else [row], [row] if row["completed"] else [])
+                found.append(wh.done_report(self.model, tasks, seen, monday)["completed_hours"])
+            with self.subTest(blocks=blocks):
+                self.assertEqual(found, expected)
 
     def test_a_ticked_occurrence_counts_beside_its_open_repeat(self):
         blocks = [block("once", "04T18:00", "04T19:00", True), block("repeat", "05T18:00", "05T19:00")]

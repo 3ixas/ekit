@@ -6,7 +6,7 @@ Use the host's connected FlowSavvy tools; names below are that connector's. No A
 
 - **Open tasks**: `list_items` with `itemType` task, `completed` false, limit 200, following `nextPageToken` until it is null.
 - **Completed tasks**: the same with `completed` true and `modifiedAfter` set a week before the earliest day being counted.
-- **Blocks**: `get_schedule` for the week's seven days, one call per week; for `done`, from seven days before that week to the day after it. It returns tasks and events, in the calendars FlowSavvy shows, as placed.
+- **Blocks**: `get_schedule` for the week's seven days, one call per week; for `done`, from three weeks before that week to the day after it (29 days; the limit is 31). It returns tasks and events, in the calendars FlowSavvy shows, as placed.
 - **Lists and hours**: `list_lists` and `list_scheduling_hours`, for IDs.
 
 Save every page to a file for the helper, in the connector's own JSON. If the host cannot save results, write the needed fields yourself: for tasks `id`, `title`, `listId`, `priority`, `durationMinutes`, `progressMinutes`, `completed`, `recurrenceRule`, `dueDateTime`, `startDateTime`, `endDateTime`, `canBeStartedAt`, `isAutoScheduled`, `dateCreated`, `notes`; for blocks `itemId`, `itemType`, `allDay`, `title`, `startTime`, `endTime`, `completed`, `thisPartCompleted`, `occurrenceDate`.
