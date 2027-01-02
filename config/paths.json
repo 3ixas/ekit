@@ -161,8 +161,7 @@
           "after": "(one narrow buyer, then talk to a few)"
         },
         {
-          "skill": "writing",
-          "after": "(one message, page and price)"
+          "text": "one message, page and price"
         },
         {
           "text": "first customers by hand"
@@ -206,32 +205,10 @@
       ]
     },
     {
-      "situation": "Write something in Elias's voice",
-      "steps": [
-        {
-          "skill": "writing"
-        },
-        {
-          "text": "he sends it"
-        }
-      ]
-    },
-    {
       "situation": "Learn a subject",
       "steps": [
         {
           "skill": "teach"
-        }
-      ]
-    },
-    {
-      "situation": "Plan the week or tomorrow",
-      "steps": [
-        {
-          "skill": "planning"
-        },
-        {
-          "text": "one yes to the whole plan"
         }
       ]
     }

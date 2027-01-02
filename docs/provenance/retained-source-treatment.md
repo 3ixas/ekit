@@ -4,13 +4,13 @@ The source inventory records the shipped collection, not a blanket clearance or 
 
 ## Declarations and modifications
 
-The exact [Vercel Labs README](https://github.com/vercel-labs/agent-skills/blob/063bee94c3f4df8453406c830b0a7df0f2860278/README.md#license) and [Compound Writing README](https://github.com/EveryInc/compound-writing/blob/18702f0ece9f2b852e305807e0271b2d550d9b4b/README.md#license) declare MIT. Their respective records in `licenses/declared-mit-vercel-labs.txt` and `licenses/declared-mit-compound-writing.txt` preserve those declarations and standard terms. A missing standalone LICENSE does not negate the declarations. No upstream copyright holder or year is invented: the inspected pins do not supply that line.
+The exact [Vercel Labs README](https://github.com/vercel-labs/agent-skills/blob/063bee94c3f4df8453406c830b0a7df0f2860278/README.md#license) declares MIT. The record in `licenses/declared-mit-vercel-labs.txt` preserves that declaration and standard terms. A missing standalone LICENSE does not negate the declarations. No upstream copyright holder or year is invented: the inspected pins do not supply that line.
 
-Four Vercel and two Compound Writing source-method bodies match the pinned upstream files once the local heading/fence and boundary newline are removed. Their metadata now records copied treatment. This is a body comparison, not a claim that the entire wrapped local file is byte-identical. Exact upstream blob identities and SHA-256 hashes are supplied.
+Three Vercel source-method bodies match the pinned upstream files once the local heading/fence and boundary newline are removed. Their metadata now records copied treatment. This is a body comparison, not a claim that the entire wrapped local file is byte-identical. Exact upstream blob identities and SHA-256 hashes are supplied.
 
 For divergent source-methods, the inventory supplies a complete comparison patch against the immutable source, the unchanged local file hash and adapted treatment. A local derivative is not an exact upstream version. The pstack comparisons show additions to grounding, design checkpoints and caller-first scaffolding, local workflow/review/authority constraints and technical-writing explanation. The patch states what differs; historical authorship of individual deltas is not asserted. The MIT notice remains attached. A difference from a pin is not evidence that the pin itself has no licence.
 
-Four Trail of Bits snapshots retain their exact source bodies, attribution and wrapper/relocation declarations under CC BY-SA 4.0. Embedded Emil payload comparisons distinguish exact payloads from the documented greeting removal. The Taste, Cloudflare, Libraries.dev, candidate and paused asset mappings preserve their existing source identities and modification treatment. The missing exact-path Compound Engineering `ce-debug` attribution remains in the Debug metadata.
+Four Trail of Bits snapshots retain their exact source bodies, attribution and wrapper/relocation declarations under CC BY-SA 4.0. Embedded Emil payload comparisons distinguish exact payloads from the documented greeting removal. The Taste and Cloudflare asset mappings preserve their existing source identities and modification treatment. The missing exact-path Compound Engineering `ce-debug` attribution remains in the Debug metadata.
 
 ## Offline retention
 
@@ -36,4 +36,4 @@ The HumanLayer 2024 companion preserves the actual pinned upstream attribution/h
 
 ## November upstream adaptations
 
-The retained Taste `stage.js` word-splitting fallback now constructs text nodes rather than parsing text as HTML; the asset inventory records its new local digest and the original upstream hash. Four Libraries.dev references were updated from the newer pinned source while retaining the existing public/free boundary. The metadata for each changed owner records the exact newer source revision and whether the update is an independently written adaptation. Re-run the inventory check after changing any of these retained files.
+The retained Taste `stage.js` word-splitting fallback now constructs text nodes rather than parsing text as HTML; the asset inventory records its new local digest and the original upstream hash. The metadata for each changed owner records the exact newer source revision and whether the update is an independently written adaptation. Re-run the inventory check after changing any of these retained files.

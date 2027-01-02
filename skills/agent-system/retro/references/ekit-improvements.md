@@ -30,7 +30,7 @@ Then fix the actual cause:
 
 - **A defect in an existing EKit skill or shared instruction:** one well-evidenced session is enough.
 - **A new global preference, shared rule or new skill:** needs evidence from more than one project. Friction confined to one repository stays there, in `AGENTS.md`, `CODING_STANDARDS.md`, checks or a project skill.
-- **Project and personal facts** stay out of EKit. Project facts go to project docs, personal knowledge to `obsidian`.
+- **Project and personal facts** stay out of EKit. Project facts go to project docs, personal knowledge to the user's own notes.
 - **EKit is public.** Never copy private repository secrets, internal identifiers or sensitive transcript excerpts into its files or issues. Use sanitised summaries or private pointers.
 
 ## Propose, then land approved changes

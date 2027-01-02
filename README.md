@@ -4,7 +4,7 @@ EKit is Elias’ kit: the skills and shared instructions I use with Codex, Claud
 
 I keep them here so I can change a workflow in one place and use it across my personal setup. It also gives me a public reference I can download from another machine without signing into GitHub.
 
-The collection covers software development, design, research, writing and a few personal routines. Some skills are adapted from other people’s work; others are specific to how I use agents.
+The collection covers software development, design, research and decisions. Some skills are adapted from other people’s work; others are specific to how I use agents.
 
 [Browse the skills](skills/) · [Download complete bundles](docs/work-downloads.md) · [Set up the personal system](docs/agent-portability.md)
 
@@ -45,12 +45,10 @@ Naming a workflow counts as requesting it; `$skill-name` in Codex and `/skill-na
 | Research a decision | `workflows` → `research` → build the options when they need it → Elias decides → record it |
 | Change EKit | `workflows` → `retro` for a complaint or a lesson → Elias approves the change → `skill-authoring` → `implement` → merge and sync the Mac |
 | Build an iPhone app | `workflows` → the web product and interface routes → `ios` on his phone early → live with it → outside testers → `release` |
-| Market or sell something | `workflows` → `product-thinking` (one narrow buyer, then talk to a few) → `writing` (one message, page and price) → first customers by hand → launch |
+| Market or sell something | `workflows` → `product-thinking` (one narrow buyer, then talk to a few) → one message, page and price → first customers by hand → launch |
 | Look after a live product or its data | `workflows` → `triage` (one weekly list) → `implement` (the bug route first when the cause is unknown) → check it live |
 | Test whether an idea is worth building | `product-thinking` → run the cheapest test → build, reshape or drop |
-| Write something in Elias's voice | `writing` → he sends it |
 | Learn a subject | `teach` |
-| Plan the week or tomorrow | `planning` → one yes to the whole plan |
 <!-- ekit workflow-paths:end -->
 
 Full Stop and Full Send accept natural language or dictation; slash/dollar commands are optional. Discussion and quoted mentions do not invoke them. Their delivery endpoint never expands the approved scope.
@@ -77,14 +75,12 @@ If you use this at work, keep the work machine’s instructions, accounts and in
 | [Engineering specialists](skills/engineering-specialists/README.md) | Supply platform, security, payment, and operational judgment. |
 | [Frontend and design](skills/frontend-and-design/README.md) | Create reference-led interfaces and validate their experience and craft. |
 | [Research and decisions](skills/research-and-decisions/README.md) | Find evidence, understand systems, and develop options. |
-| [Writing and artifacts](skills/writing-and-artifacts/README.md) | Produce strong prose and images. |
-| [Knowledge and productivity](skills/knowledge-and-productivity/README.md) | Use FlowSavvy for current tasks, and Obsidian for durable notes and commitment reviews. |
-| [Personal workflows](skills/personal-workflows/README.md) | Hold the few personal routines that earn dedicated instructions. |
+| [Writing and artifacts](skills/writing-and-artifacts/README.md) | Produce and edit images. |
 | [Agent system](skills/agent-system/README.md) | Clarify, coordinate, teach, preserve continuity, and maintain skills. |
 
-Approved active skills live in `skills/<group>/<id>`. Candidates under `candidates/` are never installed. Paused skills remain owned but inactive under `paused/`. Retired skills remain in Git history.
+Approved active skills live in `skills/<group>/<id>`. Retired skills remain in Git history.
 
-The [activation manifest](docs/activation-manifest.md) lists the active, candidate, and paused bundles with their lifecycle, group, invocation, and origin.
+The [skill catalogue](skills/agent-system/workflows/references/skill-catalogue.md) lists every active skill.
 
 ## Maintain the personal setup
 

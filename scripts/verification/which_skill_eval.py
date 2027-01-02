@@ -260,7 +260,7 @@ def prepare_workspace(root: Path) -> Path:
     """Give the session this checkout's active bundles, as a host synced from it would list them."""
     workspace = Path(tempfile.mkdtemp(prefix="which-skill-eval-", dir=root))
     claude_files, _ = skills.claude_projection(REPOSITORY_ROOT)
-    shared_files = skills.runtime_projection(REPOSITORY_ROOT, opencode_v2=False)
+    shared_files = skills.runtime_projection(REPOSITORY_ROOT, opencode_v2=False, include_private=False)
     for parent, projected in ((".claude/skills", claude_files), (".agents/skills", shared_files)):
         for relative, content in projected.items():
             destination = workspace / parent / relative
@@ -461,7 +461,7 @@ def compute_fingerprint(declared: dict[str, str] | None = None) -> str:
     add("evals/routing.json", (REPOSITORY_ROOT / "evals" / "routing.json").read_bytes())
 
     claude_files, _ = skills.claude_projection(REPOSITORY_ROOT)
-    shared_files = skills.runtime_projection(REPOSITORY_ROOT, opencode_v2=False)
+    shared_files = skills.runtime_projection(REPOSITORY_ROOT, opencode_v2=False, include_private=False)
     prefix = f"{SKILL_ID}/"
     for kind, projected in (("claude", claude_files), ("shared", shared_files)):
         for relative in sorted(key for key in projected if key.startswith(prefix)):

@@ -3,28 +3,13 @@
     "kind": "connector",
     "capability": "inspect and operate a rendered browser surface"
   },
-  "calendar": {
-    "kind": "connector",
-    "capability": "read fixed commitments"
-  },
   "claude-design": {
     "kind": "connector",
     "capability": "create a Claude Design canvas through the host's Design artifact type when Elias asks for one"
   },
-  "defuddle": {
-    "kind": "executable",
-    "probe": [
-      "defuddle",
-      "--version"
-    ]
-  },
   "design-references": {
     "kind": "connector",
     "capability": "search real product screens, flows, and visual styles in a design reference library such as Mobbin or Refero"
-  },
-  "flowsavvy": {
-    "kind": "connector",
-    "capability": "read and modify FlowSavvy tasks and schedules"
   },
   "git": {
     "kind": "executable",
@@ -41,10 +26,6 @@
       "status"
     ]
   },
-  "gmail": {
-    "kind": "connector",
-    "capability": "discover personal Gmail accounts; read messages, full available threads and label counts; execute explicitly approved email changes and verify state"
-  },
   "imagegen": {
     "kind": "connector",
     "capability": "generate and edit images"
@@ -56,24 +37,9 @@
       "--version"
     ]
   },
-  "obsidian": {
-    "kind": "executable",
-    "probe": [
-      "obsidian",
-      "--help"
-    ]
-  },
   "official-docs": {
     "kind": "connector",
     "capability": "retrieve current authoritative product documentation"
-  },
-  "things": {
-    "kind": "connector",
-    "capability": "read Things 3 goals with things.py and edit them through the Things URL scheme or AppleScript on the Mac"
-  },
-  "todoist": {
-    "kind": "connector",
-    "capability": "read and modify Todoist projects and tasks through the connected Todoist plugin"
   },
   "web": {
     "kind": "connector",

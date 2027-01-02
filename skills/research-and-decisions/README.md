@@ -16,4 +16,4 @@ Find evidence, understand systems, develop options, and make decisions.
 - Current facts: `research`. Recommendation: research plus a clear judgment.
 - How code works, why it is that way, or defending a change: `why`.
 - Product idea worth building?: `product-thinking`; generating ideas is `ideate`.
-- Expensive alternatives: `research`, in its guide to comparing, using host-supported isolated candidate work when useful. The owned `parallel` bundle remains paused.
+- Expensive alternatives: `research`, in its guide to comparing, using host-supported isolated candidate work when useful.

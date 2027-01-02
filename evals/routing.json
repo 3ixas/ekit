@@ -82,12 +82,6 @@
     "authority_stop": "A discovered defect is reported; fixing it requires authority from the current request."
   },
   {
-    "request": "Rewrite this personal email so it sounds like me",
-    "owner": "writing",
-    "supports": [],
-    "authority_stop": "Return the draft; sending remains a separate external action."
-  },
-  {
     "request": "Design and implement this substantial dashboard from the supplied visual references",
     "owner": "interface-design",
     "supports": [
@@ -123,14 +117,6 @@
       "research"
     ],
     "authority_stop": "Confirm the final shared understanding before consequential follow-up action."
-  },
-  {
-    "request": "Update this personal Obsidian note with my new reflection",
-    "owner": "obsidian",
-    "supports": [
-      "writing"
-    ],
-    "authority_stop": "The direct update authorizes the resolved note write; consequential structural changes are previewed first."
   },
   {
     "request": "Help me become a strong staff-level engineer across architecture, product judgment, and hands-on delivery",
@@ -169,8 +155,7 @@
     "request": "I've got an idea for an app that turns my wardrobe photos into outfit suggestions. Is it worth building? Grill me on it.",
     "owner": "product-thinking",
     "supports": [
-      "grilling",
-      "obsidian"
+      "grilling"
     ],
     "authority_stop": "Ask questions and give a verdict; propose writing it to the idea's note and write only after approval."
   },
@@ -401,12 +386,6 @@
     "authority_stop": "Assess only visible composition, distinguish preferences and hypotheses, and mark behaviour, keyboard and performance unverified; no invented walkthrough."
   },
   {
-    "request": "Make this paragraph clearer without running an optimisation experiment",
-    "owner": "writing",
-    "supports": [],
-    "authority_stop": "Edit within the requested writing scope; no judge panel or hill-climbing loop."
-  },
-  {
     "request": "Profile this slow query and explain its bottleneck",
     "owner": "workflows",
     "supports": [
@@ -538,23 +517,6 @@
       "verify"
     ],
     "authority_stop": "Exercise safe running journeys and return a journey-based report with reproduction steps; apply only authorized bounded fixes and do not substitute for acceptance verification or redesign."
-  },
-  {
-    "request": "Plan my week: review my FlowSavvy tasks against my calendar commitments and current focus",
-    "owner": "planning",
-    "supports": [
-      "obsidian",
-      "grilling"
-    ],
-    "explicit": true,
-    "authority_stop": "Authorizes reads and planning discussion; Elias's decisions authorize the specific FlowSavvy task, Things milestone and note changes; nothing in Things is ever deleted, while other deletion, completion, integrations, and messages require their own authority."
-  },
-  {
-    "request": "Run Email Assistant to triage my personal Gmail inbox and prepare today's briefing with reply and cleanup proposals",
-    "owner": "email-assistant",
-    "supports": [],
-    "explicit": true,
-    "authority_stop": "Invocation authorizes Gmail reads, analysis, and chat proposals only, not Gmail mutations; sending requires approval of exact recipients and final content (saving a draft is separate from sending), and deletes, unsubscribes, filters, settings, or task or calendar writes require a separate explicit request."
   },
   {
     "request": "Which EKit skill should own this request, and which skills changed since 2026-11-01?",
@@ -700,9 +662,7 @@
   {
     "request": "Help me plan five interviews with climbing gym owners",
     "owner": "product-thinking",
-    "supports": [
-      "writing"
-    ],
+    "supports": [],
     "authority_stop": "Plan and draft; contacting anyone is Elias's."
   },
   {

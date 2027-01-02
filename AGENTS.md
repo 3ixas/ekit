@@ -5,7 +5,7 @@ This repository is the editable source of truth for Elias's personal skills and 
 ## Work here
 
 - Read the root README and the relevant group README before changing a skill.
-- Keep each skill under exactly one lifecycle and group: `skills/`, `candidates/`, or `paused/`, then `<group>/<skill-id>`.
+- Keep each skill under exactly one group: `skills/<group>/<skill-id>`. A skill being tried or switched off can sit under `candidates/` or `paused/` instead, and is never installed.
 - Keep `SKILL.md` concise and disclose branch-specific detail through linked references.
 - Record every upstream source, immutable ref, path, digest, licence, adaptation, and review date in `metadata.json`.
 - Keep personal facts and project facts in their authoritative systems rather than generic skills.

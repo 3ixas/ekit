@@ -119,7 +119,7 @@ Inspect the actual source, implementation quality, dependencies, accessibility, 
 
 ## Additional component sources
 
-Use these after the project direction identifies the interaction or signature. Add components through the project's own shadcn setup. `motion` owns choreography, and `libraries-dev` keeps its existing seven-effect scope. Search one suitable catalogue for the missing job rather than fetching every library.
+Use these after the project direction identifies the interaction or signature. Add components through the project's own shadcn setup. `motion` owns choreography. Search one suitable catalogue for the missing job rather than fetching every library.
 
 | Source | Choose it for | Reuse and integration boundary |
 |---|---|---|
@@ -135,7 +135,7 @@ For dashboard charts, choose the chart from the comparison people need to make, 
 
 ## Effects and animated components
 
-Add an effect only after the direction is approved, and only where it carries the recorded signature or a real product job. Pick the cheapest technique that achieves it: CSS before a motion runtime, a motion runtime before WebGL. Reserve WebGL and canvas effects for a deliberate signature, test them on a low-end device, and keep a reduced-motion path. `motion` owns timing and choreography; `libraries-dev` owns its seven Libraries.dev effects.
+Add an effect only after the direction is approved, and only where it carries the recorded signature or a real product job. Pick the cheapest technique that achieves it: CSS before a motion runtime, a motion runtime before WebGL. Reserve WebGL and canvas effects for a deliberate signature, test them on a low-end device, and keep a reduced-motion path. `motion` owns timing and choreography.
 
 | Source | Use it for | Licence and caveats |
 |---|---|---|

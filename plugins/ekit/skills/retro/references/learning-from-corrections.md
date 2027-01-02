@@ -26,8 +26,8 @@ One-off content, functional bugs and corrections to task understanding aren't pr
 - **Project design:** the existing `DESIGN.md` section. Propose the file or section only when needed, with a pointer from the project instructions if it would go unfound. Stay consistent with `interface-design`'s contract.
 - **Design choices across projects:** Elias's private taste note, following the `interface-design` skill's guidance. It has his standing permission, so entries need no approval. The project's own rule still goes in its `DESIGN.md`.
 - **Project working or coding preferences:** existing project guidance or review standards, split between checks and judgement as `SKILL.md` step 3 says. Not everything belongs in global instructions.
-- **Personal writing:** `writing` finds and maintains the authoritative context. A choice for one session isn't automatically a personal rule.
-- **Personal knowledge:** `obsidian`. Never put personal facts in generic skills, or update host memory implicitly.
+- **Personal writing:** the user's own writing skill or voice guide, when there is one, holds the authoritative context. A choice for one session isn't automatically a personal rule.
+- **Personal knowledge:** the user's own notes, through a notes skill when one is installed. Never put personal facts in generic skills, or update host memory implicitly.
 - **Shared instructions or skills:** [EKit and skill improvements](ekit-improvements.md).
 
 For a violation a machine can detect, prefer a lint rule, token restriction or test, with a short rule and reason in the guidance. Say what the check would flag from the existing code, and label an estimate you haven't run. Keep conditional detail in an existing reference with a short pointer. Don't create skills or reorganise documents because a section got long.

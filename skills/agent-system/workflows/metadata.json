@@ -92,7 +92,6 @@
       "ios",
       "motion",
       "payments",
-      "planning",
       "product-thinking",
       "prototype",
       "release",
@@ -105,8 +104,7 @@
       "to-tickets",
       "triage",
       "ui-polish",
-      "verify",
-      "writing"
+      "verify"
     ],
     "tools": [
       "git"

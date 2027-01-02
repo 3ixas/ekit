@@ -12,7 +12,7 @@ Use a separate skill-instruction fixture with a realistic known failure and near
 
 - Ordinary known fixes route to `implement`; unknown defects to the `workflows` bug route. An explicitly requested thorough Hill Climb can wrap difficult feature/fix work and reuse both methods without nested loops.
 - Profiling a slow operation stays with the `workflows` bug route; building independent alternatives stays with `research`.
-- A paragraph edit uses `writing`; diagnostic interface critique uses `ui-polish`.
+- A paragraph edit starts no experiment; diagnostic interface critique uses `ui-polish`.
 - Explicit measured experiment requests may select the manually loaded candidate. Discussion, negation and quoted mentions do not start it.
 
 ## Failure, budget and resume
