@@ -278,8 +278,11 @@ def done_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, An
     unread, work, outside = [], set(), set()
     ticked = [block for block in schedule if block.get("completed") or block.get("thisPartCompleted")]
     finished_later = {str(block["itemId"]) for block in ticked if day_of(block) >= end}
+    midnight = start.isoformat() + "T00:00"
+    across = {str(block["itemId"]) for block in ticked if block["startTime"].startswith(midnight)}
     for block in ticked:
-        if day_of(block) < start:
+        # One tick can be cut in two at midnight; its Sunday half belongs to this week, not to an earlier part.
+        if day_of(block) < start and not (block["endTime"].startswith(midnight) and str(block["itemId"]) in across):
             earlier[str(block["itemId"])] = earlier.get(str(block["itemId"]), 0) + block_minutes(block)
     for block in ticked:
         if not start <= day_of(block) < end:

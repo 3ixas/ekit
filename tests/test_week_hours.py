@@ -131,8 +131,10 @@ class HoursTests(unittest.TestCase):
         self.assertEqual(self.week(rows, (), {"choose": {"a": "Aims"}})["total_hours"], 0.5)
 
     def test_work_across_a_sunday_night_counts_in_one_week(self):
-        over = [block("a", "10T23:45", "10T23:59", True), block("a", "11T00:00", "11T00:15", True)]
-        self.assertEqual(self.done(over, [task("a", completed=True)])["completed_hours"], 0)
+        over = [block("a", "10T22:14", "11T00:00", True), block("a", "11T00:00", "11T00:14", True)]
+        tasks = wh.Tasks(self.model, [], [task("a", completed=True, durationMinutes=120)])
+        weeks = [wh.done_report(self.model, tasks, over, monday)["completed_hours"] for monday in (MONDAY, dt.date(2027, 1, 11))]
+        self.assertEqual(weeks, [0, 2.0])
         split = [block("a", "02T18:00", "02T18:30", True), block("a", "04T18:00", "04T18:30", True)]
         self.assertEqual(self.done(split, [task("a", completed=True)])["completed_hours"], 0.5)
 
