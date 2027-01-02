@@ -13,11 +13,12 @@ registry note. It never calls a service, writes a file or holds a personal rule.
         Hours of tasks ticked that week, counting each at its estimate.
 
 --open and --completed are every saved page of list_items for tasks, with completed false and true.
---schedule is get_schedule for the seven days of that week.
+--schedule is get_schedule for that week. For done it also covers the seven days before and the day after, so
+work ticked across a Sunday night is counted in one week only.
 
 --changes adds up a proposal before anything is written:
   {"choose": {"<Inbox task id>": "<list name>"}, "estimates": {"<task id>": 45}, "return": ["<task id>"],
-   "new": [{"title": "...", "list": "Chores", "minutes": 30}]}
+   "skip": {"<repeat id>": ["<occurrence date>"]}, "new": [{"title": "...", "list": "Chores", "minutes": 30}]}
 
 --weekly-hours is the figure in force when a weekly note has changed it from the registry's.
 """
@@ -79,13 +80,15 @@ def load_pages(paths: list[Path]) -> list[dict[str, Any]]:
     return list(rows.values())
 
 
-def load_schedule(path: Path, start: dt.date) -> list[dict[str, Any]]:
+def load_schedule(path: Path) -> list[dict[str, Any]]:
     page = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(page, dict) or not isinstance(page.get("scheduleItems"), list):
         raise PlanningError(f"{path.name} has no 'scheduleItems' array")
-    end = start + dt.timedelta(days=7)
-    return [row for row in page["scheduleItems"] if row.get("itemType") == "task" and not row.get("allDay")
-            and start <= dt.datetime.fromisoformat(row["startTime"]).date() < end]
+    return [row for row in page["scheduleItems"] if row.get("itemType") == "task" and not row.get("allDay")]
+
+
+def day_of(block: dict[str, Any]) -> dt.date:
+    return dt.date.fromisoformat(block["startTime"][:10])
 
 
 def hours(minutes: float) -> float:
@@ -99,6 +102,20 @@ def bare(title: Any) -> str:
 
 def block_minutes(row: dict[str, Any]) -> float:
     return (dt.datetime.fromisoformat(row["endTime"]) - dt.datetime.fromisoformat(row["startTime"])).total_seconds() / 60
+
+
+def size(row: dict[str, Any]) -> float:
+    """A task's whole estimate. A fixed-time task has times and no estimate."""
+    if row.get("durationMinutes") is not None:
+        return row["durationMinutes"]
+    begin, end = when(row, "startDateTime"), when(row, "endDateTime")
+    if not begin or not end:
+        raise PlanningError(f"task {row['id']!r} has neither an estimate nor times")
+    return (end - begin).total_seconds() / 60
+
+
+def work_left(row: dict[str, Any]) -> float:
+    return max(size(row) - (row.get("progressMinutes") or 0), 0)
 
 
 def when(row: dict[str, Any], key: str) -> dt.datetime | None:
@@ -129,12 +146,13 @@ class Tasks:
 def week_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, Any]], start: dt.date,
                 changes: dict[str, Any] | None = None, today: dt.date | None = None) -> dict[str, Any]:
     changes, today = changes or {}, today or start
-    extra = set(changes) - {"choose", "estimates", "return", "new"}
+    extra = set(changes) - {"choose", "estimates", "return", "skip", "new"}
     if extra:
         raise PlanningError(f"unknown change {', '.join(sorted(extra))}")
     choose, estimates = changes.get("choose", {}), changes.get("estimates", {})
     returned = {str(i) for i in changes.get("return", [])}
-    for task_id in [*choose, *estimates, *returned]:
+    skip = {str(k): set(v) for k, v in changes.get("skip", {}).items()}
+    for task_id in [*choose, *estimates, *returned, *skip]:
         row = tasks.rows.get(str(task_id))
         if not row or row.get("completed"):
             raise PlanningError(f"task {task_id!r} is not in the open tasks")
@@ -143,10 +161,14 @@ def week_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, An
         if task_id in returned and row.get("recurrenceRule"):
             raise PlanningError(f"{task_id!r} is a repeat; a repeat in the Inbox never comes up again")
 
+        if task_id in skip and not row.get("recurrenceRule"):
+            raise PlanningError(f"{task_id!r} is not a repeat; return it to the Inbox instead")
+
     by_list: dict[str, float] = {}
     repeats: dict[str, dict[str, Any]] = {}
     one_offs: dict[str, dict[str, Any]] = {}
-    unread, late = [], []
+    late: dict[str, dict[str, Any]] = {}
+    unread, skipped = [], set()
 
     def add(row: dict[str, Any], owner: str, minutes: float) -> None:
         by_list[owner] = by_list.get(owner, 0) + minutes
@@ -156,6 +178,8 @@ def week_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, An
 
     placed = set()
     for block in schedule:
+        if not start <= day_of(block) < start + dt.timedelta(days=7):
+            continue
         row = tasks.rows.get(str(block["itemId"]))
         if not row:
             unread.append({"id": str(block["itemId"]), "title": block.get("title")})
@@ -163,11 +187,18 @@ def week_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, An
         if row.get("completed") or block.get("thisPartCompleted"):
             continue  # ticked work is the other report's
         placed.add(str(row["id"]))
-        due = when(row, "dueDateTime")
-        if due and not row.get("recurrenceRule") and dt.datetime.fromisoformat(block["endTime"]) > due:
-            late.append(tasks.brief(row, due=row["dueDateTime"], placed_until=block["endTime"]))
+        occurrence = block.get("occurrenceDate")
+        if occurrence in skip.get(str(row["id"]), ()):
+            skipped.add((str(row["id"]), occurrence))
+            continue
+        due = occurrence if row.get("recurrenceRule") else row.get("dueDateTime")
+        if due and (block["endTime"] > due if len(due) > 10 else block["startTime"][:10] > due):
+            late[f"{row['id']} {occurrence}"] = tasks.brief(row, due=due, placed_until=block["endTime"])
         if str(row["id"]) not in returned and str(row["id"]) not in estimates and tasks.counted(row):
             add(row, tasks.lists[str(row["listId"])]["name"], block_minutes(block))
+    unused = [f"{i} on {d}" for i, dates in skip.items() for d in sorted(dates) if (i, d) not in skipped]
+    if unused:
+        raise PlanningError(f"no block this week to skip: {', '.join(unused)}")
     for task_id, minutes in estimates.items():
         row = tasks.rows[task_id]
         if not isinstance(minutes, (int, float)) or minutes <= 0:
@@ -180,7 +211,7 @@ def week_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, An
         row = tasks.rows[task_id]
         add_to(tasks, name)
         if tasks.counted(row, str(tasks.names[name]["id"])):
-            add(row, name, estimates.get(task_id, row["durationMinutes"]))
+            add(row, name, estimates.get(task_id, work_left(row)))
     for index, new in enumerate(changes.get("new", [])):
         add_to(tasks, new.get("list"))
         if not new.get("title") or not isinstance(new.get("minutes"), (int, float)):
@@ -205,7 +236,7 @@ def week_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, An
             continue
         if not owner:
             horizon[model["inbox_horizons"][row["priority"]]].append(
-                {"id": str(row["id"]), "title": row["title"], "minutes": row["durationMinutes"]})
+                {"id": str(row["id"]), "title": row["title"], "minutes": work_left(row)})
             if row.get("recurrenceRule"):
                 flags["inbox_repeats"].append(tasks.brief(row))
             if due and due < soon:
@@ -229,7 +260,7 @@ def week_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, An
             "left_hours": round(budget["weekly_hours"] - total / 60, 2),
             "by_list": {name: hours(minutes) for name, minutes in by_list.items()},
             "capped_over_by": round(max(by_list.get(budget["capped_list"], 0) / 60 - budget["capped_hours"], 0), 2),
-            "repeats": rows(repeats), "one_offs": rows(one_offs), "late": late, "unread": unread, **flags,
+            "repeats": rows(repeats), "one_offs": rows(one_offs), "late": list(late.values()), "unread": unread, **flags,
             "inbox": horizon}
 
 
@@ -240,11 +271,18 @@ def add_to(tasks: Tasks, name: Any) -> None:
 
 def done_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, Any]], start: dt.date) -> dict[str, Any]:
     """Each ticked task once at its estimate: a tick reshapes its blocks, so their length is not the work done."""
+    end = start + dt.timedelta(days=7)
     counted: dict[str, dict[str, Any]] = {}
     parts: dict[str, float] = {}
+    earlier: dict[str, float] = {}
     unread, work, outside = [], set(), set()
-    for block in schedule:
-        if not (block.get("completed") or block.get("thisPartCompleted")):
+    ticked = [block for block in schedule if block.get("completed") or block.get("thisPartCompleted")]
+    finished_later = {str(block["itemId"]) for block in ticked if day_of(block) >= end}
+    for block in ticked:
+        if day_of(block) < start:
+            earlier[str(block["itemId"])] = earlier.get(str(block["itemId"]), 0) + block_minutes(block)
+    for block in ticked:
+        if not start <= day_of(block) < end:
             continue
         row, task_id = tasks.rows.get(str(block["itemId"])), str(block["itemId"])
         if not row:
@@ -254,7 +292,8 @@ def done_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, An
         elif bare(row["title"]) in tasks.uncounted or not (str(row["listId"]) == "inbox" or tasks.counted(row)):
             outside.add(task_id)
         elif row.get("completed"):
-            counted[task_id] = tasks.brief(row, hours=hours(row["durationMinutes"]))
+            if task_id not in finished_later:  # else the week it was finished in counts it
+                counted[task_id] = tasks.brief(row, hours=hours(max(size(row) - earlier.get(task_id, 0), 0)))
         else:
             parts[task_id] = parts.get(task_id, 0) + block_minutes(block)  # one part of a split task
     for task_id, minutes in parts.items():
@@ -289,7 +328,7 @@ def main(argv: list[str] | None = None) -> int:
                 raise PlanningError("--weekly-hours must be above zero")
             model["budget"]["weekly_hours"] = args.weekly_hours
         tasks = Tasks(model, load_pages(args.open), load_pages(args.completed))
-        schedule = load_schedule(args.schedule, args.start)
+        schedule = load_schedule(args.schedule)
         if args.command == "week":
             changes = json.loads(args.changes.read_text(encoding="utf-8")) if args.changes else None
             report = week_report(model, tasks, schedule, args.start, changes, args.today)

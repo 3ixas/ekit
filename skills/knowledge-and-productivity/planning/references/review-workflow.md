@@ -20,12 +20,12 @@ Run these in order. Nothing is prepared ahead.
    - Hours ticked against the weekly hours, and where the registry's correction rule now stands. Ticks count at their estimate and work done without ticking is missing; say so when the figure decides the rule.
    - Last week's chosen tasks: finished, and not finished.
    - The work list: anything overdue. Flags only.
-   - Anything FlowSavvy has placed past its due date (`late`), and a repeat in the Inbox.
+   - Anything FlowSavvy has placed past its due date (`late`; a flag only for the work list), and a repeat in the Inbox.
 3. **Things rollover**, as in [Goals in Things](#goals-in-things).
 4. **Clear the decks.** Put these to Elias together:
    - Each unfinished one-off in a counted list: keep it for this week, return it to the Inbox at a horizon, complete or delete. One already chosen the registry's limit of times running gets a real decision: keep, park, split or delete.
    - New Inbox tasks with no life area: an emoji and a horizon.
-   - Inbox tasks past the registry's ageing limit, a few at a time: keep or delete.
+   - Inbox tasks past the registry's ageing limit, a few at a time: keep, which needs its `Kept:` line, or delete.
    - A milestone with nothing backing it. Backing means a named repeat, fixed ritual, chosen task or new task.
 5. **One proposal table**: task, list, estimate, real deadline if there is one, and running total. Repeats come first as one line. One-offs then claim the hours in this order: real deadlines that fall in the week (Inbox ones are in `inbox_deadlines`), tasks backing milestones, unfinished tasks being kept, then the Inbox's first horizon. The registry's capped list stays within its hours. Mark each estimate you would change, with the reason in a few words. Run `week --changes` on the table before showing it, so the total is computed.
 6. **Overflow.** If deadlines and milestones alone exceed the weekly hours, show by how much and offer: return a chosen task, leave something from the capped list out, or skip a repeat this week only. Elias chooses. Never go over without saying so.

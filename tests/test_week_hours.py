@@ -118,6 +118,46 @@ class HoursTests(unittest.TestCase):
         self.assertEqual(report["completed_hours"], 2.25)
         self.assertEqual((report["work_ticks"], report["uncounted_ticks"], report["unread"]), (1, 1, []))
 
+    def test_a_fixed_time_task_counts_its_own_length(self):
+        fixed = {"durationMinutes": None, "startDateTime": "2027-01-04T18:00:00", "endDateTime": "2027-01-04T18:45:00"}
+        report = self.done([block("a", "04T18:00", "04T18:45", True)], [task("a", completed=True, **fixed)])
+        self.assertEqual(report["completed_hours"], 0.75)
+        self.assertEqual(self.week([task("a", "inbox", **fixed)], (), {"choose": {"a": "Aims"}})["total_hours"], 0.75)
+        with self.assertRaisesRegex(wh.PlanningError, "neither"):
+            self.week([task("a", "inbox", durationMinutes=None)])
+
+    def test_choosing_a_part_done_task_counts_the_work_left(self):
+        rows = [task("a", "inbox", durationMinutes=120, progressMinutes=90)]
+        self.assertEqual(self.week(rows, (), {"choose": {"a": "Aims"}})["total_hours"], 0.5)
+
+    def test_work_across_a_sunday_night_counts_in_one_week(self):
+        over = [block("a", "10T23:45", "10T23:59", True), block("a", "11T00:00", "11T00:15", True)]
+        self.assertEqual(self.done(over, [task("a", completed=True)])["completed_hours"], 0)
+        split = [block("a", "02T18:00", "02T18:30", True), block("a", "04T18:00", "04T18:30", True)]
+        self.assertEqual(self.done(split, [task("a", completed=True)])["completed_hours"], 0.5)
+
+    def test_a_ticked_occurrence_counts_beside_its_open_repeat(self):
+        blocks = [block("once", "04T18:00", "04T19:00", True), block("repeat", "05T18:00", "05T19:00")]
+        report = self.done(blocks, [task("once", completed=True)], [task("repeat", recurrenceRule="FREQ=DAILY")])
+        self.assertEqual([r["id"] for r in report["counted"]], ["once"])
+
+    def test_a_repeat_can_be_skipped_once(self):
+        rows = [task("r", recurrenceRule="FREQ=DAILY"), task("one-off")]
+        blocks = [{**block("r", "04T18:00", "04T19:00"), "occurrenceDate": "2027-01-04"},
+                  {**block("r", "05T18:00", "05T19:00"), "occurrenceDate": "2027-01-05"}]
+        self.assertEqual(self.week(rows, blocks, {"skip": {"r": ["2027-01-05"]}})["total_hours"], 1.0)
+        for bad in ({"r": ["2027-01-09"]}, {"one-off": ["2027-01-04"]}):
+            with self.subTest(bad=bad), self.assertRaises(wh.PlanningError):
+                self.week(rows, blocks, {"skip": bad})
+
+    def test_late_lists_a_split_task_once_and_late_repeats(self):
+        rows = [task("split", dueDateTime="2027-01-04T17:00:00"), task("r", recurrenceRule="FREQ=WEEKLY")]
+        blocks = [block("split", "05T18:00", "05T19:00"), block("split", "06T18:00", "06T19:00"),
+                  {**block("r", "05T19:00", "05T20:00"), "occurrenceDate": "2027-01-03"},
+                  {**block("r", "06T19:00", "06T20:00"), "occurrenceDate": "2027-01-10"}]
+        self.assertEqual([(r["id"], r["placed_until"][:10]) for r in self.week(rows, blocks)["late"]],
+                         [("split", "2027-01-06"), ("r", "2027-01-05")])
+
     def test_a_block_without_its_task_is_reported_not_guessed(self):
         self.assertEqual([r["id"] for r in self.week([], [block("gone", "04T18:00", "04T19:00")])["unread"]], ["gone"])
         self.assertEqual([r["id"] for r in self.done([block("gone", "04T18:00", "04T19:00", True)])["unread"]], ["gone"])
@@ -139,10 +179,12 @@ class HoursTests(unittest.TestCase):
     def test_the_schedule_is_cut_to_the_week_and_to_tasks(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder, "s.json")
-            rows = [block("in", "04T18:00", "04T19:00"), block("before", "03T18:00", "03T19:00"),
-                    block("after", "11T18:00", "11T19:00"), block("event", "05T18:00", "05T19:00", kind="event")]
+            rows = [block("in", "04T18:00", "04T19:00"), block("before", "03T18:00", "03T20:00"),
+                    block("after", "11T18:00", "11T20:00"), block("event", "05T18:00", "05T19:00", kind="event")]
             path.write_text(json.dumps({"scheduleItems": rows}), encoding="utf-8")
-            self.assertEqual([r["itemId"] for r in wh.load_schedule(path, MONDAY)], ["in"])
+            blocks = wh.load_schedule(path)
+            self.assertEqual([r["itemId"] for r in blocks], ["in", "before", "after"])
+            self.assertEqual(self.week([task("in"), task("before"), task("after")], blocks)["total_hours"], 1.0)
 
     def test_a_missing_registry_key_is_named(self):
         with tempfile.TemporaryDirectory() as folder:
