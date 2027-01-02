@@ -278,11 +278,14 @@ def done_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, An
     unread, work, outside = [], set(), set()
     ticked = [block for block in schedule if block.get("completed") or block.get("thisPartCompleted")]
     finished_later = {str(block["itemId"]) for block in ticked if day_of(block) >= end}
-    midnight = start.isoformat() + "T00:00"
-    across = {str(block["itemId"]) for block in ticked if block["startTime"].startswith(midnight)}
+    starts = {(str(block["itemId"]), block["startTime"][:16]) for block in ticked}
+
+    def runs_on(block: dict[str, Any]) -> bool:
+        """Whether midnight cut one tick in two here. Its first half belongs to the day after."""
+        return block["endTime"][11:16] == "00:00" and (str(block["itemId"]), block["endTime"][:16]) in starts
+
     for block in ticked:
-        # One tick can be cut in two at midnight; its Sunday half belongs to this week, not to an earlier part.
-        if day_of(block) < start and not (block["endTime"].startswith(midnight) and str(block["itemId"]) in across):
+        if day_of(block) < start and not (day_of(block) == start - dt.timedelta(days=1) and runs_on(block)):
             earlier[str(block["itemId"])] = earlier.get(str(block["itemId"]), 0) + block_minutes(block)
     for block in ticked:
         if not start <= day_of(block) < end:
@@ -295,8 +298,10 @@ def done_report(model: dict[str, Any], tasks: Tasks, schedule: list[dict[str, An
         elif bare(row["title"]) in tasks.uncounted or not (str(row["listId"]) == "inbox" or tasks.counted(row)):
             outside.add(task_id)
         elif row.get("completed"):
-            if task_id not in finished_later:  # else the week it was finished in counts it
+            if task_id not in finished_later:
                 counted[task_id] = tasks.brief(row, hours=hours(max(size(row) - earlier.get(task_id, 0), 0)))
+            elif not (day_of(block) == end - dt.timedelta(days=1) and runs_on(block)):
+                parts[task_id] = parts.get(task_id, 0) + block_minutes(block)  # next week counts the rest
         else:
             parts[task_id] = parts.get(task_id, 0) + block_minutes(block)  # one part of a split task
     for task_id, minutes in parts.items():

@@ -135,6 +135,9 @@ class HoursTests(unittest.TestCase):
         tasks = wh.Tasks(self.model, [], [task("a", completed=True, durationMinutes=120)])
         weeks = [wh.done_report(self.model, tasks, over, monday)["completed_hours"] for monday in (MONDAY, dt.date(2027, 1, 11))]
         self.assertEqual(weeks, [0, 2.0])
+        apart = [block("a", "10T18:00", "10T18:30", True), block("a", "11T18:00", "11T18:30", True)]
+        weeks = [wh.done_report(self.model, tasks, apart, monday)["completed_hours"] for monday in (MONDAY, dt.date(2027, 1, 11))]
+        self.assertEqual(weeks, [0.5, 1.5])
         split = [block("a", "02T18:00", "02T18:30", True), block("a", "04T18:00", "04T18:30", True)]
         self.assertEqual(self.done(split, [task("a", completed=True)])["completed_hours"], 0.5)
 
