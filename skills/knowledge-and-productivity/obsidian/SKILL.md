@@ -22,7 +22,7 @@ For a goal, life-direction, current-focus or commitment check, read [the review 
 
 ## Personal planning
 
-For long-term direction or current-focus reflection, use [the planning context](references/personal-planning.md) with the commitment-review contract. For daily and weekly operational planning, the dedicated `planning` skill owns the Todoist review and delegates personal context here. Preserve the four entry points and the live vault model; do not silently change providers or commitments.
+For long-term direction or current-focus reflection, use [the planning context](references/personal-planning.md) with the commitment-review contract. For daily and weekly operational planning, the dedicated `planning` skill owns the FlowSavvy review and delegates personal context here. Preserve the four entry points and the live vault model; do not silently change providers or commitments.
 
 ## Boundaries
 

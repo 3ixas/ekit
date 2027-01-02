@@ -9,7 +9,7 @@ The collection covers eight workflow groups:
 - reference-led frontend, UI, UX, motion, accessibility, and Apple design;
 - external research, codebase understanding, and decisions;
 - writing and images;
-- Todoist planning and Obsidian operations with distinct sources of truth;
+- FlowSavvy planning and Obsidian operations with distinct sources of truth;
 - the dinner workflow that has earned a dedicated personal skill;
 - grilling, coordination, continuity, focused teaching, multi-capability learning, and skill-system maintenance.
 

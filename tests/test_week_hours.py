@@ -16,219 +16,210 @@ wh = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(wh)
 
 MONDAY = dt.date(2027, 1, 4)
-SUNDAY = dt.date(2027, 1, 10)
 
 
-def task(task_id, **fields):
-    return {"id": task_id, "content": f"Task {task_id}", "priority": "p2", "projectId": "A", "duration": "1h", **fields}
+def task(task_id, list_id="A", **fields):
+    return {"id": task_id, "title": f"🔀 Task {task_id}", "listId": list_id, "priority": "normal", "durationMinutes": 60,
+            "completed": False, "recurrenceRule": None, "dueDateTime": None, "canBeStartedAt": None, "notes": None,
+            "isAutoScheduled": True, "dateCreated": "2027-01-01T09:00:00Z", **fields}
 
 
-def tick(object_id, when, kind="completed", project="A", **data):
-    return {"id": f"{object_id}{when}{kind}", "objectId": object_id, "eventType": kind, "eventDate": when,
-            "parentProjectId": project, "extraData": {"content": f"Task {object_id}", **data}}
-
-
-def event(start, end, **fields):
-    return {"status": "confirmed", "start": {"dateTime": start}, "end": {"dateTime": end}, **fields}
+def block(task_id, start, end, done=False, kind="task"):
+    return {"itemId": task_id, "itemType": kind, "allDay": False, "title": f"Task {task_id}", "completed": done,
+            "thisPartCompleted": done, "startTime": f"2027-01-{start}:00", "endTime": f"2027-01-{end}:00"}
 
 
 class HoursTests(unittest.TestCase):
     def setUp(self):
         self.model = wh.load_model(REGISTRY)
 
-    def days(self, rule, due, start=MONDAY, end=SUNDAY):
-        found = wh.occurrences(rule, due, start, end)
-        return None if found is None else [d.day for d in found]
+    def week(self, opened, blocks=(), changes=None, today=None, completed=()):
+        tasks = wh.Tasks(self.model, list(opened), list(completed))
+        return wh.week_report(self.model, tasks, list(blocks), MONDAY, changes, today)
 
-    def test_repeat_rules(self):
-        cases = [
-            ("every day", MONDAY, [4, 5, 6, 7, 8, 9, 10]),
-            ("every day", dt.date(2027, 1, 8), [8, 9, 10]),
-            ("every sun, tue, thu, sat", dt.date(2027, 1, 5), [5, 7, 9, 10]),
-            ("every tue, thu at 09:45", dt.date(2027, 1, 5), [5, 7]),
-            ("every 4 days", dt.date(2027, 1, 2), [6, 10]),
-            ("every other fri at 16:00", dt.date(2027, 1, 1), []),
-            ("every other fri at 16:00", dt.date(2026, 12, 25), [8]),
-            ("every 5th", dt.date(2027, 1, 5), [5]),
-            ("every 6 jan", dt.date(2027, 1, 6), [6]),
-            ("every last sunday", dt.date(2026, 12, 27), []),
-            ("every tue, thu", dt.date(2027, 1, 6), [6, 7]),
-            ("every mon", dt.date(2027, 1, 5), [5]),
-            ("every weekday", MONDAY, [4, 5, 6, 7, 8]),
-        ]
-        for rule, due, expected in cases:
-            with self.subTest(rule=rule, due=due):
-                self.assertEqual(self.days(rule, due), expected)
-        self.assertEqual(self.days("every last sunday", MONDAY, dt.date(2027, 1, 25), dt.date(2027, 1, 31)), [31])
-        self.assertEqual(self.days("every 31st", MONDAY, dt.date(2027, 2, 22), dt.date(2027, 2, 28)), [28])
+    def done(self, blocks, completed=(), opened=()):
+        return wh.done_report(self.model, wh.Tasks(self.model, list(opened), list(completed)), list(blocks), MONDAY)
 
-    def test_a_rule_it_cannot_read_is_reported_not_guessed(self):
-        self.assertIsNone(self.days("every 3rd friday", MONDAY))
-        report = wh.week_report(self.model, [task("1", recurring="every 3rd friday", dueDate="2027-01-15")], MONDAY)
-        self.assertEqual([r["rule"] for r in report["unread_rules"]], ["every 3rd friday"])
-        self.assertEqual(report["total_hours"], 0)
+    def test_week_counts_placed_blocks_in_counted_lists_only(self):
+        rows = [task("repeat", recurrenceRule="FREQ=DAILY"), task("split"), task("extra", "E"), task("job", "W"),
+                task("walk", "R"), task("ritual", title="❤️ Example ritual")]
+        blocks = [block("repeat", "04T18:00", "04T18:30"), block("repeat", "05T18:00", "05T18:30"),
+                  block("split", "04T19:00", "04T20:00"), block("split", "06T19:00", "06T19:30"),
+                  block("extra", "07T18:00", "07T21:00"), block("job", "04T09:00", "04T17:00"),
+                  block("walk", "04T07:00", "04T08:00"), block("ritual", "04T21:00", "04T22:00")]
+        report = self.week(rows, blocks)
+        self.assertEqual((report["total_hours"], report["left_hours"]), (5.5, 4.5))
+        self.assertEqual(report["by_list"], {"Aims": 2.5, "Extras": 3.0})
+        self.assertEqual(report["capped_over_by"], 1.0)
+        self.assertEqual([(r["id"], r["hours"]) for r in report["repeats"]], [("repeat", 1.0)])
 
-    def test_week_counts_repeats_and_chosen_tasks_only(self):
-        rows = [
-            task("daily", recurring="every day", dueDate="2027-01-04", duration="30m"),
-            task("ritual", content="Example ritual", recurring="every day", dueDate="2027-01-04"),
-            task("future", recurring="every day", dueDate="2027-01-19"),
-            task("picked", labels=["picked"], duration="1h30m"),
-            task("want", labels=["picked"], priority="p4", duration="2.5h"),
-            task("bare", labels=["picked"], duration=None),
-            task("waiting"),
-            task("job", projectId="W", labels=["picked"], dueDate="2027-01-01"),
-        ]
-        report = wh.week_report(self.model, rows, MONDAY)
-        self.assertEqual((report["repeat_hours"], report["chosen_hours"], report["total_hours"], report["left_hours"]),
-                         (3.5, 4.0, 7.5, 2.5))
-        self.assertEqual(report["by_quadrant"], {"Must": 0.0, "Goals": 5.0, "Upkeep": 0.0, "Wants": 2.5})
-        self.assertEqual(report["wants_over_by"], 0.5)
-        self.assertEqual([m["id"] for m in report["missing_estimates"]], ["bare"])
-        self.assertEqual([w["id"] for w in report["work_flags"]], ["job"])
+    def test_a_proposal_adds_removes_and_re_estimates(self):
+        rows = [task("keep"), task("back"), task("idea", "inbox", durationMinutes=45)]
+        blocks = [block("keep", "04T18:00", "04T19:00"), block("back", "05T18:00", "05T19:00")]
+        report = self.week(rows, blocks, {"choose": {"idea": "Extras"}, "return": ["back"], "estimates": {"keep": 90},
+                                          "new": [{"title": "Buy gift", "list": "Aims", "minutes": 30}]})
+        self.assertEqual(report["by_list"], {"Aims": 2.0, "Extras": 0.75})
+        self.assertEqual({r["title"] for r in report["one_offs"]}, {"🔀 Task keep", "🔀 Task idea", "Buy gift"})
+        self.assertEqual(self.week(rows, blocks, {"choose": {"idea": "Extras"}, "estimates": {"idea": 120}})["by_list"]["Extras"], 2.0)
 
-    def test_a_proposal_replaces_the_labels_and_refuses_unknown_tasks(self):
-        rows = [task("old", labels=["picked"]), task("new", duration=None)]
-        report = wh.week_report(self.model, rows, MONDAY, {"new": "45m"})
-        self.assertEqual([(c["id"], c["hours"]) for c in report["chosen"]], [("new", 0.75)])
-        self.assertEqual(wh.week_report(self.model, rows, MONDAY, {})["chosen"], [])
-        with self.assertRaisesRegex(wh.PlanningError, "gone"):
-            wh.week_report(self.model, rows, MONDAY, {"gone": None})
-
-    def test_a_proposal_can_hold_tasks_that_do_not_exist_yet(self):
-        note = "Finish by the 24th. When this comes up, create a one-off with that deadline."
-        rows = [task("repeat", recurring="every 6 jan", dueDate="2027-01-06", description=note), task("old")]
-        gift = {"title": "Buy gift", "priority": "p3", "estimate": "30m"}
-        report = wh.week_report(self.model, rows, MONDAY, {"old": None, "new-1": gift})
-        self.assertEqual((report["total_hours"], report["by_quadrant"]["Upkeep"]), (1.5, 0.5))
-        self.assertEqual([c["title"] for c in report["chosen"]], ["Task old", "Buy gift"])
-        for bad in ({"repeat": None}, {"old": gift}, {"new-1": {"title": "No priority"}}):
+    def test_a_proposal_refuses_what_it_cannot_add_up(self):
+        rows = [task("listed"), task("repeat", recurrenceRule="FREQ=DAILY"), task("idea", "inbox")]
+        for bad in ({"choose": {"gone": "Aims"}}, {"choose": {"listed": "Aims"}}, {"choose": {"idea": "Nowhere"}},
+                    {"return": ["repeat"]}, {"return": ["idea"]}, {"estimates": {"repeat": 30}}, {"estimates": {"listed": 0}},
+                    {"new": [{"title": "No list", "minutes": 30}]}, {"new": [{"list": "Aims", "title": "No time"}]},
+                    {"chosen": {}}):
             with self.subTest(bad=bad), self.assertRaises(wh.PlanningError):
-                wh.week_report(self.model, rows, MONDAY, bad)
+                self.week(rows, (), bad)
 
-    def test_a_starting_repeat_is_listed_and_never_counted(self):
-        note = "Finish by 24 January each time. When this comes up, create a one-off with that deadline."
-        rows = [task("now", recurring="every 6 jan", dueDate="2027-01-06", description=note),
-                task("late", recurring="every 1st", dueDate="2027-01-01", description=note),
-                task("later", recurring="every 1 feb", dueDate="2027-02-01", description=note)]
-        report = wh.week_report(self.model, rows, MONDAY)
-        self.assertEqual([r["id"] for r in report["starting_repeats"]], ["now", "late"])
+    def test_a_proposal_into_an_uncounted_list_adds_nothing(self):
+        report = self.week([task("idea", "inbox")], (), {"choose": {"idea": "Job"}})
         self.assertEqual(report["total_hours"], 0)
 
-    def test_an_unchosen_deadline_is_flagged(self):
-        rows = [task("due", deadlineDate="2027-01-08"), task("far", deadlineDate="2027-01-30"),
-                task("picked", labels=["picked"], deadlineDate="2027-01-08")]
-        self.assertEqual([d["id"] for d in wh.week_report(self.model, rows, MONDAY)["deadlines_not_chosen"]], ["due"])
+    def test_late_work_and_work_flags_are_listed(self):
+        rows = [task("late", dueDateTime="2027-01-05T17:00:00"), task("job", "W", dueDateTime="2027-01-01T17:00:00"),
+                task("fine", "W", dueDateTime="2027-01-08T17:00:00"), task("waiting")]
+        report = self.week(rows, [block("late", "06T18:00", "06T19:00")])
+        self.assertEqual([r["id"] for r in report["late"]], ["late"])
+        self.assertEqual([r["id"] for r in report["overdue_work"]], ["job"])
+        self.assertEqual([r["id"] for r in report["not_in_week"]], ["waiting"])
 
-    def test_done_counts_each_tick_at_its_estimate(self):
-        events = [
-            tick("a", "2027-01-04T19:00:00.000Z", duration=60, durationUnit="minute"),
-            tick("a", "2027-01-05T19:00:00.000Z", duration=60, durationUnit="minute"),
-            tick("undone", "2027-01-05T19:00:00.000Z", duration=30),
-            tick("undone", "2027-01-05T19:05:00.000Z", kind="uncompleted"),
-            tick("bare", "2027-01-06T19:00:00.000Z"),
-            tick("job", "2027-01-06T10:00:00.000Z", project="W", duration=60),
-            tick("last-week", "2027-01-03T23:30:00.000Z", duration=60),
-        ]
-        report = wh.done_report(self.model, events, MONDAY)
-        self.assertEqual(report["completed_hours"], 2.0)
-        self.assertEqual(report["without_estimate"], ["Task bare"])
-        self.assertEqual(report["work_ticks"], 1)
+    def test_the_inbox_is_grouped_by_horizon_and_flagged(self):
+        rows = [task("next", "inbox", priority="asap"), task("someday", "inbox", priority="low"),
+                task("due", "inbox", dueDateTime="2027-01-09T12:00:00"), task("lost", "inbox", recurrenceRule="FREQ=DAILY"),
+                task("bare", "inbox", title="Ring the bank")]
+        report = self.week(rows)
+        self.assertEqual({k: [r["id"] for r in v] for k, v in report["inbox"].items()},
+                         {"Next": ["next"], "Soon": [], "Later": ["due", "lost", "bare"], "Someday": ["someday"]})
+        self.assertEqual([r["id"] for r in report["inbox_deadlines"]], ["due"])
+        self.assertEqual([r["id"] for r in report["inbox_repeats"]], ["lost"])
+        self.assertEqual([r["id"] for r in report["no_area"]], ["bare"])
 
-    def test_done_uses_local_days_in_summer(self):
-        events = [tick("a", "2027-06-06T23:30:00.000Z", duration=60)]
-        self.assertEqual(wh.done_report(self.model, events, dt.date(2027, 6, 7))["completed_hours"], 1.0)
+    def test_old_inbox_tasks_come_up_until_kept(self):
+        old = {"dateCreated": "2026-10-01T09:00:00Z"}
+        rows = [task("old", "inbox", **old), task("kept", "inbox", notes="<p>Kept: 2026-12-20</p>", **old),
+                task("dated", "inbox", dueDateTime="2027-06-01T12:00:00", **old), task("new", "inbox")]
+        self.assertEqual([r["id"] for r in self.week(rows)["ageing"]], ["old"])
 
-    def test_room_takes_out_events_and_timed_tasks(self):
-        events = [event("2027-01-04T17:30:00Z", "2027-01-04T18:30:00Z"),
-                  event("2027-01-04T18:15:00Z", "2027-01-04T19:00:00Z"),
-                  event("2027-01-04T19:00:00Z", "2027-01-04T20:00:00Z", availability="AVAILABILITY_FREE"),
-                  {"start": {"date": "2027-01-04"}, "end": {"date": "2027-01-05"}}]
-        tasks = [task("timed", dueDate="2027-01-04T21:00:00Z", duration="30m"), task("untimed", dueDate="2027-01-04")]
-        report = wh.room_report(self.model, events, MONDAY, 1, tasks)
-        self.assertEqual(report["days"][0]["gaps"], ["19:00-21:00", "21:30-22:00"])
-        self.assertEqual(report["free_hours"], 2.5)
+    def test_ticked_blocks_are_left_out_of_the_plan(self):
+        report = self.week([task("open")], [block("done", "04T18:00", "04T19:00", done=True),
+                                            block("open", "05T18:00", "05T19:00", done=True),
+                                            block("open", "06T18:00", "06T19:00")],
+                           completed=[task("done", completed=True)])
+        self.assertEqual(report["total_hours"], 1.0)
 
-    def test_room_handles_split_windows_and_midnight(self):
-        report = wh.room_report(self.model, [event("2027-01-09T22:00:00Z", "2027-01-10T01:00:00Z")],
-                                dt.date(2027, 1, 9), 2)
-        self.assertEqual([d["free_hours"] for d in report["days"]], [12.0, 0])
+    def test_done_counts_each_ticked_task_once_at_its_estimate(self):
+        completed = [task("a", completed=True, durationMinutes=45), task("inbox", "inbox", completed=True),
+                     task("job", "W", completed=True), task("ritual", title="❤️ Example ritual", completed=True)]
+        blocks = [block("a", "04T18:00", "04T18:14", True), block("a", "05T18:00", "05T18:14", True),
+                  block("inbox", "05T19:00", "05T19:14", True), block("job", "05T09:00", "05T10:00", True),
+                  block("ritual", "05T20:00", "05T21:00", True), block("part", "06T18:00", "06T18:30", True),
+                  block("part", "07T18:00", "07T18:30"), block("open", "06T19:00", "06T20:00")]
+        report = self.done(blocks, completed, [task("part"), task("open")])
+        self.assertEqual(report["completed_hours"], 2.25)
+        self.assertEqual((report["work_ticks"], report["uncounted_ticks"], report["unread"]), (1, 1, []))
 
-    def test_room_leaves_space_for_untimed_repeats(self):
-        tasks = [task("daily", recurring="every day", dueDate="2027-01-04"),
-                 task("job", projectId="W", recurring="every day", dueDate="2027-01-04"),
-                 task("marker", recurring="every 4 jan", dueDate="2027-01-04",
-                      description="When this comes up, create a one-off with that deadline."),
-                 task("one-off", dueDate="2027-01-04")]
-        day = wh.room_report(self.model, [], MONDAY, 1, tasks)["days"][0]
-        self.assertEqual((day["free_hours"], day["untimed_repeat_hours"], day["left_hours"]), (4.0, 1.0, 3.0))
+    def test_a_fixed_time_task_counts_its_own_length(self):
+        fixed = {"durationMinutes": None, "startDateTime": "2027-01-04T18:00:00", "endDateTime": "2027-01-04T18:45:00"}
+        report = self.done([block("a", "04T18:00", "04T18:45", True)], [task("a", completed=True, **fixed)])
+        self.assertEqual(report["completed_hours"], 0.75)
+        self.assertEqual(self.week([task("a", "inbox", **fixed)], (), {"choose": {"a": "Aims"}})["total_hours"], 0.75)
+        with self.assertRaisesRegex(wh.PlanningError, "neither"):
+            self.week([task("a", "inbox", durationMinutes=None)])
 
-    def test_room_reports_a_rule_it_cannot_read(self):
-        tasks = [task("untimed", recurring="every 3rd friday", dueDate="2027-01-04"),
-                 task("timed", recurring="every 3rd friday", dueDate="2027-01-04T18:00:00")]
-        report = wh.room_report(self.model, [], MONDAY, 1, tasks)
-        self.assertEqual([r["id"] for r in report["unread_rules"]], ["untimed", "timed"])
-        self.assertEqual(report["days"][0]["left_hours"], 2.0)
+    def test_choosing_a_part_done_task_counts_the_work_left(self):
+        rows = [task("a", "inbox", durationMinutes=120, progressMinutes=90)]
+        self.assertEqual(self.week(rows, (), {"choose": {"a": "Aims"}})["total_hours"], 0.5)
 
-    def test_room_reports_missing_estimates_on_the_days_it_covers(self):
-        tasks = [task("repeat", recurring="every day", dueDate="2027-01-04", duration=None),
-                 task("timed", dueDate="2027-01-04T18:00:00", duration=None),
-                 task("later", recurring="every day", dueDate="2027-01-06", duration=None),
-                 task("job", projectId="W", recurring="every day", dueDate="2027-01-04", duration=None)]
-        report = wh.room_report(self.model, [], MONDAY, 1, tasks)
-        self.assertEqual([m["id"] for m in report["missing_estimates"]], ["repeat", "timed"])
+    def test_work_over_several_weeks_adds_up_to_the_estimate(self):
+        mondays = [MONDAY, dt.date(2027, 1, 11), dt.date(2027, 1, 18)]
+        cut = [block("a", "10T22:14", "11T00:00", True), block("a", "11T00:00", "11T00:14", True)]
+        apart = [block("a", "10T18:00", "10T18:30", True), block("a", "11T18:00", "11T18:30", True)]
+        three = [block("a", f"{day}T18:00", f"{day}T18:30", True) for day in ("04", "11", "18")]
+        cases = [(cut, 2, [0, 2.0]), (apart, 2, [0.5, 1.5]), (three, 3, [0.5, 0.5, 1.0])]
+        for blocks, weeks, expected in cases:
+            # Each review reads what had been ticked by then: the task is complete only at the last one.
+            found = []
+            for number, monday in enumerate(mondays[:weeks], 1):
+                seen = [b for b in blocks if wh.day_of(b) <= monday + dt.timedelta(days=7)]
+                row = task("a", durationMinutes=120, completed=number == weeks)
+                tasks = wh.Tasks(self.model, [] if row["completed"] else [row], [row] if row["completed"] else [])
+                found.append(wh.done_report(self.model, tasks, seen, monday)["completed_hours"])
+            with self.subTest(blocks=blocks):
+                self.assertEqual(found, expected)
 
-    def test_an_uncounted_title_never_counts_when_chosen(self):
-        rows = [task("1", content="Example ritual", labels=["picked"]), task("2", labels=["picked"])]
-        report = wh.week_report(self.model, rows, MONDAY)
-        self.assertEqual((report["total_hours"], report["by_quadrant"]["Goals"]), (1.0, 1.0))
+    def test_a_ticked_occurrence_counts_beside_its_open_repeat(self):
+        blocks = [block("once", "04T18:00", "04T19:00", True), block("repeat", "05T18:00", "05T19:00")]
+        report = self.done(blocks, [task("once", completed=True)], [task("repeat", recurrenceRule="FREQ=DAILY")])
+        self.assertEqual([r["id"] for r in report["counted"]], ["once"])
 
-    def test_a_leave_day_gets_saturday_hours(self):
-        report = wh.room_report(self.model, [], MONDAY, 2, None, [MONDAY])
-        self.assertEqual([d["free_hours"] for d in report["days"]], [14.0, 4.0])
+    def test_a_repeat_can_be_skipped_once(self):
+        rows = [task("r", recurrenceRule="FREQ=DAILY"), task("one-off")]
+        blocks = [{**block("r", "04T18:00", "04T19:00"), "occurrenceDate": "2027-01-04"},
+                  {**block("r", "05T18:00", "05T19:00"), "occurrenceDate": "2027-01-05"}]
+        self.assertEqual(self.week(rows, blocks, {"skip": {"r": ["2027-01-05"]}})["total_hours"], 1.0)
+        for bad in ({"r": ["2027-01-09"]}, {"one-off": ["2027-01-04"]}):
+            with self.subTest(bad=bad), self.assertRaises(wh.PlanningError):
+                self.week(rows, blocks, {"skip": bad})
 
+    def test_late_lists_a_split_task_once_and_late_repeats(self):
+        rows = [task("split", dueDateTime="2027-01-04T17:00:00"), task("r", recurrenceRule="FREQ=WEEKLY")]
+        blocks = [block("split", "05T18:00", "05T19:00"), block("split", "06T18:00", "06T19:00"),
+                  {**block("r", "05T19:00", "05T20:00"), "occurrenceDate": "2027-01-03"},
+                  {**block("r", "06T19:00", "06T20:00"), "occurrenceDate": "2027-01-10"}]
+        self.assertEqual([(r["id"], r["placed_until"][:10]) for r in self.week(rows, blocks)["late"]],
+                         [("split", "2027-01-06"), ("r", "2027-01-05")])
 
-class InputTests(unittest.TestCase):
-    def run_cli(self, *args):
-        out, err = io.StringIO(), io.StringIO()
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            code = wh.main([str(a) for a in args])
-        return code, out.getvalue(), err.getvalue()
+    def test_a_block_without_its_task_is_reported_not_guessed(self):
+        self.assertEqual([r["id"] for r in self.week([], [block("gone", "04T18:00", "04T19:00")])["unread"]], ["gone"])
+        self.assertEqual([r["id"] for r in self.done([block("gone", "04T18:00", "04T19:00", True)])["unread"]], ["gone"])
 
-    def test_an_incomplete_read_stops(self):
+    def test_a_list_missing_from_the_registry_stops_it(self):
+        with self.assertRaisesRegex(wh.PlanningError, "not in the registry"):
+            wh.Tasks(self.model, [task("x", "NEW")], [])
+
+    def test_pages_must_be_one_complete_read(self):
         with tempfile.TemporaryDirectory() as folder:
             first, last = Path(folder, "1.json"), Path(folder, "2.json")
-            first.write_text(json.dumps({"tasks": [task("1", labels=["picked"])], "hasMore": True}))
-            last.write_text(json.dumps({"tasks": [task("2", labels=["picked"])], "hasMore": False}))
-            base = ("week", "--registry", REGISTRY, "--start", "2027-01-04", "--tasks")
-            code, _, err = self.run_cli(*base, first)
-            self.assertEqual(code, 1)
-            self.assertIn("not one complete read", err)
-            code, out, _ = self.run_cli(*base, first, last)
-            self.assertEqual((code, json.loads(out)["chosen_hours"]), (0, 2.0))
-            _, out, _ = self.run_cli(*base, first, last, "--weekly-hours", "7.5")
-            self.assertEqual((json.loads(out)["weekly_hours"], json.loads(out)["left_hours"]), (7.5, 5.5))
-            ticks = Path(folder, "ticks.json")
-            ticks.write_text(json.dumps({"events": [], "hasMore": False}))
-            _, out, _ = self.run_cli("done", "--registry", REGISTRY, "--start", "2027-01-04", "--activity", ticks,
-                                     "--weekly-hours", "7.5")
-            self.assertEqual(json.loads(out)["weekly_hours"], 7.5)
-            self.assertEqual(self.run_cli("week", "--registry", REGISTRY, "--start", "2027-01-05", "--tasks", last)[0], 1)
+            first.write_text(json.dumps({"items": [task("a")], "nextPageToken": "b"}), encoding="utf-8")
+            last.write_text(json.dumps({"items": [task("b")], "nextPageToken": None}), encoding="utf-8")
+            self.assertEqual(len(wh.load_pages([first, last])), 2)
+            for bad in ([first], [last, last], [first, first]):
+                with self.subTest(files=len(bad)), self.assertRaisesRegex(wh.PlanningError, "one complete read"):
+                    wh.load_pages(bad)
 
-    def test_a_registry_without_a_needed_key_stops(self):
+    def test_the_schedule_is_cut_to_the_week_and_to_tasks(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, "s.json")
+            rows = [block("in", "04T18:00", "04T19:00"), block("before", "03T18:00", "03T20:00"),
+                    block("after", "11T18:00", "11T20:00"), block("event", "05T18:00", "05T19:00", kind="event")]
+            path.write_text(json.dumps({"scheduleItems": rows}), encoding="utf-8")
+            blocks = wh.load_schedule(path)
+            self.assertEqual([r["itemId"] for r in blocks], ["in", "before", "after"])
+            self.assertEqual(self.week([task("in"), task("before"), task("after")], blocks)["total_hours"], 1.0)
+
+    def test_a_missing_registry_key_is_named(self):
         with tempfile.TemporaryDirectory() as folder:
             note = Path(folder, "registry.md")
-            note.write_text(REGISTRY.read_text().replace('"weekly_hours": 10, ', ""))
-            with self.assertRaisesRegex(wh.PlanningError, "budget.weekly_hours"):
-                wh.load_model(note)
-            note.write_text("# Nothing here\n")
-            with self.assertRaisesRegex(wh.PlanningError, "Machine-readable model"):
+            note.write_text(REGISTRY.read_text(encoding="utf-8").replace('"capped_hours"', '"other"'), encoding="utf-8")
+            with self.assertRaisesRegex(wh.PlanningError, "budget.capped_hours"):
                 wh.load_model(note)
 
-    def test_a_strange_estimate_stops(self):
-        self.assertEqual([wh.minutes(v) for v in ("1h30m", "1.5h", "45m", None)], [90, 90, 45, None])
-        with self.assertRaises(wh.PlanningError):
-            wh.minutes("a while")
+    def test_command_line(self):
+        with tempfile.TemporaryDirectory() as folder:
+            opened, completed, schedule = (Path(folder, n) for n in ("o.json", "c.json", "s.json"))
+            opened.write_text(json.dumps({"items": [task("a")], "nextPageToken": None}), encoding="utf-8")
+            completed.write_text(json.dumps({"items": [], "nextPageToken": None}), encoding="utf-8")
+            schedule.write_text(json.dumps({"scheduleItems": [block("a", "04T18:00", "04T19:00")]}), encoding="utf-8")
+            common = ["--registry", str(REGISTRY), "--open", str(opened), "--completed", str(completed),
+                      "--schedule", str(schedule)]
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(wh.main(["week", "--start", "2027-01-04", "--weekly-hours", "15", *common]), 0)
+            self.assertEqual(json.loads(out.getvalue())["left_hours"], 14.0)
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertEqual(wh.main(["done", "--start", "2027-01-05", *common]), 1)
+            self.assertIn("must be a Monday", err.getvalue())
 
 
 if __name__ == "__main__":

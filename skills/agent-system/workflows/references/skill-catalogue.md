@@ -1,6 +1,6 @@
 # EKit Skill Catalogue
 
-Generated: 2026-12-30 (the latest added or reviewed date among active skills; as fresh as the last EKit sync).
+Generated: 2027-01-02 (the latest added or reviewed date among active skills; as fresh as the last EKit sync).
 Active skills: 44
 
 ## Active skills
@@ -68,7 +68,7 @@ Active skills: 44
 |---|---|---|---|---|---|---|---|
 | `email-assistant` | explicit | either | 2026-10-27 | 2026-10-26 | On request: triage personal Gmail, with prepared replies and cleanup proposals. | none | Invocation authorizes Gmail reads, analysis, and chat proposals only, not Gmail mutations; sending requires approval of exact recipients and final content (saving a draft is separate from sending), and deletes, unsubscribes, filters, settings, or task/calendar writes require a separate explicit request. |
 | `obsidian` | automatic | either | 2026-10-27 | 2026-12-11 | Find, write or update notes in the Obsidian vault, and review personal direction and focus. | none | A direct instruction to create or update a resolved note authorizes that scoped vault write; previews consequential structural changes first, and leaves task or Calendar mutations to separately authorized provider actions. |
-| `planning` | explicit | either | 2026-10-27 | 2026-12-22 | On request: plan the week or tomorrow, or run the Sunday review, in Todoist. Not for ordinary task edits. | `grilling`, `obsidian` | Authorizes reads and planning discussion; Elias's decisions authorize the specific Todoist task, Things milestone and note changes; nothing in Things is ever deleted, while other deletion, completion, integrations, and messages require their own authority. |
+| `planning` | explicit | either | 2026-10-27 | 2027-01-02 | On request: plan the week or tomorrow, or run the Sunday review, in FlowSavvy. Not for ordinary task edits. | `grilling`, `obsidian` | Authorizes reads and planning discussion; Elias's decisions authorize the specific FlowSavvy task, Things milestone and note changes; nothing in Things is ever deleted, while other deletion, completion, integrations, and messages require their own authority. |
 
 ### personal-workflows
 

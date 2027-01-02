@@ -6,7 +6,7 @@
     "explicit"
   ],
   "role": "either",
-  "authority_stop": "Authorizes reads and planning discussion; Elias's decisions authorize the specific Todoist task, Things milestone and note changes; nothing in Things is ever deleted, while other deletion, completion, integrations, and messages require their own authority.",
+  "authority_stop": "Authorizes reads and planning discussion; Elias's decisions authorize the specific FlowSavvy task, Things milestone and note changes; nothing in Things is ever deleted, while other deletion, completion, integrations, and messages require their own authority.",
   "sources": [],
   "dependencies": {
     "skills": [
@@ -14,17 +14,17 @@
       "grilling"
     ],
     "tools": [
-      "todoist",
+      "flowsavvy",
       "calendar",
       "obsidian",
       "things"
     ]
   },
   "added": "2026-10-27",
-  "reviewed": "2026-12-22",
+  "reviewed": "2027-01-02",
   "owned_changes": {
-    "date": "2026-12-22",
-    "method": "Independently written from Elias's approved Todoist planning design and the connected Todoist tools' own documentation; no external text copied.",
-    "changes": "Moves the task half from FlowSavvy to Todoist: areas as projects, priority as the quadrant, a label for the week's chosen one-offs, dates for the day and deadlines for real cut-offs. The Sunday review adds agreed time estimates and one-offs created from starting repeats; plan tomorrow picks the day and gives times to a few tasks, since nothing schedules them. Replaces the FlowSavvy API client, its key and the private review state with week_hours.py, an offline calculator over saved reads, and makes the weekly note the review's only record. Goals in Things and things_snapshot.py are unchanged."
+    "date": "2027-01-02",
+    "method": "Independently written from Elias's approved FlowSavvy list and Inbox design and the connected FlowSavvy tools' observed behaviour; no external text copied.",
+    "changes": "Moves the task half back from Todoist to FlowSavvy, a stopgap until Elias's own planner app replaces it. Lists hold the week's chosen work and repeats; the Inbox holds the rest, with priority read as a time horizon. FlowSavvy places the work, so planned hours come from its schedule and plan tomorrow checks rather than picks times. week_hours.py stays an offline calculator over saved reads, rewritten for FlowSavvy's tasks and blocks; the free-time command and the work-window split for repeats are gone. The weekly note stays the review's only record. Goals in Things and things_snapshot.py are unchanged."
   }
 }
